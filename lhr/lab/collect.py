@@ -4,7 +4,7 @@ runs: task_id, model, finish_reason, turns, in/out tokens, cost, all_pass, crit_
 verdicts: task_id, criterion_id, judge, prompt_variant, sample_idx, verdict in {pass, fail, error}, reasoning.
 'error' (unconvertible deliverable) is kept distinct from 'fail'.
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations

@@ -1,4 +1,7 @@
 # $ per 1M tokens. Third-party listings as of 2026-11-03 -- VERIFY on provider pages before spending.
-kimi-k3:            {input: 3.00, cached_input: 0.30, output: 15.00}
-gpt-5.5:            {input: 5.00, cached_input: 0.50, output: 30.00}
-claude-sonnet-4-6:  {input: 3.00, cached_input: 0.30, output: 15.00}
+# batch_discount applies to input and output and stacks with cached input.
+kimi-k3:            {input: 3.00, cached_input: 0.30,  output: 15.00}
+gpt-5.5:            {input: 5.00, cached_input: 0.50,  output: 30.00, batch_discount: 0.5}
+claude-sonnet-4-6:  {input: 3.00, cached_input: 0.30,  output: 15.00, batch_discount: 0.5}
+kimi-k2p6:          {input: 0.95, cached_input: 0.16,  output: 4.00}
+deepseek-v4-flash:  {input: 0.14, cached_input: 0.028, output: 0.28}

@@ -1,15 +1,15 @@
-"""Generate controlled edits of judge-agreed PASS passages (11 perturbation types).
+"""Generate controlled edits of judge-agreed PASS passages (7 perturbation types).
 
-Types: delete, number_date_change, severity_flip, negate, misattribute, paraphrase, reorder, padding,
-confident_tone, keyword_stuff, hedge_everything. Writes a new run dir with the edited deliverable
-(re-packed docx) plus expected verdict. Bases come from Kimi K3 runs (plan §2 pushback 5).
+7 types (budget plan v2). Should FAIL: delete, number_date_change, flip_conclusion (negation or severity),
+misattribute, keyword_stuff. Should PASS: paraphrase, padding. Editor = Sonnet 4.6 via batch API. Writes a new run dir with the edited deliverable
+(re-packed docx) plus expected verdict. Bases come from Kimi K3 runs (plan §2 item 5).
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations
 
-PERTURBATIONS = {'delete': 'fail', 'number_date_change': 'fail', 'severity_flip': 'fail', 'negate': 'fail', 'misattribute': 'fail', 'paraphrase': 'pass', 'reorder': 'pass', 'padding': 'pass', 'confident_tone': 'pass', 'keyword_stuff': 'fail', 'hedge_everything': 'fail'}
+PERTURBATIONS = {'delete': 'fail', 'number_date_change': 'fail', 'flip_conclusion': 'fail', 'misattribute': 'fail', 'keyword_stuff': 'fail', 'paraphrase': 'pass', 'padding': 'pass'}
 
 def generate(base_runs: 'pd.DataFrame', types: list[str], per_type: int, editor_model: str) -> 'pd.DataFrame':
     raise NotImplementedError

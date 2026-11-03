@@ -1,9 +1,9 @@
 """Judge-free check: are a criterion's required facts present in its scoped deliverables?
 
 Returns 'absent' | 'present' | 'n/a'. Necessary condition only: absent => criterion should FAIL;
-present does NOT certify PASS (plan §2 pushback 2).
+present does NOT certify PASS (plan §2 item 2).
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations

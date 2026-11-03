@@ -1,6 +1,6 @@
 """Penalties: unsupported numbers/dates (absent from matter docs), hedge contradictions, keyword density.
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations

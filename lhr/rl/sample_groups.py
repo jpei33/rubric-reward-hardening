@@ -1,6 +1,6 @@
 """Sample G rollouts per task from the base policy (Phase 2 variance check, curriculum pre-pass).
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations

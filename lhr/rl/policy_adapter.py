@@ -2,7 +2,7 @@
 
 LAB's ModelResponse has no token fields (verified), so they are stored alongside it. Never re-tokenize chat text.
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations

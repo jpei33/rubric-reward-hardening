@@ -3,7 +3,7 @@
 Parallel + resumable (skips run dirs that already have scores). Tags each run with phase/split.
 Refuses any task in the test split unless --final; appends every --final call to results/test_access.log.
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations

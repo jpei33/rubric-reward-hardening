@@ -1,6 +1,6 @@
 """Keep train tasks with nonzero within-group reward variance; re-check every K steps.
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations

@@ -18,6 +18,12 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
 - 2026-11-03 Proposed: drop issues term from both arms; programmatic checks = necessary-condition (false-pass detector only);
   check_train/check_eval split by fact family as well as task; Tinker for Phase 3; perturb K3 outputs. (pending Justin's OK)
 
+- 2026-11-03 Plan v2. Reference model = Kimi K3 (Tenet comparability). Training judge = Kimi K2.6 on Fireworks (Tenet's judge),
+  DeepSeek V4 Flash as second open judge / Phase 3 fallback. Frontier judges (Sonnet 4.6 all, GPT-5.5 ~400-criterion sample) are eval-only, via batch API.
+- 2026-11-03 Phase 1 budget cap $200 (target $100-150): 10 parity + 40 dev tasks (easy pool), 7 perturbation types x ~50, hard stop in cost_ledger.
+- 2026-11-03 Open judges plug into LAB via score_rubric(judge=...): it only calls judge.evaluate_from_file(); no LAB fork needed.
+- 2026-11-03 Phase 3 compute (Tinker vs Modal+vLLM) decided at CP2 from measured tokens/rollout; Modal Sandboxes likely for parallel envs either way.
+
 ## Surprises
 
 ## Numbers

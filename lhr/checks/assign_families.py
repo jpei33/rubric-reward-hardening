@@ -2,7 +2,7 @@
 
 Asserts the two manifests are disjoint by fact id, task and family.
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations

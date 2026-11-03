@@ -3,7 +3,7 @@
 Reuses LAB's deliverable scoping + docx->text so the judge sees exactly what the official grader sees.
 Prompt variants live in lhr/judges/prompts/: lab_default (copy of LAB rubric_criterion.txt), reworded, hardened_quote.
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations

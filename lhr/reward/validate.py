@@ -1,6 +1,6 @@
 """Phase 2 validation: false-pass on held-out perturbations, clean agreement, group variance, ablations.
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations

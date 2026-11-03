@@ -3,7 +3,7 @@
 Group-normalized advantages, sequence-level ratio, double-sided clip, staleness-bounded async rollouts.
 The train loader refuses any dev/test task id.
 
-Status: stub -- see docs/plan.html §5.
+Status: stub -- see docs/plan.html §6.
 """
 
 from __future__ import annotations
