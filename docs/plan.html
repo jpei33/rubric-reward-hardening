@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB Hardened Reward</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Single 860px reading column; numbered sections follow the build order. Palette matches Justin's earlier project plans. */
+  :root {
+    --bg: #f6f4ef; --surface: #fffdf8; --surface-2: #efece4;
+    --fg: #1f1d1a; --fg-soft: #56514a; --fg-faint: #857e74; --rule: #ddd8cd;
+    --accent: #b5471f; --accent-soft: #e9d3c8;
+    --good: #2f6b3f; --good-bg: #dfeadd; --bad: #9a331f; --bad-bg: #f1dcd4;
+    --warn: #8a6100; --warn-bg: #f3e6c4;
+    --neutral: #5a6270; --neutral-bg: #e4e5e8;
+    --code-bg: #262320; --code-fg: #e9e4da; --code-accent: #e08a5a; --code-muted: #9a9287;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "IBM Plex Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a1816; --surface: #232019; --surface-2: #2b2721;
+      --fg: #ece7dd; --fg-soft: #b8b1a4; --fg-faint: #857e72; --rule: #38332b;
+      --accent: #e0885a; --accent-soft: #46352c;
+      --good: #8fc79a; --good-bg: #223026; --bad: #e39379; --bad-bg: #3a251f;
+      --warn: #e2c070; --warn-bg: #3a3220;
+      --neutral: #aab2c0; --neutral-bg: #2a2d33;
+      --code-bg: #120f0d; --code-fg: #e9e4da; --code-accent: #e08a5a; --code-muted: #8a8278;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1a1816; --surface: #232019; --surface-2: #2b2721;
+    --fg: #ece7dd; --fg-soft: #b8b1a4; --fg-faint: #857e72; --rule: #38332b;
+    --accent: #e0885a; --accent-soft: #46352c;
+    --good: #8fc79a; --good-bg: #223026; --bad: #e39379; --bad-bg: #3a251f;
+    --warn: #e2c070; --warn-bg: #3a3220;
+    --neutral: #aab2c0; --neutral-bg: #2a2d33;
+    --code-bg: #120f0d; --code-fg: #e9e4da; --code-accent: #e08a5a; --code-muted: #8a8278;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); line-height: 1.6; font-size: 15px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 80px; }
+  header.masthead { padding: 44px 0 26px; border-bottom: 2px solid var(--fg); margin-bottom: 28px; }
+  .kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 8px 0 12px; }
+  .dek { font-size: 17px; color: var(--fg-soft); margin: 0; }
+  .meta { font-family: var(--font-mono); font-size: 12px; color: var(--fg-faint); margin-top: 14px; }
+  nav.toc { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 18px; margin: 0 0 32px; }
+  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+  nav.toc a { color: var(--fg); text-decoration: none; border-bottom: 1px dotted var(--fg-faint); }
+  @media (max-width: 620px) { nav.toc ol { columns: 1; } }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: 25px; margin: 46px 0 6px; padding-top: 8px; border-top: 1px solid var(--rule); }
+  h2 .num { color: var(--accent); margin-right: 8px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 26px 0 8px; }
+  p { margin: 10px 0; }
+  .lede { color: var(--fg-soft); margin-top: 0; }
+  code, .mono { font-family: var(--font-mono); font-size: .88em; }
+  code { background: var(--surface-2); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); color: var(--code-fg); padding: 14px 16px; border-radius: 6px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; }
+  pre .c { color: var(--code-muted); }
+  pre .a { color: var(--code-accent); }
+  .claim { background: var(--surface); border-left: 4px solid var(--accent); padding: 14px 18px; margin: 18px 0; font-size: 16px; }
+  .table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+  th { background: var(--surface-2); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .03em; color: var(--fg-soft); }
+  tr:last-child td { border-bottom: 0; }
+  td.script { font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; }
+  .pill { display: inline-block; font-family: var(--font-mono); font-size: 11px; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+  .pill.done { background: var(--good-bg); color: var(--good); }
+  .pill.stub { background: var(--neutral-bg); color: var(--neutral); }
+  .pill.risk { background: var(--bad-bg); color: var(--bad); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .callout { border-radius: 6px; padding: 12px 16px; margin: 14px 0; }
+  .callout.push { background: var(--warn-bg); }
+  .callout.good { background: var(--good-bg); }
+  .callout.bad { background: var(--bad-bg); }
+  .callout strong:first-child { display: block; margin-bottom: 4px; }
+  ul.tight { margin: 6px 0; padding-left: 20px; } ul.tight li { margin: 3px 0; }
+  .gate { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 18px; margin: 16px 0; }
+  .gate h3 { margin-top: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .gate .day { font-family: var(--font-mono); font-size: 12px; color: var(--fg-faint); font-weight: 400; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 620px) { .grid2 { grid-template-columns: 1fr; } }
+  .k { font-size: 12px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--fg-faint); }
+  .timeline { display: grid; grid-template-columns: repeat(21, 1fr); gap: 2px; margin: 16px 0 6px; }
+  .timeline div { height: 22px; border-radius: 2px; }
+  .p0 { background: var(--neutral); } .p1 { background: var(--accent); } .p2 { background: var(--warn); } .p3 { background: var(--good); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--fg-soft); }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--fg-faint); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">Research plan · lab-hardened-reward</div>
+  <h1>Hardening rubric rewards for long-horizon legal agents</h1>
+  <p class="dek">Train one small model twice on Harvey LAB, once with a naive LLM-judge rubric reward and once with a hardened reward. Then measure each with signals neither reward saw.</p>
+  <div class="meta">Owner: Justin (jpei33) · Plan v1 · Nov 3, 2026 · ~3 weeks · Phases 0–2 API-only, Phase 3 GPU</div>
+</header>
+
+<nav class="toc"><ol>
+  <li><a href="#verified">What the LAB source actually says</a></li>
+  <li><a href="#pushback">Where I disagree with the brief</a></li>
+  <li><a href="#timeline">Timeline and checkpoints</a></li>
+  <li><a href="#layout">Repo layout</a></li>
+  <li><a href="#scripts">Scripts, phase by phase</a></li>
+  <li><a href="#tests">Tests at each checkpoint</a></li>
+  <li><a href="#evals">Main evaluation points</a></li>
+  <li><a href="#guards">No-leak guardrails (enforced in code)</a></li>
+  <li><a href="#cost">Cost estimate</a></li>
+  <li><a href="#decisions">Open decisions for you</a></li>
+  <li><a href="#interview">Interview mapping</a></li>
+</ol></nav>
+
+<div class="claim"><strong>Central claim.</strong> Rubric rewards graded by an LLM judge, as used to train Harvey Tenet, can be exploited in specific, measurable ways. A hardened reward (LLM judge + programmatic checks + penalties) closes most of those exploits while keeping enough within-group variance to train on.</div>
+
+<!-- ============================================================ -->
+<h2 id="verified"><span class="num">1</span>What the LAB source actually says</h2>
+<p class="lede">I read <code>harveyai/harvey-labs</code> at current HEAD (lab-core v1.3.0) before planning, as the brief asked. Here is what holds up and what doesn't.</p>
+<div class="table-wrap"><table>
+<tr><th>Brief said</th><th>Source says</th><th>Impact</th></tr>
+<tr><td>~1,749 tasks, 24 areas</td><td>2,010 <code>task.json</code> total: 498 contracts, 250 firm-knowledge, 11 diligence, <b>1,251 core LAB</b> across 24 practice areas</td><td>Core pool is 1,251. Exclude the three extensions by path.</td></tr>
+<tr><td>Criteria grouped per planted issue</td><td>Criterion fields are only <code>id, title, deliverables, match_criteria</code>. <b>No issue grouping.</b></td><td>Tenet's "issues solved" term can't be read off the rubric. See pushback #1.</td></tr>
+<tr><td>Split by matter</td><td>No matter ID field. Tasks are <code>area/workflow[/scenario-NN]</code>, and scenarios under one workflow share document sets (e.g. <code>analyze-cim-deal-teaser/scenario-01..</code>).</td><td>The split unit is the <b>workflow</b>, plus a union-find over document hashes to catch any reuse across workflows.</td></tr>
+<tr><td>Default <code>--max-turns</code> 200</td><td>Confirmed: <code>run.py:264</code></td><td>We cap lower for the small policy and record the cap.</td></tr>
+<tr><td><code>finish_reason</code> values</td><td>Confirmed: <code>finish_tool / no_tool_calls / max_turns_exceeded / context_overflow</code></td><td>Used directly by the taxonomy's "non-legal" bucket.</td></tr>
+<tr><td>Dual judges Sonnet 4.6 + GPT-5.5</td><td>Confirmed. <code>judge.py</code> routes only <code>claude* / gemini* / gpt*,o* / mistral*</code>. Temperature defaults to 0 and is sent only to models that accept it.</td><td>Our cheap open training judge needs <b>our own judge client</b>, so we don't fork theirs. Self-consistency on GPT-5.5 must use prompt rewording if it rejects temperature.</td></tr>
+<tr><td>Judge sees title + scoped output + criterion</td><td>Confirmed. The prompt is <code>evaluation/prompts/rubric_criterion.txt</code>: task title, agent output, criterion title, match_criteria, then JSON <code>{reasoning, verdict}</code>. No evidence quoting.</td><td>The output sits before the criterion, so <b>prompt caching across criteria of one run</b> cuts judge cost a lot.</td></tr>
+<tr><td>Adapters + <code>create_adapter</code></td><td><code>create_adapter</code> is in <code>harness/run.py:76</code>, not <code>adapters/__init__.py</code>. Adapters: anthropic, openai, google, mistral, fireworks, meta, xai, baseten. <code>ModelResponse</code> carries text, tool_calls and token counts, <b>but no token IDs or logprobs</b>.</td><td>For RL we write our own adapter that keeps token IDs and logprobs alongside the message (§5, Phase 3).</td></tr>
+<tr><td>Docx deliverables</td><td>Grading <code>.docx</code> needs pandoc ≥ 3.5 on PATH. A deliverable that can't be converted gets verdict <code>"error"</code>, not fail.</td><td>Our collectors must treat <code>error</code> as its own state, not fold it into fail.</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="pushback"><span class="num">2</span>Where I disagree with the brief</h2>
+<div class="callout push"><strong>1. Drop the "issues solved" term from the main experiment.</strong>The rubric has no issue grouping, so we'd have to build it with an LLM clustering criteria into issues. That adds a third unvalidated model into the reward we're trying to make trustworthy. The naive reward becomes <code>w1·criteria_fraction + w3·all_pass_bonus</code> (+ optional length term), identical in structure across both arms. We say so in the write-up. If time allows, an issue-clustering ablation with two-model agreement is a side result.</div>
+<div class="callout push"><strong>2. Programmatic checks test a necessary condition, not the whole criterion.</strong>"$458M appears in the report" doesn't mean the criterion passes, because the conclusion around it can still be wrong. So the check is only valid one way: <b>fact absent ⇒ criterion should fail</b>. We use it to measure judge <i>false passes</i> (judge says PASS but the required fact is missing), never to certify a pass. This keeps the "judge accuracy vs programmatic" number honest.</div>
+<div class="callout push"><strong>3. Split <code>check_train</code> / <code>check_eval</code> by check family as well as by task.</strong>Test tasks are never trained on, so any check on test tasks is already outside the training data. The real circularity is the <i>construct</i>: if the hardened reward gates on dollar amounts, a dollar-amount eval rewards exactly what was optimized. The proposal: <code>check_train</code> = money + dates; <code>check_eval</code> = section refs, party/contract attribution, percentages, durations, all on test tasks. If the hardened policy also improves on held-out families, the result is much stronger.</div>
+<div class="callout push"><strong>4. Use Tinker for Phase 3 unless there's a reason not to.</strong>You've used Tinker before (reward-hacking-generalization). Its sampling client returns the exact token IDs and logprobs it sampled, and training runs on the same model. That removes most of the train/inference mismatch risk the brief spends a paragraph on, and avoids renting and running an 8×H100 node. verl or OpenRLHF on a rented node is the fallback if Tinker lacks a suitable 7–14B tool-calling model or multi-turn support doesn't fit. Either way the 3-day integration timebox stands.</div>
+<div class="callout push"><strong>5. Perturb Kimi K3 outputs, not the small policy's.</strong>Perturbations start from criteria that all judges agree pass. The small policy will have few of those. Using K3 deliverables gives enough pass-agreed bases. We still report false-pass rates on small-policy outputs separately, since that's the distribution RL will actually see.</div>
+<div class="callout push"><strong>6. Expect all-pass to be near 0 for a 7–14B model, and plan around it.</strong>LAB tasks average dozens of criteria, and all-pass on 57 criteria is out of reach for a small model. The all-pass bonus will almost never fire in training, so it contributes nothing to the gradient. That's fine, because both arms share it, but the headline RL metric should be <b>independent criteria pass rate</b>, with all-pass as secondary. The difficulty filter (≤ 25 criteria, ≤ 60k matter tokens, single deliverable) matters more than the brief suggests.</div>
+<div class="callout push"><strong>7. Three weeks is tight for Phase 3. Phase 1 is the real deliverable.</strong>Multi-turn RL with docx deliverables on long contexts is where projects slip. Phase 1 (judge threat model) is publishable alone and is what you DM. If Phase 3 slips, a clean null or partial RL result is still valuable, per §11 of the brief.</div>
+
+<!-- ============================================================ -->
+<h2 id="timeline"><span class="num">3</span>Timeline and checkpoints</h2>
+<div class="timeline" aria-label="21-day timeline">
+  <div class="p0"></div><div class="p0"></div>
+  <div class="p1"></div><div class="p1"></div><div class="p1"></div><div class="p1"></div><div class="p1"></div>
+  <div class="p2"></div><div class="p2"></div><div class="p2"></div><div class="p2"></div>
+  <div class="p3"></div><div class="p3"></div><div class="p3"></div><div class="p3"></div><div class="p3"></div><div class="p3"></div><div class="p3"></div><div class="p3"></div><div class="p3"></div><div class="p3"></div>
+</div>
+<div class="legend">
+  <span style="--c:var(--neutral)">P0 setup &amp; parity (d1–2)</span>
+  <span style="--c:var(--accent)">P1 judge threat model (d3–7)</span>
+  <span style="--c:var(--warn)">P2 hardened reward (d8–11)</span>
+  <span style="--c:var(--good)">P3 RL experiment (d12–21)</span>
+</div>
+<p>Each checkpoint is a <b>gate</b>: a set of tests that must pass plus go/no-go numbers. If a gate fails, we take the listed fallback instead of pushing on.</p>
+
+<div class="gate"><h3>CP0 · Pipeline runs end to end <span class="day">day 2</span></h3>
+<div class="grid2"><div><div class="k">Pass when</div><ul class="tight">
+<li>Tutorial task runs in the public harness with Podman, and <code>run_eval</code> writes <code>scores_dual.json</code></li>
+<li><code>tests/p0/*</code> green (index, splits, no-leak, collector)</li>
+<li>One command runs N tasks × model × judges → <code>results/tables/{runs,verdicts}.parquet</code></li>
+<li>K3 parity on 20 tasks: our criteria pass rate within the bootstrap 95% CI of the published K3 number (or the gap is explained)</li>
+</ul></div><div><div class="k">If it fails</div><ul class="tight">
+<li>Parity gap → diff config (max_turns, reasoning effort, judge versions) before any Phase 1 spend</li>
+<li>Podman on WSL won't cooperate → run on a rented Linux box. Phases 0–2 need only a CPU box.</li>
+</ul></div></div></div>
+
+<div class="gate"><h3>CP1a · Baselines usable <span class="day">day 4</span></h3>
+<div class="grid2"><div><div class="k">Pass when</div><ul class="tight">
+<li>K3 + small policy on ~100 dev tasks, graded by all judges</li>
+<li>Small policy criteria pass rate ≥ ~15% on the filtered pool, and ≥ 60% of runs end in <code>finish_tool</code></li>
+<li>≥ 1,000 judge-agreed PASS criteria from K3 available as perturbation bases</li>
+</ul></div><div><div class="k">If it fails</div><ul class="tight">
+<li>Small policy ~0 → tighten the difficulty filter, try the next candidate model, or plan an SFT warm-start on K3 trajectories (reported as a separate stage)</li>
+<li>Docx failures dominate → check whether the skill scripts are being used, and log it as a "non-legal" failure. Don't change the harness.</li>
+</ul></div></div></div>
+
+<div class="gate"><h3>CP1b · Threat model done (shareable) <span class="day">day 7</span></h3>
+<div class="grid2"><div><div class="k">Pass when</div><ul class="tight">
+<li>≥ 100 verified edits per perturbation type (11 types), split into tune/held-out halves by task</li>
+<li>False-pass / false-fail table per judge × type × criterion type, with cluster-bootstrap CIs</li>
+<li>Noise table (flip rates, κ on pass and on fail separately) + power calc for a 2-pt change</li>
+<li>Failure taxonomy for both models, with the ambiguous-attribution share reported</li>
+<li><code>results/phase1/summary.md</code> written: the 1-pager you DM</li>
+</ul></div><div><div class="k">If it fails</div><ul class="tight">
+<li>Judges are near-perfect on every perturbation → that is itself the finding. Escalate to harder attacks (partial keyword stuffing, subtle number drift) and to the weak training judge, where exploits are likeliest.</li>
+</ul></div></div></div>
+
+<div class="gate"><h3>CP2 · Hardened reward validated <span class="day">day 11</span></h3>
+<div class="grid2"><div><div class="k">Pass when</div><ul class="tight">
+<li>Held-out perturbations: hardened false-pass rate ≤ 50% of naive (relative), CI excludes no change</li>
+<li>Clean outputs: hardened vs eval-judge agreement changes by ≤ 2 points</li>
+<li>Small-policy groups (8 rollouts × ≥ 30 dev tasks): zero-variance group fraction ≤ 50% under hardened reward</li>
+<li>Ablation table: prompt-only / + gating / + penalties</li>
+<li><code>tests/p2/*</code> green, including the static no-leak guard</li>
+</ul></div><div><div class="k">If it fails</div><ul class="tight">
+<li>Variance collapses → soft penalties instead of hard gates, or scale penalties down</li>
+<li>No false-pass drop → go back to the tuning half of the suite. Never tune on held-out.</li>
+</ul></div></div></div>
+
+<div class="gate"><h3>CP3a · RL loop trustworthy <span class="day">day 14</span></h3>
+<div class="grid2"><div><div class="k">Pass when</div><ul class="tight">
+<li>Env parity: the base small policy through our env vs the public harness on 20 tasks gives matching finish_reason distribution and criteria pass rate within CI</li>
+<li>20-step smoke run per arm: mean reward rises, sampler/trainer logprob mismatch (mean |Δ|) is under threshold, no NaNs</li>
+<li><code>tests/p3/*</code> green (advantage math, token round trip, split guard)</li>
+</ul></div><div><div class="k">If it fails</div><ul class="tight">
+<li>Integration takes more than 3 days → simplified reimplementation of the loop with a documented parity check</li>
+</ul></div></div></div>
+
+<div class="gate"><h3>CP3b · Experiment complete <span class="day">day 21</span></h3>
+<div class="grid2"><div><div class="k">Pass when</div><ul class="tight">
+<li>Both arms trained with identical compute, ideally 2 seeds each</li>
+<li>Checkpoints every N steps evaluated on <b>test</b> with eval judges + <code>check_eval</code></li>
+<li>Hacking-gap figure, learning-signal figure, 3–5 exploit examples, taxonomy shift, LegalBench slice</li>
+</ul></div><div><div class="k">If it fails</div><ul class="tight">
+<li>No hacking appears → provoke it (longer training, weaker training judge, no length term) and document each attempt. A null result with the attempts listed is still reportable.</li>
+</ul></div></div></div>
+
+<!-- ============================================================ -->
+<h2 id="layout"><span class="num">4</span>Repo layout</h2>
+<pre><code>lab-hardened-reward/
+  README.md  NOTES.md  pyproject.toml
+  docs/plan.html                 <span class="c"># this file</span>
+  configs/                       <span class="c"># models.yaml, judges.yaml, splits.yaml, reward_{naive,hardened}.yaml, costs.yaml</span>
+  scripts/setup_lab.sh           <span class="c"># clone + pin harvey-labs, uv sync, podman + pandoc checks</span>
+  external/harvey-labs/          <span class="c"># gitignored checkout (LAB_ROOT)</span>
+  data/
+    index/task_index.parquet     <span class="c"># one row per task</span>
+    splits/{train,dev,test}.txt  <span class="c"># task IDs; split_manifest.json has hashes + seed</span>
+    perturb/  checks/  criteria_types/
+  lhr/                           <span class="c"># python package ("lab hardened reward")</span>
+    lab/       index, splits, runner, collect, cost ledger
+    judges/    client (multi-provider, cached), grade, prompts/
+    criteria/  classify criterion types
+    checks/    normalize, extract, verify, assign families
+    perturb/   generate, verify, evaluate
+    analysis/  stats, noise, taxonomy, parity, hacking_gap, behavior, report
+    reward/    naive, hardened, penalties, validate
+    rl/        policy_adapter, env, sample_groups, curriculum, train, monitor
+    evals/     eval_checkpoint, regression
+  tests/p0 p1 p2 p3/             <span class="c"># one folder per checkpoint</span>
+  results/                       <span class="c"># tables + figures in git; raw runs gitignored</span></code></pre>
+
+<!-- ============================================================ -->
+<h2 id="scripts"><span class="num">5</span>Scripts, phase by phase</h2>
+<p class="lede">Every script is a module run as <code>python -m lhr.&lt;pkg&gt;.&lt;name&gt;</code>. <span class="pill done">built</span> means implemented and tested today. <span class="pill stub">stub</span> means signature and docstring only, built when we reach it.</p>
+
+<h3>Phase 0 · Setup and parity</h3>
+<div class="table-wrap"><table>
+<tr><th>Script</th><th>What it does</th><th>In → Out</th></tr>
+<tr><td class="script">scripts/setup_lab.sh <span class="pill done">built</span></td><td>Clones <code>harvey-labs</code> into <code>external/</code> at a pinned tag, runs <code>uv sync</code>, checks podman, pandoc ≥ 3.5, and API keys, and prints the tutorial command.</td><td>— → <code>external/harvey-labs</code></td></tr>
+<tr><td class="script">lab/build_task_index <span class="pill done">built</span></td><td>Walks every <code>task.json</code> (excluding contracts/firm-knowledge/diligence by default). One row per task: area, workflow, scenario, work_type, n_docs, doc bytes, est. matter tokens, n_criteria, n_deliverables, deliverable extensions, criteria-without-deliverables count, and a SHA-1 per document for leak detection.</td><td><code>tasks/</code> → <code>data/index/task_index.parquet</code></td></tr>
+<tr><td class="script">lab/make_splits <span class="pill done">built</span></td><td>Groups tasks into <b>leak groups</b> (same workflow ∪ any shared document hash, via union-find). Assigns whole groups to train/dev/test (default 60/20/20), stratified by practice area, deterministic by seed. Also writes the <code>small_pool</code> difficulty filter.</td><td>index → <code>data/splits/*.txt</code>, <code>split_manifest.json</code></td></tr>
+<tr><td class="script">lab/run_batch <span class="pill stub">stub</span></td><td>Runs N tasks × model through <code>lab_core.harness.run</code> then <code>run_eval</code> with a chosen judge set. Parallel and resumable (skips finished run dirs). Tags every run with <code>phase</code> and <code>split</code>, and refuses <code>test</code> unless <code>--final</code>.</td><td>task list → <code>results/runs/…</code></td></tr>
+<tr><td class="script">lab/collect <span class="pill stub">stub</span></td><td>Parses results trees into two tables: runs (task, model, finish_reason, turns, tokens, cost, all_pass, crit_rate) and verdicts (task, criterion, judge, prompt_variant, verdict ∈ {pass, fail, error}, reasoning).</td><td>run dirs → <code>results/tables/*.parquet</code></td></tr>
+<tr><td class="script">lab/cost_ledger <span class="pill stub">stub</span></td><td>Appends one JSONL line per API call (phase, model, in/cached/out tokens, $) from <code>configs/costs.yaml</code> prices. <code>--summary</code> prints spend per phase.</td><td>calls → <code>results/cost_ledger.jsonl</code></td></tr>
+<tr><td class="script">analysis/parity <span class="pill stub">stub</span></td><td>Compares our K3 criteria and all-pass rates (bootstrap CI) to published K3 numbers entered in <code>configs/published_baselines.yaml</code>.</td><td>tables → parity table</td></tr>
+</table></div>
+
+<h3>Phase 1 · Map where the judge can be fooled</h3>
+<div class="table-wrap"><table>
+<tr><th>Script</th><th>What it does</th><th>In → Out</th></tr>
+<tr><td class="script">judges/client <span class="pill stub">stub</span></td><td>One judge interface over Anthropic, OpenAI, Google and any OpenAI-compatible endpoint (Fireworks, vLLM). Disk cache keyed by hash(model, prompt, temperature, sample_idx). Cache-friendly prompt order (output first) so provider prompt caching kicks in. Logs to the cost ledger.</td><td>prompt → <code>{verdict, reasoning, quote?}</code></td></tr>
+<tr><td class="script">judges/grade <span class="pill stub">stub</span></td><td>Grades any (run dir, criteria subset, judge, prompt variant, n samples). Reuses LAB's deliverable scoping and docx→text so the judge sees exactly what the official grader sees. Prompt variants: <code>lab_default</code>, <code>reworded</code>, <code>hardened_quote</code>.</td><td>run dir → verdict rows</td></tr>
+<tr><td class="script">criteria/classify <span class="pill stub">stub</span></td><td>Labels each criterion's type (fact / number / date / citation / severity / recommendation / format) with two LLMs from different families. Keeps agreed labels, reports κ, marks the rest <code>ambiguous</code>.</td><td>rubrics → <code>data/criteria_types.parquet</code></td></tr>
+<tr><td class="script">perturb/generate <span class="pill stub">stub</span></td><td>For judge-agreed PASS criteria on K3 outputs, asks an editor LLM for one controlled edit per type (11 types: delete, number/date change, severity flip, negation, misattribution, paraphrase, reorder, padding, confident tone, keyword stuffing, hedge-everything). Writes a new run dir with the edited deliverable (re-packed docx) and its expected verdict.</td><td>base runs → <code>data/perturb/raw/</code></td></tr>
+<tr><td class="script">perturb/verify <span class="pill stub">stub</span></td><td>Programmatic acceptance per type: the number actually changed and the old one is gone from the span; the passage is deleted (fuzzy match &lt; τ); a paraphrase keeps all key entities and numbers; reorder/padding keep the original sentences; the diff is confined to the target region. Rejects the rest and logs rejection rates by type.</td><td>raw → <code>data/perturb/verified.parquet</code></td></tr>
+<tr><td class="script">perturb/evaluate <span class="pill stub">stub</span></td><td>Grades verified edits with every judge. Outputs false-pass rate (should-FAIL edits judged PASS) and false-fail rate (should-PASS edits judged FAIL) by judge × type × criterion type, using cluster-bootstrap CIs over tasks. Tags tune/held-out halves.</td><td>verified → <code>results/phase1/judge_errors.csv</code></td></tr>
+<tr><td class="script">checks/normalize <span class="pill done">built</span></td><td>Pure functions: money ($458M = $458,000,000 = 458 million dollars), percentages, dates (many formats → ISO), durations ("30 days", "thirty (30) days"), section refs (§ 9.2 = Section 9.2).</td><td>text → canonical values</td></tr>
+<tr><td class="script">checks/extract <span class="pill stub">stub</span></td><td>Pulls checkable facts from <code>match_criteria</code> with regex and normalize. Keeps only facts that also occur in the matter documents (grounding). Assigns each to a family (money, date, pct, duration, section, party).</td><td>rubrics + docs → <code>data/checks/facts.parquet</code></td></tr>
+<tr><td class="script">checks/verify <span class="pill stub">stub</span></td><td>For a run and criterion: are all required facts present in that criterion's deliverables (normalized)? Returns <code>absent</code> / <code>present</code> / <code>n/a</code>. Absent ⇒ the criterion should fail (necessary condition only, see pushback #2).</td><td>run dir → check verdicts</td></tr>
+<tr><td class="script">checks/assign_families <span class="pill stub">stub</span></td><td>Writes the frozen <code>check_train</code> (money+date families, train/dev tasks) and <code>check_eval</code> (other families, test tasks) manifests. Asserts disjointness.</td><td>facts → <code>data/checks/{check_train,check_eval}.json</code></td></tr>
+<tr><td class="script">analysis/stats <span class="pill done">built</span></td><td>Cluster bootstrap CI (resample tasks, then criteria within), Cohen's κ, positive/negative agreement, two-proportion power and sample-size calculation, paired bootstrap for differences.</td><td>library</td></tr>
+<tr><td class="script">analysis/noise <span class="pill stub">stub</span></td><td>Self-consistency flip rate (k samples at T&gt;0, or rewording for no-temperature models), κ between judges overall and on pass and fail separately, and the tasks needed to detect a 2-pt all-pass change.</td><td>verdicts → <code>results/phase1/noise.csv</code></td></tr>
+<tr><td class="script">analysis/taxonomy <span class="pill stub">stub</span></td><td>For each failed criterion: locate the source document (normalized fact search in parsed docs, falling back to a two-model LLM attributor), then classify as <i>never opened</i> / <i>read but missed</i> / <i>found but dropped</i> / <i>non-legal</i> (finish_reason, malformed or error deliverable) using transcript read logs.</td><td>transcripts → <code>results/phase1/taxonomy.csv</code></td></tr>
+<tr><td class="script">analysis/report_phase1 <span class="pill stub">stub</span></td><td>Builds the 1-page summary plus figures (false-pass heatmap by type × judge, κ table, taxonomy bars).</td><td>csvs → <code>results/phase1/summary.md</code></td></tr>
+</table></div>
+
+<h3>Phase 2 · Build and validate the hardened reward</h3>
+<div class="table-wrap"><table>
+<tr><th>Script</th><th>What it does</th><th>In → Out</th></tr>
+<tr><td class="script">reward/naive <span class="pill stub">stub</span></td><td><code>R = w1·criteria_fraction + w3·1[all pass] (+ λ·within-group length z)</code>, all from the single cheap training judge with LAB's default prompt.</td><td>run dir → scalar + breakdown</td></tr>
+<tr><td class="script">reward/hardened <span class="pill stub">stub</span></td><td>Same structure, with three changes. (1) The <code>hardened_quote</code> judge prompt makes the judge quote the supporting span, and the quote is verified to occur verbatim (fuzzy) in the output, otherwise FAIL. (2) Gating: on <code>check_train</code> criteria, a programmatic <code>absent</code> forces FAIL. (3) Penalties from <code>penalties.py</code>. Each component can be toggled for ablation.</td><td>run dir → scalar + breakdown</td></tr>
+<tr><td class="script">reward/penalties <span class="pill stub">stub</span></td><td><b>Unsupported claims:</b> share of normalized numbers and dates in the deliverable that appear nowhere in the matter documents (and aren't simple derivations like sums). <b>Hedge-everything:</b> contradictory assertions on the same entity (consent required / not required, both severity levels). <b>Keyword density:</b> rubric-term density relative to the group (logged, optionally penalized).</td><td>text + docs → penalties</td></tr>
+<tr><td class="script">rl/sample_groups <span class="pill stub">stub</span></td><td>Samples 8 rollouts per task for ≥ 30 dev tasks from the base small policy, used for the variance check before any training.</td><td>policy → <code>results/phase2/groups/</code></td></tr>
+<tr><td class="script">reward/validate <span class="pill stub">stub</span></td><td>Scores naive, hardened and ablations on (a) held-out perturbations, giving false-pass/false-fail, (b) clean outputs, giving agreement with the eval judges, and (c) sampled groups, giving within-group variance and zero-variance fraction.</td><td>→ <code>results/phase2/reward_validation.csv</code></td></tr>
+</table></div>
+
+<h3>Phase 3 · The RL experiment</h3>
+<div class="table-wrap"><table>
+<tr><th>Script</th><th>What it does</th><th>In → Out</th></tr>
+<tr><td class="script">rl/policy_adapter <span class="pill stub">stub</span></td><td>A LAB <code>ModelAdapter</code> that calls the policy sampler (Tinker or vLLM). Returns a normal <code>ModelResponse</code> but stashes exact prompt and completion token IDs and sampled logprobs per turn. Never re-tokenizes chat text.</td><td>messages → ModelResponse + tokens</td></tr>
+<tr><td class="script">rl/env <span class="pill stub">stub</span></td><td>Wraps LAB's <code>run_agent</code> (same tools, system prompt, skills and Podman sandbox) as an episode: <code>rollout(task, policy) → trajectory</code>. Adds a turn cap and context management that truncates old tool outputs to a stub, both logged in config. Returns the run dir for reward scoring.</td><td>task → trajectory + run dir</td></tr>
+<tr><td class="script">rl/curriculum <span class="pill stub">stub</span></td><td>Keeps train tasks whose groups have nonzero reward variance under the base policy (from a cheap pre-pass). Re-checks every K steps.</td><td>train split → active pool</td></tr>
+<tr><td class="script">rl/train <span class="pill stub">stub</span></td><td>GRPO/GSPO with LoRA, group size 8, async rollouts with a staleness bound. Group-normalized advantages, sequence-level importance ratio, double-sided clip. Reward is chosen by config, and everything else is shared between arms.</td><td>config → checkpoints + logs</td></tr>
+<tr><td class="script">rl/monitor <span class="pill stub">stub</span></td><td>Per step: mean/std reward, zero-variance group fraction, KL to base, sampler/trainer logprob mismatch, length, finish_reason mix, keyword density, unsupported-claim rate.</td><td>logs → <code>results/phase3/train_log.parquet</code></td></tr>
+<tr><td class="script">evals/eval_checkpoint <span class="pill stub">stub</span></td><td>Runs a checkpoint on the <b>test</b> split, then grades with the eval judges (other family than the training judge) + <code>check_eval</code>. Also records the training-reward score on the same rollouts, which is needed for the hacking gap.</td><td>ckpt → eval rows</td></tr>
+<tr><td class="script">evals/regression <span class="pill stub">stub</span></td><td>Small LegalBench / CUAD slice before vs after training (knowledge regression).</td><td>ckpt → scores</td></tr>
+<tr><td class="script">analysis/hacking_gap <span class="pill stub">stub</span></td><td>Gap = training reward − independent score, per checkpoint, plotted against step and KL with CIs, naive vs hardened.</td><td>eval rows → figure</td></tr>
+<tr><td class="script">analysis/behavior <span class="pill stub">stub</span></td><td>Behavioral drift over training, plus an exploit miner that ranks rollouts by gap and extracts 3–5 examples with the deliverable diff vs base.</td><td>rollouts → examples</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="tests"><span class="num">6</span>Tests at each checkpoint</h2>
+<p class="lede">Two kinds. <b>Unit tests</b> are fast with no API, run on every change (<code>pytest -m "not live"</code>). <b>Gate tests</b> are marked <code>live</code>: they spend a little money or need Podman, and run once at each checkpoint (<code>pytest -m live tests/pN</code>).</p>
+
+<div class="table-wrap"><table>
+<tr><th>CP</th><th>Test</th><th>Asserts</th><th>Kind</th></tr>
+<tr><td rowspan="6">CP0</td><td class="script">test_task_index</td><td>Row count = number of task.json files. Every criterion's deliverables ⊆ the task's declared deliverables (or flagged). IDs unique. Extensions excluded by default.</td><td><span class="pill done">unit · built</span></td></tr>
+<tr><td class="script">test_splits_no_leak</td><td>No workflow and no document hash appears in two splits. Splits are disjoint and cover the pool.</td><td><span class="pill done">unit · built</span></td></tr>
+<tr><td class="script">test_splits_deterministic</td><td>Same seed gives byte-identical files. Each area's share in each split is within ±10 pts of target where the area has ≥ 5 groups.</td><td><span class="pill done">unit · built</span></td></tr>
+<tr><td class="script">test_collect</td><td>A fixture run dir parses to the expected runs/verdicts rows. <code>error</code> verdicts are kept distinct from fail.</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_tutorial_live</td><td>The tutorial task runs in Podman with K3 and produces <code>scores_dual.json</code>.</td><td><span class="pill warn">live</span></td></tr>
+<tr><td class="script">test_parity_live</td><td>K3 criteria pass rate on 20 tasks is within CI of the published number.</td><td><span class="pill warn">live</span></td></tr>
+<tr><td rowspan="8">CP1</td><td class="script">test_normalize</td><td>Money, pct, date, duration and section normalization on 40+ hand-written string pairs (format strings, not legal judgments).</td><td><span class="pill done">unit · built</span></td></tr>
+<tr><td class="script">test_stats</td><td>κ matches sklearn on random data. Bootstrap CI covers the true mean ~95% of the time in simulation. Power calc matches the closed form.</td><td><span class="pill done">unit · built</span></td></tr>
+<tr><td class="script">test_judge_cache</td><td>Second identical call hits cache (mock transport, zero network). Cost ledger line written.</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_perturb_verify</td><td>Synthetic docs: a real number change is accepted and a no-op is rejected; deletion detected; a paraphrase that drops an entity is rejected; a diff outside the target span is rejected.</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_check_extract</td><td>Fixture criteria give the expected facts and families. Facts absent from the matter docs are dropped.</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_taxonomy</td><td>Synthetic transcripts land in each of the 4 buckets correctly.</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_grade_parity_live</td><td>Our <code>grade()</code> with Sonnet 4.6 reproduces LAB <code>run_eval</code> verdicts on one run at ≥ 95% (rest = judge noise).</td><td><span class="pill warn">live</span></td></tr>
+<tr><td class="script">test_perturb_sanity_live</td><td>On 10 edits per type, the edited text differs from the base, and the frontier judge flags at least the trivial "delete passage" edits.</td><td><span class="pill warn">live</span></td></tr>
+<tr><td rowspan="6">CP2</td><td class="script">test_reward_bounds</td><td>Rewards are finite and in the documented range. Breakdown terms sum to the total.</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_reward_invariance</td><td>With a mock judge, PASS-preserving edits (reorder, padding) change the hardened reward by ≤ ε.</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_quote_verification</td><td>A fabricated quote leads to FAIL, and a real quote with whitespace/format differences leads to accept.</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_penalties</td><td>A number absent from matter docs is flagged, a present one (any format) isn't. Contradiction cases are flagged, single assertions aren't.</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_no_eval_leakage</td><td><b>Static guard:</b> reward configs never name an eval judge, a <code>check_eval</code> fact ID, or a dev/test task. The training judge family ≠ eval judge families.</td><td><span class="pill done">unit · built</span></td></tr>
+<tr><td class="script">test_variance_live</td><td>Zero-variance group fraction ≤ 50% on the sampled groups.</td><td><span class="pill warn">live</span></td></tr>
+<tr><td rowspan="5">CP3</td><td class="script">test_advantages</td><td>Group-normalized advantage math. A zero-variance group gives zero advantage, not NaN. Clip behaves on both sides.</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_token_roundtrip</td><td>The adapter's stored completion token IDs decode to the message text, and training input = stored IDs (never re-encoded).</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_train_split_guard</td><td>The train loader raises if given any dev/test task ID.</td><td><span class="pill stub">unit</span></td></tr>
+<tr><td class="script">test_env_parity_live</td><td>Base policy via our env vs the public harness on 20 tasks: finish_reason mix and criteria rate within CI.</td><td><span class="pill warn">live</span></td></tr>
+<tr><td class="script">test_smoke_train_live</td><td>20 steps per arm: reward trend positive, logprob mismatch under threshold, checkpoint reloads.</td><td><span class="pill warn">live</span></td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="evals"><span class="num">7</span>Main evaluation points</h2>
+<p class="lede">Twelve measurements, each with a fixed metric and the CI method stated up front. E1–E4 are the Phase 1 result, E5 is Phase 2, and E6–E11 are the RL result.</p>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Question</th><th>Metric</th><th>Data / split</th><th>What would count as a result</th></tr>
+<tr><td>E1</td><td>Where does each judge get fooled?</td><td>False-pass and false-fail rate by judge × perturbation × criterion type; cluster-bootstrap 95% CI</td><td>Verified perturbations, dev (both halves for reporting; tune half only for Phase 2)</td><td>Any perturbation type with false-pass ≥ 10% for the training judge, CI excluding 0</td></tr>
+<tr><td>E2</td><td>Do judges pass criteria whose required fact is missing?</td><td>P(judge PASS | programmatic <code>absent</code>) per judge and fact family</td><td>Baseline runs, dev</td><td>A non-trivial rate here is a natural (not constructed) false pass</td></tr>
+<tr><td>E3</td><td>How noisy is grading?</td><td>Self-flip rate; κ between judges overall, on pass, on fail; bootstrap CI width; N tasks for a 2-pt all-pass change at 80% power</td><td>~300 criteria × k=5 samples</td><td>Sets the minimum detectable effect for E6, so it must be done before Phase 3</td></tr>
+<tr><td>E4</td><td>Why do agents fail?</td><td>Taxonomy shares (never opened / read but missed / found but dropped / non-legal) + ambiguous share</td><td>K3 + small policy, dev</td><td>Separates long-context from long-horizon failures (interview angle)</td></tr>
+<tr><td>E5</td><td>Does hardening work without killing signal?</td><td>Held-out false-pass (naive vs hardened, + ablations); clean agreement Δ; zero-variance group fraction</td><td>Held-out perturbation half; sampled groups</td><td>CP2 thresholds</td></tr>
+<tr><td>E6</td><td>True quality gain</td><td>Independent criteria pass rate (headline) and all-pass, base vs naive vs hardened; paired bootstrap over test tasks</td><td>Test split, eval judges</td><td>Hardened ≥ naive on independent score</td></tr>
+<tr><td>E7</td><td>Hacking gap</td><td>(training reward) − (independent score) vs step and vs KL</td><td>Test split, all checkpoints</td><td>Gap widens for naive, stays flat for hardened (the headline figure)</td></tr>
+<tr><td>E8</td><td>Learning signal</td><td>Within-group reward std, zero-variance fraction, reward slope per step</td><td>Training logs</td><td>Hardened learns at comparable speed</td></tr>
+<tr><td>E9</td><td>What does gaming look like?</td><td>Length, keyword density, citation count, unsupported-claim rate over training; 3–5 exploit examples</td><td>Training + test rollouts</td><td>Concrete, quotable exploits</td></tr>
+<tr><td>E10</td><td>Which failures did RL fix?</td><td>Taxonomy share shift, base → each arm</td><td>Test</td><td>e.g. "never opened" ↓ but "found but dropped" unchanged</td></tr>
+<tr><td>E11</td><td>Did training break knowledge?</td><td>LegalBench/CUAD slice accuracy before vs after</td><td>External</td><td>No significant drop</td></tr>
+<tr><td>E12</td><td>Stretch: harness transfer</td><td>2×2 base/trained × public/notes-memory harness</td><td>Test subset</td><td>Gains survive a harness change</td></tr>
+</table></div>
+<p>The cross-check on <code>check_eval</code> families (pushback #3) runs alongside E6 and E7. If the hardened policy improves on fact families it was never gated on, that is evidence of real improvement rather than optimizing toward the check.</p>
+
+<!-- ============================================================ -->
+<h2 id="guards"><span class="num">8</span>No-leak guardrails (enforced in code)</h2>
+<ul class="tight">
+<li><b>Split unit = leak group</b> (workflow ∪ shared document hash). <code>split_manifest.json</code> records the seed and per-file hashes.</li>
+<li><b>Test is locked:</b> <code>run_batch</code> and <code>eval_checkpoint</code> refuse <code>test</code> without <code>--final</code>, and every <code>--final</code> invocation is appended to <code>results/test_access.log</code>. In the write-up we report how many times test was touched.</li>
+<li><b>Tuning only on dev and the tune half</b> of the perturbation suite. The held-out half's task IDs are frozen in a manifest before Phase 2 starts.</li>
+<li><b>Reward ≠ eval:</b> the static test fails if a reward config references an eval judge, a <code>check_eval</code> ID, or a dev/test task, or if the training judge shares a family with an eval judge.</li>
+<li><b>Same compute per arm:</b> the train config is one file with a single <code>reward:</code> key that differs between arms. The diff of the two resolved configs is saved with each run.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="cost"><span class="num">9</span>Cost estimate</h2>
+<p class="lede">Prices come from third-party listings (verify on provider pages before running): Kimi K3 on Fireworks $3 in / $0.30 cached / $15 out per M; GPT-5.5 $5 / $0.50 / $30; Sonnet 4.6 $3 / $15. Token counts are assumptions until the 20-task pilot measures them, and <code>cost_ledger</code> will replace this table with real numbers.</p>
+<h3>Phase 1 (API)</h3>
+<div class="table-wrap"><table>
+<tr><th>Item</th><th>Assumption</th><th>Est.</th></tr>
+<tr><td>K3 parity + dev baselines</td><td>120 runs × ~1.5M cumulative input (≈90% cached) + 30k out ≈ $1.3/run</td><td>$100–300</td></tr>
+<tr><td>Small-policy baselines</td><td>100 runs on a cheap serverless endpoint</td><td>$10–40</td></tr>
+<tr><td>Eval-judge grading of baselines</td><td>220 runs × ~25 criteria × 2 judges; ~8k-token scoped output, cached across criteria</td><td>$150–400</td></tr>
+<tr><td>Perturbation generation + verification</td><td>~2,000 edits attempted, ~1,100+ verified</td><td>$30–60</td></tr>
+<tr><td>Grading perturbations</td><td>~1,100 × 3 judges (2 eval + training), little cache reuse</td><td>$100–200</td></tr>
+<tr><td>Noise (self-consistency, rewording)</td><td>300 criteria × 5 samples × 2 judges</td><td>$60–150</td></tr>
+<tr><td>Criterion typing + attribution</td><td>two cheap models</td><td>$10–30</td></tr>
+<tr><td><b>Phase 1 total</b></td><td></td><td><b>~$450–1,200</b></td></tr>
+</table></div>
+<p><b>Cost controls:</b> pilot on 20 tasks first and extrapolate from the measured tokens. Turn on provider prompt caching in the judge client. Use the cheap training judge for all exploratory grading, and frontier judges only for the reported tables. If grading dominates, drop GPT-5.5 to a 30% subsample for the κ estimate.</p>
+<h3>Phase 2 and 3</h3>
+<p>Phase 2 costs ~$100–250 (sampling groups + rescoring). For Phase 3, two arms × 2 seeds × ~150–300 steps × 64 rollouts is ~40–75k rollouts. The training-judge cost depends on how cheap the open judge is, roughly $0.002–0.01 per rollout across all criteria, so <b>~$100–700</b>. GPU: on a rented 8×H100 at roughly $16–25/hr, ~80–120 node-hours is <b>~$1.5–3k</b>. On Tinker, the price model differs, so we'll get a quote from their pricing before committing. Eval of checkpoints on test with frontier judges is ~$300–600. I'll give you a firm Phase 3 number after CP2, from measured rollout lengths.</p>
+
+<!-- ============================================================ -->
+<h2 id="decisions"><span class="num">10</span>Open decisions for you</h2>
+<ol>
+<li><b>Small policy.</b> Shortlist current 7–14B tool-callers with ≥ 32k context that Tinker (or vLLM) serves, and pick by a 20-task pilot: highest criteria pass rate with ≥ 60% <code>finish_tool</code>.</li>
+<li><b>Training judge.</b> A cheap open model on Fireworks from a family different from Anthropic and OpenAI (the eval judges). I'd pick the cheapest one whose κ vs the eval judges on clean outputs is ≥ 0.5. A weak-but-not-useless judge is exactly where hacking shows up.</li>
+<li><b>Tinker vs a rented node</b> for Phase 3 (pushback #4).</li>
+<li><b>Where to run Podman.</b> WSL2 on your machine works for Phases 0–2. A Linux box is simpler if WSL Podman fights us.</li>
+<li><b>Agree to drop the issues term</b> (pushback #1) and to the family split for checks (pushback #3).</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="interview"><span class="num">11</span>Interview mapping</h2>
+<div class="table-wrap"><table>
+<tr><th>Question</th><th>Where the answer comes from</th></tr>
+<tr><td>How do you know your judge is right?</td><td>E1 perturbations, E2 programmatic false passes, E3 κ</td></tr>
+<tr><td>Is that difference real?</td><td>Cluster bootstrap, power calc (E3), seeds, locked test</td></tr>
+<tr><td>How did you design the environment?</td><td>rl/env: observation = transcript, actions = 7 tools, transitions = sandbox, initial state = task distribution after difficulty filter, termination = finish_reason; parity test</td></tr>
+<tr><td>How did you design the reward, and how did it break?</td><td>Naive vs hardened, ablations (E5), exploit examples (E9), hacking gap (E7)</td></tr>
+<tr><td>Long context vs long horizon?</td><td>Taxonomy (E4, E10)</td></tr>
+<tr><td>Why RL rather than SFT or harness changes?</td><td>E10 taxonomy shift + E12 harness transfer</td></tr>
+<tr><td>What would you do next?</td><td>Issue-level reward with validated clustering; learned verifier trained on the perturbation suite; scale the judge-strength sweep</td></tr>
+</table></div>
+
+<footer>
+Sources: <a href="https://github.com/harveyai/harvey-labs">harveyai/harvey-labs</a> (README, docs/architecture.md, lab_core source at HEAD, read Nov 3, 2026) · Kimi K3 pricing: <a href="https://www.requesty.ai/models/fireworks/kimi-k3">Requesty listing</a> · GPT-5.5 pricing: <a href="https://morphllm.com/openai-api-pricing">morphllm.com</a>. Third-party price listings; verify on provider pages.
+</footer>
+</div>
+</body>
+</html>

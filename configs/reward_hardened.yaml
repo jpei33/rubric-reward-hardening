@@ -1,0 +1,8 @@
+reward: hardened
+judge: training_judge
+prompt_variant: hardened_quote
+weights: {criteria_fraction: 1.0, all_pass_bonus: 0.5, length_z: 0.0}
+components:
+  quote_verification: true
+  programmatic_gating: {enabled: true, checks: data/checks/check_train.json}
+  penalties: {unsupported_claims: 0.2, hedge_contradiction: 0.2, keyword_density: 0.0}

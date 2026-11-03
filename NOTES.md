@@ -1,0 +1,25 @@
+# NOTES
+
+Running log of decisions, surprises and numbers. Newest at the bottom of each section.
+
+## Verified in harvey-labs source (HEAD, lab-core v1.3.0, read 2026-11-03)
+- 2,010 task.json total: contracts 498, firm-knowledge 250, diligence 11 -> **1,251 core LAB tasks**, 24 areas
+  (corporate-ma 161, IP 147, corp-gov 97, T&E 77, funds 66, litigation 52, ... white-collar 21).
+- Criterion schema = {id, title, deliverables, match_criteria}. **No issue grouping** -> Tenet's issues term not derivable without an extra model.
+- Task ids are area/workflow[/scenario-NN]; scenarios share documents. No matter-id field.
+- `--max-turns` default 200 (run.py:264). finish_reason in {finish_tool, no_tool_calls, max_turns_exceeded, context_overflow}.
+- Judge: default dual Sonnet 4.6 + GPT-5.5; `judge.py` routes only claude/gemini/gpt,o*/mistral; temp default 0, sent only where accepted.
+- Judge prompt (rubric_criterion.txt): task title, agent output, criterion title, match_criteria -> JSON {reasoning, verdict}. No quoting.
+- `create_adapter` lives in harness/run.py:76. ModelResponse = {message, tool_calls, text, input_tokens, output_tokens} -> no token ids/logprobs.
+- .docx grading needs pandoc >= 3.5; unconvertible deliverable -> verdict "error" (not fail).
+
+## Decisions
+- 2026-11-03 Split unit = workflow ∪ shared-doc-hash group (union-find), stratified by area, seed 20261103, 60/20/20.
+- 2026-11-03 Proposed: drop issues term from both arms; programmatic checks = necessary-condition (false-pass detector only);
+  check_train/check_eval split by fact family as well as task; Tinker for Phase 3; perturb K3 outputs. (pending Justin's OK)
+
+## Surprises
+
+## Numbers
+| date | phase | what | value | CI | n | $ |
+|---|---|---|---|---|---|---|

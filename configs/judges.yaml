@@ -1,0 +1,9 @@
+# Training judge: used ONLY inside rewards. Must be a different family from every eval judge.
+training_judge:
+  model: TBD-open-model        # cheap open model via Fireworks / OpenAI-compatible endpoint
+  family: open-TBD
+  endpoint: fireworks
+# Eval judges: NEVER referenced by any reward config (enforced by tests/p2/test_no_eval_leakage.py).
+eval_judges:
+  - {model: claude-sonnet-4-6, family: anthropic}
+  - {model: gpt-5.5, family: openai}

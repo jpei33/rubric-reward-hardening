@@ -1,0 +1,9 @@
+# Leak-safe splits (lhr.lab.make_splits). Unit = workflow ∪ shared-document group.
+seed: 20261103
+fractions: {train: 0.6, dev: 0.2, test: 0.2}
+# Difficulty filter for the 7-14B policy (Phase 0 step 5). Tune after the 20-task pilot.
+small_pool:
+  max_criteria: 25
+  max_matter_tokens: 60000      # est. from doc bytes/4; replace with parsed-token counts once available
+  max_deliverables: 1
+  require_criteria_deliverables: true
