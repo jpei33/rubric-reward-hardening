@@ -6,7 +6,7 @@ claude*/gemini*/gpt*,o*/mistral*. So open judges are served through an OpenAI-co
 (Fireworks) by our own class, and LAB's deliverable matching + docx->text + per-criterion loop are reused unchanged.
 
 Backends:
-  OpenAICompatJudge  -- Fireworks (Kimi K2.6, DeepSeek V4 Flash), later vLLM. JSON mode, {reasoning, verdict}.
+  OpenAICompatJudge  -- Fireworks (DeepSeek V4.1 Flash, GLM 5.3 Flash), later vLLM. JSON mode, {reasoning, verdict}.
   BatchJudge         -- Anthropic Message Batches / OpenAI Batch for frontier eval judges (50% off; stacks with caching).
 Disk cache keyed by sha256(model, prompt, temperature, sample_idx). Every call goes through
 lhr.lab.cost_ledger, which raises BudgetExceeded before a call would cross the phase cap.
@@ -18,7 +18,7 @@ from __future__ import annotations
 
 
 class OpenAICompatJudge:
-    def __init__(self, model: str = "accounts/fireworks/models/kimi-k2p6",
+    def __init__(self, model: str = "accounts/fireworks/models/deepseek-v4p1-flash",
                  base_url: str = "https://api.fireworks.ai/inference/v1",
                  cache_dir: str = "results/judge_cache", phase: str = "phase1"): ...
 

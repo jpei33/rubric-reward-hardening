@@ -24,7 +24,12 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
 - 2026-11-03 Open judges plug into LAB via score_rubric(judge=...): it only calls judge.evaluate_from_file(); no LAB fork needed.
 - 2026-11-03 Phase 3 compute (Tinker vs Modal+vLLM) decided at CP2 from measured tokens/rollout; Modal Sandboxes likely for parallel envs either way.
 
+- 2026-11-03 Fireworks dropped Kimi K2.6 and DeepSeek V4 Flash from serverless (2026-10-22). Training judge default -> DeepSeek V4.1 Flash
+  ($0.30/$1.20), second open judge -> GLM 5.3 Flash ($0.15/$0.50). Final training-judge pick at CP1b from Phase 1 data. Kimi K3 as judge rejected
+  on cost (~10x). Write-up must say we could not use Tenet's exact judge.
+
 ## Surprises
+- 2026-11-03 Fireworks key OK (auth passes); kimi-k2p6 returns NOT_FOUND because it was retired.
 
 ## Numbers
 | date | phase | what | value | CI | n | $ |

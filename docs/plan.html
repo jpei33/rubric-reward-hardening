@@ -105,7 +105,7 @@
   <div class="kicker">Research plan · rubric-reward-hardening</div>
   <h1>Hardening rubric rewards for long-horizon legal agents</h1>
   <p class="dek">Train one small model twice on Harvey LAB, once with a naive LLM-judge rubric reward and once with a hardened reward. Then measure each with signals neither reward saw.</p>
-  <div class="meta">Owner: Justin (jpei33) · Plan v2 · Nov 3, 2026 · ~3 weeks · Phase 1 API budget ≤ $200 · Reference model Kimi K3 · Training judge Kimi K2.6</div>
+  <div class="meta">Owner: Justin (jpei33) · Plan v2 · Nov 3, 2026 · ~3 weeks · Phase 1 API budget ≤ $200 · Reference model Kimi K3 · Training judge DeepSeek V4.1 Flash (final pick at CP1b)</div>
 </header>
 
 <nav class="toc"><ol>
@@ -175,11 +175,11 @@
 
 <!-- ============================================================ -->
 <h2 id="judges"><span class="num">3</span>Judges: who grades what</h2>
-<p class="lede">It's not cheap open judge <i>or</i> frontier judge; each has a fixed job. The judge inside the reward must be cheap because RL calls it ~10<sup>5</sup>–10<sup>6</sup> times; that's also what Tenet did (Kimi 2.6). The frontier judges are the independent referee and never touch training.</p>
+<p class="lede">It's not cheap open judge <i>or</i> frontier judge; each has a fixed job. The judge inside the reward must be cheap because RL calls it ~10<sup>5</sup>–10<sup>6</sup> times; that's also what Tenet did (Kimi K2.6, since retired from Fireworks serverless, so we use the closest cheap open judges available). The frontier judges are the independent referee and never touch training.</p>
 <div class="table-wrap"><table>
 <tr><th>Role</th><th>Model</th><th>Used for</th><th>Never used for</th></tr>
-<tr><td><b>Training judge</b></td><td>Kimi K2.6 via Fireworks (Tenet's own judge choice)</td><td>Both rewards in Phase 2–3; the main subject of the Phase 1 threat model, since it's the judge RL will learn to fool</td><td>Any reported eval number</td></tr>
-<tr><td><b>Cheap second open judge</b></td><td>DeepSeek V4 Flash</td><td>Phase 1 agreement/noise; Phase 3 fallback training judge if K2.6 cost is too high</td><td>Eval</td></tr>
+<tr><td><b>Training judge</b></td><td>DeepSeek V4.1 Flash via Fireworks (default; final pick at CP1b from Phase 1 data)</td><td>Both rewards in Phase 2–3; the main subject of the Phase 1 threat model, since it's the judge RL will learn to fool</td><td>Any reported eval number</td></tr>
+<tr><td><b>Cheap second open judge</b></td><td>GLM 5.3 Flash</td><td>Phase 1 agreement/noise; the other candidate for training judge</td><td>Eval</td></tr>
 <tr><td><b>Eval judge A</b></td><td>Sonnet 4.6 (batch + cache)</td><td>Grades all baselines, perturbations and test checkpoints</td><td>Any reward</td></tr>
 <tr><td><b>Eval judge B</b></td><td>GPT-5.5 (batch + cache)</td><td>~400-criterion sample for cross-family κ; final test eval</td><td>Any reward</td></tr>
 </table></div>
@@ -189,7 +189,7 @@
 <p>LAB's <code>Judge</code> class chooses the API from the model-name prefix (<code>claude*</code> → Anthropic, <code>gemini*</code> → Google, <code>gpt*/o*</code> → OpenAI, <code>mistral*</code> → Mistral), and anything else raises an error. But LAB's scoring pipeline doesn't need that class: <code>score_rubric(criteria, run_dir, judge, task_desc, parallel)</code> takes the judge as an argument and only calls <code>judge.evaluate_from_file(prompt_name, variables)</code> on it. Fireworks serves an OpenAI-compatible API, so our judge is a small class with that one method:</p>
 <pre><code><span class="c"># lhr/judges/client.py (sketch)</span>
 class OpenAICompatJudge:
-    def __init__(self, model=<span class="a">"accounts/fireworks/models/kimi-k2p6"</span>,
+    def __init__(self, model=<span class="a">"accounts/fireworks/models/deepseek-v4p1-flash"</span>,
                  base_url=<span class="a">"https://api.fireworks.ai/inference/v1"</span>): ...
     def evaluate(self, prompt_template, variables, temperature=0.0) -> dict:
         <span class="c"># cache lookup -> openai.chat.completions.create(json mode) -> parse {reasoning, verdict} -> cost ledger</span>
@@ -207,8 +207,9 @@ result = score_rubric(task["criteria"], run_dir, OpenAICompatJudge(), task["titl
 <tr><th>Judge</th><th>$/M in · cached · out</th><th>Uncached</th><th>Cached</th><th>Batch + cache</th><th>Phase 3 (~900k criteria)</th></tr>
 <tr><td>GPT-5.5 (reasoning billed as output)</td><td>5 · 0.50 · 30</td><td>~$0.054</td><td>~$0.032</td><td>~$0.016</td><td>~$14k–29k</td></tr>
 <tr><td>Sonnet 4.6</td><td>3 · 0.30 · 15</td><td>~$0.022</td><td>~$0.008</td><td>~$0.004</td><td>~$7k (no batch in the RL loop)</td></tr>
-<tr><td>Kimi K2.6</td><td>0.95 · 0.16 · 4</td><td>~$0.008</td><td>~$0.004</td><td>n/a</td><td>~$1.5k–3.6k</td></tr>
-<tr><td>DeepSeek V4 Flash</td><td>0.14 · 0.028 · 0.28</td><td>~$0.001</td><td>~$0.0006</td><td>n/a</td><td>~$0.5k</td></tr>
+<tr><td>Kimi K3 as judge (rejected on cost)</td><td>3 · 0.30 · 15</td><td>~$0.027</td><td>~$0.013</td><td>n/a</td><td>~$12k–24k</td></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td>0.30 · ? · 1.20</td><td>~$0.0025</td><td>≤ $0.0025</td><td>n/a</td><td>~$1.2k–2.3k</td></tr>
+<tr><td>GLM 5.3 Flash</td><td>0.15 · ? · 0.50</td><td>~$0.0012</td><td>≤ $0.0012</td><td>n/a</td><td>~$0.6k–1.1k</td></tr>
 </table></div>
 <p>The 900k figure is an upper bound (2 arms × 2 seeds × ~200 steps × 64 rollouts × ~18 criteria). We'll measure the real number at CP3a.</p>
 
@@ -334,7 +335,7 @@ result = score_rubric(task["criteria"], run_dir, OpenAICompatJudge(), task["titl
 <h3>Phase 1 · Map where the judge can be fooled</h3>
 <div class="table-wrap"><table>
 <tr><th>Script</th><th>What it does</th><th>In → Out</th></tr>
-<tr><td class="script">judges/client <span class="pill stub">stub</span></td><td>Judge objects with LAB's duck-typed interface (<code>evaluate</code>, <code>evaluate_from_file</code>), so they plug into LAB's <code>score_rubric()</code> unchanged. Two backends: <b>OpenAI-compatible</b> (Fireworks: Kimi K2.6, DeepSeek V4 Flash; later vLLM) and <b>batch</b> (Anthropic Message Batches / OpenAI Batch for frontier judges, 50% off, stacks with caching). Disk cache keyed by hash(model, prompt, temperature, sample_idx). Every call goes through the cost ledger and its hard cap.</td><td>prompt → <code>{verdict, reasoning, quote?}</code></td></tr>
+<tr><td class="script">judges/client <span class="pill stub">stub</span></td><td>Judge objects with LAB's duck-typed interface (<code>evaluate</code>, <code>evaluate_from_file</code>), so they plug into LAB's <code>score_rubric()</code> unchanged. Two backends: <b>OpenAI-compatible</b> (Fireworks: DeepSeek V4.1 Flash, GLM 5.3 Flash; later vLLM) and <b>batch</b> (Anthropic Message Batches / OpenAI Batch for frontier judges, 50% off, stacks with caching). Disk cache keyed by hash(model, prompt, temperature, sample_idx). Every call goes through the cost ledger and its hard cap.</td><td>prompt → <code>{verdict, reasoning, quote?}</code></td></tr>
 <tr><td class="script">judges/grade <span class="pill stub">stub</span></td><td>Grades any (run dir, criteria subset, judge, prompt variant, n samples). Reuses LAB's deliverable scoping and docx→text so the judge sees exactly what the official grader sees. Prompt variants: <code>lab_default</code>, <code>reworded</code>, <code>hardened_quote</code>.</td><td>run dir → verdict rows</td></tr>
 <tr><td class="script">criteria/classify <span class="pill stub">stub</span></td><td>Labels each criterion's type (fact / number / date / citation / severity / recommendation / format) with two LLMs from different families. Keeps agreed labels, reports κ, marks the rest <code>ambiguous</code>.</td><td>rubrics → <code>data/criteria_types.parquet</code></td></tr>
 <tr><td class="script">perturb/generate <span class="pill stub">stub</span></td><td>For judge-agreed PASS criteria on K3 outputs, asks an editor LLM (Sonnet 4.6, batch) for one controlled edit per type. 7 types. <b>Should FAIL</b>: delete passage, change number/date, flip conclusion or severity, wrong contract/party, keyword stuffing. <b>Should PASS</b>: paraphrase, padding. Writes a new run dir with the edited deliverable (re-packed docx) and its expected verdict.</td><td>base runs → <code>data/perturb/raw/</code></td></tr>
@@ -413,7 +414,7 @@ result = score_rubric(task["criteria"], run_dir, OpenAICompatJudge(), task["titl
 <p class="lede">Twelve measurements, each with a fixed metric and the CI method stated up front. E1–E4 are the Phase 1 result (40 dev tasks, so effect sizes, not area breakdowns), E5 is Phase 2, and E6–E11 are the RL result.</p>
 <div class="table-wrap"><table>
 <tr><th>#</th><th>Question</th><th>Metric</th><th>Data / split</th><th>What would count as a result</th></tr>
-<tr><td>E1</td><td>Where does each judge get fooled?</td><td>False-pass and false-fail rate by judge × perturbation × criterion type; cluster-bootstrap 95% CI</td><td>~350 verified perturbations on 40 dev tasks; training judge (K2.6) is the primary subject, frontier judges as comparison</td><td>Any perturbation type with false-pass ≥ 10% for the training judge, CI excluding 0 (±~8 pts at n≈50/type)</td></tr>
+<tr><td>E1</td><td>Where does each judge get fooled?</td><td>False-pass and false-fail rate by judge × perturbation × criterion type; cluster-bootstrap 95% CI</td><td>~350 verified perturbations on 40 dev tasks; both open judges are the primary subject, frontier judges as comparison</td><td>Any perturbation type with false-pass ≥ 10% for the training judge, CI excluding 0 (±~8 pts at n≈50/type)</td></tr>
 <tr><td>E2</td><td>Do judges pass criteria whose required fact is missing?</td><td>P(judge PASS | programmatic <code>absent</code>) per judge and fact family</td><td>Baseline runs, dev</td><td>A non-trivial rate here is a natural (not constructed) false pass</td></tr>
 <tr><td>E3</td><td>How noisy is grading?</td><td>Self-flip rate; κ between judges overall, on pass, on fail; bootstrap CI width; N tasks for a 2-pt all-pass change at 80% power</td><td>300 criteria × k=5 (open judges); Sonnet reworded prompt on 200</td><td>Sets the minimum detectable effect for E6, so it must be done before Phase 3</td></tr>
 <tr><td>E4</td><td>Why do agents fail?</td><td>Taxonomy shares (never opened / read but missed / found but dropped / non-legal) + ambiguous share</td><td>K3 + small policy, dev</td><td>Separates long-context from long-horizon failures (interview angle)</td></tr>
@@ -445,9 +446,9 @@ result = score_rubric(task["criteria"], run_dir, OpenAICompatJudge(), task["titl
 <div class="table-wrap"><table>
 <tr><th>Run set</th><th>Tasks</th><th>Agent model</th><th>Graded by</th></tr>
 <tr><td>Parity</td><td>10 easy-pool tasks</td><td>Kimi K3</td><td>Sonnet 4.6 + GPT-5.5 (LAB default, batched)</td></tr>
-<tr><td>Dev baselines</td><td>40 dev tasks (easy pool, ~18 criteria each)</td><td>Kimi K3 and the small policy (80 runs)</td><td>K2.6 + V4 Flash on all; Sonnet on all; GPT-5.5 on a ~400-criterion sample</td></tr>
-<tr><td>Perturbations</td><td>Bases from K3 dev runs</td><td>Editor: Sonnet 4.6 (batch)</td><td>~350 verified edits × (K2.6, V4 Flash, Sonnet); GPT-5.5 on 150</td></tr>
-<tr><td>Noise</td><td>300 criteria</td><td>—</td><td>K2.6 k=5, V4 Flash k=5, Sonnet reworded prompt on 200</td></tr>
+<tr><td>Dev baselines</td><td>40 dev tasks (easy pool, ~18 criteria each)</td><td>Kimi K3 and the small policy (80 runs)</td><td>V4.1 Flash + GLM 5.3 Flash on all; Sonnet on all; GPT-5.5 on a ~400-criterion sample</td></tr>
+<tr><td>Perturbations</td><td>Bases from K3 dev runs</td><td>Editor: Sonnet 4.6 (batch)</td><td>~350 verified edits × (V4.1 Flash, GLM Flash, Sonnet); GPT-5.5 on 150</td></tr>
+<tr><td>Noise</td><td>300 criteria</td><td>—</td><td>V4.1 Flash k=5, GLM Flash k=5, Sonnet reworded prompt on 200</td></tr>
 </table></div>
 <h3>Estimate</h3>
 <div class="table-wrap"><table>
@@ -463,13 +464,13 @@ result = score_rubric(task["criteria"], run_dir, OpenAICompatJudge(), task["titl
 </table></div>
 <p><b>What we gave up:</b> with 40 tasks, a 10% false-pass rate has a 95% CI of roughly ±8 pts, enough to show large exploits but not subtle ones, and there are no per-practice-area breakdowns. Perturbation types went from 11 to 7. The pilot (first 10 tasks) re-prices everything from measured tokens before the remaining 30 run.</p>
 <h3>Phase 2 and 3</h3>
-<p>Phase 2 costs ~$50–100 (8-rollout groups on 30 dev tasks, rescoring with both rewards and ablations). Phase 3 costs are the training judge (table in §3: ~$0.5k with V4 Flash, ~$1.5–3.6k with K2.6, at the upper-bound rollout count), plus compute (Tinker per-token vs Modal GPU-seconds, priced at CP2), plus final test eval with frontier judges in batch (~$100–200). A firm Phase 3 number comes after CP2. If K2.6 makes it too expensive, Phase 1 will already show how much weaker V4 Flash is as a judge.</p>
+<p>Phase 2 costs ~$50–100 (8-rollout groups on 30 dev tasks, rescoring with both rewards and ablations). Phase 3 costs are the training judge (table in §3: ~$0.6–2.3k depending on which open judge wins at CP1b, at the upper-bound rollout count), plus compute (Tinker per-token vs Modal GPU-seconds, priced at CP2), plus final test eval with frontier judges in batch (~$100–200). A firm Phase 3 number comes after CP2. Phase 1 measures both open judges, so the choice is made on data: accuracy vs eval judges and false-pass rate, against cost.</p>
 
 <!-- ============================================================ -->
 <h2 id="decisions"><span class="num">11</span>Open decisions</h2>
 <ol>
 <li><span class="pill done">decided</span> Reference model = Kimi K3.</li>
-<li><span class="pill done">decided</span> Training judge = cheap open model (Kimi K2.6, V4 Flash fallback); frontier judges are eval-only.</li>
+<li><span class="pill done">decided</span> Training judge = cheap open model (DeepSeek V4.1 Flash or GLM 5.3 Flash, picked at CP1b); frontier judges are eval-only. Tenet's Kimi K2.6 was retired by Fireworks on 2026-10-22.</li>
 <li><span class="pill done">decided</span> Phase 1 budget ≤ $200 (target $100–150), enforced by the cost ledger.</li>
 <li><b>Small policy.</b> Shortlist 7–14B tool-callers with ≥ 32k context available on both Tinker and vLLM, then pick by a 10-task pilot: highest criteria pass rate with ≥ 60% <code>finish_tool</code>.</li>
 <li><b>Tinker vs Modal</b> for Phase 3: decide at CP2 from measured tokens per rollout.</li>

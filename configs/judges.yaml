@@ -1,12 +1,14 @@
 # Training judge: used ONLY inside rewards. Different family from every eval judge (enforced by tests/p2).
+# Tenet used Kimi K2.6, but Fireworks dropped K2.6 (and DeepSeek V4 Flash) from serverless on 2026-10-22.
+# Default below; final pick at CP1b from Phase 1 data (kappa vs eval judges, false-pass rate, cost).
 training_judge:
-  model: accounts/fireworks/models/kimi-k2p6   # Tenet's own judge choice
-  family: moonshot
-  endpoint: https://api.fireworks.ai/inference/v1   # OpenAI-compatible; plugs into lab_core score_rubric()
-# Second cheap open judge: Phase 1 agreement/noise; Phase 3 fallback training judge if K2.6 is too costly.
-open_judge_2:
-  model: accounts/fireworks/models/deepseek-v4-flash   # verify exact Fireworks model id
+  model: accounts/fireworks/models/deepseek-v4p1-flash
   family: deepseek
+  endpoint: https://api.fireworks.ai/inference/v1   # OpenAI-compatible; plugs into lab_core score_rubric()
+# Second cheap open judge (different family): Phase 1 agreement/noise; candidate training judge.
+open_judge_2:
+  model: accounts/fireworks/models/glm-5p3-flash
+  family: zhipu
   endpoint: https://api.fireworks.ai/inference/v1
 # Eval judges: NEVER referenced by any reward config. Run via batch APIs (50% off) + prompt caching.
 eval_judges:
