@@ -5,9 +5,14 @@ LAB_TAG="${LAB_TAG:-v1.3.0}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$ROOT/external/harvey-labs"
 
+# load repo-root .env (keys + LAB_ROOT) into this shell
+if [ -f "$ROOT/.env" ]; then set -a; . "$ROOT/.env"; set +a; else echo "no .env -- copy .env.example to .env"; fi
+
 if [ ! -d "$DEST/.git" ]; then
   git clone --depth 1 --branch "$LAB_TAG" https://github.com/harveyai/harvey-labs.git "$DEST"
 fi
+# LAB loads <LAB_ROOT>/.env itself; point it at ours so manual `uv run python -m lab_core...` calls see the keys
+ln -sf "$ROOT/.env" "$DEST/.env" 2>/dev/null || cp "$ROOT/.env" "$DEST/.env"
 ( cd "$DEST" && git rev-parse HEAD > "$ROOT/data/LAB_COMMIT" && uv sync )
 echo "harvey-labs @ $(cat "$ROOT/data/LAB_COMMIT")"
 
