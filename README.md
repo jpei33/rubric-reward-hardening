@@ -1,4 +1,4 @@
-# lab-hardened-reward
+# rubric-reward-hardening
 
 **Claim.** Rubric rewards graded by an LLM judge (as used to train Harvey Tenet) can be exploited in specific,
 measurable ways. A hardened reward (LLM judge + programmatic checks + penalties) closes most of those exploits
