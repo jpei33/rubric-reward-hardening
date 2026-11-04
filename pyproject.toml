@@ -22,10 +22,12 @@ dev = ["pytest", "scikit-learn", "ruff"]
 rl = ["tinker"]
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]   # don't collect LAB's own tests under external/
 markers = ["live: spends API money or needs podman; run at checkpoints only"]
 addopts = "-m 'not live'"
 
 [tool.ruff]
+extend-exclude = ["external"]
 line-length = 110
 target-version = "py310"
 

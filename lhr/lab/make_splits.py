@@ -116,12 +116,29 @@ def write_splits(index: pd.DataFrame, cfg: dict, out_dir: Path) -> dict:
     return manifest
 
 
+def pool_report(index: pd.DataFrame) -> str:
+    """Size of the small-policy pool under a grid of thresholds, to pick configs/splits.yaml values."""
+    rows = []
+    one = index["n_deliverables"] <= 1
+    for mc in (30, 35, 40, 45, 50, 60):
+        for mt in (50_000, 60_000, 75_000, 100_000):
+            m = one & (index["n_criteria"] <= mc) & (index["est_matter_tokens"] <= mt)
+            rows.append({"max_criteria": mc, "max_matter_tokens": mt, "n_tasks": int(m.sum()),
+                         "mean_criteria": round(float(index.loc[m, "n_criteria"].mean()), 1) if m.any() else None})
+    t = pd.DataFrame(rows).pivot(index="max_criteria", columns="max_matter_tokens", values="n_tasks")
+    return "tasks with 1 deliverable, by max_criteria (rows) x max_matter_tokens (cols):\n" + t.to_string()
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--index", default="data/index/task_index.parquet")
     ap.add_argument("--config", default="configs/splits.yaml")
     ap.add_argument("--out-dir", default="data/splits")
+    ap.add_argument("--pool-report", action="store_true", help="print pool size under threshold grid and exit")
     a = ap.parse_args(argv)
+    if a.pool_report:
+        print(pool_report(pd.read_parquet(a.index)))
+        return
     cfg = yaml.safe_load(Path(a.config).read_text())
     m = write_splits(pd.read_parquet(a.index), cfg, Path(a.out_dir))
     print(json.dumps(m["counts"], indent=2), f"\n{m['n_groups']} leak groups")
