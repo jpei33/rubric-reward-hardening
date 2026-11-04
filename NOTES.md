@@ -28,7 +28,11 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   ($0.30/$1.20), second open judge -> GLM 5.3 Flash ($0.15/$0.50). Final training-judge pick at CP1b from Phase 1 data. Kimi K3 as judge rejected
   on cost (~10x). Write-up must say we could not use Tenet's exact judge.
 
+- 2026-11-04 Small pool = <=50 criteria, <=75k est. matter tokens, 1 deliverable -> 231 tasks. Parity = first 10 of the 40 dev K3 runs (no separate parity set).
+- 2026-11-04 Env: Ubuntu 22.04, podman 3.4.4 (rootless OK), pandoc 3.11, harvey-labs @ 81d6a31, sandbox image from ghcr.
+
 ## Surprises
+- 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.
 - 2026-11-03 Fireworks key OK (auth passes); kimi-k2p6 returns NOT_FOUND because it was retired.
 
 ## Numbers

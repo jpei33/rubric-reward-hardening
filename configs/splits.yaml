@@ -4,7 +4,7 @@ fractions: {train: 0.6, dev: 0.2, test: 0.2}
 # Difficulty filter for the 7-14B policy (Phase 0 step 5). LAB rubrics: min 23, median 56, mean 59 criteria.
 # Choose values from: python -m lhr.lab.make_splits --pool-report
 small_pool:
-  max_criteria: 40
-  max_matter_tokens: 60000      # est. from doc bytes/4; replace with parsed-token counts once available
+  max_criteria: 50              # pool-report 2026-11-04: 50 x 75k -> 231 tasks (~139/46/46)
+  max_matter_tokens: 75000      # est. from doc bytes/4 (docx is zipped: rough); tighten to 45 x 75k (159) if small policy overflows
   max_deliverables: 1
   require_criteria_deliverables: true
