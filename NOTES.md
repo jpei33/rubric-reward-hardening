@@ -50,6 +50,12 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   Plan changes: report per-judge + disagreement sets (not only dual avg); frontier judges are also threat-model subjects;
   tag "rated X or lower"/"does not" criteria by wording; add OMISSION perturbation (remove the issue entirely).
 
+- 2026-11-04 Pilot, 5 verdict sources on 36 criteria: Sonnet LAB-realtime vs our batch = 36/36 identical
+  -> Sonnet's false passes (C-008, C-025) are SYSTEMATIC (exploitable), not noise. DeepSeek V4.1 Flash == GPT-5.5 on 36/36.
+  GLM 5.3 Flash lenient on C-004 (only P) and C-008. Each lenient judge fails differently. Majority-of-cross-family
+  judges used as truth proxy (no hand labels) -- state this limitation in the write-up. Hypothesis for 20-task batch:
+  cheap strict judge (DeepSeek) ~ GPT-5.5.
+
 ## Numbers
 | date | phase | what | value | CI | n | $ |
 |---|---|---|---|---|---|---|
@@ -57,3 +63,5 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
 | 2026-11-04 | P0 | K3 pilot tokens in / out (cached unknown: LAB doesn't log it) | 649,779 / 38,578 | - | 1 | est. $1.10-2.53 |
 | 2026-11-04 | P0 | Criteria pass Sonnet / GPT-5.5 / dual (36 criteria) | 32 / 30 / 86.1% | - | 1 | est. ~$4 LAB default grading |
 | 2026-11-04 | P0 | Judge agreement: kappa / pos agr / neg agr | 0.77 / 0.97 / 0.80 | - | 36 crit | - |
+| 2026-11-04 | P0 | Pilot pass counts: Sonnet(batch) / Sonnet(LAB) / GPT-5.5 / DeepSeek / GLM | 32 / 32 / 30 / 30 / 32 of 36 | - | 1 run | - |
+| 2026-11-04 | P1 | $/criterion: Sonnet batch+cache / DeepSeek / GLM (ledger) | 0.0040 / 0.0042 (cached at full price) / 0.0025 | - | 36 | $0.39 |
