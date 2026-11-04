@@ -18,8 +18,12 @@ echo "LAB_ROOT -> $DEST"
 if [ ! -d "$DEST/.git" ]; then
   git clone --depth 1 --branch "$LAB_TAG" https://github.com/harveyai/harvey-labs.git "$DEST"
 fi
-# LAB loads <LAB_ROOT>/.env itself; point it at ours so manual `uv run python -m lab_core...` calls see the keys
-ln -sf "$ROOT/.env" "$DEST/.env" 2>/dev/null || cp "$ROOT/.env" "$DEST/.env"
+# LAB loads <LAB_ROOT>/.env itself. Give it a copy of ours with LAB_ROOT made ABSOLUTE: LAB resolves a
+# relative LAB_ROOT against its own cwd, which doubles the path. Re-run this script after changing keys.
+rm -f "$DEST/.env"
+grep -v '^LAB_ROOT=' "$ROOT/.env" > "$DEST/.env"
+echo "LAB_ROOT=$DEST" >> "$DEST/.env"
+chmod 600 "$DEST/.env"
 git -C "$DEST" rev-parse HEAD > "$ROOT/data/LAB_COMMIT"
 # LAB's own installer: uv, `uv sync` (all extras), pandoc, podman (apt only), sandbox image from ghcr.io.
 # On dnf distros (AlmaLinux/RHEL/Fedora) install podman first: sudo dnf install -y podman
