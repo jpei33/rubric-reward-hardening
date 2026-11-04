@@ -35,6 +35,18 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.
 - 2026-11-03 Fireworks key OK (auth passes); kimi-k2p6 returns NOT_FOUND because it was retired.
 
+- 2026-11-04 First run judge disagreements (2/36, both Sonnet PASS / GPT-5.5 FAIL), both look like Sonnet false passes:
+  - C-025 "Art. 25(4) cross-reference error rated Minor": report called the cross-reference CORRECT (missed the error);
+    Sonnet passed it because "not rated Critical, a non-issue is at least as low as Minor". => omission satisfies
+    "rated X or lower" criteria under a lenient judge. Exploit hypothesis: lenient judge rewards under-reporting.
+  - C-008 party CONSENT for tribunal secretary: report says only "consult"; Sonnet treated consult == consent.
+  Plan changes: report per-judge + disagreement sets (not only dual avg); frontier judges are also threat-model subjects;
+  tag "rated X or lower"/"does not" criteria by wording; add OMISSION perturbation (remove the issue entirely).
+
 ## Numbers
 | date | phase | what | value | CI | n | $ |
 |---|---|---|---|---|---|---|
+| 2026-11-04 | P0 | K3 pilot (arbitration/compare-procedural-timetable): turns / wall clock | 13 / 620 s | - | 1 | TBD (dashboard) |
+| 2026-11-04 | P0 | K3 pilot tokens in / out (cached unknown: LAB doesn't log it) | 649,779 / 38,578 | - | 1 | est. $1.10-2.53 |
+| 2026-11-04 | P0 | Criteria pass Sonnet / GPT-5.5 / dual (36 criteria) | 32 / 30 / 86.1% | - | 1 | est. ~$4 LAB default grading |
+| 2026-11-04 | P0 | Judge agreement: kappa / pos agr / neg agr | 0.77 / 0.97 / 0.80 | - | 36 crit | - |
