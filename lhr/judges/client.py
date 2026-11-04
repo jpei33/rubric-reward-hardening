@@ -256,8 +256,15 @@ def _openai_line(key: str, model: str, prompt: str, max_tokens: int, reasoning_e
     return {"custom_id": key, "method": "POST", "url": "/v1/responses", "body": body}
 
 
+def prov_hint(model: str) -> str:
+    try:
+        return provider_of(model)
+    except ValueError:
+        return "?"
+
+
 def submit_batch(model: str, items: dict[str, str], phase: str, *, max_tokens: int = 16000,
-                 reasoning_effort: str | None = None, est_output_tokens: int = 1200, params: str = "",
+                 reasoning_effort: str | None = None, est_output_tokens: int | None = None, params: str = "",
                  sample_idx: int = 0, temperature: float = 0.0, meta: dict | None = None,
                  ledger: Ledger | None = None, client=None, batch_dir: Path | None = None) -> Path:
     """Submit {cache_key: prompt} as one provider batch. Returns the manifest path (used by collect_batch)."""
@@ -265,7 +272,8 @@ def submit_batch(model: str, items: dict[str, str], phase: str, *, max_tokens: i
         raise ValueError("nothing to submit")
     ledger = ledger or Ledger()
     prov = provider_of(model)
-    est = sum(ledger.price(model, len(p) // 3, 0, est_output_tokens, batch=True) for p in items.values())
+    est_out = est_output_tokens if est_output_tokens is not None else (400 if prov_hint(model) == "anthropic" else 2500)
+    est = sum(ledger.price(model, len(p) // 4, 0, est_out, batch=True) for p in items.values())
     ledger.check(phase, est)
     if prov == "anthropic":
         import anthropic
