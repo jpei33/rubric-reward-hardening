@@ -105,9 +105,19 @@
   <div class="kicker">Research plan · rubric-reward-hardening</div>
   <h1>Hardening rubric rewards for long-horizon legal agents</h1>
   <p class="dek">Train one small model twice on Harvey LAB, once with a naive LLM-judge rubric reward and once with a hardened reward. Then measure each with signals neither reward saw.</p>
-  <div class="meta">Owner: Justin (jpei33) · Plan v2 · Nov 3, 2026 · ~3 weeks · Phase 1 API budget ≤ $200 · Reference model Kimi K3 · Training judge DeepSeek V4.1 Flash (final pick at CP1b)</div>
+  <div class="meta">Owner: Justin (jpei33) · Plan v3 (lite) · Nov 4, 2026 · ~3 weeks · Phase 1 API budget ≤ $200 · Reference model Kimi K3 · Training judge DeepSeek V4.1 Flash (final pick at CP1b)</div>
 </header>
 
+<div class="callout good" id="lite"><strong>Current scope: LITE (Nov 4, 2026). This section overrides the numbers below.</strong>
+<p>This is a learning project, not a publication, so every phase is cut to the smallest version that still answers its question. Costs below come from the measured pilot: K3 ≈ $1.50/run; Sonnet ≈ $0.016 per criterion realtime (≈ $0.008 batch); GPT-5.5 ≈ $0.16 per criterion realtime (≈ $0.08 batch); LAB's default two-judge grading ≈ $6.50 per run, which is why we don't use it at scale.</p>
+<ul class="tight">
+<li><b>Phase 0, done:</b> LAB harness, Podman sandbox, keys, index, splits, K3 pilot (86% criteria pass, judges disagree on 2 of 36, both Sonnet false passes).</li>
+<li><b>Phase 1 (cap $100, target ≈ $75):</b> <b>20</b> pool dev tasks × K3, plus 20 × the small model. Sonnet grades every criterion (batch); both open judges grade every criterion (realtime); GPT-5.5 grades only Sonnet-vs-open disagreements plus a 5% random sample (batch). <b>5 perturbation types</b> × ~30 edits: delete, number/date change, <b>omission</b>, keyword stuffing, paraphrase. Noise: open judges k=3 on 100 criteria. Criterion types are tagged by regex, not an LLM classifier. The failure taxonomy stays, since it's programmatic and free.</li>
+<li><b>Phase 2 (cap $40):</b> hardened reward = quote verification + programmatic gating on money/date facts + omission and unsupported-number penalties. Validated on the held-out half of the perturbations plus the variance check.</li>
+<li><b>Phase 3:</b> one seed per arm, short run, smallest viable policy. Compute (Tinker vs Modal) and budget are decided at CP2.</li>
+<li><b>Dropped:</b> formal parity vs published K3 numbers (the pilot sanity check is enough), power analysis beyond bootstrap CIs, LegalBench regression, harness-transfer 2×2, memory-harness side track.</li>
+</ul>
+<p><b>Tooling now in the repo:</b> <code>lhr.lab.run_batch</code> (parallel, resumable agent runs, budget-checked), <code>lhr.judges.grade</code> (realtime / batch submit-collect-write through LAB's own <code>score_rubric</code>, with sample and disagreement selection), <code>lhr.lab.cost_ledger</code> (per-call cost log with hard caps).</p></div>
 <nav class="toc"><ol>
   <li><a href="#verified">What the LAB source actually says</a></li>
   <li><a href="#pushback">Where I disagree with the brief</a></li>

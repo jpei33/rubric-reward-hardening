@@ -31,6 +31,13 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
 - 2026-11-04 Small pool = <=50 criteria, <=75k est. matter tokens, 1 deliverable -> 231 tasks. Parity = first 10 of the 40 dev K3 runs (no separate parity set).
 - 2026-11-04 Env: Ubuntu 22.04, podman 3.4.4 (rootless OK), pandoc 3.11, harvey-labs @ 81d6a31, sandbox image from ghcr.
 
+- 2026-11-04 LITE scope (learning project): Phase 1 = 20 dev tasks, 5 perturbation types, GPT-5.5 on disagreements + 5% only,
+  caps phase1 $100 / phase2 $40. Plan v3 top section has the details.
+- 2026-11-04 Built run_batch / grade / cost_ledger. Grading goes through LAB's own score_rubric() with our judges (no LAB fork);
+  LAB's run_eval is NOT used at scale (default dual grading ~ $6.50/run).
+- 2026-11-04 Pilot spend (not in ledger, which started after): Fireworks $1.50, Anthropic <= $0.58, OpenAI <= $5.90
+  (Anthropic/OpenAI totals may include WorldMapBench calls the same day).
+
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.
 - 2026-11-03 Fireworks key OK (auth passes); kimi-k2p6 returns NOT_FOUND because it was retired.

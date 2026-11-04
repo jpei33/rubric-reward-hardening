@@ -28,6 +28,12 @@ git -C "$DEST" rev-parse HEAD > "$ROOT/data/LAB_COMMIT"
 # LAB's own installer: uv, `uv sync` (all extras), pandoc, podman (apt only), sandbox image from ghcr.io.
 # On dnf distros (AlmaLinux/RHEL/Fedora) install podman first: sudo dnf install -y podman
 ( cd "$DEST" && ./scripts/setup.sh )
+# Make lab_core importable from OUR venv (our judges call lab_core.evaluation.scoring.score_rubric).
+if [ -d "$ROOT/.venv" ]; then
+  uv pip install -q -p "$ROOT/.venv" -e "$DEST" && echo "lab_core installed into $ROOT/.venv"
+else
+  echo "note: create our venv first (uv venv && uv pip install -e '.[dev]'), then re-run to install lab_core into it"
+fi
 echo "harvey-labs @ $(cat "$ROOT/data/LAB_COMMIT")"
 
 ok=1

@@ -22,11 +22,33 @@ pytest                                    # unit tests (no API)
 pytest -m live tests/p0                   # checkpoint gate tests (spend money / need podman)
 ```
 
+## Phase 1 workflow (lite)
+
+```bash
+# 1. agent runs (LAB harness unchanged; parallel, resumable, budget-checked)
+python -m lhr.lab.run_batch --model kimi-k3 --tasks data/splits/small_pool_dev.txt --n 20 --parallel 4
+R=results/runs_phase1_kimi-k3.txt
+
+# 2. open judges, realtime (Fireworks)
+python -m lhr.judges.grade realtime --judge deepseek-v4p1-flash --runs $R
+python -m lhr.judges.grade realtime --judge glm-5p3-flash       --runs $R
+
+# 3. Sonnet on everything, batch (50% off): submit -> collect (minutes-hours) -> write
+python -m lhr.judges.grade submit --judge claude-sonnet-4-6 --runs $R
+python -m lhr.judges.grade collect
+python -m lhr.judges.grade write  --judge claude-sonnet-4-6 --runs $R
+
+# 4. GPT-5.5 only where Sonnet and the training judge disagree, plus a 5% sample
+python -m lhr.judges.grade submit --judge gpt-5.5 --runs $R --disagree claude-sonnet-4-6,deepseek-v4p1-flash --sample 0.05
+
+python -m lhr.lab.cost_ledger             # spend by phase/model vs caps
+```
+
 ## Status
 
 | Phase | Checkpoint | State |
 |---|---|---|
-| 0 Setup & parity | CP0 | index + splits + stats + normalizers built and tested; harness runs pending |
-| 1 Judge threat model | CP1a, CP1b | not started |
+| 0 Setup & pilot | CP0 | done: harness + sandbox + keys + index/splits; K3 pilot graded (see NOTES) |
+| 1 Judge threat model | CP1a, CP1b | tooling built (run_batch, grade, cost_ledger); runs next |
 | 2 Hardened reward | CP2 | not started |
 | 3 RL | CP3a, CP3b | not started |

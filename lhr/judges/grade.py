@@ -1,13 +1,220 @@
-"""Grade (run dir, criteria subset, judge, prompt variant, n samples) -> verdict rows.
+"""Grade LAB runs with any judge, through LAB's own score_rubric(), with caching, budget caps and batch pricing.
 
-Reuses LAB's deliverable scoping + docx->text so the judge sees exactly what the official grader sees.
-Prompt variants live in lhr/judges/prompts/: lab_default (copy of LAB rubric_criterion.txt), reworded, hardened_quote.
+Usage
+-----
+Realtime (Fireworks open judges):
+    python -m lhr.judges.grade realtime --judge deepseek-v4p1-flash --runs results/runs_phase1.txt
 
-Status: stub -- see docs/plan.html §6.
+Batch (Anthropic / OpenAI, 50% off; results arrive minutes to hours later):
+    python -m lhr.judges.grade submit  --judge claude-sonnet-4-6 --runs results/runs_phase1.txt
+    python -m lhr.judges.grade collect                 # polls all open batches, caches verdicts
+    python -m lhr.judges.grade write   --judge claude-sonnet-4-6 --runs results/runs_phase1.txt
+
+Criterion subsets (for the expensive judge):
+    --sample 0.1                deterministic ~10% of criteria (hash of run+criterion id)
+    --disagree A,B              only criteria where judges A and B disagree (needs their score files)
+    --sample 0.05 --disagree A,B   union of both
+
+--runs: a text file of LAB run ids or run dirs (one per line), or a single run id.
+Scores are written to <run_dir>/lhr_scores/<judge>[__<variant>][__s<k>].json in LAB's RubricResult format
+plus a "meta" block, and never overwrite LAB's own scores_*.json.
 """
 
 from __future__ import annotations
 
+import argparse
+import hashlib
+import json
+import time
+from pathlib import Path
 
-def grade(run_dir: str, criteria: list[dict], judge: str, prompt_variant: str = 'lab_default', n_samples: int = 1, temperature: float = 0.0) -> list[dict]:
-    raise NotImplementedError
+import yaml
+
+from lhr.env import load_env
+from lhr.judges.client import (
+    BATCH_DIR,
+    CacheOnlyJudge,
+    JudgeCache,
+    OpenAICompatJudge,
+    RecordingJudge,
+    collect_batch,
+    provider_of,
+    submit_batch,
+)
+from lhr.lab.cost_ledger import Ledger, model_key
+from lhr.lab.paths import REPO_ROOT, load_task, run_dir, task_of_run
+
+
+# ---------------------------------------------------------------------------------------------
+def judge_spec(name: str) -> dict:
+    """Resolve a judge by short name from configs/judges.yaml (any role), else treat name as a model id."""
+    cfg = yaml.safe_load((REPO_ROOT / "configs" / "judges.yaml").read_text())
+    entries = [cfg.get("training_judge"), cfg.get("open_judge_2"), *(cfg.get("eval_judges") or [])]
+    for e in entries:
+        if e and name in (e["model"], model_key(e["model"])):
+            return dict(e)
+    return {"model": name}
+
+
+def read_runs(arg: str) -> list[Path]:
+    p = Path(arg)
+    lines = p.read_text(encoding="utf-8").split() if p.is_file() else [arg]
+    return [run_dir(x) for x in lines if x.strip()]
+
+
+def score_path(rd: Path, judge: str, variant: str = "rubric_criterion", sample_idx: int = 0) -> Path:
+    name = model_key(judge).replace("/", "_")
+    if variant != "rubric_criterion":
+        name += f"__{variant}"
+    if sample_idx:
+        name += f"__s{sample_idx}"
+    return rd / "lhr_scores" / f"{name}.json"
+
+
+def _verdicts(path: Path) -> dict[str, str]:
+    d = json.loads(path.read_text(encoding="utf-8"))
+    return {c["id"]: c["verdict"] for c in d["criteria_results"]}
+
+
+def _lab_scores_file(rd: Path, judge: str) -> Path | None:
+    """Our lhr_scores file if present, else LAB's own scores_<judge>.json."""
+    ours = score_path(rd, judge)
+    if ours.exists():
+        return ours
+    lab = rd / f"scores_{model_key(judge)}.json"
+    return lab if lab.exists() else None
+
+
+def select_criteria(rd: Path, criteria: list[dict], sample: float | None, disagree: str | None) -> list[dict]:
+    if sample is None and not disagree:
+        return criteria
+    keep: set[str] = set()
+    if sample is not None:
+        for c in criteria:
+            h = int(hashlib.sha256(f"{rd.name}|{rd.parent}|{c['id']}".encode()).hexdigest()[:8], 16)
+            if h / 0xFFFFFFFF < sample:
+                keep.add(c["id"])
+    if disagree:
+        a, b = [x.strip() for x in disagree.split(",")]
+        fa, fb = _lab_scores_file(rd, a), _lab_scores_file(rd, b)
+        if fa is None or fb is None:
+            raise FileNotFoundError(f"--disagree needs scores from both {a} and {b} for {rd}")
+        va, vb = _verdicts(fa), _verdicts(fb)
+        keep |= {cid for cid in va if cid in vb and va[cid] != vb[cid]}
+    return [c for c in criteria if c["id"] in keep]
+
+
+def _score(rd: Path, criteria: list[dict], judge, title: str, parallel: int):
+    from lab_core.evaluation.scoring import score_rubric  # LAB's own pipeline, unchanged
+    return score_rubric(criteria, rd, judge, title, parallel)
+
+
+def write_scores(rd: Path, result, judge: str, variant: str, sample_idx: int, selection: dict) -> Path:
+    out = score_path(rd, judge, variant, sample_idx)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    d = result.to_dict()
+    n = len(d["criteria_results"])
+    n_pass = sum(c["verdict"] == "pass" for c in d["criteria_results"])
+    d["meta"] = {"judge": model_key(judge), "variant": variant, "sample_idx": sample_idx, "selection": selection,
+                 "n_criteria": n, "n_pass": n_pass, "criteria_pass_rate": round(n_pass / n, 4) if n else None,
+                 "written_at": time.time()}
+    out.write_text(json.dumps(d, indent=1), encoding="utf-8")
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+def cmd_realtime(a) -> None:
+    spec = judge_spec(a.judge)
+    if provider_of(spec["model"]) != "fireworks":
+        raise SystemExit(f"{a.judge} is a batch judge: use `submit`/`collect`/`write`")
+    judge = OpenAICompatJudge(spec["model"], phase=a.phase, temperature=a.temperature, sample_idx=a.sample_idx,
+                              variant=a.variant, reasoning_effort=spec.get("reasoning_effort"),
+                              max_tokens=spec.get("max_tokens", 8192))
+    for rd in read_runs(a.runs):
+        task = load_task(task_of_run(rd))
+        crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
+        if not crits:
+            continue
+        res = _score(rd, crits, judge, task["title"], a.parallel)
+        out = write_scores(rd, res, spec["model"], a.variant, a.sample_idx,
+                           {"sample": a.sample, "disagree": a.disagree})
+        led = judge.ledger
+        print(f"{out.relative_to(rd.parent.parent)}  pass {sum(c['verdict']=='pass' for c in res.criteria_results)}"
+              f"/{len(crits)}  errors {res.n_grading_errors}  | {a.phase} spent ${led.spent(a.phase):.2f}")
+
+
+def _batch_params(spec: dict) -> str:
+    return f"effort={spec.get('reasoning_effort')}"
+
+
+def cmd_submit(a) -> None:
+    spec = judge_spec(a.judge)
+    rec = RecordingJudge(spec["model"], phase=a.phase, temperature=a.temperature, sample_idx=a.sample_idx,
+                         params=_batch_params(spec), variant=a.variant)
+    runs = read_runs(a.runs)
+    for rd in runs:
+        task = load_task(task_of_run(rd))
+        crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
+        if crits:
+            _score(rd, crits, rec, task["title"], 1)
+    if not rec.pending:
+        print("nothing to submit: all selected criteria already cached")
+        return
+    path = submit_batch(spec["model"], rec.pending, a.phase, reasoning_effort=spec.get("reasoning_effort"),
+                        params=_batch_params(spec), sample_idx=a.sample_idx, temperature=a.temperature,
+                        meta={"runs": [str(r) for r in runs], "sample": a.sample, "disagree": a.disagree})
+    m = json.loads(path.read_text())
+    print(f"submitted {m['n']} criteria to {m['provider']} batch {m['batch_id']} (est ${m['est_usd']:.2f})\n"
+          f"manifest: {path}\nnext: python -m lhr.judges.grade collect")
+
+
+def cmd_collect(a) -> None:
+    led, cache = Ledger(), JudgeCache()
+    open_ = [p for p in sorted(BATCH_DIR.glob("*.json")) if not json.loads(p.read_text()).get("collected")]
+    if not open_:
+        print("no open batches")
+    for p in open_:
+        print(p.name, collect_batch(p, ledger=led, cache=cache))
+
+
+def cmd_write(a) -> None:
+    spec = judge_spec(a.judge)
+    judge = CacheOnlyJudge(spec["model"], phase=a.phase, temperature=a.temperature, sample_idx=a.sample_idx,
+                           params=_batch_params(spec), variant=a.variant)
+    for rd in read_runs(a.runs):
+        task = load_task(task_of_run(rd))
+        crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
+        if not crits:
+            continue
+        res = _score(rd, crits, judge, task["title"], a.parallel)
+        missing = sum(c["verdict"] == "error" and "not graded yet" in c["reasoning"] for c in res.criteria_results)
+        if missing:
+            print(f"{rd.name}: {missing}/{len(crits)} not graded yet -- run `collect` first; not written")
+            continue
+        out = write_scores(rd, res, spec["model"], a.variant, a.sample_idx,
+                           {"sample": a.sample, "disagree": a.disagree})
+        print(f"wrote {out}")
+
+
+def main(argv=None) -> None:
+    load_env()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("realtime", "submit", "write"):
+        s = sub.add_parser(name)
+        s.add_argument("--judge", required=True)
+        s.add_argument("--runs", required=True)
+        s.add_argument("--phase", default="phase1")
+        s.add_argument("--sample", type=float, default=None)
+        s.add_argument("--disagree", default=None)
+        s.add_argument("--sample-idx", type=int, default=0, help="repeat index for self-consistency")
+        s.add_argument("--temperature", type=float, default=0.0)
+        s.add_argument("--variant", default="rubric_criterion")
+        s.add_argument("--parallel", type=int, default=8)
+    sub.add_parser("collect")
+    a = ap.parse_args(argv)
+    {"realtime": cmd_realtime, "submit": cmd_submit, "collect": cmd_collect, "write": cmd_write}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()
