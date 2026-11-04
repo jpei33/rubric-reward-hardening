@@ -20,7 +20,10 @@ if [ ! -d "$DEST/.git" ]; then
 fi
 # LAB loads <LAB_ROOT>/.env itself; point it at ours so manual `uv run python -m lab_core...` calls see the keys
 ln -sf "$ROOT/.env" "$DEST/.env" 2>/dev/null || cp "$ROOT/.env" "$DEST/.env"
-( cd "$DEST" && git rev-parse HEAD > "$ROOT/data/LAB_COMMIT" && uv sync )
+git -C "$DEST" rev-parse HEAD > "$ROOT/data/LAB_COMMIT"
+# LAB's own installer: uv, `uv sync` (all extras), pandoc, podman (apt only), sandbox image from ghcr.io.
+# On dnf distros (AlmaLinux/RHEL/Fedora) install podman first: sudo dnf install -y podman
+( cd "$DEST" && ./scripts/setup.sh )
 echo "harvey-labs @ $(cat "$ROOT/data/LAB_COMMIT")"
 
 ok=1

@@ -14,7 +14,7 @@ Full plan, scripts, checkpoint tests and eval points: [`docs/plan.html`](docs/pl
 
 ```bash
 uv venv && uv pip install -e ".[dev]"
-bash scripts/setup_lab.sh                 # clones harvey-labs into external/, checks podman/pandoc/keys
+bash scripts/setup_lab.sh                 # clones harvey-labs, runs its setup.sh (uv, pandoc, podman, sandbox image)
 export LAB_ROOT=external/harvey-labs
 python -m lhr.lab.build_task_index        # -> data/index/task_index.parquet
 python -m lhr.lab.make_splits             # -> data/splits/{train,dev,test,small_pool_*}.txt
