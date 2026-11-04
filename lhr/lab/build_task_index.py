@@ -99,6 +99,8 @@ def build_index(lab_root: Path, include_extensions: bool = False) -> pd.DataFram
 
 
 def main(argv: list[str] | None = None) -> None:
+    from lhr.env import load_env
+    load_env()  # picks up LAB_ROOT from .env
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--lab-root", default=os.environ.get("LAB_ROOT", "external/harvey-labs"))
     ap.add_argument("--out", default="data/index/task_index.parquet")

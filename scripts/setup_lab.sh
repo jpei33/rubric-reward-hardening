@@ -3,10 +3,17 @@
 set -euo pipefail
 LAB_TAG="${LAB_TAG:-v1.3.0}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-DEST="$ROOT/external/harvey-labs"
 
 # load repo-root .env (keys + LAB_ROOT) into this shell
 if [ -f "$ROOT/.env" ]; then set -a; . "$ROOT/.env"; set +a; else echo "no .env -- copy .env.example to .env"; fi
+
+# Where LAB lives. On WSL, prefer the Linux filesystem (e.g. LAB_ROOT=$HOME/harvey-labs in .env):
+# ~63k files clone and run far faster there than on /mnt/c.
+LAB_ROOT="${LAB_ROOT:-external/harvey-labs}"
+LAB_ROOT="${LAB_ROOT/#\~/$HOME}"
+case "$LAB_ROOT" in /*) DEST="$LAB_ROOT" ;; *) DEST="$ROOT/$LAB_ROOT" ;; esac
+case "$DEST" in /mnt/[a-z]/*) echo "note: LAB_ROOT is on the Windows drive ($DEST); expect a slow clone. Consider LAB_ROOT=\$HOME/harvey-labs";; esac
+echo "LAB_ROOT -> $DEST"
 
 if [ ! -d "$DEST/.git" ]; then
   git clone --depth 1 --branch "$LAB_TAG" https://github.com/harveyai/harvey-labs.git "$DEST"
@@ -30,7 +37,7 @@ done
 cat <<MSG
 
 Next:
-  export LAB_ROOT=$DEST
+  # LAB_ROOT comes from .env ($DEST)
   python -m lhr.lab.build_task_index && python -m lhr.lab.make_splits
   # tutorial task (see $DEST/docs/tutorial.md):
   cd $DEST && uv run python -m lab_core.harness.run --model kimi-k3 \\
