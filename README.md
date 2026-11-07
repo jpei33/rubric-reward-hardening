@@ -42,7 +42,12 @@ python -m lhr.judges.grade write  --judge claude-sonnet-4-6 --runs $R
 python -m lhr.judges.grade submit --judge gpt-5.5 --runs $R --disagree claude-sonnet-4-6,deepseek-v4p1-flash --sample 0.05
 
 python -m lhr.lab.cost_ledger             # spend by phase/model vs caps
+
+# 5. make runs available on every machine: copy deliverables + metrics + scores (+ gz transcript) into git
+python -m lhr.lab.export_runs --runs $R && git add results/runs && git commit -m "export runs" && git push
 ```
+After export, `run_dir()` prefers `results/runs/<run_id>`, so grading/analysis works on any machine with only
+uv + pandoc (no Podman). Re-export and commit after grading on the machine that ran the agents.
 
 ## Status
 

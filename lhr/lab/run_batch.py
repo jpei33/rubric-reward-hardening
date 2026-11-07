@@ -30,7 +30,7 @@ import yaml
 
 from lhr.env import load_env
 from lhr.lab.cost_ledger import BudgetExceeded, Ledger, model_key
-from lhr.lab.paths import REPO_ROOT, lab_root, read_split
+from lhr.lab.paths import EXPORT_ROOT, REPO_ROOT, lab_root, read_split
 
 _print_lock = threading.Lock()
 
@@ -79,6 +79,9 @@ def guard_test_split(tasks: list[str], final: bool) -> None:
 def run_one(task: str, model: str, phase: str, max_turns: int, results_root: Path, ledger: Ledger,
             est_usd: float, cache_rate: float, extra_args: list[str]) -> dict:
     done, attempt = existing_runs(task, model, phase, results_root)
+    if not done:  # a run exported from another machine counts too (results/runs/, via git)
+        done_exp, attempt_exp = existing_runs(task, model, phase, EXPORT_ROOT)
+        done, attempt = done_exp, max(attempt, attempt_exp)
     if done:
         return {"task": task, "run_id": done, "status": "skipped (already done)"}
     ledger.check(phase, est_usd)

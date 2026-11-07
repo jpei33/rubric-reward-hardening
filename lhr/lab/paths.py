@@ -22,10 +22,17 @@ def load_task(task_id: str) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+EXPORT_ROOT = REPO_ROOT / "results" / "runs"   # committed copies of runs (see lhr.lab.export_runs)
+
+
 def run_dir(run: str | Path) -> Path:
-    """Accept an absolute run dir or a LAB run id (path under <LAB_ROOT>/results)."""
+    """Absolute run dir, or a LAB run id. For a run id, prefer the exported copy in results/runs/<run_id>
+    (present on every machine via git), else fall back to <LAB_ROOT>/results/<run_id> (this machine only)."""
     p = Path(run)
-    return p if p.is_absolute() else lab_root() / "results" / p
+    if p.is_absolute():
+        return p
+    exported = EXPORT_ROOT / p
+    return exported if (exported / "metrics.json").exists() else lab_root() / "results" / p
 
 
 def task_of_run(rd: Path) -> str:
@@ -34,9 +41,21 @@ def task_of_run(rd: Path) -> str:
     for k in ("task", "task_name", "task_id"):
         if cfg.get(k):
             return cfg[k]
-    # fallback: run id layout is <task...>/<model-config>/<timestamp>
-    rel = rd.relative_to(lab_root() / "results")
-    return "/".join(rel.parts[:-2])
+    # fallback: run id layout is <task...>/<model-config>/<timestamp>, under either root
+    for root in (EXPORT_ROOT, lab_root() / "results"):
+        try:
+            return "/".join(rd.relative_to(root).parts[:-2])
+        except ValueError:
+            continue
+    raise ValueError(f"cannot infer task id for {rd}")
+
+
+def open_transcript(rd: Path):
+    """Text handle on a run's transcript, whether raw (LAB) or gzipped (exported)."""
+    import gzip
+    if (rd / "transcript.jsonl").exists():
+        return open(rd / "transcript.jsonl", encoding="utf-8")
+    return gzip.open(rd / "transcript.jsonl.gz", "rt", encoding="utf-8")
 
 
 def read_split(name: str) -> list[str]:
