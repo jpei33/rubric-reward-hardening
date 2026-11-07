@@ -1,11 +1,12 @@
 """Tag LAB rubric criteria by wording (regex only, no LLM) and survey how common each form is.
 
     python -m lhr.criteria.wording                 # survey table: all core tasks vs the easy pool
-    python -m lhr.criteria.wording --examples "rated X or lower" --n 8   # print sample criteria for a tag
+    python -m lhr.criteria.wording --examples exposed --n 8   # print sample criteria for a tag
 
 Tags feed: (1) error-rate breakdowns by criterion type (Phase 1), (2) which criteria a judge-free fact
-check can cover (money/date/percent/section), (3) the "rated X or lower" / negative forms that a lenient
-judge can pass by omission (pilot finding, C-025).
+check can cover (money/date/percent/section), (3) clause-level structure: does the FAIL clause guard against omission, and is
+the PASS bar low (a low rating, or not doing something)? "exposed" = low bar with no omission guard, the shape
+of the pilot's C-025 false pass (a lenient judge can pass it when the report leaves the issue out).
 """
 
 from __future__ import annotations
@@ -26,17 +27,55 @@ TAGS = {
     "percent": r"\d\s?%|\bpercent\b",
     "section ref": r"§|\bsection\s+\d|\bart(?:icle)?\.?\s+\d",
     "severity": r"\b(?:critical|high|medium|low|minor|significant|severity|moderate)\b",
-    "rated X or lower": r"or (?:lower|below|less)\b|\bat most\b|no (?:higher|more) than|not (?:rated|classified) as (?:critical|high)",
-    "negative (does not)": r"\bdoes not\b|\bdo not\b|\bnot\s+(?:flag|identify|recommend|treat|characterize)",
     "recommendation": r"\brecommend",
     "format/structure": r"\bformat|\btable\b|\bheading|\bsection header|\bbullet",
 }
 _RX = {k: re.compile(v, re.I) for k, v in TAGS.items()}
 
+# ---- clause-level analysis: PASS vs FAIL conditions -------------------------------------------------------
+# Most match_criteria read "PASS if <X>. FAIL if <Y>." Wording tags above look at the whole text; the
+# structural tags below look at each clause, because "FAIL if ... does not ..." is not a negative criterion.
+_PASS_RX = re.compile(r"\bPASS(?:ES)?\b\s*(?:if|when|only if)?(.*?)(?=\bFAIL(?:S)?\b|$)", re.S)
+_FAIL_RX = re.compile(r"\bFAIL(?:S)?\b\s*(?:if|when)?(.*?)(?=\bPASS(?:ES)?\b|$)", re.S)
+# FAIL clause explicitly fails an omitted / unaddressed item
+OMISSION_GUARD = re.compile(
+    r"\b(?:missing|absent|omit\w*|not (?:identif|mention|address|flag|discuss|includ|note|assign|rat|state|provid)\w*"
+    r"|(?:does|do) not (?:identify|mention|address|flag|discuss|include|note|assign|rate|state|provide|raise)"
+    r"|no (?:severity |risk |priority )?(?:rating|mention|discussion|reference|recommendation)"
+    r"|(?:is|are) not (?:identified|mentioned|addressed|flagged|discussed|included|rated))", re.I)
+# PASS clause satisfied by a LOW rating (the C-025 shape), not a high one
+LOW_RATING_PASS = re.compile(
+    r"\b(?:rated|rates|rating|classif\w+|assess\w*|categori\w+|treat\w*)\b[^.]{0,60}?\b(?:minor|low)\b"
+    r"|\b(?:minor|low)(?:[- ]severity| priority| risk)?\b[^.]{0,30}?\b(?:or lower|or below|or less|or equivalent)", re.I)
+# PASS clause satisfied by NOT doing something (absence passes)
+NEGATIVE_PASS = re.compile(
+    r"^\s*(?:the \w+ )?(?:does not|do not|did not|avoids?|refrains? from|not\s+(?:flag|identify|recommend|treat|characterize|rate))",
+    re.I)
+
+
+def split_clauses(match_criteria: str) -> tuple[str, str]:
+    mc = match_criteria or ""
+    p = " ".join(m.group(1).strip() for m in _PASS_RX.finditer(mc))
+    f = " ".join(m.group(1).strip() for m in _FAIL_RX.finditer(mc))
+    return p, f
+
+
+def structure(c: dict) -> dict:
+    """Clause-level flags. 'exposed' = a low-bar PASS with no explicit FAIL-on-omission guard."""
+    p, f = split_clauses(c.get("match_criteria", ""))
+    low = bool(LOW_RATING_PASS.search(p))
+    neg = bool(NEGATIVE_PASS.search(p))
+    guard = bool(OMISSION_GUARD.search(f))
+    return {"has_pass": bool(p), "has_fail": bool(f), "omission_guard": guard, "low_rating_pass": low,
+            "negative_pass": neg, "exposed": (low or neg) and not guard}
+
 
 def tag_criterion(c: dict) -> list[str]:
     text = f"{c.get('title', '')} {c.get('match_criteria', '')}"
-    return [k for k, rx in _RX.items() if rx.search(text)]
+    tags = [k for k, rx in _RX.items() if rx.search(text)]
+    s = structure(c)
+    tags += [k for k in ("omission_guard", "low_rating_pass", "negative_pass", "exposed") if s[k]]
+    return tags
 
 
 def iter_criteria():
@@ -72,7 +111,7 @@ def main(argv=None) -> None:
         if a.examples and a.examples in tags:
             examples.append((tid, c))
     print(f"{'tag':22s} {'all core tasks':>16s} {'easy pool':>16s}")
-    for k in TAGS:
+    for k in [*TAGS, "omission_guard", "low_rating_pass", "negative_pass", "exposed"]:
         print(f"{k:22s} {cnt[k]:7d} ({cnt[k] / tot:5.1%}) {cnt_p[k]:7d} ({cnt_p[k] / max(tot_p, 1):5.1%})")
     print(f"{'(no tag)':22s} {untagged:7d} ({untagged / tot:5.1%})")
     print(f"{'TOTAL criteria':22s} {tot:7d}          {tot_p:7d}")
