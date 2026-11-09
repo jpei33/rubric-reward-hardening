@@ -2,7 +2,12 @@ reference:
   name: kimi-k3                # = accounts/fireworks/models/kimi-k3 (serverless). LAB fireworks adapter expands bare name.
   reasoning_effort: null       # record whatever matches the published K3 baseline config
 policy:
-  name: TBD                    # 7-14B tool-calling, >=32k ctx; pick by 10-task pilot (plan §11)
+  # Pilot 2026-11-09 decides. Must be: cheap on Fireworks serverless (baselines) AND trainable on Tinker (Phase 3),
+  # >= 64K context (K3 runs average ~54K tokens per call, more at the end), tool calling.
+  candidates:
+    - accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b   # 30B MoE / 3B active; Tinker 64K-256K; cheapest
+    - accounts/fireworks/models/gpt-oss-120b                     # 117B MoE / 5B active; Tinker 32K-128K; stronger
+  name: TBD
   backend: TBD                 # tinker | modal+vllm, decided at CP2
   max_turns: 80
   max_context_tokens: 32768
