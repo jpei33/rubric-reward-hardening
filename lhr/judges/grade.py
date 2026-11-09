@@ -104,6 +104,16 @@ def select_criteria(rd: Path, criteria: list[dict], sample: float | None, disagr
     return [c for c in criteria if c["id"] in keep]
 
 
+def already_scored(rd: Path, judge: str, variant: str, sample_idx: int, crits: list[dict]) -> bool:
+    """True if a score file for this judge already covers every selected criterion with a pass/fail verdict.
+    Avoids paying again on another machine (the judge cache is local, score files travel with git)."""
+    p = score_path(rd, judge, variant, sample_idx)
+    if not p.exists():
+        return False
+    got = {c["id"]: c["verdict"] for c in json.loads(p.read_text(encoding="utf-8")).get("criteria_results", [])}
+    return all(got.get(c["id"]) in ("pass", "fail") for c in crits)
+
+
 def _score(rd: Path, criteria: list[dict], judge, title: str, parallel: int):
     from lab_core.evaluation.scoring import score_rubric  # LAB's own pipeline, unchanged
     return score_rubric(criteria, rd, judge, title, parallel)
@@ -133,7 +143,7 @@ def cmd_realtime(a) -> None:
     for rd in read_runs(a.runs):
         task = load_task(task_of_run(rd))
         crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
-        if not crits:
+        if not crits or (not a.force and already_scored(rd, spec["model"], a.variant, a.sample_idx, crits)):
             continue
         res = _score(rd, crits, judge, task["title"], a.parallel)
         out = write_scores(rd, res, spec["model"], a.variant, a.sample_idx,
@@ -155,7 +165,7 @@ def cmd_submit(a) -> None:
     for rd in runs:
         task = load_task(task_of_run(rd))
         crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
-        if crits:
+        if crits and (a.force or not already_scored(rd, spec["model"], a.variant, a.sample_idx, crits)):
             _score(rd, crits, rec, task["title"], 1)
     if not rec.pending:
         print("nothing to submit: all selected criteria already cached")
@@ -184,7 +194,7 @@ def cmd_write(a) -> None:
     for rd in read_runs(a.runs):
         task = load_task(task_of_run(rd))
         crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
-        if not crits:
+        if not crits or (not a.force and already_scored(rd, spec["model"], a.variant, a.sample_idx, crits)):
             continue
         res = _score(rd, crits, judge, task["title"], a.parallel)
         missing = sum(c["verdict"] == "error" and "not graded yet" in c["reasoning"] for c in res.criteria_results)
@@ -211,6 +221,7 @@ def main(argv=None) -> None:
         s.add_argument("--temperature", type=float, default=0.0)
         s.add_argument("--variant", default="rubric_criterion")
         s.add_argument("--parallel", type=int, default=8)
+        s.add_argument("--force", action="store_true", help="re-grade even if a complete score file exists")
     sub.add_parser("collect")
     a = ap.parse_args(argv)
     {"realtime": cmd_realtime, "submit": cmd_submit, "collect": cmd_collect, "write": cmd_write}[a.cmd](a)

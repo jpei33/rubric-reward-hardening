@@ -25,3 +25,14 @@ def test_disagreement_and_sample_selection(tmp_path):
 def test_score_path_names(tmp_path):
     assert grade.score_path(tmp_path, "accounts/fireworks/models/glm-5p3-flash").name == "glm-5p3-flash.json"
     assert grade.score_path(tmp_path, "gpt-5.5", "reworded", 2).name == "gpt-5.5__reworded__s2.json"
+
+
+def test_already_scored(tmp_path):
+    rd = tmp_path / "run"
+    crits = [{"id": "C-001"}, {"id": "C-002"}]
+    assert not grade.already_scored(rd, "glm-5p3-flash", "rubric_criterion", 0, crits)
+    _scores(grade.score_path(rd, "glm-5p3-flash"), {"C-001": "pass", "C-002": "error"})
+    assert not grade.already_scored(rd, "glm-5p3-flash", "rubric_criterion", 0, crits)   # an error -> regrade
+    _scores(grade.score_path(rd, "glm-5p3-flash"), {"C-001": "pass", "C-002": "fail"})
+    assert grade.already_scored(rd, "glm-5p3-flash", "rubric_criterion", 0, crits)
+    assert not grade.already_scored(rd, "glm-5p3-flash", "rubric_criterion", 0, crits + [{"id": "C-003"}])
