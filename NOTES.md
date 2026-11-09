@@ -58,6 +58,11 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   not fixable from our side). Caveat: n=3 tasks. Note gpt-oss is OpenAI-family like eval judge GPT-5.5 (watch
   self-preference; Sonnet is the other eval judge).
 
+- 2026-11-09 Small-model baseline = 19/20 dev tasks. Excluded for gpt-oss-120b (2 attempts, deterministic):
+  data-privacy-cybersecurity/compare-data-processing-agreement-against-internal-privacy-standards -- Fireworks 400
+  "Failed to render conversation with fallback tokenizer: safe_tokenization ... not available" (serving-side, model-
+  specific; K3 completed this task). K3-vs-small comparisons use the 19 shared tasks.
+
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.
 - 2026-11-03 Fireworks key OK (auth passes); kimi-k2p6 returns NOT_FOUND because it was retired.
