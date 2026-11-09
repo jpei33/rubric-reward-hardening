@@ -18,6 +18,7 @@ def _lab_run(root):
     (rd / "lhr_scores").mkdir()
     (rd / "lhr_scores" / "glm-5p3-flash.json").write_text("{}")
     (rd / "transcript.jsonl").write_text('{"turn": 1}\n')
+    (rd / "lhr_env.json").write_text('{"nudges_used": 1}')
     return rd
 
 
@@ -26,9 +27,9 @@ def test_export_selects_and_is_idempotent(tmp_path):
     dst = tmp_path / "out" / "area" / "wf" / "kimi-k3" / "phase1-a1"
     r = ex.export_run(src, dst)
     files = sorted(str(p.relative_to(dst)) for p in dst.rglob("*") if p.is_file())
-    assert files == ["config.json", "lhr_scores/glm-5p3-flash.json", "metrics.json", "output/memo.docx",
+    assert files == ["config.json", "lhr_env.json", "lhr_scores/glm-5p3-flash.json", "metrics.json", "output/memo.docx",
                      "scores_claude-sonnet-4-6.json", "transcript.jsonl.gz"]
-    assert r["changed"] == 6
+    assert r["changed"] == 7
     assert gzip.open(dst / "transcript.jsonl.gz", "rt").read() == '{"turn": 1}\n'
     assert ex.export_run(src, dst)["changed"] == 0                 # nothing new
     (src / "lhr_scores" / "glm-5p3-flash.json").write_text('{"x": 1}')

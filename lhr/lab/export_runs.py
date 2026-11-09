@@ -7,6 +7,7 @@
 LAB writes runs to <LAB_ROOT>/results/<run_id>/ (gitignored, one machine only). This copies, per run:
 
     config.json, metrics.json            run settings + tokens/turns/finish reason
+    lhr_env.json                         env-variant settings + every nudge (if the run used lhr_launcher)
     output/**                            the deliverables (docx/xlsx/md...) -- what judges grade
     scores_*.json, lhr_scores/*.json     every judge's verdicts (LAB's and ours)
     transcript.jsonl -> transcript.jsonl.gz   (gzip; for the failure taxonomy; skip with --no-transcripts)
@@ -29,7 +30,7 @@ from pathlib import Path
 from lhr.env import load_env
 from lhr.lab.paths import EXPORT_ROOT, lab_root
 
-KEEP_FILES = ("config.json", "metrics.json")
+KEEP_FILES = ("config.json", "metrics.json", "lhr_env.json")
 SKIP_DIRS = {"workspace"}
 
 

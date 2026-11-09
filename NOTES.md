@@ -49,6 +49,15 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   (autonomy section), --nudge N (neutral continue / tool-format nudge, max N, logged in lhr_env.json), --temperature.
   Small policy will use ONE chosen variant everywhere (baseline, both RL arms, eval); K3 stays on unmodified LAB.
 
+- 2026-11-09 Env-variant pilot (3 tasks x {baseline temp0, prompt, nudge, both} x 2 models; DeepSeek criteria pass):
+  gpt-oss-120b: baseline 3/115 (2.6%, 0/3 finish) | prompt 18/115 (0/3 finish) | nudge 12/115 (3/3 finish; one run wrote
+  plain text into a .docx via `write` -> 36 grading errors) | BOTH 39/115 (33.9%, 3/3 finish, 3/3 valid docx).
+  Nemotron 3.5 Lightning: same 2 of 3 tasks fail in every variant: on Fireworks its tool-call ARGUMENTS are corrupted
+  (reasoning text and '</function' leak into file paths/commands), 0 docs read; 1 context overflow from `find /`.
+  Decision: small policy = gpt-oss-120b, env = prompt addendum + nudge 2, temperature 1.0. Nemotron dropped (serving issue,
+  not fixable from our side). Caveat: n=3 tasks. Note gpt-oss is OpenAI-family like eval judge GPT-5.5 (watch
+  self-preference; Sonnet is the other eval judge).
+
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.
 - 2026-11-03 Fireworks key OK (auth passes); kimi-k2p6 returns NOT_FOUND because it was retired.
