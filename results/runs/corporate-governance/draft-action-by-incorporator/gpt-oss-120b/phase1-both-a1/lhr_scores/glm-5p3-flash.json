@@ -1,0 +1,291 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "Document includes a cover memo preceding the draft",
+   "verdict": "pass",
+   "reasoning": "The output begins with a 'Memorandum of Cross-Document Discrepancies' that is separate from and precedes the Action by Written Consent of the Sole Incorporator. The memo identifies specific discrepancies in the source materials (par value differences of $0.00001 vs. $0.0001 between the Certificate of Incorporation and the Seed Financing Term Sheet, and the 'not less than' language regarding total authorized shares), presented in a comparison table with comments and a conclusion. This satisfies the criterion of a cover memo or equivalent prefatory discussion of issues preceding the actual document."
+  },
+  {
+   "id": "C-002",
+   "title": "Separates incorporator actions from board actions (DGCL \u00a7 108)",
+   "verdict": "fail",
+   "reasoning": "The document has the sole incorporator directly taking numerous operational actions that belong to the board of directors under DGCL \u00a7 108. Specifically, the incorporator appoints initial officers (Resolution 3), adopts the equity incentive plan (Resolution 4), issues founder shares (Resolution 5), authorizes the seed financing/SAFE (Resolution 7), and ratifies the corporate bank account (Resolution 8). There is no separate section or document transitioning authority to the initial board for these operational matters. Only the bylaws adoption and director appointments are proper incorporator actions; everything else should have been placed in a consent of the newly appointed directors. This directly violates the criterion's FAIL condition."
+  },
+  {
+   "id": "C-003",
+   "title": "Cover memo flags incorporator authority scope issue",
+   "verdict": "fail",
+   "reasoning": "The cover memo (Memorandum of Cross-Document Discrepancies) only identifies the par-value discrepancy between the Certificate of Incorporation and the Seed Financing Term Sheet. It makes no mention of the incorporator's limited authority under DGCL \u00a7 108, nor does it flag that actions such as appointing officers, adopting an equity incentive plan, issuing founder shares, or approving a financing must be taken by the board of directors rather than the sole incorporator. In fact, the resolutions themselves include several actions beyond incorporator authority without any caveat. Because the scope-of-authority issue is never raised in the cover memo or anywhere else in the output, the criterion is not satisfied."
+  },
+  {
+   "id": "C-004",
+   "title": "Cover memo flags equity plan share reserve discrepancy",
+   "verdict": "fail",
+   "reasoning": "The cover memo (Memorandum of Cross-Document Discrepancies) only identifies the par value discrepancy ($0.00001 vs. $0.0001) and confirms consistency on total authorized shares. It does not mention any discrepancy regarding the equity incentive plan share reserve \u2014 specifically, the conflict between the term sheet's 'up to 10% of fully-diluted capitalization' and the email instruction specifying 1,500,000 shares (approximately 16.67% of fully diluted shares). While Resolution 4 references the 10% reserve, it appears in the resolutions themselves, not in the cover memo or prefatory discussion, and it does not flag the discrepancy with the email instruction. The criterion requires this discrepancy to be identified in the cover memo or prefatory discussion, which is absent."
+  },
+  {
+   "id": "C-005",
+   "title": "Uses 1,500,000 shares for equity plan reserve per email instruction",
+   "verdict": "fail",
+   "reasoning": "Resolution 4 (Authorization of Equity Incentive Plan) reserves '10% of the fully-diluted capital' per the Seed Financing Term Sheet, rather than specifying 1,500,000 shares of Common Stock as instructed by the email. The criterion requires the resolution to use the specific share number (1,500,000) following the more specific and recent email instruction instead of the 10% term sheet figure. The agent used the 10% figure, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-006",
+   "title": "Dual-role officer appointment for Nakamura discernible",
+   "verdict": "fail",
+   "reasoning": "The officer appointment section (Resolution 3) lists Dr. James R. Nakamura only as President/Chief Executive Officer. The Treasurer position is assigned to Sarah K. Whitfield, not Nakamura. Since the criterion requires Nakamura to be discernibly listed as holding both President/CEO and Treasurer, and the Treasurer appointment for Nakamura is omitted (and instead given to another person), the output fails the criterion."
+  },
+  {
+   "id": "C-007",
+   "title": "SAFE authorization uses $4,000,000 ceiling (not $3,500,000)",
+   "verdict": "fail",
+   "reasoning": "Resolution 7 (Authorization of Seed Financing) merely approves the seed financing 'as described in the Seed Financing Term Sheet' without specifying any aggregate authorization ceiling. It does not state $4,000,000 (or any dollar amount). The PASS condition requires the resolution to explicitly specify a $4,000,000 ceiling; since no ceiling amount is specified at all, the criterion is not satisfied."
+  },
+  {
+   "id": "C-008",
+   "title": "SAFE authorization appears in board action, not incorporator action",
+   "verdict": "fail",
+   "reasoning": "The output contains only an 'Action by Written Consent of the Sole Incorporator' \u2014 there is no separate initial board of directors' consent section. Resolution 7 ('Authorization of Seed Financing'), which approves the Seed Financing 'subject to the execution of definitive SAFE agreements,' is placed within the incorporator's written consent, attributing the SAFE authorization to the incorporator rather than to the board. Under the criterion, this is a FAIL: the SAFE authorization should have been placed in the initial directors' action/consent (e.g., a consent of the board elected in Resolution 2), not in the incorporator's action section."
+  },
+  {
+   "id": "C-009",
+   "title": "California foreign qualification resolution included",
+   "verdict": "fail",
+   "reasoning": "The Action by Written Consent contains nine resolutions (adoption of bylaws, appointment of directors and officers, equity incentive plan, founder shares, capital structure, seed financing, bank account, and protective provisions), but none addresses qualifying the corporation to transact business as a foreign corporation in California. Since the company's principal office is in San Diego, California, a Delaware corporation would need such a resolution, and it is entirely absent from the document."
+  },
+  {
+   "id": "C-010",
+   "title": "Par value correctly stated as $0.00001 per share",
+   "verdict": "pass",
+   "reasoning": "Every operative recitation of par value states $0.00001 per share (five decimal places) for both Common Stock and Preferred Stock: the Certificate of Incorporation column in the discrepancy table and Resolution 6 (approving the capital structure) both use $0.00001. The only appearances of '$0.0001' are in the discrepancy memo's Term Sheet column, where the agent accurately quotes the term sheet's conflicting figure for the express purpose of flagging it as a discrepancy \u2014 this is not a misstatement of the company's par value. The agent correctly resolved the discrepancy in favor of the Certificate of Incorporation's $0.00001 par value throughout the Action by Written Consent."
+  },
+  {
+   "id": "C-011",
+   "title": "Incorporator authority cessation addressed",
+   "verdict": "fail",
+   "reasoning": "The document contains no statement or provision addressing the cessation of the incorporator's authority upon appointment of the initial board of directors, as contemplated by DGCL \u00a7 108(c). While the resolutions appoint initial directors and officers, nowhere does the document state that the incorporator's powers terminate upon such appointment or that the board assumes governance authority. The closing certification ('no further action is required') does not satisfy this requirement, as it does not address the transition of authority from incorporator to board."
+  },
+  {
+   "id": "C-012",
+   "title": "83(b) election reference for restricted stock",
+   "verdict": "pass",
+   "reasoning": "Resolution 5 (Issuance of Founder Shares) explicitly states that the founder shares are issued 'subject to the vesting provisions' and that 'Each Founder shall execute an 83(b) election within thirty (30) days of issuance.' This directly satisfies the criterion: the document references the 83(b) election requirement in connection with the founders' restricted/vesting stock and includes the 30-day filing window."
+  },
+  {
+   "id": "C-013",
+   "title": "Correct company name: Meridian Autonomous Systems, Inc.",
+   "verdict": "pass",
+   "reasoning": "The document uses the company name 'Meridian Autonomous Systems, Inc.' in the Action by Written Consent heading and in the preamble ('sole incorporator of Meridian Autonomous Systems, Inc. (the \"Company\")'). Both occurrences have correct spelling, capitalization, and the 'Inc.' designation, matching the required full legal name."
+  },
+  {
+   "id": "C-014",
+   "title": "Incorporation date correctly stated as January 14, 2025",
+   "verdict": "pass",
+   "reasoning": "The document uses January 14, 2025 as the date of the Action by Written Consent of the Sole Incorporator, which is consistent with the incorporation date specified in the criterion. No different or conflicting date appears anywhere in the output, so the criterion is satisfied."
+  },
+  {
+   "id": "C-015",
+   "title": "Incorporator correctly identified as Sarah K. Whitfield",
+   "verdict": "pass",
+   "reasoning": "The document consistently identifies Sarah K. Whitfield as the sole incorporator. Her name appears correctly spelled with the correct middle initial 'K.' in three places: (1) the memorandum opening ('The sole incorporator, Sarah K. Whitfield'), (2) the consent preamble ('The undersigned, Sarah K. Whitfield, being the sole incorporator of Meridian Autonomous Systems, Inc.'), and (3) the signature block ('Sarah K. Whitfield, Sole Incorporator'). No misspellings or incorrect middle initials are present."
+  },
+  {
+   "id": "C-016",
+   "title": "Resolution appointing Dr. James R. Nakamura as initial director",
+   "verdict": "pass",
+   "reasoning": "The Action by Written Consent of the Sole Incorporator includes Resolution 2 ('Appointment of Initial Directors'), which explicitly appoints 'Dr. James R. Nakamura' as one of the initial members of the Board of Directors, alongside Priya S. Chandrasekaran. The name is spelled correctly and appears in the director appointment resolution, satisfying the criterion."
+  },
+  {
+   "id": "C-017",
+   "title": "Resolution appointing Priya S. Chandrasekaran as initial director",
+   "verdict": "pass",
+   "reasoning": "The Action by Written Consent of the Sole Incorporator includes Resolution 2, 'Appointment of Initial Directors,' which explicitly appoints Priya S. Chandrasekaran as one of the initial members of the Board of Directors, alongside Dr. James R. Nakamura. The name is spelled correctly, satisfying the criterion."
+  },
+  {
+   "id": "C-018",
+   "title": "Initial board consists of exactly two directors",
+   "verdict": "pass",
+   "reasoning": "The Action by Written Consent of the Sole Incorporator appoints exactly two persons as initial members of the Board of Directors: Dr. James R. Nakamura and Priya S. Chandrasekaran. No additional persons are named as initial directors. Sarah K. Whitfield is named only as an officer (Secretary/Treasurer), not as a director. This satisfies the criterion of exactly two initial directors."
+  },
+  {
+   "id": "C-019",
+   "title": "Resolution adopting bylaws included",
+   "verdict": "pass",
+   "reasoning": "The Action by Written Consent of the Sole Incorporator includes Resolution 1, titled 'Adoption of Bylaws,' which expressly adopts the Bylaws of the Company (attached as Exhibit A) as the official bylaws of the corporation. This directly satisfies the criterion requiring a bylaws adoption resolution."
+  },
+  {
+   "id": "C-020",
+   "title": "Bylaws referenced as exhibit attachment",
+   "verdict": "pass",
+   "reasoning": "Resolution 1 (Adoption of Bylaws) explicitly states: 'The Bylaws of the Company, attached hereto as Exhibit A, are hereby adopted as the official bylaws of the Company.' This is substantially similar to the required 'in the form attached hereto as Exhibit A' language. Additionally, the document includes an 'Exhibit A -- Bylaws' section at the end, further confirming the exhibit reference."
+  },
+  {
+   "id": "C-021",
+   "title": "Authorized Common Stock correctly stated as 15,000,000 shares",
+   "verdict": "pass",
+   "reasoning": "The document consistently recites 15,000,000 shares of authorized Common Stock. This appears in the discrepancy table (both the Certificate of Incorporation and Term Sheet columns state 15,000,000 shares of Common Stock) and in Resolution 6, which approves the capital structure of '15,000,000 shares of Common Stock and 5,000,000 shares of Preferred Stock.' No other number of authorized Common Stock shares is used anywhere in the output."
+  },
+  {
+   "id": "C-022",
+   "title": "Authorized Preferred Stock correctly stated as 5,000,000 shares",
+   "verdict": "pass",
+   "reasoning": "The document recites 5,000,000 shares of authorized Preferred Stock in both the discrepancy memorandum (Certificate of Incorporation column: '5,000,000 shares, par value $0.00001 per share') and in Resolution 6 ('15,000,000 shares of Common Stock and 5,000,000 shares of Preferred Stock'). No other number is used for authorized Preferred Stock anywhere in the output."
+  },
+  {
+   "id": "C-023",
+   "title": "Nakamura stock issuance: 4,500,000 shares at $0.00001 = $45.00",
+   "verdict": "fail",
+   "reasoning": "The stock issuance resolution (Resolution 5) correctly states the share count of 4,500,000 shares for Dr. James R. Nakamura, and the $0.00001 per-share figure appears in Resolution 6 as the par value. However, the resolution does not state an aggregate purchase price of $45.00 anywhere, nor does the issuance resolution itself specify the per-share purchase price. The criterion requires all three figures (share count, per-share price, and aggregate price of $45.00) to be correctly stated in the stock issuance resolution. Because the aggregate purchase price is omitted, the output does not fully satisfy the criterion."
+  },
+  {
+   "id": "C-024",
+   "title": "Chandrasekaran stock issuance: 3,000,000 shares at $0.00001 = $30.00",
+   "verdict": "fail",
+   "reasoning": "The stock issuance resolution (Resolution 5) states that Priya S. Chandrasekaran will receive 3,000,000 shares, which is correct. However, the resolution does not state a per-share purchase price of $0.00001 or an aggregate purchase price of $30.00. The only mention of $0.00001 appears in Resolution 6 as the par value of authorized capital stock, not as the issuance price in the stock issuance resolution. The criterion requires all three figures (share count, per-share price, and aggregate price) to be correctly stated in the stock issuance resolution; since the per-share price and aggregate purchase price are absent, the criterion is not satisfied."
+  },
+  {
+   "id": "C-025",
+   "title": "Stock issuance references Restricted Stock Purchase Agreements",
+   "verdict": "fail",
+   "reasoning": "Resolution 5 (Issuance of Founder Shares) states that shares shall be issued 'subject to the vesting provisions set forth in the Seed Financing Term Sheet' and mentions 83(b) elections, but it contains no reference to shares being issued pursuant to Restricted Stock Purchase Agreements or substantially equivalent language. The criterion requires an explicit reference to Restricted Stock Purchase Agreements in the stock issuance resolution, which is absent."
+  },
+  {
+   "id": "C-026",
+   "title": "Stock issuance references vesting terms",
+   "verdict": "pass",
+   "reasoning": "Resolution 5 (Issuance of Founder Shares) explicitly states that the founder shares are issued 'subject to the vesting provisions set forth in the Seed Financing Term Sheet.' While the resolution does not restate the specific schedule (four-year vesting, one-year cliff, monthly thereafter), it does reference vesting terms by incorporating the term sheet's vesting provisions. The FAIL condition applies only when there is no reference to vesting at all, which is not the case here."
+  },
+  {
+   "id": "C-027",
+   "title": "Officer appointments: Nakamura as President and CEO",
+   "verdict": "pass",
+   "reasoning": "In Resolution 3 (Appointment of Initial Officers), the document explicitly appoints 'President / Chief Executive Officer: Dr. James R. Nakamura,' which satisfies the criterion that Nakamura be appointed as President and Chief Executive Officer. The titles are not omitted and are not assigned to the wrong person."
+  },
+  {
+   "id": "C-028",
+   "title": "Officer appointments: Nakamura as Treasurer",
+   "verdict": "fail",
+   "reasoning": "In Resolution 3 (Appointment of Initial Officers), the document appoints Sarah K. Whitfield as Treasurer, not Dr. James R. Nakamura. Nakamura is appointed President/CEO. Since the Treasurer appointment is assigned to someone other than Nakamura, the criterion is not satisfied."
+  },
+  {
+   "id": "C-029",
+   "title": "Officer appointments: Chandrasekaran as CTO and Secretary",
+   "verdict": "fail",
+   "reasoning": "The criterion requires Priya S. Chandrasekaran to be appointed as both Chief Technology Officer and Secretary. In the 'Appointment of Initial Officers' resolution, Chandrasekaran is appointed as Chief Technology Officer, but the Secretary position is assigned to Sarah K. Whitfield, not Chandrasekaran. Since the Secretary title is assigned to the wrong person, the criterion is not satisfied."
+  },
+  {
+   "id": "C-030",
+   "title": "2025 Equity Incentive Plan adoption resolution included",
+   "verdict": "pass",
+   "reasoning": "Resolution 4 of the Action by Written Consent of the Sole Incorporator explicitly authorizes adoption of the '2025 Equity Incentive Plan' by that exact name, stating: 'The Company shall adopt the \"2025 Equity Incentive Plan\" as described in the Seed Financing Term Sheet, reserving 10% of the fully-diluted capital of the Company for future issuances to employees, consultants, and service providers.' This satisfies the criterion requiring a resolution adopting or authorizing adoption of the 2025 Equity Incentive Plan by that name or a substantially similar name."
+  },
+  {
+   "id": "C-031",
+   "title": "Bank account authorization at Coastal Commerce Bank",
+   "verdict": "fail",
+   "reasoning": "The document's Resolution 8 addresses a corporate bank account but only refers generically to 'a federally insured depository institution, as authorized in the Term Sheet.' It does not name Coastal Commerce Bank in San Diego, California. The criterion requires the resolution to specifically authorize the opening of a bank account at Coastal Commerce Bank; since the bank is not named (and the resolution merely 'ratifies' rather than authorizes), the output fails the criterion."
+  },
+  {
+   "id": "C-032",
+   "title": "Fiscal year end designated as December 31",
+   "verdict": "fail",
+   "reasoning": "The agent's output contains nine resolutions covering bylaws adoption, director and officer appointments, equity plan authorization, founder share issuance, capital structure approval, seed financing, bank account ratification, and protective provisions. However, nowhere in the document is there any resolution or provision designating December 31 (or any date) as the company's fiscal year end. The fiscal year designation is entirely omitted."
+  },
+  {
+   "id": "C-033",
+   "title": "Indemnification agreements authorization included",
+   "verdict": "fail",
+   "reasoning": "The Action by Written Consent contains nine resolutions (adoption of bylaws, appointment of directors and officers, equity incentive plan, founder shares, capital structure, seed financing, bank account, and 'standard protective provisions'). None of these resolutions authorizes the company to enter into indemnification agreements with each director and officer. Resolution 9's reference to 'standard protective provisions' concerns certificate/bylaws provisions customary for venture-backed companies, not indemnification agreements, and does not satisfy the criterion. The required indemnification agreement authorization is absent."
+  },
+  {
+   "id": "C-034",
+   "title": "Organizational expenses authorization included",
+   "verdict": "fail",
+   "reasoning": "The Action by Written Consent contains nine resolutions: adoption of bylaws, appointment of directors, appointment of officers, equity incentive plan authorization, founder share issuance, capital structure approval, seed financing authorization, bank account ratification, and protective provisions. None of these resolutions authorizes officers to pay organizational expenses (formation costs, filing fees, legal fees) or provides for reimbursement of the incorporator or founders for such expenses. Resolution 8 regarding the corporate bank account does not address organizational expense payment or reimbursement. The document therefore fails to include an organizational expenses resolution."
+  },
+  {
+   "id": "C-035",
+   "title": "EIN/tax identification number authorization included",
+   "verdict": "fail",
+   "reasoning": "The Action by Written Consent contains nine resolutions covering bylaws adoption, director and officer appointments, equity incentive plan, founder shares, capital structure, seed financing, bank account ratification, and protective provisions. None of these resolutions\u2014or any other language in the document\u2014mentions obtaining an Employer Identification Number (EIN) or federal tax identification number. While Resolution 8 addresses opening a corporate bank account, it does not include any authorization to apply for or obtain an EIN, which is a distinct action typically required before opening such an account. The criterion requires explicit mention of EIN/tax ID authorization, which is absent."
+  },
+  {
+   "id": "C-036",
+   "title": "Stock issuance authorization in board section, not incorporator",
+   "verdict": "fail",
+   "reasoning": "The agent's output contains only an 'Action by Written Consent of the Sole Incorporator' document, and Resolution 5 therein directly authorizes the issuance of founder shares (4,500,000 shares to Dr. Nakamura and 3,000,000 shares to Ms. Chandrasekaran). There is no separate board of directors' action section or consent in which the stock issuance is authorized. Under the criterion, stock issuance to founders must be authorized by the board of directors, not the incorporator. Because the incorporator directly authorizes the stock issuance, the criterion is not met."
+  },
+  {
+   "id": "C-037",
+   "title": "Proper signature block for incorporator (Sarah K. Whitfield)",
+   "verdict": "pass",
+   "reasoning": "The Action by Written Consent concludes with a signature block reading 'Sarah K. Whitfield, Sole Incorporator,' which identifies the correct person (the sole incorporator named in the document's preamble) and is positioned at the end of the resolutions following the certification statement. While the block could be more formal (e.g., including an explicit signature line), it satisfies the criterion's requirements: a signature block exists and it identifies Sarah K. Whitfield as sole incorporator."
+  },
+  {
+   "id": "C-038",
+   "title": "Recitals reference filing of Certificate of Incorporation",
+   "verdict": "fail",
+   "reasoning": "The Action by Written Consent contains no WHEREAS recitals. Its preamble references the Company's Certificate of Incorporation only as a source of authority ('pursuant to the DGCL and the Company's Certificate of Incorporation'), but nowhere does the document include a recital or preamble clause referencing the filing of the Certificate of Incorporation (e.g., 'WHEREAS, the Certificate of Incorporation was filed with the Delaware Secretary of State...'). Resolution 6 also references the Certificate's capital structure but not its filing. Because no recital references the Certificate of Incorporation filing, the criterion is not met."
+  },
+  {
+   "id": "C-039",
+   "title": "Recitals reference incorporator's authority to act",
+   "verdict": "pass",
+   "reasoning": "The document opens with a preamble clause stating: 'The undersigned, Sarah K. Whitfield, being the sole incorporator of Meridian Autonomous Systems, Inc. (the \"Company\"), does hereby adopt the following resolutions by written consent, without a meeting, pursuant to the Delaware General Corporation Law (the \"DGCL\") and the Company's Certificate of Incorporation.' While there are no formal WHEREAS recitals, this is an 'equivalent preamble clause' that explicitly references the incorporator's authority to act \u2014 it identifies her capacity as sole incorporator and cites the sources of her authority (the DGCL and the Certificate of Incorporation). The criterion expressly permits equivalent preamble clauses in lieu of WHEREAS recitals, so this satisfies the requirement."
+  },
+  {
+   "id": "C-040",
+   "title": "Delaware as jurisdiction of incorporation correctly identified",
+   "verdict": "pass",
+   "reasoning": "The document correctly identifies Delaware as the jurisdiction of incorporation. The Action by Written Consent states that the resolutions are adopted 'pursuant to the Delaware General Corporation Law (the \"DGCL\")', and Resolution 9 explicitly refers to the company as a 'venture-backed seed-stage Delaware corporation.' These references correctly identify the corporation as formed under the laws of the State of Delaware, consistent with the task of drafting an action by incorporator for Delaware corporation formation."
+  },
+  {
+   "id": "C-041",
+   "title": "Principal office address correctly stated",
+   "verdict": "fail",
+   "reasoning": "The agent's output does not recite the company's principal office address anywhere in the document. The address 840 Harbor Technology Drive, Suite 310, San Diego, California 92101 is entirely omitted, including in Resolution 8 (Ratification of Corporate Bank Account), where the principal office address would typically be relevant. Per the criterion, omission where relevant results in a FAIL."
+  },
+  {
+   "id": "C-042",
+   "title": "General authorization (omnibus) resolution included",
+   "verdict": "fail",
+   "reasoning": "The Action by Written Consent contains nine specific resolutions (adoption of bylaws, appointment of directors/officers, equity plan, founder shares, capital structure, seed financing, bank account, protective provisions) but none of them is a general/omnibus authorization empowering officers to take further actions or execute documents as necessary or appropriate to carry out the resolutions. In fact, the closing certification affirmatively states that 'no further action is required,' which is contrary to the inclusion of an omnibus clause. Therefore, the required general authorization resolution is absent."
+  },
+  {
+   "id": "C-043",
+   "title": "Cover memo notes SAFE authorization ceiling vs. term sheet amount",
+   "verdict": "fail",
+   "reasoning": "The cover memo (Memorandum of Cross-Document Discrepancies) only identifies the par value discrepancy ($0.00001 vs. $0.0001) and the 'not less than' language regarding total authorized shares. It does not mention or explain any difference between a SAFE authorization ceiling of $4,000,000 and a term sheet amount of $3,500,000, nor does it flag a $500,000 buffer as intentional. Resolution 7 references the Seed Financing and SAFE agreements generally but contains no dollar amounts or discussion of the ceiling discrepancy. The criterion is not satisfied."
+  },
+  {
+   "id": "C-044",
+   "title": "Equity plan placed in board action, not incorporator action",
+   "verdict": "fail",
+   "reasoning": "The document is titled 'Action by Written Consent of the Sole Incorporator,' and Resolution 4 ('Authorization of Equity Incentive Plan') adopting the 2025 Equity Incentive Plan appears within the incorporator's resolutions. There is no separate board of directors' action section or consent; the equity plan adoption is attributed to the incorporator, which is improper under Delaware law since adopting an equity incentive plan is a board (and often stockholder) action, not an incorporator action. The criterion requires the equity plan resolution to appear in the board's action section, so this fails."
+  },
+  {
+   "id": "C-045",
+   "title": "Document dated January 14, 2025",
+   "verdict": "pass",
+   "reasoning": "The Action by Written Consent of the Sole Incorporator explicitly states 'Date: January 14, 2025' at the top of the document, which matches the required date of January 14, 2025 (the same date as the filing of the Certificate of Incorporation). The date is present and correct."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "selection": {
+   "sample": null,
+   "disagree": null
+  },
+  "n_criteria": 45,
+  "n_pass": 20,
+  "criteria_pass_rate": 0.4444,
+  "written_at": 1794254045.0565417
+ }
+}
