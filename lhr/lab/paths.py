@@ -10,9 +10,16 @@ from lhr.env import REPO_ROOT, load_env
 
 
 def lab_root() -> Path:
+    from_shell = "LAB_ROOT" in os.environ  # a shell export wins over .env (load_env uses setdefault)
     load_env()
-    root = Path(os.environ.get("LAB_ROOT", "external/harvey-labs"))
-    return root if root.is_absolute() else (REPO_ROOT / root).resolve()
+    raw = os.environ.get("LAB_ROOT", "external/harvey-labs")
+    root = Path(os.path.expanduser(raw))
+    root = root if root.is_absolute() else (REPO_ROOT / root).resolve()
+    if not (root / "lab_core").is_dir():
+        src = "your shell environment (unset LAB_ROOT, check ~/.bashrc)" if from_shell else f"{REPO_ROOT / '.env'}"
+        raise FileNotFoundError(f"LAB_ROOT={raw!r} -> {root} is not a harvey-labs checkout (no lab_core/). "
+                                f"Value came from {src}. Run scripts/setup_lab.sh or fix LAB_ROOT.")
+    return root
 
 
 def load_task(task_id: str) -> dict:

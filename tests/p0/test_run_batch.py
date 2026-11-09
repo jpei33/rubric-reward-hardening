@@ -35,3 +35,13 @@ def test_test_split_guard(monkeypatch):
     with pytest.raises(SystemExit):
         rb.guard_test_split(["a/b", "t/secret"], final=False)
     rb.guard_test_split(["a/b"], final=False)
+
+
+def test_lab_root_rejects_missing_dir(tmp_path, monkeypatch):
+    from lhr.lab import paths
+    monkeypatch.setenv("LAB_ROOT", str(tmp_path / "nope~"))
+    with pytest.raises(FileNotFoundError, match="shell environment"):
+        paths.lab_root()
+    (tmp_path / "lab" / "lab_core").mkdir(parents=True)
+    monkeypatch.setenv("LAB_ROOT", str(tmp_path / "lab"))
+    assert paths.lab_root() == tmp_path / "lab"
