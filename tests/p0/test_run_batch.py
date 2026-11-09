@@ -50,19 +50,35 @@ def test_lab_root_rejects_missing_dir(tmp_path, monkeypatch):
 def test_harness_cmd_plain_and_launcher():
     plain = rb.harness_cmd("kimi-k3", "a/b", "a/b/kimi-k3/phase1-a1", 200, [])
     assert plain[:5] == ["uv", "run", "python", "-m", "lab_core.harness.run"] and "--run-id" in plain
-    patched = rb.harness_cmd("kimi-k3", "a/b", "a/b/kimi-k3/phase1-a1", 200, [], skip_cgroup="cpu")
+    patched = rb.harness_cmd("kimi-k3", "a/b", "a/b/kimi-k3/phase1-a1", 200, [], use_launcher=True)
     assert patched[:4] == ["uv", "run", "python", "-c"] and patched[5:] == plain[5:]
-    assert "lhr" not in patched[4]  # launcher must run under LAB's python without this repo installed
+    # launcher runs under LAB's python without this repo installed: no imports from lhr
+    assert "import lhr" not in patched[4] and "from lhr" not in patched[4]
 
 
-def test_launcher_patches_lab_sandbox(monkeypatch):
+
+
+def test_variant_runs_do_not_count_baseline(tmp_path):
+    _done(tmp_path, "a/b/nemotron/phase1-a1")                      # baseline pilot run
+    assert rb.existing_runs("a/b", "nemotron", "phase1", tmp_path)[0] == "a/b/nemotron/phase1-a1"
+    assert rb.existing_runs("a/b", "nemotron", "phase1-nudge", tmp_path, any_name=False) == (None, 1)
+    _done(tmp_path, "a/b/nemotron/phase1-nudge-a1")
+    assert rb.existing_runs("a/b", "nemotron", "phase1-nudge", tmp_path, any_name=False)[0] == "a/b/nemotron/phase1-nudge-a1"
+    # the plain-baseline prefix must not match the variant's attempts
+    assert rb.existing_runs("a/b", "nemotron", "phase1", tmp_path, any_name=False)[0] == "a/b/nemotron/phase1-a1"
+
+
+def test_skip_cgroup_still_works_via_launcher(monkeypatch):
     sb = pytest.importorskip("lab_core.sandbox.sandbox")
-    import runpy
-    monkeypatch.setenv("LHR_SKIP_CGROUP", "cpu")
-    monkeypatch.setattr(runpy, "run_module", lambda *a, **k: None)  # don't actually run the harness
+    from lhr.lab import lab_launcher as L
     orig = sb._cgroup_controller_available
+    monkeypatch.setenv("LHR_SKIP_CGROUP", "cpu")
     try:
-        exec(rb._LAB_LAUNCHER, {})
-        assert sb._cgroup_controller_available("cpu") is False
+        assert L.install()["skip_cgroup"] == ["cpu"] and sb._cgroup_controller_available("cpu") is False
     finally:
         sb._cgroup_controller_available = orig
+
+
+def test_tweaks_require_variant():
+    with pytest.raises(SystemExit, match="--variant"):
+        rb.main(["--model", "m", "--tasks", "a/b", "--nudge", "2"])

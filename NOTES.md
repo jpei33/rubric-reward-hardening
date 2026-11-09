@@ -42,6 +42,13 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   so LAB's sandbox fails. run_batch --skip-cgroup cpu makes LAB skip only that resource limit (agent, tools, prompt,
   network lockdown unchanged; LAB itself skips limits it detects as unavailable, likely the same on Ubuntu).
 
+- 2026-11-09 Small-model pilot (Nemotron 3.5 Lightning 30B-A3B, gpt-oss-120b; 3 tasks, LAB unchanged, temp 0):
+  5/6 runs ended `no_tool_calls` in 3-18 turns: narrated intent without a tool call, malformed tool call written as
+  text (Nemotron), answer pasted into chat / claimed a docx that was never written (gpt-oss). LAB ends a run on the
+  first reply without a tool call. Built opt-in env variants (lhr/lab/lab_launcher.py, no LAB fork): --prompt-addendum
+  (autonomy section), --nudge N (neutral continue / tool-format nudge, max N, logged in lhr_env.json), --temperature.
+  Small policy will use ONE chosen variant everywhere (baseline, both RL arms, eval); K3 stays on unmodified LAB.
+
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.
 - 2026-11-03 Fireworks key OK (auth passes); kimi-k2p6 returns NOT_FOUND because it was retired.
