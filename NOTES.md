@@ -38,6 +38,10 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
 - 2026-11-04 Pilot spend (not in ledger, which started after): Fireworks $1.50, Anthropic <= $0.58, OpenAI <= $5.90
   (Anthropic/OpenAI totals may include WorldMapBench calls the same day).
 
+- 2026-11-09 WSL runner: rootless podman can't use the cgroup `cpu` controller and LAB's detection misreports it,
+  so LAB's sandbox fails. run_batch --skip-cgroup cpu makes LAB skip only that resource limit (agent, tools, prompt,
+  network lockdown unchanged; LAB itself skips limits it detects as unavailable, likely the same on Ubuntu).
+
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.
 - 2026-11-03 Fireworks key OK (auth passes); kimi-k2p6 returns NOT_FOUND because it was retired.

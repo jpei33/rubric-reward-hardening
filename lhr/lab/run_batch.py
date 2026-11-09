@@ -34,6 +34,28 @@ from lhr.lab.paths import EXPORT_ROOT, REPO_ROOT, lab_root, read_split
 
 _print_lock = threading.Lock()
 
+# Runs LAB's harness unchanged, except that the named cgroup controllers are reported unavailable to LAB's
+# sandbox, so it skips those resource limits (e.g. --cpus). Needed on WSL, where rootless podman cannot use
+# the cpu controller and LAB's own detection wrongly reports it available. Executed with LAB's python
+# (`uv run` inside LAB_ROOT), so it must not import anything from this repo.
+_LAB_LAUNCHER = """
+import os, runpy, sys
+import lab_core.sandbox.sandbox as _sb
+_skip = {c for c in os.environ.get("LHR_SKIP_CGROUP", "").split(",") if c}
+_orig = _sb._cgroup_controller_available
+_sb._cgroup_controller_available = lambda c: c not in _skip and _orig(c)
+sys.argv = ["lab_core.harness.run", *sys.argv[1:]]
+runpy.run_module("lab_core.harness.run", run_name="__main__", alter_sys=True)
+"""
+
+
+def harness_cmd(model: str, task: str, rid: str, max_turns: int, extra_args: list[str],
+                skip_cgroup: str = "") -> list[str]:
+    args = ["--model", model, "--task", task, "--run-id", rid, "--max-turns", str(max_turns), *extra_args]
+    if skip_cgroup:
+        return ["uv", "run", "python", "-c", _LAB_LAUNCHER, *args]
+    return ["uv", "run", "python", "-m", "lab_core.harness.run", *args]
+
 
 def log(msg: str) -> None:
     with _print_lock:
@@ -89,8 +111,7 @@ def run_one(task: str, model: str, phase: str, max_turns: int, results_root: Pat
     logs = REPO_ROOT / "results" / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     logf = logs / (rid.replace("/", "__") + ".log")
-    cmd = ["uv", "run", "python", "-m", "lab_core.harness.run", "--model", model, "--task", task,
-           "--run-id", rid, "--max-turns", str(max_turns), *extra_args]
+    cmd = harness_cmd(model, task, rid, max_turns, extra_args, os.environ.get("LHR_SKIP_CGROUP", ""))
     log(f"start {task}  ({rid})")
     t0 = time.time()
     with open(logf, "w", encoding="utf-8") as f:
@@ -124,9 +145,13 @@ def main(argv=None) -> None:
     ap.add_argument("--max-turns", type=int, default=200, help="LAB default 200 (keep for K3 parity)")
     ap.add_argument("--est-usd", type=float, default=None, help="pre-run cost estimate for the budget check")
     ap.add_argument("--final", action="store_true", help="allow test-split tasks (logged)")
+    ap.add_argument("--skip-cgroup", default="", help="comma list of sandbox limits to skip, e.g. 'cpu' on WSL "
+                    "('OCI runtime error: the requested cgroup controller `cpu` is not available')")
     ap.add_argument("--extra", nargs=argparse.REMAINDER, default=[], help="extra args passed to lab_core.harness.run")
     a = ap.parse_args(argv)
 
+    if a.skip_cgroup:
+        os.environ["LHR_SKIP_CGROUP"] = a.skip_cgroup  # read by run_one -> harness_cmd; logged in the run's log
     p = Path(a.tasks)
     tasks = [t for t in (p.read_text().split() if p.is_file() else [a.tasks]) if t]
     tasks = tasks[: a.n] if a.n else tasks
@@ -138,6 +163,7 @@ def main(argv=None) -> None:
     est = a.est_usd if a.est_usd is not None else pr.get("est_run_usd", 2.0)
     ledger, results_root = Ledger(), lab_root() / "results"
     log(f"{len(tasks)} tasks x {a.model} | parallel {a.parallel} | est ${est:.2f}/run | "
+        f"{'skip sandbox limits: ' + a.skip_cgroup + ' | ' if a.skip_cgroup else ''}"
         f"{a.phase} spent ${ledger.spent(a.phase):.2f} of cap ${ledger.cap(a.phase)}")
 
     recs = []

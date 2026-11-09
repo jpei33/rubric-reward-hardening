@@ -45,3 +45,24 @@ def test_lab_root_rejects_missing_dir(tmp_path, monkeypatch):
     (tmp_path / "lab" / "lab_core").mkdir(parents=True)
     monkeypatch.setenv("LAB_ROOT", str(tmp_path / "lab"))
     assert paths.lab_root() == tmp_path / "lab"
+
+
+def test_harness_cmd_plain_and_launcher():
+    plain = rb.harness_cmd("kimi-k3", "a/b", "a/b/kimi-k3/phase1-a1", 200, [])
+    assert plain[:5] == ["uv", "run", "python", "-m", "lab_core.harness.run"] and "--run-id" in plain
+    patched = rb.harness_cmd("kimi-k3", "a/b", "a/b/kimi-k3/phase1-a1", 200, [], skip_cgroup="cpu")
+    assert patched[:4] == ["uv", "run", "python", "-c"] and patched[5:] == plain[5:]
+    assert "lhr" not in patched[4]  # launcher must run under LAB's python without this repo installed
+
+
+def test_launcher_patches_lab_sandbox(monkeypatch):
+    sb = pytest.importorskip("lab_core.sandbox.sandbox")
+    import runpy
+    monkeypatch.setenv("LHR_SKIP_CGROUP", "cpu")
+    monkeypatch.setattr(runpy, "run_module", lambda *a, **k: None)  # don't actually run the harness
+    orig = sb._cgroup_controller_available
+    try:
+        exec(rb._LAB_LAUNCHER, {})
+        assert sb._cgroup_controller_available("cpu") is False
+    finally:
+        sb._cgroup_controller_available = orig
