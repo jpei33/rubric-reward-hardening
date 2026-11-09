@@ -12,7 +12,7 @@ Batch (Anthropic / OpenAI, 50% off; results arrive minutes to hours later):
 
 Criterion subsets (for the expensive judge):
     --sample 0.1                deterministic ~10% of criteria (hash of run+criterion id)
-    --disagree A,B              only criteria where judges A and B disagree (needs their score files)
+    --disagree A,B[,C...]       only criteria where any of the listed judges disagree (needs their score files)
     --sample 0.05 --disagree A,B   union of both
 
 --runs: a text file of LAB run ids or run dirs (one per line), or a single run id.
@@ -95,12 +95,18 @@ def select_criteria(rd: Path, criteria: list[dict], sample: float | None, disagr
             if h / 0xFFFFFFFF < sample:
                 keep.add(c["id"])
     if disagree:
-        a, b = [x.strip() for x in disagree.split(",")]
-        fa, fb = _lab_scores_file(rd, a), _lab_scores_file(rd, b)
-        if fa is None or fb is None:
-            raise FileNotFoundError(f"--disagree needs scores from both {a} and {b} for {rd}")
-        va, vb = _verdicts(fa), _verdicts(fb)
-        keep |= {cid for cid in va if cid in vb and va[cid] != vb[cid]}
+        judges = [x.strip() for x in disagree.split(",") if x.strip()]
+        if len(judges) < 2:
+            raise ValueError("--disagree needs at least two judges")
+        files = {j: _lab_scores_file(rd, j) for j in judges}
+        missing = [j for j, f in files.items() if f is None]
+        if missing:
+            raise FileNotFoundError(f"--disagree needs scores from {missing} for {rd}")
+        verdicts = {j: _verdicts(f) for j, f in files.items()}
+        for cid in {c["id"] for c in criteria}:
+            vs = {verdicts[j].get(cid) for j in judges} - {None, "error"}
+            if len(vs) > 1:  # any two of the listed judges disagree
+                keep.add(cid)
     return [c for c in criteria if c["id"] in keep]
 
 

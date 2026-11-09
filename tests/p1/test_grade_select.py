@@ -36,3 +36,13 @@ def test_already_scored(tmp_path):
     _scores(grade.score_path(rd, "glm-5p3-flash"), {"C-001": "pass", "C-002": "fail"})
     assert grade.already_scored(rd, "glm-5p3-flash", "rubric_criterion", 0, crits)
     assert not grade.already_scored(rd, "glm-5p3-flash", "rubric_criterion", 0, crits + [{"id": "C-003"}])
+
+
+def test_disagree_any_of_three(tmp_path):
+    rd = tmp_path / "r"
+    crits = [{"id": c} for c in ("C1", "C2", "C3", "C4")]
+    _scores(rd / "lhr_scores" / "a.json", {"C1": "pass", "C2": "pass", "C3": "fail", "C4": "pass"})
+    _scores(rd / "lhr_scores" / "b.json", {"C1": "pass", "C2": "fail", "C3": "fail", "C4": "pass"})
+    _scores(rd / "lhr_scores" / "c.json", {"C1": "pass", "C2": "pass", "C3": "fail", "C4": "fail"})
+    assert sorted(c["id"] for c in grade.select_criteria(rd, crits, None, "a,b,c")) == ["C2", "C4"]
+    assert sorted(c["id"] for c in grade.select_criteria(rd, crits, None, "a,b")) == ["C2"]
