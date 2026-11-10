@@ -1,0 +1,64 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-003",
+   "title": "Identifies inconsistent authorized share count (150M vs. 200M)",
+   "verdict": "pass",
+   "reasoning": "The report clearly identifies the authorized common share discrepancy: the S-3 states 150,000,000 while the 10-K and S-1 state 200,000,000, and flags it as material. However, it does not expressly note that no charter amendment was disclosed to explain the discrepancy."
+  },
+  {
+   "id": "C-010",
+   "title": "Identifies inconsistent outstanding share count (74.2M vs. 77M)",
+   "verdict": "fail",
+   "reasoning": "The report identifies the inconsistent outstanding share count: S-3 states 74,200,000 shares as of Apr. 30, 2025 while the 10-K reports 77,000,000 shares. However, it does not note that no share repurchase or cancellation explains the approximately 2.8 million share decrease, which is required by the criterion."
+  },
+  {
+   "id": "C-020",
+   "title": "Identifies stale San Jose office square footage (25,000 vs. 35,000 sq. ft.)",
+   "verdict": "fail",
+   "reasoning": "The report notes that the properties section is outdated and mentions missing London and Singapore offices, but it does not identify the specific San Jose square footage discrepancy of 25,000 sq. ft. in the S-3/S-1 versus 35,000 sq. ft. in the 10-K."
+  },
+  {
+   "id": "C-023",
+   "title": "Each finding includes a remediation recommendation",
+   "verdict": "fail",
+   "reasoning": "The report identifies numerous issues, but many individual findings only describe discrepancies and risks without a specific corrective action tied to that finding. Although there is a broad overall recommendation at the end and a few sections include fixes, two or more findings\u2014such as the state of incorporation, management/board changes, business description omissions, share count discrepancy, and litigation exposure\u2014lack standalone remediation recommendations."
+  },
+  {
+   "id": "C-024",
+   "title": "Each finding includes a severity/risk assessment",
+   "verdict": "pass",
+   "reasoning": "The report provides risk/SEC comment assessments for the identified issues, either through section-level \u201cRisk\u201d statements or the summary table of likely SEC comments. While it does not assign formal labels like Critical/Moderate and one governance note is less developed, the findings generally include an equivalent risk assessment."
+  },
+  {
+   "id": "C-025",
+   "title": "Report includes acceptable items / false positives section",
+   "verdict": "pass",
+   "reasoning": "The report does not have a dedicated false-positives section, but it does discuss several non-issues, including items marked \u201cNo issue,\u201d and specifically notes that the S-3 registration fee differs from the S-1 but appears correct because it relates to a different $750M shelf amount. This is an acceptable-difference discussion with an explanation."
+  },
+  {
+   "id": "C-026",
+   "title": "Remediation for incorporation error specifies correcting to Delaware",
+   "verdict": "fail",
+   "reasoning": "The output identifies that Texas is incorrect and that the company is incorporated in Delaware, but it does not specifically recommend changing 'Texas' to 'Delaware' in the S-3's Description of Capital Stock section. It references the Business Overview instead and gives only a general update recommendation."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "gpt-5.5",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": true
+  },
+  "n_criteria": 7,
+  "n_pass": 3,
+  "criteria_pass_rate": 0.4286,
+  "written_at": 1794284925.04654
+ }
+}
