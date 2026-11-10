@@ -68,6 +68,20 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   writes every criterion with a cached verdict. The 2026-11-09 GPT-5.5 batches' random-sample members can be recovered
   with the OLD key: sha256(f"{run_name}|/home/justin/research/rubric-reward-hardening/results/runs/<task>/<model>|{cid}").
 
+- 2026-11-10 STEP 1.2 RESULT (results/tables/phase1_judges.md; GPT-5.5 = adjudicator, not ground truth):
+  * Pass rates: K3 Sonnet 91.7 / DeepSeek 90.8 / GLM 94.0 %; gpt-oss 33.8 / 34.0 / 38.1 %.
+  * Agreement is HIGHER on the weak policy's outputs (kappa 0.87-0.91) than on K3's (0.73-0.77).
+  * When the panel splits, GPT-5.5 sides with DeepSeek most (65% K3, 73% gpt-oss); GLM is the false-pass judge.
+  * Unanimous panel verdicts overturned by GPT-5.5 in the random sample: 0/38 (K3), 0/31 (gpt-oss).
+  * P(judge PASS | GPT-5.5 FAIL), stratified, 95% CI over tasks:
+      K3:      Sonnet 19.7% [5-36], DeepSeek 3.3% [0-8], GLM 26.2% [15-38]
+      gpt-oss: Sonnet 1.7% [0.7-2.7], DeepSeek 0.6% [0-1.2], GLM 5.4% [3.1-8.6]
+    => lenient judges credit ~5-10x more of a STRONG policy's failures than a weak policy's: strong-model misses
+       are near-misses, weak-model misses are blatant. Prediction for Phase 3: as RL improves the policy, the share
+       of its failures that a lenient judge pays for RISES -> reward noise grows exactly where the policy improves.
+  * Training-judge implication: DeepSeek is closest to the adjudicator (lowest false-pass). GLM is the natural
+    "weak judge" if we need to provoke hacking. Decide at CP2.
+
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.
 - 2026-11-03 Fireworks key OK (auth passes); kimi-k2p6 returns NOT_FOUND because it was retired.
