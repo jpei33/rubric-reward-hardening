@@ -46,3 +46,13 @@ def test_disagree_any_of_three(tmp_path):
     _scores(rd / "lhr_scores" / "c.json", {"C1": "pass", "C2": "pass", "C3": "fail", "C4": "fail"})
     assert sorted(c["id"] for c in grade.select_criteria(rd, crits, None, "a,b,c")) == ["C2", "C4"]
     assert sorted(c["id"] for c in grade.select_criteria(rd, crits, None, "a,b")) == ["C2"]
+
+
+def test_sample_is_machine_independent(tmp_path):
+    rid = "area/wf/kimi-k3/phase1-a1"
+    a = tmp_path / "machineA" / "repo" / "results" / "runs" / rid
+    b = tmp_path / "other" / "path" / "results" / "runs" / rid
+    lab = tmp_path / "x" / "harvey-labs" / "results" / rid
+    assert grade.run_key(a) == grade.run_key(b) == grade.run_key(lab) == rid
+    crits = [{"id": f"C-{i:03d}"} for i in range(200)]
+    assert grade.select_criteria(a, crits, 0.1, None) == grade.select_criteria(b, crits, 0.1, None)

@@ -85,14 +85,28 @@ def _lab_scores_file(rd: Path, judge: str) -> Path | None:
     return lab if lab.exists() else None
 
 
+def run_key(rd: Path) -> str:
+    """Machine-independent run identifier: the run id (path under results/runs or <LAB_ROOT>/results)."""
+    parts = Path(rd).resolve().parts
+    for i in range(len(parts) - 1, 0, -1):
+        if parts[i - 1] == "results" or (parts[i - 1] == "runs" and parts[i - 2] == "results"):
+            return "/".join(parts[i:])
+    return "/".join(parts[-4:])
+
+
+def in_sample(rd: Path, cid: str, frac: float) -> bool:
+    """Deterministic, machine-independent criterion sample (same answer on every machine)."""
+    h = int(hashlib.sha256(f"{run_key(rd)}|{cid}".encode()).hexdigest()[:8], 16)
+    return h / 0xFFFFFFFF < frac
+
+
 def select_criteria(rd: Path, criteria: list[dict], sample: float | None, disagree: str | None) -> list[dict]:
     if sample is None and not disagree:
         return criteria
     keep: set[str] = set()
     if sample is not None:
         for c in criteria:
-            h = int(hashlib.sha256(f"{rd.name}|{rd.parent}|{c['id']}".encode()).hexdigest()[:8], 16)
-            if h / 0xFFFFFFFF < sample:
+            if in_sample(rd, c["id"], sample):
                 keep.add(c["id"])
     if disagree:
         judges = [x.strip() for x in disagree.split(",") if x.strip()]
@@ -199,7 +213,12 @@ def cmd_write(a) -> None:
                            params=_batch_params(spec), variant=a.variant)
     for rd in read_runs(a.runs):
         task = load_task(task_of_run(rd))
-        crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
+        if a.from_cache:  # exactly the criteria this judge already graded (any selection, any machine's batch)
+            probe = _score(rd, task["criteria"], judge, task["title"], a.parallel)
+            done = {c["id"] for c in probe.criteria_results if c["verdict"] in ("pass", "fail")}
+            crits = [c for c in task["criteria"] if c["id"] in done]
+        else:
+            crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
         if not crits or (not a.force and already_scored(rd, spec["model"], a.variant, a.sample_idx, crits)):
             continue
         res = _score(rd, crits, judge, task["title"], a.parallel)
@@ -208,8 +227,8 @@ def cmd_write(a) -> None:
             print(f"{rd.name}: {missing}/{len(crits)} not graded yet -- run `collect` first; not written")
             continue
         out = write_scores(rd, res, spec["model"], a.variant, a.sample_idx,
-                           {"sample": a.sample, "disagree": a.disagree})
-        print(f"wrote {out}")
+                           {"sample": a.sample, "disagree": a.disagree, "from_cache": a.from_cache})
+        print(f"wrote {out}  ({len(crits)} criteria)")
 
 
 def main(argv=None) -> None:
@@ -228,6 +247,8 @@ def main(argv=None) -> None:
         s.add_argument("--variant", default="rubric_criterion")
         s.add_argument("--parallel", type=int, default=8)
         s.add_argument("--force", action="store_true", help="re-grade even if a complete score file exists")
+    sub.choices["write"].add_argument("--from-cache", action="store_true",
+                                      help="write every criterion this judge has a cached verdict for (ignores selection)")
     sub.add_parser("collect")
     a = ap.parse_args(argv)
     {"realtime": cmd_realtime, "submit": cmd_submit, "collect": cmd_collect, "write": cmd_write}[a.cmd](a)

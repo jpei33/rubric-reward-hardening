@@ -63,6 +63,11 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   "Failed to render conversation with fallback tokenizer: safe_tokenization ... not available" (serving-side, model-
   specific; K3 completed this task). K3-vs-small comparisons use the 19 shared tasks.
 
+- 2026-11-09 Bug: --sample hashed the absolute run path, so Ubuntu (submit) and WSL (write) chose different 5% samples
+  -> GPT-5.5 scores written for only 3+3 runs. Fixed: sample keyed on run id (machine-independent); `write --from-cache`
+  writes every criterion with a cached verdict. The 2026-11-09 GPT-5.5 batches' random-sample members can be recovered
+  with the OLD key: sha256(f"{run_name}|/home/justin/research/rubric-reward-hardening/results/runs/<task>/<model>|{cid}").
+
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.
 - 2026-11-03 Fireworks key OK (auth passes); kimi-k2p6 returns NOT_FOUND because it was retired.
