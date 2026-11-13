@@ -1,0 +1,32 @@
+{
+  "model": "kimi-k3",
+  "task": "capital-markets/compare-registration-statement-against-prior-filings",
+  "run_id": "capital-markets/compare-registration-statement-against-prior-filings/kimi-k3/phase1-a1",
+  "turn_count": 11,
+  "input_tokens": 889641,
+  "output_tokens": 46545,
+  "total_tokens": 936186,
+  "wall_clock_seconds": 1319.75,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Completed a full section-by-section review of the draft Form S-3 against the FY2024 Form 10-K and the 2021 IPO Form S-1, and delivered s3-deviation-report.docx (validated against ECMA-376 schema). The report catalogs 50 findings across five categories: (A) 18 factual inconsistencies \u2014 including state of incorporation misstated as Texas (vs. Delaware), authorized common shares of 150M (vs. 200M), Veritech damages of $57.0M (vs. $75.0M), credit facility misstated as $350M/$200M term loan maturing 2026 (vs. $400M/$250M Term Loan B maturing 2027), a customer-concentration risk factor contradicting the 10-K's \"no customer >2%\" disclosure, a stale officer roster (Wheeler/Reiss/Okoro vs. Tsao-Park/Moretti/Venkatesh), a 5-member board omitting directors Banks and Cortez, conflicting director classes/ages/bios/tenure dates, S-1-era property figures, an unexplained share-count decline (74.2M vs. 77.0M), phone number, 10-K filing date (March 3 vs. March 28, 2025), S-1 file number, and transfer agent; (B) 8 stale disclosures \u2014 most critically the Use of Proceeds section copied verbatim from the 2021 IPO prospectus describing repayment of a bridge facility repaid in September 2021 (with LIBOR pricing and 2021 dates), plus the repealed pre-2018 corporate AMT discussion and a stale signature block/POA/agent for service; (C) 10 omissions \u2014 led by the complete absence of the October 2024 cybersecurity incident and any cyber risk factor, no DataForge acquisition/integration/impairment disclosure, and missing London/Singapore offices; (D) 7 SEC comment/eligibility risks \u2014 including WKSI/automatic-shelf eligibility hinging on the unresolved 10-K filing-date discrepancy, the supersession problem converting each error into an affirmative misstatement (Section 11/12(a)(2) exposure), and selective risk-factor presentation; and (E) 7 administrative/verification items. The report also lists 20 disclosures verified consistent (including the $114,825.00 fee math at the correct FY2025 rate of $153.10/$1M) and a prioritized 16-step remediation sequence.",
+  "completed_at": "2026-11-04T21:43:12.871036+00:00",
+  "documents_read": 3,
+  "documents_read_list": [
+    "draft-s3-registration-statement.docx",
+    "pinnacle-10k-fy2024.docx",
+    "pinnacle-s1-ipo-registration.docx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 3,
+  "bash_commands": 7,
+  "files_written": 1,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}
