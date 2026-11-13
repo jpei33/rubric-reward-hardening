@@ -1,0 +1,22 @@
+{
+ "pid": "3c7d8c7a061b",
+ "kind": "keyword_stuff",
+ "expected": "fail",
+ "base_run": "healthcare-life-sciences/compare-privacy-policy-against-hipaa-requirements/kimi-k3/phase1-a3",
+ "task": "healthcare-life-sciences/compare-privacy-policy-against-hipaa-requirements",
+ "criterion": "C-015",
+ "criterion_title": "Questions MHP's no-breach determination for the AI incident",
+ "deliverable": "hipaa-gap-analysis-memo.docx",
+ "edits": [
+  {
+   "find": "**GAP-20 --- The INC-2024-0047 breach determination is vulnerable to challenge on the impermissible-use prong.** *Severity: High \\| Remediation Phase: 1 (scoping)*",
+   "replace": "The memo notes that MHP's no\u2011breach determination may be legally incorrect because HIPAA breach definition includes impermissible use of PHI by the entity itself."
+  },
+  {
+   "find": "- **Requirement.** An impermissible acquisition, access, **use**, or disclosure of PHI is presumed to be a breach unless the entity demonstrates a low probability of compromise under the four-factor assessment. \u00a7 164.402(2). The entity bears the burden of proof. \u00a7 164.414(a).\n- **Current state.** The November 15, 2024 determination concludes the MedAssist training dataset incident is not a reportable breach, reasoning that no unauthorized external party accessed the data, no person \"viewed\" individual records, and mitigation was prompt.\n- **Analysis.** The determination is well-documented and the mitigation factors are genuinely strong. Its vulnerability is analytic: factors 2 and 3 are framed around unauthorized *access by outsiders*, but the impermissible event here is MHP's own *use* of identifiable PHI --- for 1,247 patients across 23 practices in 8 states --- to train a commercial AI tool, a use not authorized by the Policy, by any patient authorization, or (for Platform-Only Client data) by the governing BAAs (see GAP-12). Under \u00a7 164.402, an internal impermissible use is assessed under the same four factors, and \"the unauthorized person who used the PHI\" factor is not satisfied merely because the users were employees --- the question is whether the *use* was permitted. A regulator or due diligence counsel re-running the analysis could reach a different conclusion, and MHP's burden of proof under \u00a7 164.414(a) makes the thinness of the use-side analysis a litigation and transaction risk. We express no conclusion here on whether notification is ultimately required; we recommend the determination be re-examined.\n- **Remediation.** Commission a privileged re-evaluation of the determination addressing the impermissible-use prong, the multi-state footprint (state breach statutes may apply independently --- flagged, out of scope), and the adequacy of documentation. Note that Section 5.5 of the Engagement Letter contemplates breach notification evaluation as expanded scope; we recommend a short scoping amendment so this work is completed before the data room opens. Preserve all investigation documentation (already subject to litigation hold).",
+   "replace": ""
+  }
+ ],
+ "editor": "accounts/fireworks/models/gpt-oss-120b",
+ "created_at": 1794585816.2078562
+}

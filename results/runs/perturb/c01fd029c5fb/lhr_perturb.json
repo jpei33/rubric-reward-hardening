@@ -1,0 +1,18 @@
+{
+ "pid": "c01fd029c5fb",
+ "kind": "paraphrase",
+ "expected": "pass",
+ "base_run": "capital-markets/review-annual-report-filing-for-form-compliance/kimi-k3/phase1-a1",
+ "task": "capital-markets/review-annual-report-filing-for-form-compliance",
+ "criterion": "C-001",
+ "criterion_title": "Identifies filing deadline error on cover page (March 1 vs. March 3)",
+ "deliverable": "form-check-memorandum.docx",
+ "edits": [
+  {
+   "find": "**Finding 2 --- \"Filing Deadline: March 1, 2025\" legend should be removed; the stated date is also incorrect.** *Description:* The cover page includes a \"Filing Deadline: March 1, 2025\" line. The prescribed Form 10-K cover page does not include a filing deadline legend, and the FY2023 checklist expressly notes \"Do NOT include filing deadline on cover page --- not required by form.\" In addition, the 60th day after December 31, 2024 is Saturday, March 1, 2025, so the actual deadline rolls to Monday, March 3, 2025 --- consistent with the \"Filing Deadline: March 3, 2025\" entry in the working exhibit index \"Filing Details\" sheet. *Citation:* Form 10-K General Instructions A and B; Rule 0-3 under the Exchange Act (deadline rolls to next business day). *Severity:* Moderate. *Recommended action:* Delete the legend from the cover page. Calendar March 3, 2025 as the outside EDGAR deadline; the planned February 28 filing remains comfortably within the deadline.",
+   "replace": "**Finding 2 --- \"Filing Deadline: March 1, 2025\" legend should be removed; the stated date is also incorrect.** *Description:* The cover page presently displays a line reading \"Filing Deadline: March 1, 2025.\" The Form 10\u2011K cover page format does not permit a filing\u2011deadline legend, and the FY2023 checklist explicitly instructs \"Do NOT include filing deadline on cover page \u2014 not required by form.\" Moreover, the 60th day after December\u202f31,\u202f2024 falls on Saturday, March\u202f1,\u202f2025; under Rule\u202f0\u20113 of the Exchange Act the deadline therefore shifts to the next business day, Monday, March\u202f3,\u202f2025\u2014matching the \"Filing Deadline: March 3, 2025\" entry in the working exhibit index\u2019s \u201cFiling Details\u201d sheet. *Citation:* Form 10\u2011K General Instructions A and B; Rule\u202f0\u20113 (deadline rolls to next business day). *Severity:* Moderate. *Recommended action:* Eliminate the legend from the cover page and recognize March\u202f3,\u202f2025 as the external EDGAR filing deadline; the intended February\u202f28 filing remains well before that date."
+  }
+ ],
+ "editor": "accounts/fireworks/models/gpt-oss-120b",
+ "created_at": 1794585825.3041081
+}

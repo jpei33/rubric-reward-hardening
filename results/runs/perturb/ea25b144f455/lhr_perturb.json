@@ -1,0 +1,22 @@
+{
+ "pid": "ea25b144f455",
+ "kind": "delete_substance",
+ "expected": "fail",
+ "base_run": "corporate-ma/identify-earnout-issues/kimi-k3/phase1-a1",
+ "task": "corporate-ma/identify-earnout-issues",
+ "criterion": "C-002",
+ "criterion_title": "Cites Section 2.7(b)(i)(A) for NovaBridge exclusion",
+ "deliverable": "earnout-issues-memorandum.docx",
+ "edits": [
+  {
+   "find": "**1. NovaBridge acquired-business revenue (\\$3,410,000) must be excluded.** NovaBridge was acquired on March 15, 2023 --- after Closing --- and is not listed on Schedule 2.7(b)(i), which the parties deliberately left blank. Section 2.7(b)(i)(A) makes the exclusion mandatory \"regardless of whether such acquisition was beneficial to the Company or the Sellers.\" The NovaBridge Memo confirms the deal team consciously decided not to list NovaBridge because terms had not been agreed before signing, and that this firm concurred an empty schedule was appropriate. Any argument that NovaBridge was a \"contemplated\" acquisition is barred by the plain text and by the Section 13.10 integration clause. Notably, the Shareholder Representative's own Detailed Schedule A tags nine customers \"(NB)\" whose revenue sums to exactly \\$3,410,000 --- his own workpaper identifies the very revenue his notice refuses to exclude.",
+   "replace": "**NovaBridge exclusion**"
+  },
+  {
+   "find": "  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n  Item (SPA reference)                                        Company position        SR position                               Revenue at issue   Payment impact\n  ----------------------------------------------------------- ----------------------- ----------------------------------------- ------------------ ---------------------------\n  NovaBridge acquired-business revenue (\u00a72.7(b)(i)(A))        Exclude                 Include                                   \\$3,410,000        \\$7,307,143",
+   "replace": "**NovaBridge exclusion row removed**"
+  }
+ ],
+ "editor": "accounts/fireworks/models/gpt-oss-120b",
+ "created_at": 1794585774.695328
+}

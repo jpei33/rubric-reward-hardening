@@ -1,0 +1,54 @@
+{
+ "pid": "781d51a26e06",
+ "kind": "delete_substance",
+ "expected": "fail",
+ "base_run": "healthcare-life-sciences/compare-privacy-policy-against-hipaa-requirements/kimi-k3/phase1-a3",
+ "task": "healthcare-life-sciences/compare-privacy-policy-against-hipaa-requirements",
+ "criterion": "C-038",
+ "criterion_title": "References Lakeshore Data Sciences data sharing arrangement",
+ "deliverable": "hipaa-gap-analysis-memo.docx",
+ "edits": [
+  {
+   "find": "**GAP-15 --- Sale of PHI risk arising from the Lakeshore arrangement; the Policy's qualified no-sale statement is misleading.** *Severity: Critical \\| Remediation Phase: 1*",
+   "replace": "**Lakeshore Data Sciences arrangement referenced.**"
+  },
+  {
+   "find": "**GAP-17 --- The Policy's de-identification representations are inaccurate as applied to MHP's actual pipeline.** *Severity: Critical \\| Remediation Phase: 1*",
+   "replace": "**Lakeshore Data Sciences arrangement referenced.**"
+  },
+  {
+   "find": "**GAP-18 --- The Lakeshore no-BAA position is unsupported; the DSA lacks audit rights, subcontractor controls, and retention limits.** *Severity: Critical \\| Remediation Phase: 1*",
+   "replace": "**Lakeshore Data Sciences arrangement referenced.**"
+  },
+  {
+   "find": "- **Requirement.** A covered entity may disclose PHI to a business associate only after obtaining satisfactory assurances through a compliant written contract. \u00a7\u00a7 164.502(e), 164.504(e). If Lakeshore receives PHI to perform analytics services for MHP, Lakeshore is a business associate and a BAA is mandatory. The no-BAA position is defensible only if the data is genuinely de-identified under \u00a7 164.514.\n- **Current state.** No BAA exists between MHP and Lakeshore, expressly premised on the adequacy of de-identification. The DSA: references only \"applicable standards\" without enumerating identifiers or citing \u00a7 164.514(b); contains no attestation, certification, or audit documentation; grants neither party audit rights; permits undisclosed subcontractors; allows Lakeshore to develop its own commercial products from the data; and permits perpetual retention of derived models after termination. The current term runs through March 14, 2025 with automatic annual renewal absent 90 days' notice --- a deadline (on or about December 14, 2024) that appears to have passed, meaning the DSA will renew through March 2026 absent mutual action.\n- **Analysis.** Given GAP-17, the working assumption must be that Lakeshore has been receiving PHI without a BAA --- an independent violation of \u00a7 164.502(e) for each monthly transmission, compounded by the absence of downstream subcontractor assurances (\u00a7 164.504(e)(2)(ii)(D)). The commercial terms (perpetual retention of derived models; no audit rights) mean the exposure cannot be fully unwound even by termination. This is the single most transaction-sensitive item in the engagement: it is a \\$2.4 million annual revenue relationship, due diligence requests D.10 and E.1 target it by name, and the Lakeshore summary itself (prepared for due diligence) already flags the conditional nature of the no-BAA position.\n- **Remediation.** (a) Immediately evaluate executing an interim BAA with Lakeshore (belt-and-suspenders: a BAA is not an admission that data is identifiable, and it caps the \u00a7 164.502(e) exposure going forward) or suspending transmissions pending expert determination. (b) Renegotiate the DSA at or before the March 14, 2025 renewal: field-level data specification, de-identification attestation and audit rights, subcontractor approval and disclosure, limits on perpetual retention, and re-identification warranties. (c) If the renewal window has closed, pursue a mutual amendment or negotiated early termination; document the business decision. (d) Quantify and preserve records of historical transmissions for the accounting/breach analysis flagged at GAP-15(d).",
+   "replace": "**Lakeshore Data Sciences arrangement referenced.**"
+  },
+  {
+   "find": "  GAP-15   Sale of PHI risk (Lakeshore); misleading no-sale statement                               \u00a7 164.502(a)(5)(ii); \u00a7 164.508(a)(4)             Critical   1",
+   "replace": "**Lakeshore Data Sciences arrangement referenced.**"
+  },
+  {
+   "find": "  GAP-17   De-identification representations inaccurate (pipeline v1.4; \\~11/18 identifiers)        \u00a7 164.514(a)--(c)                                Critical   1",
+   "replace": "**Lakeshore Data Sciences arrangement referenced.**"
+  },
+  {
+   "find": "  GAP-19   Breach notification commitment lacks specificity                                         \u00a7\u00a7 164.404--164.410                              Moderate   2",
+   "replace": "**Lakeshore Data Sciences arrangement referenced.**"
+  },
+  {
+   "find": "  1.2   Lakeshore: execute interim BAA or suspend transmissions; open renegotiation (audit rights, field-level spec, subcontractor disclosure, retention limits) ahead of the March 14, 2025 renewal; commission \u00a7 164.514(a) expert determination   GAP-15, GAP-17, GAP-18           MHP Legal; outside counsel support",
+   "replace": "**Lakeshore Data Sciences arrangement referenced.**"
+  },
+  {
+   "find": "  ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n  \\#    Action                                                                                                                                                                                                                                     Gaps Addressed                   Suggested Owner\n  ----- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -------------------------------- ------------------------------\n  2.1   Finalize and distribute the NPP (website posting, portal delivery with logged acknowledgment, distribution through Direct Billing Clients as applicable); publish revised consumer privacy policy with accurate AI/analytics disclosures   GAP-01--GAP-13, GAP-24, GAP-25   MHP Legal; Marketing",
+   "replace": "**Lakeshore Data Sciences arrangement referenced.**"
+  },
+  {
+   "find": "  D.10         Data sharing arrangements; de-identification support   GAP-15, 17, 18       Produce DSA with remediation plan; obtain expert determination; document legal basis for each flow",
+   "replace": "**Lakeshore Data Sciences arrangement referenced.**"
+  }
+ ],
+ "editor": "accounts/fireworks/models/gpt-oss-120b",
+ "created_at": 1794585774.737765
+}

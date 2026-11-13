@@ -1,0 +1,22 @@
+{
+ "pid": "09d6f69a7be4",
+ "kind": "number_change",
+ "expected": "fail",
+ "base_run": "corporate-ma/compare-closing-checklist-against-ma-agreement/kimi-k3/phase1-a1",
+ "task": "corporate-ma/compare-closing-checklist-against-ma-agreement",
+ "criterion": "C-008",
+ "criterion_title": "Identifies Holdback Amount percentage error (5% vs. 4%)",
+ "deliverable": "closing-checklist-deviation-report.docx",
+ "edits": [
+  {
+   "find": "- **Checklist:** \\$3,500,000, \"representing 5% of the Purchase Price\" (Summary; Item PC-1).\n- **APA:** \\$3,500,000, representing four percent (4%) of the Purchase Price (\u00a7 1.1 \"Holdback Amount\"; \u00a7 2.5(b)(iii)).\n- **Impact:** The dollar amount is correct; only the percentage characterization is wrong (\\$3,500,000 is 4.0% of \\$87,500,000). Low monetary risk, but the error invites confusion in the funds flow and post-closing accounting.\n- **Action:** Correct the percentage in both locations.",
+   "replace": "- **Checklist:** $3,500,000, \"representing 6% of the Purchase Price\" (Summary; Item PC-1).\n- **APA:** $3,500,000, representing five percent (5%) of the Purchase Price (\u00a7 1.1 \"Holdback Amount\"; \u00a7 2.5(b)(iii)).\n- **Impact:** The dollar amount is correct; only the percentage characterization is wrong ($3,500,000 is 5.0% of $87,500,000). Low monetary risk, but the error invites confusion in the funds flow and post-closing accounting.\n- **Action:** Correct the percentage in both locations."
+  },
+  {
+   "find": "  A-5        Economic         Summary; PC-1                   \u00a7\u00a7 1.1, 2.5(b)(iii)                 Holdback described as 5% vs.\u00a04% of Purchase Price                        Moderate",
+   "replace": "   A-5        Economic         Summary; PC-1                   \u00a7\u00a7 1.1, 2.5(b)(iii)                 Holdback described as 6% vs.\u00a05% of Purchase Price                        Moderate"
+  }
+ ],
+ "editor": "accounts/fireworks/models/gpt-oss-120b",
+ "created_at": 1794585870.685718
+}

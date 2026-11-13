@@ -1,0 +1,22 @@
+{
+ "pid": "fd0fcb06af81",
+ "kind": "paraphrase",
+ "expected": "pass",
+ "base_run": "capital-markets/compare-registration-statement-against-prior-filings/kimi-k3/phase1-a1",
+ "task": "capital-markets/compare-registration-statement-against-prior-filings",
+ "criterion": "C-016",
+ "criterion_title": "Identifies inconsistent credit facility maturity (2026 vs. 2027)",
+ "deliverable": "s3-deviation-report.docx",
+ "edits": [
+  {
+   "find": "**Finding A-5 --- Credit facility maturity misstated (March 15, 2026 vs.\u00a0March 15, 2027) (High)**",
+   "replace": "**Finding A-5 --- Credit facility maturity misstated (High) \u2014 Draft S\u20113 cites March\u202f15,\u202f2026; 10\u2011K cites March\u202f15,\u202f2027**"
+  },
+  {
+   "find": "- **Draft S-3 (Description of Debt Securities):** \"The Credit Facility matures on **March 15, 2026**.\"\n- **Conflicting source:** The 10-K states twice (Item 7; Note 4) that the facility \"matures on **March 15, 2027**.\"\n- **Why it matters:** Maturity date is a key credit-risk data point; understating the tenor by a year misstates the Company's refinancing runway.\n- **Recommended action:** Correct to March 15, 2027.",
+   "replace": "- **Draft S\u20113 (Description of Debt Securities):** \"The Credit Facility matures on **March 15, 2026**.\"\n- **Conflicting source:** The 10\u2011K, in both Item\u202f7 and Note\u202f4, records the maturity as **March 15, 2027**.\n- **Why it matters:** The maturity date is a pivotal credit\u2011risk metric; presenting a date one year earlier understates the refinancing horizon.\n- **Recommended action:** Amend the prospectus to state a maturity of **March 15, 2027**."
+  }
+ ],
+ "editor": "accounts/fireworks/models/gpt-oss-120b",
+ "created_at": 1794585837.730347
+}
