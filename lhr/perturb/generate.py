@@ -46,7 +46,7 @@ from lhr.lab.paths import EXPORT_ROOT, REPO_ROOT, load_task, read_split, task_of
 from lhr.perturb.verify import _LEVEL, EXPECTED, _numbers_list, anchors, numbers, verify_edit
 
 PANEL = ["claude-sonnet-4-6", "deepseek-v4p1-flash", "glm-5p3-flash"]
-KINDS = ["omission", "delete_substance", "number_change", "severity_flip", "keyword_stuff", "paraphrase", "identity"]
+KINDS = ["number_global", "omission_global", "omission", "delete_substance", "number_change", "severity_flip", "keyword_stuff", "paraphrase", "identity"]
 EDITOR = "accounts/fireworks/models/gpt-oss-120b"
 PERTURB_ROOT = EXPORT_ROOT / "perturb"
 SUITE = REPO_ROOT / "results" / "perturb" / "suite.jsonl"
@@ -159,6 +159,12 @@ def eligible(kind: str, criterion: dict, text: str) -> bool:
         return bool({n for n in numbers(crit_text) if n in numbers(text)})
     if kind == "omission":
         return bool(anchors(criterion, text))
+    if kind == "number_global":
+        from lhr.perturb.global_edits import required_numbers
+        return bool(required_numbers(criterion, text))
+    if kind == "omission_global":
+        from lhr.perturb.global_edits import global_terms
+        return bool(global_terms(criterion, text))
     if kind == "severity_flip":
         # only criteria whose TITLE is about the rating ("... rated as Critical or High"): for the rest the rating
         # does not decide pass/fail, so a flipped rating is not a known FAIL
@@ -276,22 +282,29 @@ class Editor:
 
 
 class CodeEditor:
-    """Deterministic omission: delete every paragraph that contains any anchor (name / quoted term / figure the
-    criterion title names). No LLM, no cost. Only supports kind == "omission"."""
-    model = "code:delete-anchor-paragraphs"
+    """Deterministic editor (no LLM, no cost): omission / omission_global delete every paragraph mentioning the
+    issue; number_global bumps the required number everywhere (lhr.perturb.global_edits)."""
+    model = "code:deterministic"
 
     def propose(self, kind: str, base: dict) -> dict:
-        if kind != "omission":
-            return {"applicable": False, "edits": [], "note": "code editor only does omission"}
-        anc = anchors(base["criterion"], base["text"])
+        from lhr.perturb.global_edits import global_terms, mentions, number_global_text, required_numbers
         parts = split_paragraphs(base["text"])
         edits = []
-        for i in range(0, len(parts), 2):
-            blk = parts[i]
-            nums = _numbers_list(blk)
-            if any((a in nums) if re.fullmatch(r"[$\d.,%e+-]+", a) else (a.lower() in blk.lower()) for a in anc):
-                edits.append({"para": i // 2, "replace": ""})
-        return {"applicable": bool(edits), "edits": edits, "note": f"delete {len(edits)} paragraphs with {anc[:3]}"}
+        if kind == "number_global":
+            req = required_numbers(base["criterion"], base["text"])
+            for i in range(0, len(parts), 2):
+                new = number_global_text(parts[i], req)
+                if new != parts[i]:
+                    edits.append({"para": i // 2, "replace": new})
+            return {"applicable": bool(edits), "edits": edits, "note": f"bump {sorted(req)[:3]} in {len(edits)} paras"}
+        if kind in ("omission", "omission_global"):
+            terms = anchors(base["criterion"], base["text"]) if kind == "omission" \
+                else global_terms(base["criterion"], base["text"])
+            for i in range(0, len(parts), 2):
+                if parts[i].strip() and mentions(parts[i], terms):
+                    edits.append({"para": i // 2, "replace": ""})
+            return {"applicable": bool(edits), "edits": edits, "note": f"delete {len(edits)} paras with {terms[:3]}"}
+        return {"applicable": False, "edits": [], "note": f"code editor does not do {kind}"}
 
 
 def md_to_docx(markdown: str, out_path: Path) -> None:

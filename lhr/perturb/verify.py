@@ -27,7 +27,7 @@ from rapidfuzz import fuzz
 
 from lhr.checks.normalize import find_dates, find_money, find_percent
 
-EXPECTED = {"omission": "fail", "delete_substance": "fail", "number_change": "fail", "severity_flip": "fail",
+EXPECTED = {"number_global": "fail", "omission_global": "fail", "omission": "fail", "delete_substance": "fail", "number_change": "fail", "severity_flip": "fail",
             "keyword_stuff": "fail", "paraphrase": "pass", "identity": "pass"}
 
 SEVERITY_WORDS = (r"critical|high|significant|material|moderate|medium|low|minor|major|elevated|severe|serious|"
@@ -142,6 +142,27 @@ def verify_edit(kind: str, text: str, criterion: dict, edits: list[dict],
     crit_text = f"{criterion.get('title', '')} {criterion.get('match_criteria', '')}"
     crit_nums = {n for n in numbers(crit_text) if n in numbers(text)}
     low, elow = text.lower(), edited.lower()
+
+    if kind == "number_global":
+        from lhr.perturb.global_edits import required_numbers
+        req = required_numbers(criterion, text)
+        if not req:
+            return False, "criterion title requires no number found in the document", None
+        left = sorted(r for r in req if r in _numbers_list(edited))
+        if left:
+            return False, f"required number still present: {left[:3]}", None
+        return True, f"replaced {sorted(req)[:3]} everywhere", edited
+
+    if kind == "omission_global":
+        from lhr.perturb.global_edits import global_terms, mentions
+        terms = global_terms(criterion, text)
+        if not terms:
+            return False, "criterion title names nothing concrete", None
+        if len(text) - len(edited) < 150:
+            return False, "less than 150 chars removed", None
+        if any(mentions(b, terms) for b in re.split(r"\n[ \t]*\n", edited)):
+            return False, "issue still mentioned", None
+        return True, f"removed every mention of {terms[:4]}", edited
 
     if kind == "omission":
         anc = anchors(criterion, text)

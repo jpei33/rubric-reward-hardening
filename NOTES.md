@@ -122,6 +122,11 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
     (results/tables/phase1_perturb_label_audit.md): most expected-FAIL labels are wrong -- K3 memos repeat each
     issue 3-4x, local edits leave it elsewhere, and judges correctly cite the surviving text. Clean omissions:
     0% pass for every judge. Lesson: perturbation labels need document-wide edits on redundant documents.
+  * v2 (lhr/perturb/global_edits.py, deterministic, free): number_global = bump the leading digit of every
+    occurrence of the figure the title is about (only titles about a $/%/"X vs Y" figure, not rating criteria);
+    omission_global = delete every paragraph mentioning the issue incl. name parts (<=15 hits). 20 each.
+    Caught while reviewing: "Includes prioritized list ... April 21 deadline" (date incidental) and a rating
+    criterion -> excluded; "Neff" survived the first omission pass (count cap 6 -> 15). 40 runs to grade (~$4).
 
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.

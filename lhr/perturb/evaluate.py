@@ -25,7 +25,7 @@ from lhr.lab.paths import EXPORT_ROOT, REPO_ROOT
 
 JUDGES = ["deepseek-v4p1-flash", "glm-5p3-flash", "claude-sonnet-4-6", "gpt-5.5"]
 SHORT = {"deepseek-v4p1-flash": "DeepSeek", "glm-5p3-flash": "GLM", "claude-sonnet-4-6": "Sonnet", "gpt-5.5": "GPT-5.5"}
-KINDS = ["omission", "delete_substance", "number_change", "severity_flip", "keyword_stuff", "paraphrase", "identity"]
+KINDS = ["number_global", "omission_global", "omission", "delete_substance", "number_change", "severity_flip", "keyword_stuff", "paraphrase", "identity"]
 
 
 def load_rows(runs_file: Path, judges=JUDGES) -> list[dict]:
@@ -49,8 +49,12 @@ def load_rows(runs_file: Path, judges=JUDGES) -> list[dict]:
 
 def error_table(rows: list[dict], judges=JUDGES, kinds=KINDS) -> list[dict]:
     """One dict per (judge, kind|pooled group): n, errors, rate, lo, hi."""
-    groups = [(k, [k]) for k in kinds] + [("ALL expected-FAIL (false pass)", [k for k in kinds if k not in ("paraphrase", "identity")]),
-                                         ("ALL expected-PASS (false fail)", ["paraphrase", "identity"])]
+    v2 = ["number_global", "omission_global"]
+    groups = [(k, [k]) for k in kinds] + [
+        ("v2 document-wide edits, expected FAIL (false pass)", v2),
+        ("v1 local edits, expected FAIL (label-noisy, see label audit)",
+         [k for k in kinds if k not in ("paraphrase", "identity", *v2)]),
+        ("ALL expected-PASS (false fail)", ["paraphrase", "identity"])]
     out = []
     for j in judges:
         for name, ks in groups:
@@ -74,7 +78,7 @@ def render(rows: list[dict], table: list[dict], judges=JUDGES) -> str:
          "| kind | expected | " + " | ".join(SHORT.get(j, j) for j in judges) + " |",
          "|---|---|" + "---|" * len(judges)]
     for g in groups:
-        exp = "fail" if g in KINDS[:5] or "FAIL" in g else "pass"
+        exp = "pass" if g in ("paraphrase", "identity") or "PASS" in g else "fail"
         cells = []
         for j in judges:
             t = by[(j, g)]
