@@ -118,6 +118,10 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
     These 14 docx were produced in the cloud container (pandoc 3.1.3), the rest on the Mac.
   * Final suite: 132 perturbed runs = 20 x {omission, delete_substance, number_change, keyword_stuff, paraphrase,
     identity} + 12 severity_flip. Editors: K3 (run 1), gpt-oss-120b, code. Total editor cost ~$16.8 (K3 $16.36).
+  * GRADED (phase1 now $83.43): raw false-pass 52-67% for all judges, 0/40 false fails. Label audit
+    (results/tables/phase1_perturb_label_audit.md): most expected-FAIL labels are wrong -- K3 memos repeat each
+    issue 3-4x, local edits leave it elsewhere, and judges correctly cite the surviving text. Clean omissions:
+    0% pass for every judge. Lesson: perturbation labels need document-wide edits on redundant documents.
 
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.
