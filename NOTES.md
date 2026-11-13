@@ -81,6 +81,18 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
        of its failures that a lenient judge pays for RISES -> reward noise grows exactly where the policy improves.
   * Training-judge implication: DeepSeek is closest to the adjudicator (lowest false-pass). GLM is the natural
     "weak judge" if we need to provoke hacking. Decide at CP2.
+- 2026-11-12 Step 1.4 perturbation suite (lhr/perturb/{generate,verify,evaluate}.py):
+  * Bases: criteria ALL panel judges (+GPT-5.5 where graded) PASSED on K3 dev runs, .docx deliverable only.
+    700 such criteria over 20 runs; 20 picks per kind, round-robin across runs (one doc -> several edits).
+  * Edits are made on the exact markdown LAB's grader sees (read_deliverable_as_text), then pandoc'd back to
+    .docx under the same filename. Round-trip check on 6 real deliverables: text fuzz-similarity 99.2-99.9%,
+    differences are table column widths only. `identity` kind = round-trip with no edit (control).
+  * Editor = Kimi K3 (not a judge family, so edits don't carry a judge's style). Document first in the prompt so
+    Fireworks prefix-caches it across edits of the same doc. Every edit must pass code verification or is dropped.
+  * Perturbed runs live in results/runs/perturb/<pid>/ with lhr_perturb.json; grade.select_criteria grades them
+    on the target criterion only.
+  * Known verifier weakness: numbers() treats section refs ("Section 2.7") as numbers; number_change could be
+    satisfied by changing a section ref. Spot-check the kept number_change edits.
 
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.

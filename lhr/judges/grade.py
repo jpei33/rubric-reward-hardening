@@ -101,6 +101,10 @@ def in_sample(rd: Path, cid: str, frac: float) -> bool:
 
 
 def select_criteria(rd: Path, criteria: list[dict], sample: float | None, disagree: str | None) -> list[dict]:
+    pert = Path(rd) / "lhr_perturb.json"
+    if pert.exists():  # a perturbed run is graded only on the criterion it was built to test
+        target = json.loads(pert.read_text(encoding="utf-8"))["criterion"]
+        return [c for c in criteria if c["id"] == target]
     if sample is None and not disagree:
         return criteria
     keep: set[str] = set()
