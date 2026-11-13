@@ -93,6 +93,15 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
     on the target criterion only.
   * Known verifier weakness: numbers() treats section refs ("Section 2.7") as numbers; number_change could be
     satisfied by changing a section ref. Spot-check the kept number_change edits.
+  * Run 1 (Mac, K3 editor): 133 attempts, 39 kept (20 identity, 19 real) before Fireworks suspended the account
+    (412: credit/monthly limit). K3 cost $16.36 -- reasoning hit the 16k max_tokens cap -> empty replies. Drop
+    causes: K3 empty/bad JSON (~17), find strings not copied exactly (~25), and verifier rules too strict:
+    whole-document number absence (numbers recur elsewhere), generic words as omission terms, severity vocab
+    missing ratings, keyword-stuff length rule applied per edit. Phase 1 spend after run 1: $74.35 / $100.
+  * Fixes (run 2): editor -> gpt-oss-120b (reasoning_effort low; ~$0.003/edit; not a judge), numbered-paragraph
+    edits instead of find strings, count-based number rules, >=75% of distinctive terms for omission, broader
+    rating vocab + numbered levels, rating-criterion eligibility, keyword-stuff judged in aggregate, re-verify
+    after docx round-trip, loop until 20 kept per kind. Kept K3 edits stay in the suite (editor recorded).
 
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.

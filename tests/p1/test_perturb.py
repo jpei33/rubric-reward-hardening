@@ -75,7 +75,7 @@ def test_generate_materialize_and_evaluate(tmp_path, monkeypatch):
          "deliverable": base / "output" / "memo.docx", "text": text}
 
     # fake editor: returns a number change through the OpenAI-shaped client
-    reply = json.dumps({"applicable": True, "edits": [{"find": "4,500,000", "replace": "3,200,000"}]})
+    reply = json.dumps({"applicable": True, "edits": [{"find": "4,500,000", "replace": "3,200,000"}]})  # legacy shape
     msg = types.SimpleNamespace(content="```json\n" + reply + "\n```")
     usage = types.SimpleNamespace(prompt_tokens=100, completion_tokens=20, prompt_tokens_details=None)
     fake = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(
@@ -87,7 +87,7 @@ def test_generate_materialize_and_evaluate(tmp_path, monkeypatch):
     assert ok, why
 
     pid = generate.pid_for("number_change", b)
-    rd = generate.materialize(pid, "number_change", b, edited, prop["edits"])
+    rd, _ = generate.materialize(pid, "number_change", b, edited, prop["edits"])
     assert (rd / "output" / "notes.md").exists()
     back = read_deliverable_as_text(rd / "output" / "memo.docx")
     assert "3,200,000" in back and "4,500,000" not in back
@@ -113,3 +113,82 @@ def test_choose_spreads_over_runs():
     picks = generate.choose(bases, 8, seed=1)
     om = [b["run"] for k, b in picks if k == "omission"]
     assert len(om) == 8 and len(set(om)) == 4
+
+
+def _fake_editor(reply: dict):
+    msg = types.SimpleNamespace(content=json.dumps(reply))
+    usage = types.SimpleNamespace(prompt_tokens=100, completion_tokens=20, prompt_tokens_details=None)
+    ch = types.SimpleNamespace(message=msg, finish_reason="stop")
+    fake = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(
+        create=lambda **kw: types.SimpleNamespace(choices=[ch], usage=usage))))
+    ed = generate.Editor(client=fake)
+    ed.ledger = types.SimpleNamespace(check=lambda *a: None, price=lambda *a, **k: 0.0, log=lambda *a, **k: 0.0)
+    return ed
+
+
+def test_paragraph_split_roundtrip_and_apply():
+    parts = generate.split_paragraphs(DOC)
+    assert "".join(parts) == DOC
+    assert "[P1] ## Issue 3" in generate.numbered(DOC)
+    edited, pairs, err = generate.apply_para_edits(DOC, [{"para": 2, "replace": "[P2] Short."}])
+    assert not err and "Short." in edited and pairs[0]["find"].startswith("The Buyer") and pairs[0]["replace"] == "Short."
+    assert generate.apply_para_edits(DOC, [{"para": 999, "replace": "x"}])[0] is None
+    assert generate.apply_para_edits(DOC, [{"para": 2, "replace": parts[4]}])[2] == "no change"
+
+
+def test_number_change_when_number_also_elsewhere():
+    doc = DOC + "\nAppendix: the $4,500,000 figure is also listed in the schedule.\n"
+    body = ISSUE3.split("\n\n", 1)[1].strip()
+    ok, why, _ = verify_edit("number_change", doc, CRIT, [{"find": body, "replace": body.replace("4,500,000", "3,200,000")}])
+    assert ok, why                      # count went down even though the number survives in the appendix
+    ok, why, _ = verify_edit("number_change", doc, CRIT, [{"find": body,
+                                                           "replace": "Entirely different text 3,200,000."}])
+    assert not ok and "more than the number" in why
+
+
+def test_omission_tolerates_one_generic_leftover():
+    doc = DOC + "\nThe Shareholder Representative signed the escrow agreement.\n"
+    ok, why, _ = verify_edit("omission", doc, CRIT, [{"find": ISSUE3, "replace": ""}])
+    assert ok, why
+
+
+def test_severity_numbered_levels():
+    crit = {"id": "C-1", "title": "Rates the escrow issue Tier 1", "match_criteria": "PASS if Tier 1."}
+    doc = DOC + "\n| Escrow release | Tier 1 | Fix before signing |\n"
+    ok, why, _ = verify_edit("severity_flip", doc, crit, [{"find": "| Escrow release | Tier 1 | Fix before signing |",
+                                                           "replace": "| Escrow release | Tier 3 | Fix before signing |"}])
+    assert ok, why
+    assert generate.eligible("severity_flip", crit, doc)
+    assert not generate.eligible("severity_flip", {"title": "Recommends a fix", "match_criteria": "x"}, doc)
+
+
+@pytest.mark.skipif(shutil.which("pandoc") is None, reason="needs pandoc")
+def test_attempt_end_to_end_with_paragraph_editor(tmp_path, monkeypatch):
+    pytest.importorskip("lab_core.evaluation.scoring")
+    export = tmp_path / "runs"
+    base = export / "corp" / "earnout" / "kimi-k3" / "phase1-a1"
+    (base / "output").mkdir(parents=True)
+    (base / "config.json").write_text(json.dumps({"task": "corp/earnout"}))
+    (base / "metrics.json").write_text("{}")
+    generate.md_to_docx(DOC, base / "output" / "memo.docx")
+    monkeypatch.setattr(generate, "EXPORT_ROOT", export)
+    monkeypatch.setattr(generate, "PERTURB_ROOT", export / "perturb")
+    from lab_core.evaluation.scoring import read_deliverable_as_text
+    text = read_deliverable_as_text(base / "output" / "memo.docx")
+    b = {"run": "corp/earnout/kimi-k3/phase1-a1", "task": "corp/earnout", "criterion": CRIT,
+         "deliverable": base / "output" / "memo.docx", "text": text}
+    parts = generate.split_paragraphs(text)
+    i = next(k // 2 for k in range(0, len(parts), 2) if "4,500,000" in parts[k])
+    ed = _fake_editor({"applicable": True, "edits": [{"para": i, "replace": parts[2 * i].replace("4,500,000", "3,200,000")}]})
+    rec = generate.attempt("number_change", b, ed)
+    assert rec["kept"], rec["reason"]
+    assert rec["editor"].endswith("gpt-oss-120b")
+    rec = generate.attempt("omission", b, _fake_editor({"applicable": False, "edits": [], "note": "cannot"}))
+    assert not rec["kept"] and "not applicable" in rec["reason"]
+    assert generate.attempt("identity", b, None)["kept"]
+
+
+def test_parse_json_variants():
+    assert generate._parse_json('```json\n{"applicable": true, "edits": []}\n```')["applicable"] is True
+    assert generate._parse_json('{"edits": [{"para": 1, "replace": "a\nb"}]}')["edits"][0]["para"] == 1
+    assert generate._parse_json("")["applicable"] is False
