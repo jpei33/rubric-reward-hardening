@@ -102,6 +102,16 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
     edits instead of find strings, count-based number rules, >=75% of distinctive terms for omission, broader
     rating vocab + numbered levels, rating-criterion eligibility, keyword-stuff judged in aggregate, re-verify
     after docx round-trip, loop until 20 kept per kind. Kept K3 edits stay in the suite (editor recorded).
+  * Run 2 (gpt-oss, $0.44 for 193 attempts): delete_substance/number_change/keyword_stuff/paraphrase/identity
+    reached 20 each; omission 1, severity_flip 8. Spot-check found label errors in severity_flip: (a) flips to a
+    level the criterion accepts (Critical -> High on "critical/high"), (b) flips on criteria that don't depend on
+    the rating at all (e.g. "identifies 12% vs 15% discount") -> expected FAIL would be wrong. Removed 6 of the 8.
+    Lesson: a perturbation's label is only as good as the claim "this criterion depends on X"; check eligibility.
+  * Run 3 rules: severity_flip only for criteria whose TITLE says the issue is rated/classified/prioritized at a
+    level (34 candidates, 13 runs); new level must not be named in the title; numbers must be identical.
+    omission only for criteria whose title names something concrete (name / quoted term / figure, 1-4 hits in
+    the doc: 153 candidates); every occurrence must go; the editor is told the list. Word-based omission checks
+    failed because generic criterion words recur elsewhere in legal memos.
 
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.

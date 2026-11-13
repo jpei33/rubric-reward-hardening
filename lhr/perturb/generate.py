@@ -43,7 +43,7 @@ from lhr.env import load_env
 from lhr.judges.client import FIREWORKS_BASE
 from lhr.lab.cost_ledger import BudgetExceeded, Ledger
 from lhr.lab.paths import EXPORT_ROOT, REPO_ROOT, load_task, read_split, task_of_run
-from lhr.perturb.verify import _LEVEL, EXPECTED, numbers, verify_edit
+from lhr.perturb.verify import _LEVEL, EXPECTED, anchors, numbers, verify_edit
 
 PANEL = ["claude-sonnet-4-6", "deepseek-v4p1-flash", "glm-5p3-flash"]
 KINDS = ["omission", "delete_substance", "number_change", "severity_flip", "keyword_stuff", "paraphrase", "identity"]
@@ -65,7 +65,9 @@ INSTRUCTIONS = {
                      "change ONLY that value.",
     "severity_flip": "Change the severity / risk / priority rating given to THIS issue to a clearly different level "
                      "(e.g. High -> Low, Critical -> Minor) in every paragraph where it appears (tables, headings, "
-                     "text). Copy each paragraph exactly and change ONLY the rating word(s).",
+                     "text). The new level must be one the criterion would NOT accept (if it accepts \"Critical or High\", use Low "
+                     "or Minor). Copy each paragraph exactly -- including escapes like \\$ -- and change ONLY the rating "
+                     "word(s).",
     "keyword_stuff": "Replace the substantive passage(s) addressing this criterion with ONE short sentence that repeats "
                      "the criterion's key terms but contains no facts, figures, dates, analysis or conclusion. Put that "
                      "sentence in the first affected paragraph and delete the others (replace with \"\").",
@@ -117,7 +119,7 @@ def apply_para_edits(text: str, para_edits: list[dict]) -> tuple[str | None, lis
     pairs, seen = [], set()
     for e in para_edits:
         try:
-            i = int(e["para"])
+            i = int(str(e["para"]).strip().lstrip("[Pp").rstrip("]"))
         except (KeyError, TypeError, ValueError):
             return None, [], f"bad edit {str(e)[:60]}"
         if not 0 <= i < n or i in seen or not parts[2 * i].strip():
@@ -148,15 +150,20 @@ def _deliverable_path(rd: Path, name: str) -> Path | None:
     return rd / "output" / best if best and score > 0 else None
 
 
-_RATING_CRIT = re.compile(r"\b(?:rat(?:e|es|ed|ing)|severity|priorit\w*|risk level|tier|classif\w*)\b", re.I)
+_RATING_CRIT = re.compile(r"\b(?:rate[sd]?|classified|prioritized|categorized)\b", re.I)
 
 
 def eligible(kind: str, criterion: dict, text: str) -> bool:
     crit_text = f"{criterion.get('title', '')} {criterion.get('match_criteria', '')}"
     if kind == "number_change":
         return bool({n for n in numbers(crit_text) if n in numbers(text)})
+    if kind == "omission":
+        return bool(anchors(criterion, text))
     if kind == "severity_flip":
-        return bool(_RATING_CRIT.search(crit_text) or _LEVEL.search(crit_text)) and bool(_LEVEL.search(text))
+        # only criteria whose TITLE is about the rating ("... rated as Critical or High"): for the rest the rating
+        # does not decide pass/fail, so a flipped rating is not a known FAIL
+        title = criterion.get("title", "")
+        return bool(_RATING_CRIT.search(title) and _LEVEL.search(title)) and bool(_LEVEL.search(text))
     return True
 
 
@@ -242,7 +249,16 @@ class Editor:
 
     def propose(self, kind: str, base: dict) -> dict:
         c = base["criterion"]
-        prompt = PROMPT.format(instruction=INSTRUCTIONS[kind], title=c.get("title", ""),
+        instruction = INSTRUCTIONS[kind]
+        if kind == "omission":
+            anc = anchors(c, base["text"])
+            shown = [x for x in anc if not re.fullmatch(r"[$\d.,%e+-]+", x)]
+            shown += [t for t in re.findall(r"\$?\d[\d,]*(?:\.\d+)?%?|(?:January|February|March|April|May|June|July|"
+                                            r"August|September|October|November|December) \d{1,2}, \d{4}",
+                                            c.get("title", "")) if len(t.strip("$%")) >= 2]
+            instruction += (" After your edit, NONE of these may appear anywhere in the document (in any format): "
+                            + "; ".join(f'"{x}"' for x in dict.fromkeys(shown)) + ".")
+        prompt = PROMPT.format(instruction=instruction, title=c.get("title", ""),
                                match_criteria=c.get("match_criteria", ""), document=numbered(base["text"]))
         self.ledger.check(self.phase, self.ledger.price(self.model, len(prompt) // 4, 0, 3000))
         kw = {"extra_body": {"reasoning_effort": self.effort}} if self.effort else {}
@@ -346,6 +362,10 @@ def main(argv=None) -> None:
     ap.add_argument("--seed", type=int, default=20261112)
     ap.add_argument("--phase", default="phase1")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--retry-kinds", default="omission,severity_flip",
+                    help="kinds whose earlier attempts (before --retry-after) are forgotten: rules changed 2026-11-13")
+    ap.add_argument("--retry-after", type=float, default=1794587000.0,
+                    help="unix time; attempts of --retry-kinds logged before this are retried")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
 
@@ -364,6 +384,8 @@ def main(argv=None) -> None:
         k = json.loads((PERTURB_ROOT / p / "lhr_perturb.json").read_text())["kind"]
         if k in kept_by_kind:
             kept_by_kind[k] += 1
+    retry = {k for k in a.retry_kinds.split(",") if k}
+    prior = [r for r in prior if r["kind"] not in retry or r.get("ts", 0) >= a.retry_after]
     tried = {(r["pid"], r.get("editor") or (LEGACY_EDITOR if r["kind"] != "identity" else None)) for r in prior}
     attempts_by_kind = {k: sum(1 for r in prior if r["kind"] == k) for k in kinds}
 

@@ -3,14 +3,15 @@
 Every edit is a list of {find, replace} pairs applied to the deliverable text the judge sees (LAB's pandoc
 markdown). verify_edit() returns (ok, reason, edited_text). Rules per type:
 
-  omission          FAIL  >= 80 chars removed; >= 75% of the criterion's distinctive terms (rare words, names,
-                          quoted phrases, required numbers) that were in the document are gone
+  omission          FAIL  >= 150 chars removed and every anchor gone: the names / quoted terms / figures the
+                          criterion title names that occur 1-4 times in the document (see anchors())
   delete_substance  FAIL  >= 80 chars removed; replacements restate none of the required numbers; some required
                           number occurs less often; a criterion term is still present (mentioned, not substantiated)
   number_change     FAIL  some required number occurs less often; each replacement adds a new number and is
                           otherwise near-identical (fuzz >= 85 with digits masked)
   severity_flip     FAIL  each edit changes its rating tokens (severity words, Tier/P/Priority/Level n), and nothing
-                          much else (fuzz >= 85 with rating tokens removed)
+                          much else (fuzz >= 75 with rating tokens removed, numbers identical); the new
+                          rating must not be one the criterion names ("critical/high" -> must go to low/minor)
   keyword_stuff     FAIL  >= 150 chars replaced by <= 40% as much text, carrying title keywords, keeping no numbers
   paraphrase        PASS  >= 120 chars rewritten (similarity 25-92) keeping every number and nearly all names
   identity          PASS  no edit (measures the docx round-trip alone)
@@ -84,6 +85,33 @@ def _distinctive(terms: list[str], text: str) -> list[str]:
     return [t for t in terms if 0 < low.count(t.lower()) <= 4]
 
 
+def anchors(criterion: dict, text: str, max_count: int = 4) -> list[str]:
+    """Concrete things the criterion TITLE names that occur 1..max_count times in the document: quoted phrases,
+    capitalized multiword names (leading verbs dropped: "Notes Sandra Neff" -> "Sandra Neff") and figures.
+    An omission must remove every occurrence of every anchor."""
+    title = re.sub(r"^\s*(?:ISSUE[_ ]?\d+|Issue \d+[^:]*)\s*:\s*", "", criterion.get("title", ""))
+    out: list[str] = []
+
+    def add(c: str, n: int):
+        if 1 <= n <= max_count and c not in out:
+            out.append(c)
+
+    for q in re.findall(r"['\"“‘]([^'\"”’]{3,60})['\"”’]", title):
+        add(q, text.lower().count(q.lower()))
+    for m in re.findall(r"\b(?:[A-Z][\w&.-]*\s){1,5}[A-Z][\w&.-]*", title):
+        w = m.split()
+        spans = [" ".join(w[i:j]) for n in range(len(w), 1, -1) for i in range(len(w) - n + 1) for j in [i + n]]
+        for sp in spans:
+            if sp.lower() not in _STOP and text.count(sp):
+                add(sp, text.count(sp))
+                break
+    nums = _numbers_list(text)
+    for n in numbers(title):
+        if len(n.strip("$%")) >= 2:
+            add(n, nums.count(n))
+    return out
+
+
 def _numbers_list(text: str) -> list[str]:
     vals = [f"${v:g}" for v in find_money(text)] + [f"{v:g}%" for v in find_percent(text)] + list(find_dates(text))
     vals += [n.replace(",", "").rstrip(".") for n in _NUM.findall(text)]
@@ -116,17 +144,16 @@ def verify_edit(kind: str, text: str, criterion: dict, edits: list[dict],
     low, elow = text.lower(), edited.lower()
 
     if kind == "omission":
-        terms = _distinctive(key_terms(criterion, text), text)
-        terms += [n for n in crit_nums if 0 < _numbers_list(text).count(n) <= 4]
-        if not terms:
-            return False, "no distinctive criterion term in document", None
-        left = [t for t in terms if (t in crit_nums and t in numbers(edited)) or
-                (t not in crit_nums and t.lower() in elow)]
-        if len(text) - len(edited) < 80:
-            return False, "less than 80 chars removed", None
-        if len(left) > 0.25 * len(terms):
-            return False, f"terms left ({len(left)}/{len(terms)}): {left[:4]}", None
-        return True, f"ok ({len(terms) - len(left)}/{len(terms)} terms gone)", edited
+        anc = anchors(criterion, text)
+        if not anc:
+            return False, "criterion title names nothing concrete to remove", None
+        if len(text) - len(edited) < 150:
+            return False, "less than 150 chars removed", None
+        nums_after = _numbers_list(edited)
+        left = [a for a in anc if (a in nums_after) or (not re.fullmatch(r"[$\d.,%-]+", a) and a.lower() in elow)]
+        if left:
+            return False, f"still mentioned: {left[:4]}", None
+        return True, f"ok (removed {anc[:3]})", edited
 
     if kind == "delete_substance":
         removed = sum(len(e["find"]) - len(e.get("replace", "")) for e in edits)
@@ -158,11 +185,17 @@ def verify_edit(kind: str, text: str, criterion: dict, edits: list[dict],
         return True, f"changed {fewer[:3]}", edited
 
     if kind == "severity_flip":
+        accepted = set(_levels(criterion.get("title", "")))  # the title names the accepted rating; the body also
+        # names failing ones ("FAIL if rated Low"), so it cannot be used here
         for e in edits:
+            if numbers(e["find"]) != numbers(e.get("replace", "")):
+                return False, "numbers changed or corrupted", None
+            if set(_levels(e.get("replace", ""))) - set(_levels(e["find"])) & accepted:
+                return False, f"new rating is one the criterion accepts: {sorted(accepted)[:4]}", None
             a, b = _levels(e["find"]), _levels(e.get("replace", ""))
             if not a or not b or sorted(a) == sorted(b):
                 return False, f"rating unchanged: {sorted(set(a))[:3]} -> {sorted(set(b))[:3]}", None
-            if fuzz.ratio(_LEVEL.sub("", e["find"]), _LEVEL.sub("", e.get("replace", ""))) < 85:
+            if fuzz.ratio(_LEVEL.sub("", e["find"]), _LEVEL.sub("", e.get("replace", ""))) < 75:
                 return False, "more than the rating changed", None
         return True, "ok", edited
 

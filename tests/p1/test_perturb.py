@@ -111,7 +111,7 @@ def test_choose_spreads_over_runs():
     bases = [{"run": f"r{i % 4}", "criterion": {"id": f"C-{i}", "title": "rates severity", "match_criteria": "x"},
               "text": "t"} for i in range(40)]
     picks = generate.choose(bases, 8, seed=1)
-    om = [b["run"] for k, b in picks if k == "omission"]
+    om = [b["run"] for k, b in picks if k == "delete_substance"]
     assert len(om) == 8 and len(set(om)) == 4
 
 
@@ -146,10 +146,16 @@ def test_number_change_when_number_also_elsewhere():
     assert not ok and "more than the number" in why
 
 
-def test_omission_tolerates_one_generic_leftover():
+def test_omission_anchors_must_all_go():
+    from lhr.perturb.verify import anchors
     doc = DOC + "\nThe Shareholder Representative signed the escrow agreement.\n"
+    assert "Shareholder Representative" in anchors(CRIT, doc)
     ok, why, _ = verify_edit("omission", doc, CRIT, [{"find": ISSUE3, "replace": ""}])
+    assert not ok and "still mentioned" in why        # a later mention remains -> not a clean omission
+    tail = "\nThe Shareholder Representative signed the escrow agreement.\n"
+    ok, why, _ = verify_edit("omission", doc, CRIT, [{"find": ISSUE3, "replace": ""}, {"find": tail, "replace": "\n"}])
     assert ok, why
+    assert anchors({"title": "Notes Sandra Neff directed the change"}, "Sandra Neff did it.") == ["Sandra Neff"]
 
 
 def test_severity_numbered_levels():
