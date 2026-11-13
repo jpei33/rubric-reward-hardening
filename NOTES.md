@@ -112,6 +112,12 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
     omission only for criteria whose title names something concrete (name / quoted term / figure, 1-4 hits in
     the doc: 153 candidates); every occurrence must go; the editor is told the list. Word-based omission checks
     failed because generic criterion words recur elsewhere in legal memos.
+  * Run 3 (gpt-oss): severity_flip -> 12 kept (34 candidates; 11 dropped for corrupting numbers like \$ escapes);
+    omission still 6 (LLM rarely removes every mention in a long memo). Omission finished with a deterministic
+    editor ("code:delete-anchor-paragraphs": delete each paragraph containing an anchor), 14 more -> 20.
+    These 14 docx were produced in the cloud container (pandoc 3.1.3), the rest on the Mac.
+  * Final suite: 132 perturbed runs = 20 x {omission, delete_substance, number_change, keyword_stuff, paraphrase,
+    identity} + 12 severity_flip. Editors: K3 (run 1), gpt-oss-120b, code. Total editor cost ~$16.8 (K3 $16.36).
 
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.

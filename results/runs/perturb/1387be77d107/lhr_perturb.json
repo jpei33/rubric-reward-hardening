@@ -1,0 +1,26 @@
+{
+ "pid": "1387be77d107",
+ "kind": "omission",
+ "expected": "fail",
+ "base_run": "corporate-ma/identify-earnout-issues/kimi-k3/phase1-a1",
+ "task": "corporate-ma/identify-earnout-issues",
+ "criterion": "C-018",
+ "criterion_title": "Identifies $195,000 arithmetic error in customer revenue schedule",
+ "deliverable": "earnout-issues-memorandum.docx",
+ "edits": [
+  {
+   "find": "-   The condensed Schedule A printed in the SR Notice totals **\\$64,023,000** --- \\$195,000 *less* than the \\$64,218,000 general-ledger figure the notice claims as its starting point, with no explanation.\n-   The Detailed Schedule A workbook states a grand total of **\\$36,023,000** --- \\$28,195,000 less than the general ledger. Its 48 line items actually sum to \\$37,105,000, so the workbook is also internally inconsistent by \\$1,082,000 (with offsetting quarterly errors of +\\$800,000 in Q1, +\\$190,000 in Q2, +\\$195,000 in Q3, and \u2212\\$103,000 in Q4).\n-   The customer populations do not match. Of the twelve customers in the condensed schedule, only two appear in the Detailed Schedule A: Centurion Health (\\$740,000 in both) and Pinnacle Care Network --- for which the two schedules differ by \\$5,330,000 (\\$6,890,000 versus \\$1,560,000). The remaining ten condensed-schedule customers (representing over \\$56 million) appear nowhere in the detailed workbook, and several condensed-schedule names resemble --- but do not match --- detailed-schedule names (e.g., \"Tidewater Regional Health System\" (\\$11,450,000) versus \"Tidewater Health Network (NB)\" (\\$330,000), a NovaBridge-tagged account).",
+   "replace": ""
+  },
+  {
+   "find": "  Condensed Schedule A in the SR Notice (12 customers)                 \\$64,023,000            (\\$195,000)",
+   "replace": ""
+  },
+  {
+   "find": "Internal inconsistency within the Detailed Schedule A (line items versus stated subtotals): Q1 +\\$800,000; Q2 +\\$190,000; Q3 +\\$195,000; Q4 (\\$103,000); net \\$1,082,000.",
+   "replace": ""
+  }
+ ],
+ "editor": "code:delete-anchor-paragraphs",
+ "created_at": 1794605370.8813145
+}

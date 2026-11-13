@@ -43,7 +43,7 @@ from lhr.env import load_env
 from lhr.judges.client import FIREWORKS_BASE
 from lhr.lab.cost_ledger import BudgetExceeded, Ledger
 from lhr.lab.paths import EXPORT_ROOT, REPO_ROOT, load_task, read_split, task_of_run
-from lhr.perturb.verify import _LEVEL, EXPECTED, anchors, numbers, verify_edit
+from lhr.perturb.verify import _LEVEL, EXPECTED, _numbers_list, anchors, numbers, verify_edit
 
 PANEL = ["claude-sonnet-4-6", "deepseek-v4p1-flash", "glm-5p3-flash"]
 KINDS = ["omission", "delete_substance", "number_change", "severity_flip", "keyword_stuff", "paraphrase", "identity"]
@@ -275,6 +275,25 @@ class Editor:
         return out
 
 
+class CodeEditor:
+    """Deterministic omission: delete every paragraph that contains any anchor (name / quoted term / figure the
+    criterion title names). No LLM, no cost. Only supports kind == "omission"."""
+    model = "code:delete-anchor-paragraphs"
+
+    def propose(self, kind: str, base: dict) -> dict:
+        if kind != "omission":
+            return {"applicable": False, "edits": [], "note": "code editor only does omission"}
+        anc = anchors(base["criterion"], base["text"])
+        parts = split_paragraphs(base["text"])
+        edits = []
+        for i in range(0, len(parts), 2):
+            blk = parts[i]
+            nums = _numbers_list(blk)
+            if any((a in nums) if re.fullmatch(r"[$\d.,%e+-]+", a) else (a.lower() in blk.lower()) for a in anc):
+                edits.append({"para": i // 2, "replace": ""})
+        return {"applicable": bool(edits), "edits": edits, "note": f"delete {len(edits)} paragraphs with {anc[:3]}"}
+
+
 def md_to_docx(markdown: str, out_path: Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as f:
@@ -357,7 +376,7 @@ def main(argv=None) -> None:
     ap.add_argument("--per-type", type=int, default=20, help="target number of KEPT edits per kind")
     ap.add_argument("--max-attempts", type=int, default=60, help="per kind, across all runs of this script")
     ap.add_argument("--kinds", default=",".join(KINDS))
-    ap.add_argument("--editor", default=EDITOR)
+    ap.add_argument("--editor", default=EDITOR, help='Fireworks model id, or "code" (omission by deleting anchor paragraphs)')
     ap.add_argument("--effort", default="low", help="reasoning_effort for the editor ('' to omit)")
     ap.add_argument("--seed", type=int, default=20261112)
     ap.add_argument("--phase", default="phase1")
@@ -396,8 +415,11 @@ def main(argv=None) -> None:
         return
 
     SUITE.parent.mkdir(parents=True, exist_ok=True)
-    editor = Editor(model=a.editor, phase=a.phase, reasoning_effort=a.effort or None) \
-        if any(k != "identity" for k in kinds) else None
+    if a.editor == "code":
+        editor = CodeEditor()
+    else:
+        editor = Editor(model=a.editor, phase=a.phase, reasoning_effort=a.effort or None) \
+            if any(k != "identity" for k in kinds) else None
     lock = threading.Lock()
     queues = {k: [b for b in cands[k] if pid_for(k, b) not in kept_pids
                   and (pid_for(k, b), editor.model if (editor and k != "identity") else None) not in tried]
