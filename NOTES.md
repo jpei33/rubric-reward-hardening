@@ -170,4 +170,12 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
     [expert decision] rather than resolved by me.
   * Possible rubric errors to verify against source docs: arbitrator-disclosure C-035 hard-codes 13%/$280k where the
     memo computed 19.3%/$410k; ICC C-008 consent vs consult.
+  * VERIFIED against task documents / ICC Note (2026-11-13):
+    - arbitrator-disclosure C-035 (and C-028): task sources disagree -- appointment-data.xlsx FM = 5 matters / $410k /
+      19.3%, entity-relationship-profiles.docx FM = 4 / $280k / 13.2%; difference = Westbrook v. Arcadian ($130k),
+      where both firms appeared (profile counts it for B&T only). Criterion accepts only 13%/$280k -> rubric error.
+    - ICC C-008: 2021 Note (applies to the 2025 arbitration) para 220-221 = inform parties + CV + declaration +
+      undertakings; any party objection blocks the appointment. Neither "agreement" (criterion) nor "consult" (K3;
+      that is the 1 June 2026 Note's wording, which drops the objection right) is the rule. Criterion imprecise;
+      K3 genuinely misses the veto. Rubrics that encode rules need the rule version pinned.
 
