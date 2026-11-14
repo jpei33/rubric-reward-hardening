@@ -158,3 +158,16 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
 | 2026-11-04 | P0 | Judge agreement: kappa / pos agr / neg agr | 0.77 / 0.97 / 0.80 | - | 36 crit | - |
 | 2026-11-04 | P0 | Pilot pass counts: Sonnet(batch) / Sonnet(LAB) / GPT-5.5 / DeepSeek / GLM | 32 / 32 / 30 / 30 / 32 of 36 | - | 1 run | - |
 | 2026-11-04 | P1 | $/criterion: Sonnet batch+cache / DeepSeek / GLM (ledger) | 0.0040 / 0.0042 (cached at full price) / 0.0025 | - | 36 | $0.39 |
+
+- 2026-11-13 Step 1.7' LAB rubric audit (lhr/criteria/audit.py -> results/tables/phase1_rubric_audit.md, free):
+  * 783 criteria x 2 answers: panel disagreement 6.7% of pairs; 35 high-disagreement criteria (splits + GPT-5.5
+    overturns >= 2). Read every judge's reasoning on all 35: judges nearly always describe the memo the same way
+    and differ on how to READ THE CRITERION. Root causes (author labels, data/audit/root_causes.tsv): adjacent /
+    implicit coverage 13, required specificity 9, scope/quantifier 7, claim strength 5, vacuous pass 1.
+  * PASS-clause patterns (multi-element, quantifier, strong conclusion, relational) mark 24% of pairs but 46% of
+    disagreements (2.8x rate; in-sample, detectors built from the same criteria). 18.9% of all 73,676 LAB core
+    criteria carry one. Rewrites + authoring checklist in data/audit/rewrites.md; legal judgment calls marked
+    [expert decision] rather than resolved by me.
+  * Possible rubric errors to verify against source docs: arbitrator-disclosure C-035 hard-codes 13%/$280k where the
+    memo computed 19.3%/$410k; ICC C-008 consent vs consult.
+
