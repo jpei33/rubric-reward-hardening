@@ -127,6 +127,9 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
     omission_global = delete every paragraph mentioning the issue incl. name parts (<=15 hits). 20 each.
     Caught while reviewing: "Includes prioritized list ... April 21 deadline" (date incidental) and a rating
     criterion -> excluded; "Neff" survived the first omission pass (count cap 6 -> 15). 40 runs to grade (~$4).
+  * v2 GRADED (phase1 $85.80): false pass DeepSeek 18%, GLM 42%, Sonnet 18%, GPT-5.5 15% (n=40). Read all:
+    GLM passes wrong figures (8 clear cases others fail); remaining all-judge passes are label residue (criterion
+    accepts alternatives, date formats, issue restated without anchor). Details in phase1_perturb_label_audit.md.
 
 ## Surprises
 - 2026-11-04 LAB rubrics are big: min 23, median 56, mean 59 criteria/task (assumed ~18). Phase 1 grading cost ~2x estimate -> ~$130-180.
