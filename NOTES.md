@@ -179,3 +179,10 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
       that is the 1 June 2026 Note's wording, which drops the objection right) is the rule. Criterion imprecise;
       K3 genuinely misses the veto. Rubrics that encode rules need the rule version pinned.
 
+- 2026-11-14 Step 1.6 judge cost vs quality (lhr/analysis/cost_quality.py -> results/figures/judge_cost_quality.png,
+  results/tables/phase1_cost_quality.md). $ per 1k criteria (measured tokens x list price, cheapest mode):
+  GLM 1.83, DeepSeek 2.81, Sonnet 4.91 (batch; 9.82 realtime), GPT-5.5 24.56 (batch; 49.12 realtime).
+  False pass on clean known-FAIL edits: GLM 42%, DeepSeek 18%, Sonnet 18%, GPT-5.5 15%. Subtle K3 misses vs GPT-5.5:
+  GLM 26%, Sonnet 20%, DeepSeek 3%. DeepSeek is the cost-quality frontier pick for the training judge.
+  Input dominates cost (8-10k in per criterion vs 0.1-1k out); Sonnet already ~84% cache hits.
+
