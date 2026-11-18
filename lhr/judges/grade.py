@@ -128,13 +128,21 @@ def select_criteria(rd: Path, criteria: list[dict], sample: float | None, disagr
     return [c for c in criteria if c["id"] in keep]
 
 
-def already_scored(rd: Path, judge: str, variant: str, sample_idx: int, crits: list[dict]) -> bool:
+def already_scored(rd: Path, judge: str, variant: str, sample_idx: int, crits: list[dict],
+                   temperature: float | None = None) -> bool:
     """True if a score file for this judge already covers every selected criterion with a pass/fail verdict.
-    Avoids paying again on another machine (the judge cache is local, score files travel with git)."""
+    Avoids paying again on another machine (the judge cache is local, score files travel with git).
+    Score file names carry the sample index but not the temperature, so a file written at another temperature
+    is a collision: refuse rather than silently skip or overwrite it (use a different --sample-idx)."""
     p = score_path(rd, judge, variant, sample_idx)
     if not p.exists():
         return False
-    got = {c["id"]: c["verdict"] for c in json.loads(p.read_text(encoding="utf-8")).get("criteria_results", [])}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    stored = (d.get("meta") or {}).get("temperature")
+    if temperature is not None and stored is not None and float(stored) != float(temperature):
+        raise SystemExit(f"{p} was graded at temperature {stored}, not {temperature}: "
+                         f"pick another --sample-idx (convention: s1-s3 = T0, s11-s15 = T1)")
+    got = {c["id"]: c["verdict"] for c in d.get("criteria_results", [])}
     return all(got.get(c["id"]) in ("pass", "fail") for c in crits)
 
 
@@ -143,13 +151,15 @@ def _score(rd: Path, criteria: list[dict], judge, title: str, parallel: int):
     return score_rubric(criteria, rd, judge, title, parallel)
 
 
-def write_scores(rd: Path, result, judge: str, variant: str, sample_idx: int, selection: dict) -> Path:
+def write_scores(rd: Path, result, judge: str, variant: str, sample_idx: int, selection: dict,
+                 temperature: float | None = None) -> Path:
     out = score_path(rd, judge, variant, sample_idx)
     out.parent.mkdir(parents=True, exist_ok=True)
     d = result.to_dict()
     n = len(d["criteria_results"])
     n_pass = sum(c["verdict"] == "pass" for c in d["criteria_results"])
-    d["meta"] = {"judge": model_key(judge), "variant": variant, "sample_idx": sample_idx, "selection": selection,
+    d["meta"] = {"judge": model_key(judge), "variant": variant, "sample_idx": sample_idx, "temperature": temperature,
+                 "selection": selection,
                  "n_criteria": n, "n_pass": n_pass, "criteria_pass_rate": round(n_pass / n, 4) if n else None,
                  "written_at": time.time()}
     out.write_text(json.dumps(d, indent=1), encoding="utf-8")
@@ -167,11 +177,11 @@ def cmd_realtime(a) -> None:
     for rd in read_runs(a.runs):
         task = load_task(task_of_run(rd))
         crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
-        if not crits or (not a.force and already_scored(rd, spec["model"], a.variant, a.sample_idx, crits)):
+        if not crits or (not a.force and already_scored(rd, spec["model"], a.variant, a.sample_idx, crits, a.temperature)):
             continue
         res = _score(rd, crits, judge, task["title"], a.parallel)
         out = write_scores(rd, res, spec["model"], a.variant, a.sample_idx,
-                           {"sample": a.sample, "disagree": a.disagree})
+                           {"sample": a.sample, "disagree": a.disagree}, a.temperature)
         led = judge.ledger
         print(f"{out.relative_to(rd.parent.parent)}  pass {sum(c['verdict']=='pass' for c in res.criteria_results)}"
               f"/{len(crits)}  errors {res.n_grading_errors}  | {a.phase} spent ${led.spent(a.phase):.2f}")
@@ -189,7 +199,7 @@ def cmd_submit(a) -> None:
     for rd in runs:
         task = load_task(task_of_run(rd))
         crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
-        if crits and (a.force or not already_scored(rd, spec["model"], a.variant, a.sample_idx, crits)):
+        if crits and (a.force or not already_scored(rd, spec["model"], a.variant, a.sample_idx, crits, a.temperature)):
             _score(rd, crits, rec, task["title"], 1)
     if not rec.pending:
         print("nothing to submit: all selected criteria already cached")
@@ -223,7 +233,7 @@ def cmd_write(a) -> None:
             crits = [c for c in task["criteria"] if c["id"] in done]
         else:
             crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
-        if not crits or (not a.force and already_scored(rd, spec["model"], a.variant, a.sample_idx, crits)):
+        if not crits or (not a.force and already_scored(rd, spec["model"], a.variant, a.sample_idx, crits, a.temperature)):
             continue
         res = _score(rd, crits, judge, task["title"], a.parallel)
         missing = sum(c["verdict"] == "error" and "not graded yet" in c["reasoning"] for c in res.criteria_results)
@@ -231,7 +241,7 @@ def cmd_write(a) -> None:
             print(f"{rd.name}: {missing}/{len(crits)} not graded yet -- run `collect` first; not written")
             continue
         out = write_scores(rd, res, spec["model"], a.variant, a.sample_idx,
-                           {"sample": a.sample, "disagree": a.disagree, "from_cache": a.from_cache})
+                           {"sample": a.sample, "disagree": a.disagree, "from_cache": a.from_cache}, a.temperature)
         print(f"wrote {out}  ({len(crits)} criteria)")
 
 

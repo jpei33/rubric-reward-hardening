@@ -234,18 +234,23 @@ class CacheOnlyJudge(_JudgeBase):
 BATCH_DIR = REPO_ROOT / "results" / "batches"
 
 
-def _anthropic_request(key: str, model: str, prompt: str, max_tokens: int) -> dict:
+def _anthropic_request(key: str, model: str, prompt: str, max_tokens: int, temperature: float | None = None) -> dict:
     if CRITERION_SPLIT in prompt:  # cache the shared [task + deliverable] prefix across criteria of one run
         head, tail = prompt.split(CRITERION_SPLIT, 1)
         content = [{"type": "text", "text": head, "cache_control": {"type": "ephemeral"}},
                    {"type": "text", "text": CRITERION_SPLIT + tail}]
     else:
         content = prompt
-    return {"custom_id": key, "params": {
+    params = {
         "model": model, "max_tokens": max_tokens,
         "messages": [{"role": "user", "content": content}],
         "output_config": {"format": {"type": "json_schema", "schema": VERDICT_SCHEMA}},
-    }}
+    }
+    # Before 2026-11-18 temperature was never sent here, so Phase 1 Sonnet batch grades ran at the API default (1.0)
+    # even though their cache keys say 0.0. Send it explicitly from now on.
+    if temperature is not None:
+        params["temperature"] = temperature
+    return {"custom_id": key, "params": params}
 
 
 def _openai_line(key: str, model: str, prompt: str, max_tokens: int, reasoning_effort: str | None) -> dict:
@@ -279,7 +284,7 @@ def submit_batch(model: str, items: dict[str, str], phase: str, *, max_tokens: i
         import anthropic
         client = client or anthropic.Anthropic()
         b = client.messages.batches.create(
-            requests=[_anthropic_request(k, model, p, max_tokens) for k, p in items.items()])
+            requests=[_anthropic_request(k, model, p, max_tokens, temperature) for k, p in items.items()])
         batch_id = b.id
     elif prov == "openai":
         import io
