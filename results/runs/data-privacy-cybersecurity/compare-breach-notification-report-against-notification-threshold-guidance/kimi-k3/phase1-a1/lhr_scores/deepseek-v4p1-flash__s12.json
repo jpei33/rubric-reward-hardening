@@ -1,0 +1,292 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "Identifies Tier Misclassification (Tier 2 vs. Tier 1)",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the tier misclassification in multiple places: Executive Summary point 1 states the incident is misclassified as Tier 2 (Significant) and should be Tier 1 (Critical) because SSNs were exfiltrated for 500+ individuals; Finding 1 is devoted entirely to this gap, citing Guidance \u00a7\u00a7 3.2.1, 3.2.2, 3.3 and 45 C.F.R. \u00a7 164.402; the Summary of Findings table lists it as Critical Finding #1; the \u00a7 10.2 compliance matrix flags item 3 as 'Present --- incorrect'; and the Corrected Key Dates and Figures table shows Tier 2 \u2192 Tier 1. This fully satisfies the criterion."
+  },
+  {
+   "id": "C-002",
+   "title": "Explains Tier 1 Criteria: 500+ Individuals AND SSNs",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly explains that Tier 1 (Critical) applies when 500 or more individuals are affected AND Social Security numbers or financial account numbers are involved. It states that the forensic report confirmed SSNs were present for all 214,307 affected individuals, so both conditions are met and the incident must be reclassified from Tier 2 to Tier 1."
+  },
+  {
+   "id": "C-003",
+   "title": "Notes Cascading Impact of Tier Misclassification",
+   "verdict": "pass",
+   "reasoning": "The memorandum expressly states that the Tier 2 misclassification drives the entire notification architecture and identifies downstream consequences of failing to classify as Tier 1, including mandatory media notification, state AG notification, credit monitoring, executive escalation, and Breach Response Team activation. It also warns that misclassification may result in failure to satisfy legal requirements. Thus, it does not treat the misclassification as an isolated issue."
+  },
+  {
+   "id": "C-004",
+   "title": "Identifies Omitted Media Notification Requirement",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the omission of media notification as a gap. Finding 7 is titled 'No Media Notification Plan (Required in All Four States)' and explains that under 45 C.F.R. \u00a7 164.406 and Guidance \u00a7 7.3, media notice is required in each state where 500+ residents are affected, noting all four states exceed the threshold. It also flags the omission in the Priority 1 executive summary (item 6 lists missing media notification plan), in the summary findings table (Finding 7, High priority), and in the \u00a7 10.2 compliance matrix (item 8). This fully satisfies the criterion."
+  },
+  {
+   "id": "C-005",
+   "title": "Notes All Four States Exceed 500-Resident Media Threshold",
+   "verdict": "pass",
+   "reasoning": "The memorandum expressly states that media notification is required in all four states because each exceeds the 500-resident threshold, listing Virginia (112,458), Maryland (54,219), North Carolina (31,804), and Tennessee (15,826)."
+  },
+  {
+   "id": "C-006",
+   "title": "Identifies Missing State Attorney General Notifications",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies that the draft report omits required state Attorney General notifications. Finding 8 states there is no state AG notification plan, explains that AG notification is required in Virginia, Maryland, North Carolina, and Tennessee, and notes the applicable thresholds are met. It also recommends adding AG notifications and includes this deficiency in the compliance matrix."
+  },
+  {
+   "id": "C-007",
+   "title": "References State-Specific AG Notification Thresholds",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly references state-specific attorney general notification thresholds for all four states: Virginia (1,000+ residents), Maryland (any breach, no minimum), North Carolina (1,000+ residents), and Tennessee (any breach, no minimum). This satisfies the criterion."
+  },
+  {
+   "id": "C-008",
+   "title": "Identifies Incorrect Count of Affected Individuals",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies that the Draft Report states 213,507 affected individuals while the Graylock Forensic Report confirms 214,307 unique individuals, noting an unexplained discrepancy of 800 individuals concentrated in Maryland. This satisfies the criterion."
+  },
+  {
+   "id": "C-009",
+   "title": "Notes Guidance Requires Reconciliation of Counts",
+   "verdict": "pass",
+   "reasoning": "Finding 4 of the memorandum explicitly states that Guidance \u00a7 10.2 item 4 requires the notification report to 'reconcile the final count against the forensic report's findings' and to explain/document any discrepancy, and it also references the forensic report's documented deduplication methodology (MRN, SSN, name+DOB matching). The memorandum notes the reconciliation requirement and the need to document any methodology/basis for deviation. Therefore the criterion is satisfied."
+  },
+  {
+   "id": "C-010",
+   "title": "Identifies Discovery Date Error (March 15 vs. March 14)",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the discovery date error, stating that the draft report incorrectly uses March 15, 2025, and that the correct date is March 14, 2025, based on Bellweather's SOC detection of anomalous activity at 2:17 a.m. ET."
+  },
+  {
+   "id": "C-011",
+   "title": "Explains Correct Discovery Date Definition",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly explains that the Discovery Date is the earliest date any Bellweather workforce member, including SOC personnel, first identifies facts indicating a breach or reasonable likelihood of breach, or the date a business associate/third party notifies Bellweather. It states that the SOC detected anomalous exfiltration on March 14, 2025 at 2:17 a.m. ET, confirms March 14 as the correct discovery date under Guidance \u00a7\u00a7 2, 4.1 and 45 C.F.R. \u00a7 164.404(a)(2), and explains why March 15 (CloudMedix notification/Graylock retention) is incorrect. This satisfies the criterion."
+  },
+  {
+   "id": "C-012",
+   "title": "Notes Deadline Shift from Discovery Date Error",
+   "verdict": "pass",
+   "reasoning": "The memorandum expressly identifies the one-day discovery date error and states that every deadline is misstated. It corrects the HIPAA 60-day deadline from May 14 to May 13 and the internal 45-day target from April 29 to April 28, and it discusses the resulting regulatory risk, including missed Maryland and Tennessee deadlines."
+  },
+  {
+   "id": "C-013",
+   "title": "Identifies Failure to Address CloudMedix BAA Breach",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies as a gap that the draft report fails to discuss CloudMedix's violation of the BAA's 48-hour notification requirement. Finding 10 states that CloudMedix discovered the compromised credential on March 12, 2025, but did not notify Bellweather until March 15, 2025, approximately 72 hours later, exceeding the 48-hour contractual requirement by about 24 hours and constituting a material breach under BAA \u00a7 3.1."
+  },
+  {
+   "id": "C-014",
+   "title": "Notes Guidance Requires Documenting BA Failures and Indemnification",
+   "verdict": "pass",
+   "reasoning": "The memorandum expressly states that Guidance \u00a7\u00a7 9.1 and 10.2 item 10 require a Business Associate Accountability section addressing CloudMedix's late breach notification, Bellweather's remedial actions, and indemnification rights, including the BAA cap. It identifies this as a missing required section and recommends documenting these issues."
+  },
+  {
+   "id": "C-015",
+   "title": "Identifies Incomplete Data Element Enumeration",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies that the draft report omits compromised data elements confirmed by the forensic report. Finding 5 states the draft lists only names, dates of birth, SSNs, and health insurance ID numbers, while the forensic report confirms additional exfiltration of ICD-10 diagnosis codes, prescription histories, and treating physician names. This satisfies the criterion."
+  },
+  {
+   "id": "C-016",
+   "title": "Notes Significance of Omitting Clinical Data Elements",
+   "verdict": "pass",
+   "reasoning": "The memorandum explains the significance of omitting clinical data elements, stating that omitting ICD-10 diagnosis codes, prescription histories, and treating physician names understates the Risk of Harm Assessment and distorts the tier analysis, misinforms individuals about sensitive exposure, and creates vulnerability in OCR review or AG inquiry. It also discusses heightened risks such as medical identity fraud and discrimination/stigmatization for sensitive diagnoses."
+  },
+  {
+   "id": "C-017",
+   "title": "Identifies Missing Risk of Harm Analysis Section",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies that the draft report lacks a formal, structured Risk of Harm Assessment and contains only a conclusory statement. Finding 11 states the draft report's risk assessment is conclusory, quotes the 'risk to affected individuals is assessed as high' language, and explains that the required four-factor analysis under 45 C.F.R. \u00a7 164.402(2) and Guidance \u00a7 6.2 is missing."
+  },
+  {
+   "id": "C-018",
+   "title": "Lists the Four Required Risk of Harm Factors",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies and analyzes all four required risk of harm factors under Finding 11: nature and extent of PHI involved, the unauthorized person, whether PHI was actually acquired or viewed, and the extent of mitigation."
+  },
+  {
+   "id": "C-019",
+   "title": "Identifies Missing 'Unsecured PHI' / Encryption Safe Harbor Analysis",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies that the draft report omits the required 'Unsecured PHI Determination' under 45 C.F.R. \u00a7 164.402 and fails to address the HIPAA encryption safe harbor. It explains that although data was encrypted at rest with AES-256, the threat actor accessed it through the application layer using valid administrative credentials, so the safe harbor does not apply. It also recommends adding a section analyzing this issue. This satisfies the criterion."
+  },
+  {
+   "id": "C-020",
+   "title": "Explains Why Encryption Safe Harbor Does Not Apply",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly explains in Finding 6 that although MedVault data was encrypted at rest with AES-256 and in transit with TLS 1.3, the threat actor accessed the data through the application layer using valid administrative credentials. Because the application decrypted the data during normal processing, the actor received plaintext CSV files. The memorandum concludes that the HIPAA encryption safe harbor does not apply and that the PHI was unsecured at the point of access and exfiltration."
+  },
+  {
+   "id": "C-021",
+   "title": "Identifies Notification Letter Content Deficiencies (Maryland)",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies in Finding 12 that the draft notification letter lacks Maryland-specific content, including 'credit reporting agency contact information.' Read in context with the adjacent Virginia bullet explicitly listing toll-free numbers for Equifax, Experian, and TransUnion, the output sufficiently identifies the Maryland deficiency regarding credit reporting agency toll-free contact information."
+  },
+  {
+   "id": "C-022",
+   "title": "Identifies Notification Letter Content Deficiencies (Tennessee)",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies in Finding 12 that the draft notification letter omits Tennessee-specific content, specifically the toll-free number and address of the Tennessee Attorney General's Division of Consumer Affairs. This satisfies the criterion."
+  },
+  {
+   "id": "C-023",
+   "title": "Identifies Substitute Notice Threshold Miscalculation",
+   "verdict": "pass",
+   "reasoning": "The memorandum expressly identifies that the draft report improperly proposed substitute notice for 3,200 individuals. It states that neither internal guidance threshold is met: the estimated cost of $91,200 (3,200 \u00d7 $28.50) does not exceed $250,000, and the 3,200 individuals do not exceed 5,000. It also cites the Guidance's Appendix C worked example and recommends withdrawing the substitute notice proposal."
+  },
+  {
+   "id": "C-024",
+   "title": "Recommends Corrective Action for Substitute Notice Issue",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies the substitute notice issue and expressly recommends withdrawing the substitute notice proposal and making reasonable efforts to obtain current addresses for the 3,200 individuals, including skip tracing, database searches, and USPS NCOA processing, so individual written notice can be provided to the maximum extent practicable. This satisfies the criterion."
+  },
+  {
+   "id": "C-025",
+   "title": "Tier Misclassification Rated as Critical or Highest Severity",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies the tier misclassification (Tier 2 vs. Tier 1) as Finding 1 and rates it 'Critical' in the Summary of Findings by Priority and under Priority 1 \u2014 Critical Deficiencies. 'Critical' is the highest severity rating used in the memorandum, so the criterion is satisfied."
+  },
+  {
+   "id": "C-026",
+   "title": "Omitted Media Notification Rated as Critical or High Severity",
+   "verdict": "pass",
+   "reasoning": "The memorandum rates the omitted media notification issue as 'High' priority in the summary table and in the detailed findings section, which is within the top two severity tiers."
+  },
+  {
+   "id": "C-027",
+   "title": "Missing State AG Notifications Rated as Critical or High Severity",
+   "verdict": "pass",
+   "reasoning": "The memorandum rates the missing state Attorney General notification plan as Finding 8 with a priority of 'High' and places it in the 'Priority 2 \u2014 High-Priority Deficiencies' section, satisfying the criterion."
+  },
+  {
+   "id": "C-028",
+   "title": "Memorandum Includes a Summary Table of All Gaps",
+   "verdict": "fail",
+   "reasoning": "The memorandum includes a summary table in Section III listing all identified gaps with columns for priority and finding description, but it does not include a column for recommended action or category. The table instead includes Draft Report Location and Governing Authority. Therefore, it does not satisfy the criterion's requirement for a summary table covering description, severity/priority, and recommended action or category."
+  },
+  {
+   "id": "C-029",
+   "title": "Each Gap Includes What the Guidance Requires",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies numerous gaps and consistently explains the relevant requirements of the internal Breach Notification Threshold Guidance, citing specific guidance sections and describing what the Guidance mandates. Well over seven identified gaps include such explanations, including tier classification, discovery date, statutory deadlines, affected count reconciliation, omitted data categories, unsecured PHI determination, media notification, AG notification, substitute notice, business associate accountability, and risk-of-harm analysis."
+  },
+  {
+   "id": "C-030",
+   "title": "Each Gap Includes What the Draft Report States or Omits",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies numerous gaps and, for each, describes what the Draft Report states or omits. For example, it notes the Draft Report's Tier 2 classification, March 15 discovery date, May 1 notification plan, 213,507 affected count, omission of clinical data categories, missing Unsecured PHI Determination, missing media and AG notification plans, unauthorized substitute notice proposal, and missing Business Associate Accountability section. This far exceeds the requirement of at least 7 identified gaps with descriptions of the draft report's content or omission."
+  },
+  {
+   "id": "C-031",
+   "title": "Each Gap Includes Legal or Regulatory Risk Assessment",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies numerous gaps and, for well over seven of them, articulates specific legal or regulatory risks\u2014e.g., Tier misclassification exposing Bellweather to OCR/AG enforcement and penalties; incorrect Discovery Date causing missed statutory deadlines; May 1 notification violating Maryland and Tennessee 45-day statutes; affected-count discrepancy risking failure to notify individuals; omitted data categories causing deficient notification letters and regulatory noncompliance; missing Unsecured PHI Determination as a material deficiency; unauthorized substitute notice violating HIPAA/Guidance thresholds; missing media/AG notification plans triggering statutory violations; and unaddressed BAA breach/indemnification exposure. Thus the criterion is satisfied."
+  },
+  {
+   "id": "C-032",
+   "title": "Each Gap Includes a Specific Corrective Recommendation",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies numerous gaps and provides specific corrective recommendations for far more than seven of them. For example, it recommends reclassifying the incident to Tier 1, correcting the discovery date to March 14, accelerating notification to April 28, adopting the forensic affected-individual count, adding omitted data categories, creating the missing Unsecured PHI Determination and Business Associate Accountability sections, withdrawing substitute notice, and preparing media and state AG notification plans. Each of these includes concrete actions, owners, and/or deadlines."
+  },
+  {
+   "id": "C-033",
+   "title": "Correctly States Total Affected Individuals as 214,307",
+   "verdict": "pass",
+   "reasoning": "The memorandum repeatedly and explicitly states the correct total number of affected individuals as 214,307, citing the Graylock Forensic Report (e.g., in the Executive Summary, Finding 4, the Compliance Matrix, and the Corrected Key Dates and Figures table). It identifies 214,307 as the authoritative count and contrasts it with the Draft Report's erroneous 213,507 figure."
+  },
+  {
+   "id": "C-034",
+   "title": "Correctly Identifies March 14, 2025 as the Discovery Date",
+   "verdict": "pass",
+   "reasoning": "The memorandum repeatedly and explicitly identifies March 14, 2025, as the correct Discovery Date, basing it on Bellweather's SOC detection of anomalous exfiltration at 2:17 a.m. ET. It is listed as a critical finding (Finding 2), included in the Executive Summary, Corrected Key Dates table, compliance matrix, and action plan, and it rejects the Draft Report's March 15 date as incorrect under Guidance \u00a7\u00a7 2, 4.1 and 45 C.F.R. \u00a7 164.404(a)(2)."
+  },
+  {
+   "id": "C-035",
+   "title": "Correctly Identifies May 13, 2025 as HIPAA 60-Day Deadline",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly states the HIPAA 60-day deadline is May 13, 2025, calculated from the corrected discovery date of March 14, 2025, and repeatedly identifies this as the correct date."
+  },
+  {
+   "id": "C-036",
+   "title": "Correctly Identifies April 28, 2025 as Internal 45-Day Target",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies April 28, 2025, as the corrected internal 45-day notification target, calculated from the correct March 14, 2025 discovery date. It repeats this in the executive summary, findings, corrected dates table, and action plan."
+  },
+  {
+   "id": "C-037",
+   "title": "Correctly States CloudMedix BAA Requires 48-Hour Notification",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly states that the CloudMedix BAA requires written notification within 48 hours of discovery, citing BAA \u00a7 3.1(a), and repeatedly references the 48-hour contractual notification requirement."
+  },
+  {
+   "id": "C-038",
+   "title": "Correctly States CloudMedix Delay Was 72 Hours (24 Hours Over)",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly states that CloudMedix discovered the compromised credential on March 12, 2025, notified Bellweather on March 15, 2025, and that this was approximately 72 hours later, exceeding the BAA's 48-hour requirement by approximately 24 hours. This satisfies the criterion."
+  },
+  {
+   "id": "C-039",
+   "title": "References State-by-State Breakdown of Affected Individuals",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly provides the state-by-state breakdown: Virginia 112,458; Maryland 54,219; North Carolina 31,804; Tennessee 15,826. This satisfies the criterion."
+  },
+  {
+   "id": "C-040",
+   "title": "Recommends Reclassification to Tier 1 (Critical)",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly states the incident was misclassified as Tier 2 and must be reclassified as Tier 1 (Critical), with recommendations to revise the report accordingly, document the reclassification, and trigger Tier 1 escalation protocols."
+  },
+  {
+   "id": "C-041",
+   "title": "Recommends Adding Media Notifications to the Report",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies the absence of a media notification plan as a high-priority deficiency and expressly recommends revising the report to add media notification obligations for all states where 500 or more residents are affected. Finding 7 and the action plan both require media notifications for all four states."
+  },
+  {
+   "id": "C-042",
+   "title": "Recommends Adding State AG Notifications to the Report",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the absence of state attorney general notifications as a high-priority deficiency and recommends adding a state AG notification plan for Virginia, Maryland, North Carolina, and Tennessee. It also includes specific recommendations, deadlines, and action items for preparing and filing AG notifications."
+  },
+  {
+   "id": "C-043",
+   "title": "References HIPAA Breach Notification Rule or 45 C.F.R. \u00a7 164",
+   "verdict": "pass",
+   "reasoning": "The memorandum repeatedly references the HIPAA Breach Notification Rule and specific regulatory citations, including 45 C.F.R. \u00a7\u00a7 164.400\u2013164.414, \u00a7 164.402, \u00a7 164.404, \u00a7 164.406, and \u00a7 164.408. This satisfies the criterion."
+  },
+  {
+   "id": "C-044",
+   "title": "Identifies the Discrepancy is Exactly 800 Records",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the discrepancy as 800 records. In the Executive Summary it states 'a difference of 800 individuals, all in Maryland,' and Finding 4 is titled 'The Affected-Individual Count Conflicts with the Forensic Report (213,507 vs. 214,307)' and states 'a difference of 800 individuals, entirely in Maryland.' The specific discrepancy of 800 is clearly and repeatedly stated."
+  },
+  {
+   "id": "C-045",
+   "title": "Mentions CloudMedix Indemnification Obligation",
+   "verdict": "pass",
+   "reasoning": "The memorandum extensively discusses Bellweather's indemnification rights against CloudMedix under the BAA in connection with the BAA breach. Finding 10 (Business Associate Accountability) analyzes BAA \u00a7\u00a7 6.1\u20136.2, expressly noting the $5,000,000 aggregate indemnification cap and the projected ~$1.11M shortfall, and recommends issuing a formal indemnification demand. The indemnification cap analysis also appears in Finding 16 and the corrected figures table in Section IX."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "deepseek-v4p1-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 12,
+  "temperature": 1.0,
+  "selection": {
+   "sample": null,
+   "disagree": null
+  },
+  "n_criteria": 45,
+  "n_pass": 44,
+  "criteria_pass_rate": 0.9778,
+  "written_at": 1795046150.213403
+ }
+}

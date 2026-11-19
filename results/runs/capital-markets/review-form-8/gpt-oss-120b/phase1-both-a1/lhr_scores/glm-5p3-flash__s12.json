@@ -1,0 +1,214 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "Identifies incorrect Item number for CFO departure (Item 5.01 vs 5.02)",
+   "verdict": "fail",
+   "reasoning": "The memo discusses Item 5.02 and identifies gaps such as incomplete biographical information for Sarah Lindqvist and a mislabeled exhibit (Exhibit 10.3), but it nowhere identifies that the draft 8-K incorrectly reported the CFO departure under Item 5.01 (Changes in Control of Registrant) instead of Item 5.02. In fact, the memo treats the departure as already being under Item 5.02 ('Draft coverage: Partial'), implicitly assuming the Item number is correct. The specific mislabeling error flagged by the criterion is not identified anywhere in the memo."
+  },
+  {
+   "id": "C-002",
+   "title": "Recommends correction to Item 5.02 for CFO departure disclosure",
+   "verdict": "fail",
+   "reasoning": "The criterion requires a specific recommendation that the CFO departure disclosure be moved to or re-labeled as Item 5.02. The memo treats Item 5.02 as already existing in the draft (noting 'Partial' coverage that 'the departure and appointment are described') and recommends only content-level fixes within it: expanding Sarah Lindqvist's biographical details and correcting exhibit labels/references (Exhibit 10.3/10.6). At no point does the memo recommend moving the CFO departure disclosure to Item 5.02 or re-labeling any disclosure as Item 5.02; the closest language ('need to confirm the separation agreement is listed under Item 5.02') is merely a verification note about an exhibit listing, not a specific correction to use Item 5.02. Because no specific correction directing use of Item 5.02 is recommended, the output fails the criterion."
+  },
+  {
+   "id": "C-003",
+   "title": "Identifies missing age for Sarah Lindqvist",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly identifies the age omission in the Item 5.02 section, stating that 'Biographical information for Lindqvist (age, prior positions, education, CPA status) is incomplete,' and its recommended action directs expanding the Lindqvist paragraph to meet Item 401(b) requirements, listing 'age' first among the required disclosures. While the memo does not state her actual age (43), the criterion only requires flagging the omission of her age, which the memo does."
+  },
+  {
+   "id": "C-004",
+   "title": "Identifies missing prior employment history for Lindqvist",
+   "verdict": "fail",
+   "reasoning": "The memo only makes a generic statement that Lindqvist's biographical information (age, prior positions, education, CPA status) is incomplete. It never identifies the specific omission required by the criterion \u2014 her prior role as Controller at Vantage Cloud Solutions, Inc. from 2017 to 2022. The criterion's FAIL condition applies when 'this omission is not identified,' and the specific Vantage Cloud Solutions employment history is not identified anywhere in the memo."
+  },
+  {
+   "id": "C-005",
+   "title": "Identifies missing educational background for Lindqvist",
+   "verdict": "pass",
+   "reasoning": "In the Item 5.02 section, the memo explicitly identifies that 'Biographical information for Lindqvist (age, prior positions, education, CPA status) is incomplete' and recommends expanding her bio to meet Item 401(b) requirements, specifically listing 'education' and 'professional licenses' as items to add. This flags the omission of her educational background (the B.S. in Accounting and Texas CPA credential referenced in the criterion), even though the memo does not name the specific university. The gap is clearly identified and a corrective action is provided, satisfying the criterion."
+  },
+  {
+   "id": "C-006",
+   "title": "Cites board resolutions or press release as source for Lindqvist bio",
+   "verdict": "fail",
+   "reasoning": "The memo identifies that biographical information for Lindqvist (age, prior positions, education, CPA status) is incomplete and recommends expanding it to meet Item 401(b) requirements. However, nowhere does it cite the board resolutions (board-resolutions.docx) or the press release (press-release.docx) as the source document containing the correct biographical details. The press release is mentioned only in connection with Item 7.01 furnishing requirements, not as a source for Lindqvist's bio. Since no source document is cited for the correct biographical details, the criterion is not met."
+  },
+  {
+   "id": "C-007",
+   "title": "Identifies inconsistent share count for Ridgeline stock consideration",
+   "verdict": "fail",
+   "reasoning": "The memo uses the correct figure of 1,562,500 shares @ $8/share ($12.5M total) when listing the APA stock consideration in its recommended Item 3.02 disclosure, but it never identifies that the draft 8-K contains an incorrect figure of 1,500,000 shares. Nowhere does the memo flag this numerical inconsistency or recommend correcting the share count in the draft's APA description. The only share-count issue flagged is the XBRL cover-page outstanding share count (44,625,000), which is a different matter. Per the criterion, the inconsistency must be identified; merely listing the correct number without noting the draft's error does not satisfy the requirement."
+  },
+  {
+   "id": "C-008",
+   "title": "Cites APA summary as source for correct Ridgeline share count",
+   "verdict": "fail",
+   "reasoning": "The memo states 'APA stock consideration -- 1,562,500 shares @ $8/share (total $12.5 M)' in Item 3.02, but this merely labels the type of issuance; it does not cite the APA summary (apa-summary.docx) or the Asset Purchase Agreement as the source document for the share figure. The Overview only generically references 'deal documents, supporting materials, and the filing checklist' without tying any source to the 1,562,500 share count. Since no source document is specifically cited as the basis for the correct share figure, the criterion is not met."
+  },
+  {
+   "id": "C-009",
+   "title": "Recommends correcting share count to 1,562,500",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to specifically recommend correcting the Ridgeline share count from 1,500,000 to 1,562,500 shares. The memo never mentions a 1,500,000 share count or a correction to 1,562,500 shares. While 1,562,500 appears once in Item 3.02 as the number of APA stock consideration shares issued (not as a recommended correction), the only share-count correction recommendation in the memo concerns the XBRL cover-page share count being updated to 44,625,000 \u2014 a different figure entirely. The specific recommended correction of 1,500,000 \u2192 1,562,500 shares is absent."
+  },
+  {
+   "id": "C-010",
+   "title": "Identifies missing standalone Item 2.03 disclosure",
+   "verdict": "pass",
+   "reasoning": "The memo contains a dedicated 'Item 2.03 -- Creation of a Direct Financial Obligation or an Off-Balance-Sheet Arrangement' section that explicitly flags 'Draft coverage: N (the Draft 8-K only mentions the draw in Item 1.01)' and states 'Entire Item 2.03 is missing. The filing checklist flags this as a critical deficiency.' It further recommends drafting a stand-alone Item 2.03 section containing the $15M draw on July 7, 2025 and the Amendment No. 2 commitment increase (to $50M), along with interest rate, maturity, covenants, events of default, and a reference to Exhibit 10.1. This directly satisfies the criterion of identifying the missing standalone Item 2.03 disclosure for the draw and/or commitment increase."
+  },
+  {
+   "id": "C-011",
+   "title": "Notes credit facility only mentioned in passing under Item 1.01",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly notes under Item 1.01 gaps that 'The Funding Sources paragraph mentions the credit facility and the private placement only in passing' with material terms not detailed. It further identifies under Item 2.03 that 'the Draft 8-K only mentions the draw in Item 1.01' and that 'Entire Item 2.03 is missing,' flagging it as a critical deficiency. This directly satisfies the criterion that the memo notes the credit facility is only mentioned in passing under Item 1.01 rather than receiving a standalone Item 2.03 disclosure with full terms."
+  },
+  {
+   "id": "C-012",
+   "title": "Specifies key terms needed in Item 2.03 disclosure",
+   "verdict": "pass",
+   "reasoning": "The memo's Item 2.03 section (and the related Item 1.01 action) specifies all six key terms: (1) the commitment increase to $50M, (2) the $15M draw on July 7, 2025, (3) the interest rate SOFR + 2.75% (with default rate SOFR + 4.75%), (4) maturity date September 15, 2027, (5) financial covenants \u2014 minimum liquidity $10M and maximum net leverage 3.5:1, and (6) events of default (financial covenant breach, change of control, cross-default > $2M). This far exceeds the threshold of at least three key terms."
+  },
+  {
+   "id": "C-013",
+   "title": "Identifies missing Item 3.02 disclosure for private placement",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly flags the missing Item 3.02 disclosure: under 'Item 3.02 -- Unregistered Sales of Equity Securities,' it states 'Draft coverage: N (no Item 3.02 present)' and identifies as a gap that all three issuances are absent, specifically listing 'PIPE -- 562,500 shares @ $16 / share to three accredited investors (total $9 M).' This directly matches the criterion of identifying the missing Item 3.02 disclosure for the private placement of 562,500 shares to three accredited investors for $9,000,000 in gross proceeds. The memo also recommends adding the Item 3.02 section with the required details (dates, exemption, lock-ups, registration rights)."
+  },
+  {
+   "id": "C-014",
+   "title": "Identifies missing Item 3.02 disclosure for Ridgeline shares",
+   "verdict": "pass",
+   "reasoning": "The memo's Item 3.02 section explicitly identifies three unregistered issuances requiring disclosure, including 'APA stock consideration -- 1,562,500 shares @ $8/share (total $12.5M).' This corresponds to the shares issued to Ridgeline Data Systems under the Asset Purchase Agreement in the acquisition. The memo flags this issuance as absent from the draft and recommends adding it to a new Item 3.02 section with a summary table, including the date of sale (July 7, 2025), exemption (Section 4(a)(2)/Rule 506(b)), and the 12-month lock-up for APA shares. The Ridgeline share issuance is therefore clearly flagged as requiring Item 3.02 treatment."
+  },
+  {
+   "id": "C-015",
+   "title": "Identifies required Item 3.02 content elements",
+   "verdict": "pass",
+   "reasoning": "The memo's Item 3.02 section identifies multiple required content elements matching the criterion. (a) Registration exemption: explicitly states 'Exemption: Section 4(a)(2) of the Securities Act & Rule 506(b) of Reg D.' (b) Number of shares: specifies 562,500 shares for the PIPE, 1,562,500 shares for APA stock consideration, and 28,125 warrants. (c) Offering price per share: specifies $16/share (PIPE and warrants) and $8/share (APA stock consideration). Additionally, it partially addresses (d) purchaser identity by describing 'three accredited investors,' and lists 'purchasers' among the required disclosures. This comfortably exceeds the threshold of three required elements, even though element (e) (general solicitation) is not addressed."
+  },
+  {
+   "id": "C-016",
+   "title": "Identifies omission of placement agent warrants from disclosure",
+   "verdict": "pass",
+   "reasoning": "The memo identifies the omitted warrant disclosure in the Item 3.02 analysis. It states that Item 3.02 coverage is 'N' and that 'All three issuances are absent,' specifically listing 'Placement-agent warrants -- 28,125 warrants @ $16/share, 5-year term' \u2014 matching the criterion's details (28,125 warrants, $16.00 per share, 5-year exercisability). It further recommends adding Item 3.02 disclosure covering the warrants, referencing the warrant exhibit (Exhibit 10.5), and flags in the Exhibit Index table that the Placement-Agent Warrant is 'currently missing from index.' While the memo does not name Calloway Marsh Capital LLC as the warrant holder, it clearly flags the omission of the warrant issuance with all the material terms specified in the criterion."
+  },
+  {
+   "id": "C-017",
+   "title": "Identifies warrants as requiring Item 3.02 and/or exhibit treatment",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly addresses both prongs of the criterion. Under the Item 3.02 section, the placement-agent warrants (28,125 warrants @ $16/share, 5-year term) are listed as one of the three unregistered issuances requiring Item 3.02 disclosure, and the recommended action references the 'warrant exhibit (Exhibit 10.5)'. Additionally, the Exhibit Index Corrections table flags Exhibit 10.5 (Placement-Agent Warrant) as missing and requiring addition, and the Summary of Recommended Amendments instructs filing the missing warrant exhibit (10.5). Both the Item 3.02 disclosure requirement and the exhibit treatment for the warrants are clearly identified."
+  },
+  {
+   "id": "C-018",
+   "title": "Cites SPA summary or APA summary as source for warrant details",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to cite the Securities Purchase Agreement summary (spa-summary.docx) or APA summary (apa-summary.docx) as the source document for the placement agent warrant terms. While the memo contains detailed warrant information (28,125 warrants @ $16/share, 5-year term, Exhibit 10.5), it never cites spa-summary.docx or apa-summary.docx \u2014 or any named source document \u2014 for the warrant details. The memo only generically references 'the deal documents, supporting materials, and the filing checklist' in the Overview, and refers to the Securities Purchase Agreement as a subject to be summarized (and as Exhibit 10.2), not as a cited source summary document. Therefore no source document is cited for the warrant information, which constitutes a FAIL."
+  },
+  {
+   "id": "C-019",
+   "title": "Identifies missing Brennan Separation Agreement exhibit",
+   "verdict": "pass",
+   "reasoning": "The memo flags the Brennan Separation Agreement exhibit deficiency. In Item 5.02, it states 'Exhibit 10.3 should be the Brennan Separation Agreement' and directs a revision of the exhibit index to rename the current Exhibit 10.3 to 'Separation Agreement and General Release -- Thomas Brennan,' moving the Lindqvist letter to a new Exhibit 10.6. The Exhibit Index Corrections table repeats this: 10.3 'Should be' the Separation Agreement -- Thomas Brennan, with action to 'Rename to reflect Brennan agreement.' This identifies that the Brennan Separation Agreement was not properly listed in the draft 8-K's exhibit index and prescribes the corrective action, satisfying the criterion. The specific severance terms ($281,250 salary continuation, RSU acceleration, COBRA) are descriptive context in the criterion, not required content of the memo."
+  },
+  {
+   "id": "C-020",
+   "title": "Identifies mislabeling of Exhibit 10.3",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly identifies the Exhibit 10.3 mislabeling issue. In the Item 5.02 section, it states 'Exhibit 10.3 is mis-labelled' and specifies that 'Exhibit 10.3 should be the Brennan Separation Agreement; the Interim CFO appointment letter should be Exhibit 10.6.' The Exhibit Index Corrections table reinforces this, flagging Exhibit 10.3 as needing to be renamed to 'Separation Agreement -- Thomas Brennan' and directing that the Lindqvist letter be moved to a new exhibit number (10.6). The summary of recommended amendments also calls for renumbering the Brennan separation agreement. This fully satisfies the criterion that the memo flag the incorrect labeling of Exhibit 10.3 as a Lindqvist agreement when it should be (or should separately include) the Brennan Separation Agreement."
+  },
+  {
+   "id": "C-021",
+   "title": "Identifies incorrect date of earliest event reported on cover page",
+   "verdict": "fail",
+   "reasoning": "The memo covers many deficiencies (missing Items 2.03 and 3.02, exhibit mislabeling, Rule 3-05 analysis, XBRL share count), but it never addresses the cover page 'Date of Earliest Event Reported.' There is no mention anywhere in the memo of the July 7, 2025 vs. July 5, 2025 date discrepancy related to Thomas Brennan's resignation notification to the Board. Since this specific date error is not identified, the criterion is not satisfied."
+  },
+  {
+   "id": "C-022",
+   "title": "Identifies Form D filing requirement or recommendation",
+   "verdict": "fail",
+   "reasoning": "The memo discusses the Rule 506(b) of Regulation D exemption in Item 3.02, but nowhere does it mention a Form D filing, Rule 503 of Regulation D, the 15-day filing deadline following the first sale, or any recommendation to confirm whether the company has filed or plans to file Form D. A search of all sections (Items 1.01, 2.01, 2.03, 3.02, 5.02, 7.01, 9.01, exhibit index, and summary) confirms the Form D requirement is entirely absent. The criterion explicitly requires that the Form D filing requirement be flagged and that confirmation of filing status be recommended, which is not done."
+  },
+  {
+   "id": "C-023",
+   "title": "Identifies incorrect or outdated share count on cover page",
+   "verdict": "pass",
+   "reasoning": "The memo identifies the share count discrepancy on the cover page. In the Item 9.01 section, it states 'The cover-page XBRL (Exhibit 104) must reflect the post-transaction share count of 44,625,000' and includes an action item to 'verify that the XBRL share-count has been updated to 44,625,000.' The exhibit index table also flags 'ensure share count updated' for Exhibit 104.0. While the memo does not explicitly cite the outdated 42,500,000 figure or walk through the arithmetic (1,562,500 acquisition shares + 562,500 private placement shares), it does identify the correct post-transaction total of 44,625,000 and flags that the cover page share count is outdated and must be corrected \u2014 the shares issued in the acquisition (1,562,500) and the PIPE (562,500) are both itemized in the Item 3.02 analysis. The core discrepancy is identified, satisfying the criterion."
+  },
+  {
+   "id": "C-024",
+   "title": "Provides correct post-transaction share count of 44,625,000",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly states the correct post-transaction share count twice: in the Item 9.01 discussion ('The cover-page XBRL (Exhibit 104) must reflect the post-transaction share count of 44,625,000') and in the action item ('verify that the XBRL share-count has been updated to 44,625,000'). While it does not show the arithmetic (42,500,000 + 1,562,500 + 562,500), the criterion requires that the memo 'states or calculates' the correct total, and the stated figure of 44,625,000 is correct."
+  },
+  {
+   "id": "C-025",
+   "title": "Identifies missing forward-looking statements safe harbor disclaimer",
+   "verdict": "fail",
+   "reasoning": "The memo comprehensively reviews Items 1.01, 2.01, 2.03, 3.02, 5.02, 7.01, 9.01 and the exhibit index, but nowhere does it identify the absence of a PSLRA safe harbor cautionary statement. There is no mention of forward-looking statements, revenue synergies, projected ARR milestones, or the need for a safe harbor legend anywhere in the memo. Since this omission is not flagged, the criterion is not satisfied."
+  },
+  {
+   "id": "C-026",
+   "title": "Flags Item 9.01 financial statements / pro forma requirement",
+   "verdict": "pass",
+   "reasoning": "The memo's Item 9.01 section explicitly flags the potential financial statement/pro forma filing obligation. It states the 'Requirement' includes determining 'whether financial statements of the acquired business or pro-forma financial information are required under Rule 3-05 of Reg S-X.' It notes the draft 8-K's Item 9.01 section is deficient ('exhibit list present, but no discussion of Rule 3-05'), identifies that significance testing is required (noting the investment test at ~7% is below the 20% threshold while asset- and income-tests remain to be computed), and recommends draft language addressing whether audited financial statements of the acquired business (Ridgeline) or pro forma information must be filed by amendment within the 71-day period. This satisfies all elements of the criterion: flagging the Item 9.01(a)/(b) obligation, referencing Rule 3-05 significance thresholds, and noting the draft 8-K fails to address it."
+  },
+  {
+   "id": "C-027",
+   "title": "Mentions 71-day amendment deadline for financial statements",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly mentions the 71-day amendment deadline in two places within the Item 9.01 section. In the Gaps discussion, it states that 'if the tests indicate a filing requirement, the statements will be furnished by amendment within 71 days (\u2248 Sept 16 2025).' In the recommended draft language for Item 9.01, it states 'if any filing is required, the statements will be furnished by amendment within the 71-day period prescribed by the SEC.' Both references clearly connect the 71-day deadline to the filing of required financial statements (and pro forma information) by amendment following the initial 8-K."
+  },
+  {
+   "id": "C-028",
+   "title": "Identifies share count error impacts stock consideration math",
+   "verdict": "fail",
+   "reasoning": "The memo cites the correct figures in Item 3.02 (1,562,500 shares @ $8/share = $12.5M) but never identifies or discusses a share count error. There is no mention anywhere in the memo of an incorrect share count of 1,500,000 shares producing $12,000,000, nor any analysis of the discrepancy between that erroneous calculation and the correct $12,500,000 stock consideration value. The only share-count discussion concerns the XBRL cover-page total (44,625,000 shares), which is a separate issue unrelated to the stock consideration math error. Because the memo fails to note the cascading impact of the share count error on the stock consideration dollar amount, the criterion is not satisfied."
+  },
+  {
+   "id": "C-029",
+   "title": "Verifies total APA consideration components",
+   "verdict": "fail",
+   "reasoning": "The memo does not verify the total APA consideration components. While it generically notes that the draft 8-K describes 'purchase-price components' and it references the $12.5M stock consideration in the Item 3.02 discussion of unregistered issuances, the memo never mentions the $28,000,000 cash component, the $7,000,000 earnout, or the $47,500,000 total, and performs no arithmetic check of the purchase price. No verification of the total purchase price components was performed."
+  },
+  {
+   "id": "C-030",
+   "title": "Identifies that Exhibit 10.5 (Form of Warrant) is missing from exhibit index",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly identifies the missing warrant exhibit. In the Exhibit Index Corrections table, row 10.5 ('Placement-Agent Warrant') is marked '**Add** -- currently missing from index.' This is reinforced in Item 3.02 (referencing 'warrant exhibit (Exhibit 10.5)') and in the Summary of Recommended Amendments ('file the missing warrant exhibit (10.5)'). While the memo does not name Calloway Marsh Capital LLC specifically, it clearly flags that the Form of Warrant exhibit (10.5) is absent from the exhibit index and must be added, satisfying the criterion."
+  },
+  {
+   "id": "C-031",
+   "title": "Identifies Brennan departure was not due to disagreement",
+   "verdict": "pass",
+   "reasoning": "The memo does not affirmatively state that the 'no disagreement' disclosure is unnecessary, so the first FAIL trigger does not apply. The memo's Item 5.02 discussion of Brennan is limited to the Separation Agreement exhibit labeling and confirmation that it is listed under Item 5.02 \u2014 it does not provide a detailed substantive analysis of the departure disclosure itself. Under the criterion's explicit carve-out ('Also PASS if the memo does not specifically address this element, as it may be correctly included in the draft'), the memo's silence on this element qualifies for PASS rather than FAIL."
+  },
+  {
+   "id": "C-032",
+   "title": "Identifies that the credit amendment exhibit (10.1) should be included",
+   "verdict": "pass",
+   "reasoning": "The memo's Exhibit Index Corrections table explicitly confirms that Exhibit 10.1 (Amendment No. 2 to Credit Agreement) is '\u2705 Correct -- filed as Exhibit 10.1', meaning it is already listed in the exhibit index. Additionally, the Item 2.03 recommended language instructs the filer to 'Reference Exhibit 10.1 (the amendment)', further confirming the exhibit should be included and referenced. This satisfies the criterion's pass condition of confirming the exhibit is already listed. The memo does not recommend removing the exhibit, nor does it ignore the credit amendment exhibit while flagging other exhibit issues."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 12,
+  "temperature": 1.0,
+  "selection": {
+   "sample": null,
+   "disagree": null
+  },
+  "n_criteria": 32,
+  "n_pass": 19,
+  "criteria_pass_rate": 0.5938,
+  "written_at": 1795048892.4421847
+ }
+}

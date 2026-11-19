@@ -189,10 +189,11 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
 ## Direction 1 (D1): judge self-agreement + rubric rewrite loop
 - 2026-11-18 Found: client._anthropic_request never sent a temperature, so every Phase 1 Sonnet BATCH grade ran at the
   Anthropic default (1.0) while its cache key says 0.0. DeepSeek/GLM (Fireworks realtime) did send 0. Phase 1 Sonnet
-  numbers are therefore T=1 single samples. Fixed: batch requests now send the temperature; score files record
+  numbers are therefore T=1 single samples. Score files now record
   meta.temperature; grade.py refuses to reuse a score file graded at another temperature.
 - 2026-11-18 D1.1 plan: re-grade the 39 Phase 1 runs (K3 + gpt-oss): s1-s3 at T=0 (DeepSeek, GLM, Sonnet batch),
   s11-s15 at T=1 (DeepSeek, GLM). Sonnet's legacy s0 counts as T=1. Budget cap d1 = $100 (est. ~$80).
   Driver: scripts/d1_regrade.sh. Analysis: python -m lhr.analysis.self_agreement -> results/tables/d1_self_agreement.md.
   Go/no-go for the rewrite loop: >= 5% of criteria unstable on 2+ answers at T=1 for some judge; else target
   Phase 1 cross-judge disagreement.
+- 2026-11-18 Sending temperature to Sonnet 4.6 fails: all 4,575 T=0 batch requests errored with "temperature: Extra inputs are not permitted" (not billed). Sonnet has no T=0 setting; its repeats are s11-s13 at the API default, recorded as T=1 (`d1_regrade.sh --only sonnet`). T=0 reproducibility is measured on DeepSeek and GLM only.

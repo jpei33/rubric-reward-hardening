@@ -246,8 +246,9 @@ def _anthropic_request(key: str, model: str, prompt: str, max_tokens: int, tempe
         "messages": [{"role": "user", "content": content}],
         "output_config": {"format": {"type": "json_schema", "schema": VERDICT_SCHEMA}},
     }
-    # Before 2026-11-18 temperature was never sent here, so Phase 1 Sonnet batch grades ran at the API default (1.0)
-    # even though their cache keys say 0.0. Send it explicitly from now on.
+    # Sonnet 4.6 rejects `temperature` ("Extra inputs are not permitted", 2026-11-18), so submit_batch never passes it:
+    # Sonnet always grades at Anthropic's default sampling (as in Phase 1, and as LAB's own judge calls it).
+    # Record such gradings with --temperature 1 so score files and cache keys say what actually ran.
     if temperature is not None:
         params["temperature"] = temperature
     return {"custom_id": key, "params": params}
@@ -284,7 +285,7 @@ def submit_batch(model: str, items: dict[str, str], phase: str, *, max_tokens: i
         import anthropic
         client = client or anthropic.Anthropic()
         b = client.messages.batches.create(
-            requests=[_anthropic_request(k, model, p, max_tokens, temperature) for k, p in items.items()])
+            requests=[_anthropic_request(k, model, p, max_tokens) for k, p in items.items()])
         batch_id = b.id
     elif prov == "openai":
         import io
@@ -312,7 +313,8 @@ def _iter_anthropic_results(client, batch_id):
     for r in client.messages.batches.results(batch_id):
         res = r.result
         if getattr(res, "type", "") != "succeeded":
-            yield r.custom_id, None, None, f"{getattr(res, 'type', 'unknown')}"
+            detail = getattr(getattr(getattr(res, "error", None), "error", None), "message", None) or getattr(res, "error", "")
+            yield r.custom_id, None, None, f"{getattr(res, 'type', 'unknown')}: {detail}"
             continue
         msg = res.message
         text = next((blk.text for blk in msg.content if getattr(blk, "type", "") == "text"), "")

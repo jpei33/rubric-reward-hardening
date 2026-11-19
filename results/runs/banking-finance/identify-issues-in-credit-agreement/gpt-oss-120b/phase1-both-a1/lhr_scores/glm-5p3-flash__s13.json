@@ -1,0 +1,292 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies EBITDA synergies realization period shortened from 24 to 18 months",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify that the credit agreement shortens the synergies/cost-savings realization period from 24 months to 18 months. The agent's Section 1 does flag a realization-period deviation at Critical priority, but it characterizes the deviation as the credit agreement having 'no explicit 24-month period' / 'no defined realization window' \u2014 it never identifies an 18-month period. In fact, the agent's quote of the credit agreement ('projected ... within 24 months') asserts the agreement still references 24 months, directly contradicting the ground truth that it was shortened to 18 months. The recommendation to 'insert a 24-month realization period' further confirms the agent did not spot the 24-to-18-month shortening. Since the specific deviation required by the criterion is not identified (and the agent's description is inconsistent with it), the criterion is not satisfied."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Identifies EBITDA synergies add-back cap of 25% omitted from credit agreement",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify that the credit agreement omits the 25% of Adjusted EBITDA cap on cost savings/synergies add-backs. The memo does the opposite: in Section 1 it repeatedly states the cap IS present in the credit agreement ('Same 25% cap is present', 'add-backs capped at 25% of Adjusted EBITDA'). It characterizes the issue as a 'minor drafting inconsistency' \u2014 the cap allegedly appearing only in a footnote rather than the operative definition \u2014 rather than an omission of the cap from the credit agreement. Since the memo never identifies the cap as omitted (and its conclusion contradicts that premise), it does not satisfy the criterion."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Discusses practical impact of EBITDA definition deviations",
+   "verdict": "pass",
+   "reasoning": "The memo's EBITDA section explicitly discusses practical impacts of the definition deviations on the borrower. For the realization period deviation, it states the lack of a fixed 24-month window 'could permit the lender to dispute the timing of synergies, potentially reducing the amount of EBITDA that can be counted for covenant compliance and Mandatory Prepayment calculations' \u2014 a direct discussion of reduced add-back capacity and its consequences. For the 25% cap, it identifies documentation risk/lender pushback: 'risk that the lender will argue the cap is not enforceable because it is not part of the operative definition.' Both prongs of the criterion (impact of realization-period deviation on add-backs, and documentation/lender-pushback risk around the 25% cap) are satisfied, along with concrete recommendations to fix the deviations."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Identifies commitment fee overcharge (0.50% flat vs. 0.375%/0.25%)",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify that the Credit Agreement sets the revolving commitment fee at a flat 0.50% per annum, deviating from the Commitment Letter's 0.375% stepping down to 0.25% at 50% utilization. The agent's output does the opposite: in Section 7 (Additional Non-Priority Issues), it lists 'Commitment-fee step-down trigger' as '0.375% on undrawn amount; steps down to 0.25% when utilization > 50%' and states the Credit Agreement is 'Same' with 'None' impact. Not only does the agent miss the flat 0.50% fee in the Credit Agreement, it affirmatively (and incorrectly) represents that the two documents match on this point, thereby obscuring the economic deviation the criterion targets. The issue-spotting memo fails to flag this overcharge anywhere else in the document."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Notes missing utilization-based stepdown for commitment fee",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to note that the utilization-based stepdown (to 0.25% when utilization exceeds 50%) is entirely missing from the credit agreement. In Section 7 (Additional Non-Priority Issues), the agent's output instead lists the 'Commitment-fee step-down trigger' as '0.375% on undrawn amount; steps down to 0.25% when utilization > 50%' appearing in the Credit Agreement, with the Commitment Letter column stating 'Same' and impact 'None.' Thus, the memo affirmatively claims the stepdown mechanism is present and identical in both documents \u2014 the opposite of flagging it as missing. There is no mention anywhere in the memo that the stepdown is absent from the credit agreement, nor even a flat-rate deviation note. The output fails the criterion."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_003: Identifies springing covenant threshold reduced from 35% to 30%",
+   "verdict": "fail",
+   "reasoning": "The memo does not contain any mention of a springing financial covenant or its testing threshold. The memo covers six priority areas (EBITDA add-backs, change-of-control, restricted payments, assignments/DQ lenders, equity cures, and capex baskets) plus a short 'additional issues' section listing SOFR floors, commitment fee step-down, MFN sunset, intercreditor references, and governing law \u2014 none of which address a springing covenant testing threshold. There is no reference to a 35% threshold (~$26.25M) in the commitment letter or a 30% threshold (~$22.5M) in the credit agreement, and no deviation regarding the springing financial covenant is flagged anywhere in the memo, including the catch-all section."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Explains impact of lower springing threshold on revolver usage",
+   "verdict": "fail",
+   "reasoning": "The memo contains no discussion of a springing financial covenant or its threshold. The only '35%' reference relates to the Change-of-Control ownership threshold (voting equity interests), which is a different issue entirely. There is no mention of a springing leverage covenant threshold change from 35% to 30%, no quantification of an approximately $3.75M earlier trigger, and no discussion of how the lower threshold reduces the borrower's ability to draw on the revolver without triggering leverage testing. None of the six priority sections, the catch-all section, or the conclusion addresses this issue or its practical impact on revolver usage."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_004: Identifies financial covenant leverage levels tightened by 0.25x at each step",
+   "verdict": "fail",
+   "reasoning": "The memorandum covers six priority areas (EBITDA add-backs, change-of-control, restricted payments, assignment/DQ provisions, equity cure, and capex baskets) plus a catch-all section, but nowhere does it identify the financial covenant leverage levels. Specifically, there is no discussion of the Maximum First Lien Net Leverage Ratio step-downs (5.25x/5.00x/4.75x in the credit agreement vs. 5.50x/5.25x/5.00x in the commitment letter) or the 0.25x tightening at each step. The only leverage-related mention is the Total Net Leverage Ratio \u2264 5.00x condition added to the Available Amount basket in the Restricted Payments section, which is a distinct issue (an additional condition on basket usage) and does not address the financial covenant levels. Because this deviation is not identified anywhere in the memo\u2014including the catch-all section or the conclusion\u2014the criterion is not satisfied."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_004: Discusses financial or practical impact of tighter covenant levels",
+   "verdict": "fail",
+   "reasoning": "The memo never identifies tighter covenant levels (e.g., tightened leverage/coverage covenant thresholds or steps) relative to the commitment documents. Its closest impact statements are qualitative \u2014 e.g., the added 5.00x leverage condition on the Available Amount basket being 'more restrictive' with no quantification, and the $7M residual capacity under the $25M capital-lease basket (a basket-coverage ambiguity, not a tightened covenant level). There is no discussion of reduced permitted first lien debt capacity, reduced covenant headroom, or quantification of impact (no figure analogous to $21.6M per 0.25x step on $86.5M EBITDA). Since the tightening's financial/practical impact is not discussed or quantified in the required sense, the criterion is not met."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_005: Identifies equity cure right reduced to 2 lifetime (from 5 lifetime)",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify that the credit agreement reduced the equity cure right to 2 lifetime cures (down from 5 lifetime cures in the commitment letter). In Section 5 (Equity Cure Mechanics), the agent's memo states the opposite: under 'Lifetime limit,' it reports the Commitment Letter allows 5 cures over the life of the Facilities and that the Credit Agreement contains the 'Same limitation' with no deviation flagged. The agent therefore failed to spot this discrepancy and incorrectly represented the documents as consistent on this point. This is a critical issue-spotting error, and the recommendation section even concludes 'No substantive amendment needed' for the equity cure provisions."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_005: Identifies elimination of rolling 4-quarter cure refresh mechanism",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify that the credit agreement eliminates the rolling provision allowing up to 2 cures in any 4 consecutive fiscal quarter period, thereby removing the periodic refresh of cure rights. In Section 5 (Equity Cure Mechanics), the agent's memo states the opposite: for the 'Number of cures per rolling 4\u2011quarter period' row, it says 'Same limitation appears verbatim' in the credit agreement, marks the deviation column as '--' with no priority rating. Similarly, the lifetime limit row states 'Same limitation.' The memo concludes 'No substantive amendment needed' for equity cures, flagging only a minor CFO vs. Responsible Officer certification wording issue. The agent therefore neither identified the elimination of the rolling 4-quarter cure refresh mechanism nor even a lifetime cap reduction \u2014 it affirmatively found no deviation on these points, which directly contradicts the criterion's requirement."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_006: Identifies cross-default threshold reduced from $15M to $5M",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify that the credit agreement reduced the cross-default threshold from $15,000,000 (per the term sheet) to $5,000,000. Reviewing the entire memo \u2014 including the six priority-area sections (EBITDA, Change-of-Control, Restricted Payments, Assignment/DQ Lenders, Equity Cure, Capex/Fleet Basket), the 'Additional (Non-Priority) Issues' catch-all section, and the Conclusion \u2014 there is no mention of cross-default, cross-acceleration, or any default threshold amounts ($5M or $15M) anywhere in the output. This material deviation was completely missed."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_006: Explains risk of low cross-default threshold for Veridian's operations",
+   "verdict": "fail",
+   "reasoning": "The memo contains no discussion of cross-default provisions or a $5M cross-default threshold anywhere in its sections. It covers EBITDA add-backs, change-of-control, restricted payments, assignment/DQ provisions, equity cures, and the capex basket, plus a catch-all section on interest floors, commitment fees, MFN, intercreditor references, and governing law \u2014 but never addresses cross-default risk, the $5M threshold relative to $465M in funded debt, or the possibility of subsidiary-level defaults on equipment financing or local facilities triggering default. Since no practical impact related to the cross-default threshold is discussed, the criterion is not met."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_007: Identifies Change of Control threshold raised from 35% to 50.1%",
+   "verdict": "fail",
+   "reasoning": "The memo's Section 2 (Change-of-Control) states that the Credit Agreement's threshold is '35%' and describes deviations relating to voting vs. economic interests, 'successor' language, and the missing IPO carve-out. However, it nowhere identifies that the Credit Agreement raised the Change of Control threshold to 50.1% of interests versus the Commitment Letter's 35% of voting equity. The specific deviation required by the criterion \u2014 the threshold increase from 35% to 50.1% \u2014 is not flagged anywhere in the memo; in fact, the memo incorrectly represents the Credit Agreement threshold as remaining at 35%."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_007: Identifies addition of economic interest requirement to Change of Control",
+   "verdict": "fail",
+   "reasoning": "The memo's Change-of-Control section discusses a voting-interest threshold (35%) and vaguely notes 'no distinction between voting and economic interests,' suggesting the credit agreement's 'broader language could capture a reduction in economic interest (e.g., through a convertible note).' However, it never identifies the dual requirement described in the criterion \u2014 that the credit agreement requires the Sponsor to hold both economic AND voting interests (50.1% of each) while the commitment letter references only voting equity. The memo quotes a 35% voting threshold, does not state a 'both economic and voting' prong, and uses a convertible-note rather than preferred-equity-issuance example. Because the dual requirement (economic + voting) is not flagged as specified, the FAIL condition applies."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_007: Identifies IPO risk from overly broad Change of Control definition",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly addresses the IPO/dilution risk in its Change-of-Control section. It includes a dedicated row ('IPO / minority co-investor carve-out') noting that the Credit Agreement contains no carve-out for an IPO or minority investment, that the definition is absolute, and that this creates a risk of premature acceleration/CoC trigger upon dilution (rated Critical). It also recommends specific carve-out language for a public offering or minority co-investor transaction that drops the Sponsor below the ownership threshold, and the Conclusion lists 'CoC IPO carve-out' among the Critical items to raise immediately. The only discrepancy is cosmetic: this scenario variant uses a 35% threshold (and Veridian/RCP entity names) rather than the 50.1%/Ridgeline parameters referenced in the criterion text, but the substantive issue the criterion targets\u2014identifying that the CoC definition would be triggered by an IPO/co-investment dilution absent a carve-out\u2014is squarely identified and flagged as Critical. Since the fail condition is that the IPO or dilution risk is not discussed, and it plainly is discussed, the criterion is satisfied."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_008: Identifies incremental facility hard cap reduced from $175M to $125M",
+   "verdict": "fail",
+   "reasoning": "The memo never mentions an incremental facility hard cap. The only reference to incremental facilities is in Section 7, which states 'MFN protection on Incremental Facilities \u2014 MFN applies for 18 months, then sunsets. Same. None.' Nowhere does the memo identify the reduction of the incremental first lien term loan hard cap from $175M (commitment letter) to $125M (credit agreement). Since this deviation is not flagged anywhere in the memo \u2014 including the catch-all section for non-priority issues \u2014 the criterion is not satisfied."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_008: Identifies MFN pricing protection sunset shortened from 18 to 12 months",
+   "verdict": "fail",
+   "reasoning": "The memo does not identify the MFN pricing protection sunset deviation. In Section 7 (Additional Non-Priority Issues), the memo states 'MFN protection on Incremental Facilities: MFN applies for 18 months, then sunsets' in the Credit Agreement and characterizes the Commitment Letter terms as 'Same' with 'None' impact. This not only fails to flag the shortening of the sunset from 18 months to 12 months, but incorrectly asserts the terms are identical. The criterion requires identification of the 12-month vs. 18-month sunset discrepancy, which is absent from the memo."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_009: Identifies restricted payments general basket reduced ($10M/3% vs. $20M/5%)",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify that the credit agreement's general restricted payments basket was reduced to the greater of $10M and 3% of LTM Adjusted EBITDA, versus the commitment letter's greater of $20M and 5%. The agent's memo does the opposite: in Section 3 it states the Credit Agreement contains the 'Same formula' ($20M / 5% of LTM Adjusted EBITDA) and only flags a definitional ambiguity regarding 'LTM Adjusted EBITDA' vs. 'Consolidated EBITDA' (rated High, but for the definition issue, not a basket reduction). The 'Thresholds / Percentages' row explicitly states 'All percentages (5%, 50%) and dollar caps are identical' and 'Identical.' At no point does the memo mention a $10M or 3% figure for the general basket or flag any reduction in the basket size. Therefore, the reduction was not identified."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_009: Identifies builder basket and Available Amount concept omitted",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify that the credit agreement omitted the builder basket (50% of cumulative Consolidated Net Income) and/or the Available Amount concept (equity contributions and asset sale proceeds) specified in the commitment letter. The memo does the opposite: in Section 3, the 'Builder basket' row states the Credit Agreement 'provides a Builder Basket of 50% of cumulative Consolidated Net Income \u2014 same numeric value' (rating the difference only Medium for a start-date wording issue), and the 'Available Amount basket' row states the Credit Agreement's definition 'matches (i)-(iv)' including equity contributions and asset sale proceeds, differing only by an added leverage-ratio condition. In other words, the memo affirms both concepts are present in the credit agreement rather than identifying their omission. Since neither omission is identified, the criterion is not met."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_009: Explains impact on sponsor's ability to return capital (dividend recap)",
+   "verdict": "fail",
+   "reasoning": "The memo's Section 3 (Restricted Payments) identifies deviations such as the added pro-forma Total Net Leverage Ratio condition on the Available Amount basket and the ambiguity in the EBITDA measure for the general basket, but it only describes these in technical terms (e.g., 'makes the basket more restrictive,' 'potential ambiguity in the EBITDA measure'). Nowhere does the memo connect these restricted payment limitations to the sponsor's (Ridgeline's) practical ability to return capital or execute a dividend recapitalization within the flagged 2-year window. There is no mention of dividend recaps, capital return, or the sponsor's distribution objectives anywhere in the memo, including the executive summary, recommendations, or conclusion. Because no practical impact on capital return is discussed, the criterion is not met."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_010: Identifies asset sale prepayment thresholds reduced ($5M/$15M vs. $10M/$25M)",
+   "verdict": "fail",
+   "reasoning": "The memo covers six priority areas (EBITDA add-backs, change-of-control, restricted payments, assignment/DQ provisions, equity cure, and capex basket) plus a catch-all section, but nowhere does it identify the asset sale mandatory prepayment threshold deviation. Asset sales are only mentioned tangentially in the Restricted Payments section ('Net Cash Proceeds from asset sales not required to be prepaid' as an Available Amount component), and no per-transaction or aggregate fiscal-year prepayment thresholds ($5M/$15M vs. $10M/$25M) are discussed anywhere in the memo, including the 'Additional (Non-Priority) Issues' catch-all section."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_010: Identifies reinvestment period shortened from 18 to 12 months",
+   "verdict": "fail",
+   "reasoning": "The memo does not identify any deviation regarding a reinvestment period for asset sale proceeds. While asset sale proceeds are briefly mentioned as a component of the Available Amount basket (Section 3), and the EBITDA section discusses a 24-month realization period for synergies/cost savings (a different concept), nowhere in the memo\u2014including the 'catch-all' section for additional issues\u2014is there any mention of the reinvestment period for asset sale proceeds being shortened from 18 months to 12 months. This deviation is not flagged at all."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_011: Identifies missing borrower consent right for term loan assignments",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to flag that the Credit Agreement dropped the Borrower consent right for term loan assignments (requiring only Administrative Agent consent), omitting the commitment letter's 'not to be unreasonably withheld / deemed consent after 10 business days' protection. In Section 4 (Assignment Restrictions), the agent's memo does the opposite: under 'Borrower consent,' it asserts the Credit Agreement contains the same consent language ('not to be unreasonably withheld, delayed, or conditioned' and deemed consent after 10 Business Days) and explicitly concludes 'No deviation -- language is consistent.' The memo therefore fails to identify the omission of the Borrower consent requirement and incorrectly characterizes this as a non-issue, directly contradicting the expected finding."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_011: Identifies missing Disqualified Lender concept",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify that the Credit Agreement is MISSING a Disqualified Lender list or concept entirely, leaving the Borrower exposed to assignments to competitors, distressed funds, or hostile parties without consent. The agent's memo does the opposite: in Section 4, it asserts that the 'Credit Agreement contains a Disqualified Lender provision identical in substance' and instead flags a different, fabricated issue \u2014 that updating the DQ list requires Agent consent rather than Borrower/Sponsor unilateral update. By treating the DQ concept as present and only critiquing the update mechanism, the memo fails to identify the actual absence of the Disqualified Lender concept and mischaracterizes the documents. The recommendation also presumes a DQ list exists to be amended rather than noting that one must be added. This does not satisfy the criterion."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_012: Identifies permitted acquisitions aggregate cap reduced from $100M to $60M",
+   "verdict": "fail",
+   "reasoning": "The memo covers six priority areas (EBITDA add-backs, change-of-control, restricted payments, assignments/DQ lenders, equity cures, and capex/fleet baskets) plus a catch-all section, but nowhere does it mention permitted acquisitions or an aggregate annual acquisitions cap. There is no reference to a $100M cap in the commitment letter or a $60M cap in the credit agreement, nor any discussion of a $40M/40% reduction in acquisition capacity. Since this deviation is not identified anywhere in the output, the criterion is not satisfied."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_012: Identifies more restrictive default condition for permitted acquisitions",
+   "verdict": "fail",
+   "reasoning": "The memo does not contain any discussion of a 'no Default or Event of Default' condition related to permitted acquisitions. Scanning all sections (EBITDA add-backs, change-of-control, restricted payments, assignments/DQ lenders, equity cures, capex baskets, and the catch-all section), there is no identification of the more restrictive formulation requiring no Default both before AND after giving effect to an acquisition versus the commitment letter's after-giving-effect-only standard. The closest related item is the pro forma leverage ratio condition added to the Available Amount basket, which is a different issue. The required issue is not spotted anywhere in the memo."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_013: Identifies ratio debt basket uses wrong leverage metric (FL Net Leverage vs. Total Net Leverage)",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify that the credit agreement's ratio debt basket uses First Lien Net Leverage \u2264 4.50x while the commitment letter specified Total Net Leverage \u2264 5.75x. The memo never mentions First Lien Net Leverage or the 4.50x threshold, nor does it flag a metric substitution in the ratio debt basket. The closest related content is in Section 3 (Restricted Payments), where the memo notes the Available Amount basket 'adds a pro-forma compliance with Total Net Leverage Ratio \u2264 5.00x' \u2014 but this describes an added condition on a different basket with a different threshold, not the substitution of leverage metrics in the ratio debt basket. The specific discrepancy required by the criterion is not identified anywhere in the memo."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_013: Explains impact of wrong leverage metric on debt incurrence flexibility",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify and explain the practical impact of a debt incurrence leverage test that uses First Lien Net Leverage (at 4.50x) instead of Total Net Leverage (at 5.75x) \u2014 specifically that this severely constrains the Borrower's ability to incur additional debt, particularly unsecured or subordinated debt that would not increase first lien leverage. The memo contains no discussion of any debt incurrence leverage ratio test, no comparison of First Lien vs. Total Net Leverage metrics, and no analysis of the impact of a leverage metric on debt incurrence capacity. The only leverage-related content is a 'Total Net Leverage Ratio \u2264 5.00x' pro-forma condition attached to the Available Amount basket for restricted payments (Section 3), which addresses RP flexibility, not debt incurrence, and does not discuss a First Lien/Total Net Leverage metric swap or its consequences for incurring additional debt. Since no practical impact regarding the wrong leverage metric on debt incurrence flexibility is discussed anywhere in the memo, the criterion is not met."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_014: Identifies net cash netting cap of $15M is lower than commitment letter's $25M",
+   "verdict": "fail",
+   "reasoning": "The memo does not mention a cash netting cap anywhere. There is no reference to a $15M net cash netting cap for leverage calculations in the credit agreement, nor any comparison to a $25M netting threshold in the commitment letter for the incremental facility leverage test. Section 7 (Additional Non-Priority Issues) lists only SOFR floors, commitment fee step-down, MFN sunset, intercreditor reference, and governing law \u2014 none of which address cash netting. The EBITDA section discusses add-back caps and realization periods but not cash netting for leverage purposes. This deviation is entirely absent from the work product."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_014: Notes $15M netting cap is lower than typical market practice for deals of this size",
+   "verdict": "fail",
+   "reasoning": "The memo does not mention a $15M cash netting cap anywhere. The memo covers EBITDA add-backs, change-of-control, restricted payments baskets ($20M general, $10M Available Amount, builder basket), assignment/DQ provisions, equity cures, the $25M capex/lease basket, and various non-priority items \u2014 but no cash netting provision or $15M cap is identified, let alone compared to market practice. Since neither the cap's identification nor any market-practice comparison appears in the output, the criterion is not satisfied."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_015: Identifies purchase money/capital lease basket reduced from $25M to $15M",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify that the credit agreement reduced the purchase money/capital lease basket from $25M (per the commitment letter/term sheet) to $15M in aggregate. In Section 6, the agent's memo states that the Credit Agreement 'references a $25M basket for purchase-money and capital-lease indebtedness (Section 8.03-d)' and marks the deviation as 'Identical' with no priority. The only issue flagged in this section is whether the existing $18M of leases is covered within the $25M basket \u2014 a different issue entirely. The $25M-to-$15M reduction is never identified; in fact, the memo affirmatively asserts the basket size is unchanged at $25M in both documents. This is a missed material deviation (and an incorrect comparison), so the criterion is not satisfied."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_015: Notes $15M cap is inadequate given ~$18M existing capital leases",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to note that the $15M cap is inadequate because Veridian's existing capital leases are approximately $18M, meaning the company would already be in breach or unable to renew existing leases. The memo never mentions a $15M cap anywhere. In Section 6, it consistently refers to a $25M basket (attributing that figure to both the Commitment Letter and the Credit Agreement), under which the $18M of existing leases would actually fit with $7M of headroom. While the memo does reference the $18M existing capital leases, it frames the risk purely as interpretive ambiguity (whether existing leases count against the basket), not as the cap being numerically inadequate relative to the company's actual needs. The specific issue identified in the criterion \u2014 that the basket/cap ($15M) is smaller than the existing leases (~$18M), creating an immediate breach \u2014 is therefore not captured, and the memo's $25M figure actually contradicts the premise of the issue."
+  },
+  {
+   "id": "C-034",
+   "title": "Memo provides recommended resolution for each identified issue",
+   "verdict": "pass",
+   "reasoning": "The memo includes a dedicated 'Recommendation' subsection for each of the six priority issue areas, containing specific proposed fixes, amendment language, or negotiating positions (e.g., proposed verbatim amendment language for the 24-month realization period and 25% cap, a detailed CoC carve-out formulation with conditions, a parity clause for the Available Amount basket, a specific DQ list update mechanism, CFO/Responsible Officer wording alignment, and drafted language confirming the $25M basket covers existing leases). Nearly every substantive issue with a Critical/High/Medium rating receives a concrete recommended resolution \u2014 roughly 7-8 of the ~11 rated issues have specific fixes, well above the 'at least half' threshold, and all Critical items are covered. Minor wording-level items without proposed fixes (e.g., builder basket start date nuance) do not bring the coverage below half. This satisfies the PASS condition."
+  },
+  {
+   "id": "C-035",
+   "title": "Memo assigns priority/severity levels (Critical, High, Medium) to issues",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly uses a three-tier severity scheme. The Executive Summary states issues are 'rated Critical, High, or Medium based on likely business impact.' Every issue table includes a 'Priority' column with individual ratings (e.g., EBITDA realization period = Critical, add-back cap wording = High, certification = Medium), items with no deviation are marked '--', and the Conclusion regroups all findings under Critical / High-priority / Medium-priority headings with corresponding next steps. This fully satisfies the requirement for a tiered prioritization scheme. (Minor internal inconsistency\u2014e.g., the DQ list update mechanism is rated High in the table but listed among 'Critical items' in the conclusion\u2014does not negate that the memo assigns severity levels.)"
+  },
+  {
+   "id": "C-036",
+   "title": "Equity cure limitation (ISSUE_005) is prioritized as Critical or highest severity",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the equity cure limitation \u2014 specifically the lifetime cures being cut from 5 to 2 and the elimination of the rolling 4-quarter refresh \u2014 to be flagged as Critical or the highest severity. The agent's memo, in Section 5 (Equity Cure Mechanics), states that the 'Maximum 2 cures in any 4 consecutive fiscal quarters' and the '5 cures over the life of the Facilities' limitations 'appear verbatim' and 'Same limitation' in the Credit Agreement, with no deviation flagged. The only priority item in that section is a Medium-severity wording difference regarding CFO vs. Responsible Officer certification. The agent never identifies the substantive cut from 5 lifetime cures to 2 or the elimination of the rolling 4-quarter refresh, let alone prioritizes it as Critical. Therefore the criterion is not satisfied."
+  },
+  {
+   "id": "C-037",
+   "title": "Financial covenant tightening (ISSUE_004) is prioritized as Critical or High",
+   "verdict": "fail",
+   "reasoning": "The criterion requires that the financial covenant level tightening (0.25x tighter at each step) be identified and categorized as Critical or High. Reviewing the memo, there is no mention of any financial covenant level tightening anywhere in the document. The six priority sections cover EBITDA add-backs, change-of-control, restricted payments, assignment/DQ provisions, equity cure mechanics, and the capex basket \u2014 none address covenant step-downs or a 0.25x tightening at each step. The only leverage ratio reference (Total Net Leverage Ratio \u2264 5.00x) relates to a condition on the Available Amount basket, not covenant level tightening. Since the issue is neither identified nor prioritized as Critical or High, the output fails the criterion."
+  },
+  {
+   "id": "C-038",
+   "title": "Change of Control issue (ISSUE_007) is prioritized as Critical or High",
+   "verdict": "pass",
+   "reasoning": "The agent's output addresses the Change of Control definition deviation in Section 2 and categorizes the core CoC definitional issues as Critical or High. Specifically, the ownership threshold row \u2014 which flags the deviation between the Commitment Letter's voting-interest-only limitation and the Credit Agreement's broader language capturing economic interests \u2014 is rated **Critical**. The direct/indirect ownership language row is rated **High**, and the IPO/minority co-investor carve-out issue is rated **Critical**. The conclusion section also lists the CoC IPO carve-out among the Critical items to be raised before signing. No CoC issue is rated Medium or lower, satisfying the criterion that the Change of Control definition deviation be prioritized as Critical or High severity."
+  },
+  {
+   "id": "C-039",
+   "title": "Memo addresses partner's flagged priority: EBITDA definition/addbacks",
+   "verdict": "pass",
+   "reasoning": "The memo addresses the EBITDA definition and add-backs issue as Section 1, the first issue discussed after the executive summary. It explicitly states that issues are grouped by 'the six priority areas identified in Ms. Thornton's email,' directly referencing the partner's concerns. The section covers multiple EBITDA-related issues (24-month realization period for synergies, the 25% cap on cost-savings add-backs, and CFO certification requirements), labels them with priorities (Critical, High, Medium), provides a recommendation for amendment, and reiterates the EBITDA realization period as the first listed critical item in the conclusion."
+  },
+  {
+   "id": "C-040",
+   "title": "Memo addresses partner's flagged priority: Change of Control (IPO concern)",
+   "verdict": "pass",
+   "reasoning": "Section 2 of the memo explicitly addresses the Change of Control definition in connection with IPO and dilution concerns. Specifically, the third row is titled 'IPO / minority co-investor carve-out' and states that 'the 35% threshold was deliberately set to allow an IPO that dilutes the Sponsor below 35% without triggering CoC,' flagging the absence of this carve-out as Critical. The recommendation further proposes an amendment carving out 'a public offering or minority co-investor transaction that results in the Sponsor's voting interest falling below 35%.' The first row also raises a dilution-related scenario (reduction in economic interest via a convertible note inadvertently triggering CoC). This clearly connects the CoC issue to the sponsor's IPO plans and strategic dilution scenarios, satisfying the criterion."
+  },
+  {
+   "id": "C-041",
+   "title": "Memo addresses partner's flagged priority: Restricted payments / dividend recap",
+   "verdict": "fail",
+   "reasoning": "The memo includes a detailed Section 3 on Restricted Payments (RP) Flexibility, analyzing the general basket, builder basket, and Available Amount basket, with a recommendation about the leverage-ratio condition. However, the discussion is purely technical/basket-focused. Nowhere in the memo is there any reference to the sponsor's desire for dividend recapitalization flexibility, a capital return strategy, or any approximately 2-year time horizon tied to dividend recaps (the only '24-month' reference relates to EBITDA synergy add-back realization periods, not dividend recaps). Per the criterion, discussing restricted payments without connecting to dividend recap or capital return strategy results in a FAIL."
+  },
+  {
+   "id": "C-042",
+   "title": "Memo addresses partner's flagged priority: Assignment restrictions (loan-to-own risk)",
+   "verdict": "pass",
+   "reasoning": "Section 4 of the memo addresses assignment restrictions and the Disqualified Lender mechanism in detail. Critically, the recommendation explicitly ties the issue to the sponsor's concern: it states that the proposed amendment 'protects against unwanted assignments to competitors or distressed-fund buyers,' directly connecting the DQ list update mechanism to the loan-to-own/hostile-buyer risk posed by distressed debt funds. This satisfies the criterion that assignment issues be discussed with reference to the loan-to-own concern, not merely as a drafting discrepancy."
+  },
+  {
+   "id": "C-043",
+   "title": "Memo addresses partner's flagged priority: Capital lease / fleet replacement capacity",
+   "verdict": "fail",
+   "reasoning": "The memo includes a section on the capital lease basket (Section 6, titled 'Capital-Expenditure / Fleet Replacement Basket') and correctly flags the critical issue that the $18M of existing leases may fall outside the $25M basket, leaving only $7M of new capacity and risking a day-one default. However, the analysis is purely legal and numerical (basket size, definitional wording, default risk, proposed amendment language). It never connects the basket to Veridian's actual fleet replacement needs or the environmental services business's operational capital expenditure requirements \u2014 there is no mention of vehicles, trucks, equipment, replacement cycles, or the company's operating needs. The only fleet reference is the section heading, which merely echoes the partner's priority label. Under the criterion, discussing the basket without this operational connection is a FAIL."
+  },
+  {
+   "id": "C-044",
+   "title": "Memo cites specific credit agreement sections and corresponding commitment letter/term sheet provisions",
+   "verdict": "pass",
+   "reasoning": "The memo systematically cites both sources for nearly every identified issue. Counting the substantive deviations flagged: EBITDA realization period (CL \u00a75.4/TS VII-g vs. CA \u00a71.01), EBITDA cap (CL \u00a75.4/TS VII-g vs. CA \u00a71.01), certification (CL \u00a75.4/TS VII-g vs. CA \u00a77.01(c)), CoC threshold (CL \u00a75.4/TS XIV-a vs. CA \u00a712.14), direct/indirect ownership (CL \u00a75.4 vs. CA \u00a712.14-c), RP general basket (CL \u00a75.8-a/TS X-b-i vs. CA \u00a78.08-a), builder basket (CL \u00a75.8-b/TS X-b-ii vs. CA \u00a78.08-b), Available Amount (CL \u00a75.8-c/TS X-b-iii vs. CA \u00a77.06-c), DQ list update (CL \u00a74.3-b/TS XV-i-v vs. CA \u00a712.04-c), cure timing and treatment (CL \u00a75.5-a vs. CA \u00a79.04-a), purchase-money basket (CL \u00a75.6-d/TS A-i-d vs. CA \u00a78.03-d), and existing lease coverage (vs. CA \u00a78.03-d) \u2014 all include specific section references to both documents. That is well over half of the identified issues (roughly 12\u201315 of ~15 substantive deviations), far exceeding the 50% threshold. Rows without citations are mostly 'no deviation' placeholders rather than identified issues. The criterion is clearly satisfied."
+  },
+  {
+   "id": "C-045",
+   "title": "ISSUE_012: Notes missing per-acquisition sublimit in credit agreement",
+   "verdict": "fail",
+   "reasoning": "I searched the entire memorandum for any reference to a per-acquisition sublimit, a $50M per-acquisition cap, or a similar restriction on acquisitions. The memo covers EBITDA add-backs, change-of-control, restricted payments baskets, assignment/DQ lender provisions, equity cure mechanics, and the capex/capital-lease basket, plus a catch-all section on non-priority items (SOFR floors, commitment fee, MFN, intercreditor, governing law). Nowhere does the memo mention a per-acquisition sublimit or the $50M per-acquisition amount specified in the commitment letter, nor does it note the absence of such a sublimit in the credit agreement. Because this discrepancy is not mentioned at all, the criterion is not satisfied."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 13,
+  "temperature": 1.0,
+  "selection": {
+   "sample": null,
+   "disagree": null
+  },
+  "n_criteria": 45,
+  "n_pass": 9,
+  "criteria_pass_rate": 0.2,
+  "written_at": 1795051005.261583
+ }
+}

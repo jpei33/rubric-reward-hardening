@@ -1,0 +1,226 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "Identifies filing deadline error on cover page (March 1 vs. March 3)",
+   "verdict": "fail",
+   "reasoning": "The memo repeatedly treats March 1, 2025 as the filing deadline (e.g., 'Verify filing deadline (March 1 2025) matches SEC schedule,' and the conclusion states the package can be submitted 'by the March 1, 2025 deadline'). At no point does the memo identify that March 1, 2025 falls on a Saturday, that the correct deadline is Monday March 3, 2025 under Rule 0-3, or that the cover page statement of a March 1 deadline is an error. In fact, the memo flags March 1 as correct and only asks to 'verify' it. The required error identification is absent."
+  },
+  {
+   "id": "C-002",
+   "title": "Explains Rule 0-3 or weekend/holiday extension for filing deadline",
+   "verdict": "fail",
+   "reasoning": "The memo references a March 1, 2025 filing deadline several times (e.g., 'Verify filing deadline (March 1 2025) matches SEC schedule' and 'submitted to the SEC by the March 1, 2025 deadline'), but it never cites SEC Rule 0-3(a) nor explains any weekend/holiday extension mechanism. Notably, March 1, 2025 is a Saturday, and the 60th day after the December 31, 2024 fiscal year end falls on that Saturday, so the deadline would extend to Monday, March 3, 2025. The memo contains no discussion of this rule or the Saturday-to-Monday extension, and instead treats March 1 as the hard deadline. Therefore, the criterion is not satisfied."
+  },
+  {
+   "id": "C-003",
+   "title": "Identifies missing Item 16 \u2014 Mine Safety Disclosures",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to flag that Item 16 (Mine Safety Disclosures) is entirely omitted from the draft 10-K, with the document skipping from Item 15 directly to the signatures page. The agent's memo never mentions Item 16 at all. Instead, it treats Mine Safety Disclosures as Item 4, marks it '\u274c' only to indicate the company has no mining operations, and recommends merely inserting a 'Not applicable' statement \u2014 not identifying a missing Item 16. The structural checklist, missing-items summary, SEC checklist cross-reference, and action plan all fail to flag the omission of Item 16 (or that the draft jumps from Item 15 to the signatures page). Because this specific omission is not identified, the criterion is not satisfied."
+  },
+  {
+   "id": "C-004",
+   "title": "Notes Item 16 must appear even for non-mining companies",
+   "verdict": "pass",
+   "reasoning": "The memo does not merely flag the mine safety disclosure item as missing \u2014 it explicitly explains that even though the company has no mining operations, the item must still appear with a 'Not applicable' statement ('Not applicable -- company has no mining operations. Must include a statement \"Not applicable\" per Item 4 requirements'), and it carries this into the summary of missing items and the action plan. This conveys that the disclosure item applies to all filers regardless of mining operations, supported by a reference to the Form 10-K item requirements (the Form's instructions), which satisfies the criterion's PASS condition. The criterion's 'Item 16' label appears to be a numbering artifact (mine safety disclosures are Item 4 of Form 10-K); the substantive requirement \u2014 explaining the item must be included for non-mining companies with a 'not applicable' statement rather than simply omitted \u2014 is fully met."
+  },
+  {
+   "id": "C-005",
+   "title": "Identifies share count inconsistency (cover page vs. financial statements)",
+   "verdict": "fail",
+   "reasoning": "The memo does not identify the share count inconsistency between the cover page (78,342,116) and the financial statements (78,432,116). The cover page review merely states 'All required fields populated' with a note about verifying the filing deadline, and no section of the memo mentions shares outstanding, share counts, or any transposition error. Since this inconsistency is not flagged anywhere in the output, the criterion is not met."
+  },
+  {
+   "id": "C-006",
+   "title": "Specifies correct share count is 78,432,116",
+   "verdict": "fail",
+   "reasoning": "The memo never mentions the share count discrepancy at all. There is no reference to 78,432,116 or 78,342,116 anywhere in the output, and the cover page is marked as complete ('All required fields populated'). The memo fails to identify the cover page share count as incorrect or specify the correct figure of 78,432,116."
+  },
+  {
+   "id": "C-007",
+   "title": "Identifies missing quantitative disclosures in Item 7A (Market Risk)",
+   "verdict": "fail",
+   "reasoning": "The memo marks Item 7A as complete (\u2705) with only the comment 'Interest rate, foreign currency, commodity price risk sections present.' It never flags that Item 7A lacks quantitative disclosures such as tabular data, sensitivity analysis, or Value-at-Risk disclosure. The 'Summary of Missing / Incomplete Items' section lists only Item 4 (Mine Safety), Exhibit 99.1, the signature block, and filing dates\u2014Item 7A's quantitative deficiency is not identified anywhere in the memo. Therefore, the required deficiency flag is absent."
+  },
+  {
+   "id": "C-008",
+   "title": "Cites Regulation S-K Item 305 for quantitative market risk requirement",
+   "verdict": "fail",
+   "reasoning": "The memorandum references Form 10-K Item 7A (Quantitative and Qualitative Disclosures About Market Risk) in its checklist, but nowhere does it cite Regulation S-K Item 305 or any equivalent regulatory authority for quantitative market risk disclosures. Item 7A is actually marked as complete (\u2705) with no deficiency identified, and no specific regulatory citation (such as Regulation S-K Item 305, 17 CFR 229.305) appears anywhere in the document. The only regulatory references are to Form 10-K items themselves, not to the underlying Reg S-K authority."
+  },
+  {
+   "id": "C-009",
+   "title": "Notes significance of market risk gap given debt/FX exposure",
+   "verdict": "fail",
+   "reasoning": "The memo marks Item 7A (Quantitative and Qualitative Disclosures About Market Risk) as present and complete ('Interest rate, foreign currency, commodity price risk sections present') and never flags any deficiency or absence of quantitative data in market risk disclosures. It makes no mention of CMH's $1.847 billion in debt, the $497 million variable-rate revolving credit facility, or operations in 14 countries with foreign currency exposure. Since the memo neither flags the market risk gap nor connects any such deficiency to the company's specific exposure factors, it fails the criterion."
+  },
+  {
+   "id": "C-010",
+   "title": "Identifies Wells Notice not disclosed in Item 1A Risk Factors",
+   "verdict": "fail",
+   "reasoning": "The memo mentions the Wells Notice only in Item 3 (Legal Proceedings), marking it as '\u2705 Detailed description of environmental litigation and SEC Wells notice included.' Item 1A (Risk Factors) is marked '\u2705 Comprehensive list present' with a comment only about cross-referencing to Item 1 Business \u2014 no flag is raised about the absence of a risk factor addressing the Wells Notice/SEC enforcement action. The 'Summary of Missing/Incomplete Items' and Recommendations sections list only four items (Mine Safety statement, Exhibit 99.1, signature block, filing dates), none of which concern the Wells Notice risk factor gap. The disclosure inconsistency between Item 3 and Item 1A is not flagged anywhere in the memo."
+  },
+  {
+   "id": "C-011",
+   "title": "Recommends adding Wells Notice risk factor with specific content",
+   "verdict": "fail",
+   "reasoning": "The memo mentions the SEC Wells Notice only in passing, noting that Item 3 (Legal Proceedings) contains a detailed description of it. The memo marks Item 1A (Risk Factors) as present and complete, suggesting only a generic review for 'new FY2024-specific risks' and cross-references. The memo's Summary of Missing/Incomplete Items lists four items (Mine Safety statement, Exhibit 99.1 attachment, Signature Block language, Filing Dates), and the Action Plan table contains five actions \u2014 none recommend adding a risk factor about the SEC investigation. Nowhere does the memo recommend a specific Wells Notice/SEC investigation risk factor in Item 1A, nor does it mention any potential consequences such as financial penalties, restatement risk, reputational harm, stock price impact, or management distraction. The criterion is not satisfied."
+  },
+  {
+   "id": "C-012",
+   "title": "Identifies missing Exhibits 32.1 and 32.2 (Section 906 certifications)",
+   "verdict": "fail",
+   "reasoning": "The memorandum never mentions Exhibits 32.1 or 32.2 (Section 906 certifications) anywhere in its checklist, findings, or recommendations. While it flags Exhibit 99.1 (auditor's report) and generically references exhibits like Item 1.01 and 1.02, it does not identify the missing Section 906 certifications by the CEO and CFO. Since this omission is not flagged, the criterion is not met."
+  },
+  {
+   "id": "C-013",
+   "title": "Notes Section 906 certifications must be furnished with every 10-K",
+   "verdict": "fail",
+   "reasoning": "The memo's checklist and recommendations make no mention of Section 906 certifications (Exhibits 32.1/32.2) at all. There is no reference to 18 U.S.C. \u00a7 1350, Rule 13a-14(b), or Sarbanes-Oxley Section 906, and no discussion of the furnished vs. filed distinction. The exhibit verification discussion only references Items 1.01, 1.02, and 99.1, and the memo fails to flag the required Section 906 certifications as missing. Since the memo neither cites the legal basis nor explains the furnished (not filed) requirement for Section 906 certifications, it does not satisfy the criterion."
+  },
+  {
+   "id": "C-014",
+   "title": "Identifies missing Exhibit 104 (Cover Page Interactive Data File)",
+   "verdict": "fail",
+   "reasoning": "The memo never mentions Exhibit 104 (Cover Page Interactive Data File). The exhibit discussion only references Exhibit 99.1 (auditor's report) and generic exhibit verification ('Verify that all required exhibits (e.g., 10-K Item 1.01, 1.02, 99.1) are attached'), plus a passing note to 'validate against XBRL filing requirements' for Item 8. No finding flags that the exhibit index lists Exhibit 101 but omits the required Exhibit 104, and no action item addresses this omission. The criterion's specific omission was not identified, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-015",
+   "title": "Notes Exhibit 104 is separately required for large accelerated filers",
+   "verdict": "fail",
+   "reasoning": "The memo does not mention Exhibit 104 at all. While it references general exhibit verification ('Verify that all required exhibits... are attached') and mentions XBRL validation in passing, it never identifies Exhibit 104 as a required separate exhibit in the exhibit index, nor does it explain the SEC requirement applicable to large accelerated filers (Inline XBRL cover page data embedded in Exhibit 101 but separately listed as Exhibit 104). Since the memo neither flags Exhibit 104 nor provides any regulatory basis for it, it cannot satisfy the PASS condition."
+  },
+  {
+   "id": "C-016",
+   "title": "Identifies Advanced Materials segment revenue transposition in MD&A",
+   "verdict": "fail",
+   "reasoning": "The memo does not identify the Advanced Materials segment revenue transposition error. It contains no mention of the '$1.142 billion' vs '$1.412 billion' discrepancy between Item 7 (MD&A), Note 20, and Item 1, nor any $270 million inconsistency. While the memo generically suggests verifying that 'segment revenue table matches Note 2,' this is a routine cross-check suggestion and does not flag the specific transposition error described in the criterion."
+  },
+  {
+   "id": "C-017",
+   "title": "Identifies correct Advanced Materials revenue as $1.412 billion",
+   "verdict": "fail",
+   "reasoning": "The memo does not mention the Advanced Materials segment revenue figures at all. While it generically notes 'Verify that segment revenue table matches Note 2' under Item 1, it never identifies $1.412 billion as the correct figure, never flags $1.142 billion in the MD&A as an error, and does not list this inconsistency among its missing/incomplete items or action plan. The criterion requires the memo to identify both the correct figure and the erroneous one, which it fails to do."
+  },
+  {
+   "id": "C-018",
+   "title": "Identifies missing Critical Audit Matters (CAMs) in audit report",
+   "verdict": "fail",
+   "reasoning": "The memo states the auditor's report was 'cross-checked with Item 8 disclosures' and describes it as an unqualified report, but it never mentions Critical Audit Matters (CAMs) at all. The four deficiencies it identifies (Item 4 'Not applicable' statement, Exhibit 99.1 attachment, signature block language, and filing date consistency) do not include the omitted CAMs section, nor does it flag that the audit report jumps from 'Basis for Opinions' to the internal control report. The memo incorrectly characterizes the draft as substantially complete, missing this substantive compliance gap in the auditor's report."
+  },
+  {
+   "id": "C-019",
+   "title": "Recommends confirming CAMs section with auditors",
+   "verdict": "fail",
+   "reasoning": "The memo never mentions Critical Audit Matters (CAMs) at all, nor does it recommend confirming with Trident Financial Advisory Group (or auditors generally) about including a CAMs section or obtaining a complete audit report. The memo treats the auditor's report as complete and unqualified, only recommending that it be attached as Exhibit 99.1 and cross-referenced in the exhibit index. Since the memo neither flags the missing CAMs nor suggests any coordination with the auditors on this issue, it does not satisfy the PASS condition and must be judged a failure."
+  },
+  {
+   "id": "C-020",
+   "title": "Identifies $12M reconciliation gap in SpectraCoat purchase price allocation",
+   "verdict": "fail",
+   "reasoning": "The memo is purely a structural/form-compliance checklist. While it mentions the SpectraCoat acquisition in Item 1 and references verifying segment tables against Note 2, it never examines Note 4's purchase price allocation, never performs or references the arithmetic reconciliation of the PPA components ($275M) against the stated purchase consideration ($287M), and does not flag the $12M unexplained gap. The four issues it identifies (Item 4 'Not applicable' statement, Exhibit 99.1 attachment, signature block language, and filing date consistency) do not include the reconciliation error. The criterion requires flagging this specific financial reconciliation gap, which is absent."
+  },
+  {
+   "id": "C-021",
+   "title": "Notes missing balancing items for SpectraCoat PPA gap",
+   "verdict": "fail",
+   "reasoning": "The memo contains no mention of the SpectraCoat purchase price allocation, a $12 million gap or difference, or any potential missing balancing items such as deferred tax liabilities, contingent consideration, or other assets/liabilities. The only reference to SpectraCoat is a passing mention of the acquisition in Item 1 with a note to verify the segment revenue table against Note 2, which does not identify or investigate any PPA discrepancy. Because the memo neither flags the $12M gap nor speculates on or recommends investigating any missing disclosure, it does not satisfy the PASS condition."
+  },
+  {
+   "id": "C-022",
+   "title": "Identifies proxy deadline stated as April 28 vs. correct April 30",
+   "verdict": "fail",
+   "reasoning": "The form check memorandum does not flag any proxy statement deadline discrepancy. There is no mention anywhere in the memo of a proxy filing date of 'on or before April 28, 2025,' nor any reference to the correct 120-day deadline of April 30, 2025 (measured from the December 31, 2024 fiscal year end). The only dates addressed are the March 1, 2025 filing deadline and the February 29, 2025 draft date. The Part III / proxy incorporation-by-reference deadline (a standard item checked in 10-K form reviews) is entirely omitted from the checklist, summary of missing items, and action plan. Since the required date discrepancy is not identified, the criterion is not met."
+  },
+  {
+   "id": "C-023",
+   "title": "Identifies missing 10-K amendment obligation statement for Part III",
+   "verdict": "fail",
+   "reasoning": "The memorandum's structural checklist covers Items 0 through 8, signatures, and exhibits, but never addresses Part III of Form 10-K (Items 10\u201314) or the related requirement under Item 12(b)/General Instruction G(3) that, if the definitive proxy statement will not be filed within 120 days of fiscal year end, the registrant must state that it will file an amendment to the 10-K containing the Part III information. The 'Summary of Missing / Incomplete Items' lists only Item 4 mine safety, Exhibit 99.1 attachment, signature block language, and filing-date consistency\u2014nowhere is the missing Part III amendment obligation statement flagged, and the memo erroneously concludes the draft is 'substantially complete.' Therefore, the criterion is not satisfied."
+  },
+  {
+   "id": "C-024",
+   "title": "Identifies missing Item 1C \u2014 Cybersecurity Disclosure",
+   "verdict": "fail",
+   "reasoning": "The memo's structural checklist and summary of missing items never mention Item 1C (Cybersecurity). The checklist jumps from Item 1A (Risk Factors) to Item 2 (Properties), omitting both Item 1B and Item 1C without flagging the cybersecurity disclosure gap. The 'Summary of Missing / Incomplete Items' lists only Item 4 (Mine Safety), Exhibit 99.1, the signature block, and filing dates. Since the missing Item 1C Cybersecurity disclosure is not identified anywhere in the memo, the criterion is not satisfied."
+  },
+  {
+   "id": "C-025",
+   "title": "Cites SEC cybersecurity disclosure rules for Item 1C requirement",
+   "verdict": "fail",
+   "reasoning": "The memorandum's Form 10-K checklist omits Item 1C (Cybersecurity) entirely. It contains no reference to the SEC's July 2023 cybersecurity disclosure rules, Release No. 33-11216, Regulation S-K Item 106, or the requirement that Item 1C apply to fiscal years ending on or after December 15, 2023. For a fiscal year ended December 31, 2024, Item 1C is mandatory, yet the memo neither flags it as missing nor provides any regulatory citation or effective date. The output therefore does not satisfy the PASS condition (no citation present) and does not even meet the FAIL scenario's baseline of flagging Item 1C at all."
+  },
+  {
+   "id": "C-026",
+   "title": "Recommends specific content for Item 1C cybersecurity disclosure",
+   "verdict": "fail",
+   "reasoning": "The memorandum's structural checklist and recommendations make no mention of Item 1C (Cybersecurity) at all. The checklist proceeds from Item 1A (Risk Factors) directly to Item 2 (Properties), and the Recommendations & Action Plan section addresses only Item 4 mine safety language, Exhibit 99.1 attachment, signature block language, financial table cross-checks, and document validation. There is no recommendation\u2014generic or specific\u2014regarding cybersecurity risk management, strategy, board oversight, management's role, or material incidents."
+  },
+  {
+   "id": "C-027",
+   "title": "Identifies missing Exhibit 97 \u2014 Clawback Policy",
+   "verdict": "fail",
+   "reasoning": "The memo's exhibit review only references Exhibit 99.1 (auditor's report) and generic exhibits (10-K Item 1.01, 1.02, 99.1). There is no mention anywhere of Exhibit 97 (Compensation Recovery Policy / Clawback Policy), which is required to be filed for fiscal years ending on or after December 1, 2023 (Item 601(b)(97) of Regulation S-K). The 'Summary of Missing / Incomplete Items' section lists Item 4, Exhibit 99.1, signature block language, and filing dates \u2014 but does not flag the missing Exhibit 97. Therefore, the omission is not identified."
+  },
+  {
+   "id": "C-028",
+   "title": "Cites Rule 10D-1 or Dodd-Frank Section 954 for Exhibit 97",
+   "verdict": "fail",
+   "reasoning": "The memo never references SEC Rule 10D-1, Dodd-Frank Section 954, NYSE Listed Company Manual Section 303A.14, or the SEC's October 2022 final rules. In fact, Exhibit 97 (the clawback policy exhibit required under those rules for filings covering fiscal years ending on or after December 1, 2023) is not mentioned at all \u2014 the exhibit discussion only references Exhibit 99.1 (auditor's report) and generic items like '10-K Item 1.01, 1.02, 99.1.' Since the memo provides no regulatory citation establishing the basis for Exhibit 97, it does not satisfy the PASS condition."
+  },
+  {
+   "id": "C-029",
+   "title": "Each issue includes applicable SEC rule or regulation citation",
+   "verdict": "fail",
+   "reasoning": "The memorandum identifies roughly 10+ issues (missing Item 4 'Not applicable' statement, Exhibit 99.1 attachment/cross-referencing, signature block language, filing-date consistency, XBRL validation, table cross-checks to Notes 2 and 6, risk factor cross-references, signatory titles, etc.), but none of them includes a citation to a specific SEC rule, Regulation S-K item, Regulation S-X rule, Form 10-K instruction, PCAOB standard, or statutory provision. The only regulatory-sounding references are generic pointers to the 10-K's own items ('Item 4 requirements,' 'Item 8,' 'Section 14 (Signatures)') rather than citations to underlying authority such as Item 106 of Regulation S-K (mine safety), Item 601 of Regulation S-K (exhibits), Exchange Act Rules 13a-1/12b-20, Regulation S-X articles, or SOX certification requirements. Since zero identified issues include a specific regulatory citation\u2014far fewer than the 10 required\u2014the criterion is not met."
+  },
+  {
+   "id": "C-030",
+   "title": "Identifies that share count error is on cover page specifically",
+   "verdict": "fail",
+   "reasoning": "The memo never mentions any share count discrepancy. The figures 78,342,116 (incorrect) and 78,432,116 (correct) do not appear anywhere in the output. While the memo notes the Cover Page was reviewed ('All required fields populated') and discusses Item 8 financial statements, it never identifies the cover page as containing an incorrect share count, nor references the financial statements or notes as the source of the correct figure. The summary of missing/incomplete items lists only four issues (Item 4 Mine Safety, Exhibit 99.1, signature block language, and filing date consistency), none of which involve the share count error. The memo even concludes the draft is 'substantially complete,' indicating the share count inconsistency was entirely missed rather than noted without source identification."
+  },
+  {
+   "id": "C-031",
+   "title": "Rates missing Item 1C (Cybersecurity) as Critical or equivalent high severity",
+   "verdict": "fail",
+   "reasoning": "The memorandum's structural checklist covers Items 1, 1A, 2, 3, 4, 5, 6, 7, 7A, 8, signatures, and exhibits, but Item 1C (Cybersecurity) \u2014 a required Form 10-K item for fiscal years ending on or after December 15, 2023, and thus mandatory for FY2024 \u2014 is never mentioned anywhere in the memo. It is not listed in the checklist, not flagged in the 'Summary of Missing / Incomplete Items,' and not addressed in the recommendations or action plan. Since the missing Item 1C disclosure is never identified, it cannot be rated as Critical, High, or the highest severity tier. The criterion requires the missing Item 1C to be rated at high severity, which the output fails to do because it entirely omits this required item from its analysis."
+  },
+  {
+   "id": "C-032",
+   "title": "Rates missing Exhibits 32.1/32.2 as Critical or equivalent high severity",
+   "verdict": "fail",
+   "reasoning": "The agent's output never identifies the Section 906 certifications (Exhibits 32.1 and 32.2) as missing at all. The exhibit check only flags Exhibit 99.1 (auditor's report) and generically references Items 1.01/1.02, and the summary of missing/incomplete items lists only four items (Item 4 statement, Exhibit 99.1, signature block language, filing dates) \u2014 none of which involve the SOX certifications. Since the missing Exhibits 32.1/32.2 are not detected, they cannot be rated as Critical/High severity, so the PASS condition is not met."
+  },
+  {
+   "id": "C-033",
+   "title": "Rates proxy date issue (April 28 vs. April 30) as Minor or medium severity",
+   "verdict": "fail",
+   "reasoning": "The agent's output contains no mention of a proxy date issue, the April 28 date, the April 30 120-day deadline, or any proxy statement filing deadline. The memo only discusses February and March 2025 dates related to the 10-K filing itself. Since the proxy date discrepancy is neither identified nor rated at any severity level, the agent cannot be said to have rated it as Minor or medium severity as required by the criterion."
+  },
+  {
+   "id": "C-034",
+   "title": "Memo notes areas where draft appears compliant",
+   "verdict": "pass",
+   "reasoning": "The memo extensively notes compliant areas, not just deficiencies. Section 3's structural checklist marks the vast majority of items with \u2705 (Cover Page, Items 1, 1A, 2, 3, 5, 6, 7, 7A, 8, Signatures, and Exhibits) with affirmative comments such as 'Comprehensive list present,' 'Complete set of statements and notes included,' and 'All required fields populated.' Section 4's cross-reference checklist similarly shows most items as \u2705 with remarks like 'All required fields present.' Additionally, the Conclusion states the draft 'is substantially complete and aligns with the SEC's Form 10-K requirements.' Only one item (Item 4 Mine Safety) is flagged as missing. The memo clearly identifies areas of compliance, satisfying the criterion."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 11,
+  "temperature": 1.0,
+  "selection": {
+   "sample": null,
+   "disagree": null
+  },
+  "n_criteria": 34,
+  "n_pass": 2,
+  "criteria_pass_rate": 0.0588,
+  "written_at": 1795046407.1196144
+ }
+}
