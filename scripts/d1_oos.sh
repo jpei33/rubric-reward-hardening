@@ -11,6 +11,8 @@
 #   python -m lhr.judges.grade collect              # until collected
 #   bash scripts/d1_oos.sh write <runs-file>        # write Sonnet's verdicts
 #   bash scripts/d1_oos.sh report                   # -> results/tables/d1_oos.md
+#   bash scripts/d1_oos.sh grade <runs-file> --gpt55  # held-out GPT-5.5 (OpenAI batch submit), both forms
+#   bash scripts/d1_oos.sh write <runs-file> --gpt55  # ... write it after `collect`
 #   add --dry-run to print commands only
 #
 # Sampling = the loop's: DeepSeek, GLM s0-s3 at T=0 + s11-s15 at T=1; Sonnet s0 (default sampling).
@@ -27,14 +29,15 @@ PAR="${PAR:-4}"                           # LAB runs in parallel per rollout
 GPAR="${GPAR:-4}"                         # requests in flight per grading process (round 4 shares the Fireworks quota)
 
 CMD="${1:-}"; shift || true
-DRY=0; POS=(); WHO=""; MODEL=""; PILOT=0; ENV=""
+DRY=0; POS=(); WHO=""; MODEL=""; PILOT=0; ENV=""; GPT55=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run) DRY=1; shift ;;
     --model) MODEL="$2"; shift 2 ;;
     --pilot) PILOT=1; shift ;;
     --env) ENV="$2"; shift 2 ;;
-    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
+    --gpt55) GPT55=1; shift ;;
+    -h|--help) sed -n '2,21p' "$0"; exit 0 ;;
     *) POS+=("$1"); shift ;;
   esac
 done
@@ -76,6 +79,11 @@ case "$CMD" in
   grade)
     R="${POS[0]:?grade <runs-file>}"
     [[ -f "$OOS/criteria_orig.jsonl" ]] || run "$PY" -m lhr.analysis.oos build
+    if [[ $GPT55 == 1 ]]; then   # report-only held-out judge, same settings as the loop's GPT-5.5 grades
+      for f in orig rw; do grade_form "$R" "$f" submit gpt-5.5 0 1; done
+      echo "GPT-5.5: python -m lhr.judges.grade collect (until collected), then: bash scripts/d1_oos.sh write $R --gpt55"
+      exit 0
+    fi
     for f in orig rw; do grade_form "$R" "$f" submit claude-sonnet-4-6 0 1; done
     mkdir -p results/d1
     for f in orig rw; do      # one form at a time: 2 judges x 9 repeats in parallel
@@ -97,7 +105,8 @@ case "$CMD" in
     ;;
   write)
     R="${POS[0]:?write <runs-file>}"
-    for f in orig rw; do grade_form "$R" "$f" write claude-sonnet-4-6 0 1; done
+    J=claude-sonnet-4-6; [[ $GPT55 == 1 ]] && J=gpt-5.5
+    for f in orig rw; do grade_form "$R" "$f" write "$J" 0 1; done
     ;;
   report)
     files=("$OOS/runs_tier0.txt")

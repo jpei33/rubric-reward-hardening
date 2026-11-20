@@ -203,3 +203,9 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   5 winners); tier 1 = 2nd K3 rollout (14 tasks); tier 2 = 2nd gpt-oss-120b (env both); tier 3 = new family
   (qwen3p7-plus, fallback minimax-m3; pilot 1 task first). Budget phases d1oos $40 (rollouts), d1oos_grade $15.
   Policies avoid the rewriter (GPT-6 Astra) and judge families (DeepSeek, GLM, Claude, GPT-5.5).
+- 2026-11-20 D1 out-of-sample result (3 policies: K3, gpt-oss-120b, MiniMax M3 + pilot runs; 77 pairs, 22/24 rewrites):
+  cross-judge split 16.9% -> 3.9% [-20.8, -5.2], T=1 unstable 7.1% -> 1.9%, T=0 6.5% -> 3.2% (n.s.), pass -3.3 pts (n.s.),
+  policy order unchanged (tau 1.00). compare-non C-024 failed out of sample (splits 1->2, pass 51%->82%) -> reverted via
+  data/d1/oos/rejected.jsonl (curve + oos report fall back to the original text). The 24-rewrite numbers above are the
+  pre-registered headline; the 23-rewrite tables are post-hoc (optimistic). Held-out GPT-5.5 on the oos answers:
+  d1_oos.sh grade/write --gpt55; d1oos_grade cap 15 -> 20.

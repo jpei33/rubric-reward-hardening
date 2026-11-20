@@ -34,6 +34,7 @@ from lhr.lab.paths import REPO_ROOT, run_dir
 OOS = REPO_ROOT / "data" / "d1" / "oos"
 TAGS = {"orig": "oos_orig", "rw": "oos_rw"}
 MIN_PAIRS_RANK = 10
+HELD_OUT = "gpt-5.5"   # report-only judge: not in the loop, its guardrails, or the J3 panel
 LOOP_RUNS = ["results/runs_phase1_kimi-k3.txt", "results/runs_phase1-both_gpt-oss-120b.txt"]
 TIER0_SOURCES = ["results/runs_envpilot.txt", "results/runs_pilot_small.txt",
                  "results/runs_phase1_gpt-oss-120b.txt", "results/runs_phase1-prompt_gpt-oss-120b.txt",
@@ -50,7 +51,13 @@ def task_of(run: str) -> str:
     return "/".join(run.split("/")[:-2])
 
 
-def winners(arm: str = "astra", rounds=None) -> list[dict]:
+def oos_rejected() -> dict[tuple[str, str], str]:
+    """(task, id) -> reason, for rewrites reverted after this test (data/d1/oos/rejected.jsonl). They fall back to
+    the original text everywhere (winners, the loop curve)."""
+    return {(x["task"], x["id"]): x.get("reason", "") for x in read_jsonl(OOS / "rejected.jsonl")}
+
+
+def winners(arm: str = "astra", rounds=None, include_rejected: bool = False) -> list[dict]:
     """Latest accepted/resolved decision per (task, id); first-seen original text; drops failed confirmations."""
     rounds = rounds or sorted(int(p.name[5:]) for p in (REPO_ROOT / "data" / "d1").glob("round*") if p.name[5:].isdigit())
     orig, best = {}, {}
@@ -63,8 +70,11 @@ def winners(arm: str = "astra", rounds=None) -> list[dict]:
                 best[k] = {**d, "round": r}
             elif k in best and d.get("status") in ("accepted", "resolved") and d.get("confirmed") is False:
                 best.pop(k)
+    rej = {} if include_rejected else oos_rejected()
     out = []
     for k, d in best.items():
+        if k in rej:
+            continue
         out.append({"task": k[0], "id": k[1], "round": d["round"], "status": d["status"],
                     "direction": d.get("direction"), "original": orig.get(k, d.get("original_match_criteria")),
                     "rewrite": d["match_criteria"], "title": d.get("title"),
@@ -75,7 +85,7 @@ def winners(arm: str = "astra", rounds=None) -> list[dict]:
 
 
 def cmd_build(a) -> None:
-    w = winners(a.arm, a.rounds)
+    w = winners(a.arm, a.rounds, include_rejected=True)   # graded in full; the report drops reverted ones
     OOS.mkdir(parents=True, exist_ok=True)
     for form, key in (("orig", "original"), ("rw", "rewrite")):
         (OOS / f"criteria_{form}.jsonl").write_text(
@@ -149,7 +159,8 @@ def _ci(a, b) -> str:
 
 def cmd_report(a) -> None:
     w = {(x["task"], x["id"]): x for x in read_jsonl(OOS / "winners.jsonl")}
-    live = {(x["task"], x["id"]) for x in winners(a.arm, None)}       # re-check confirmations at report time
+    live = {(x["task"], x["id"]) for x in winners(a.arm, None, include_rejected=True)}  # re-check confirmations
+    reverted = set(oos_rejected())
     runs = sorted({r for f in a.runs for r in read_list(f)})
     rows = []
     for r in runs:
@@ -160,22 +171,40 @@ def cmd_report(a) -> None:
             if o["n_j3"] < 3 or n["n_j3"] < 3:
                 continue
             rows.append({"run": r, "policy": policy_of(r), "task": task, "id": cid, "status": x["status"],
+                         "reverted": (task, cid) in reverted,
                          "direction": x["direction"],
                          "split_orig": o["split"], "split_rw": n["split"],
                          "t0_orig": o["t0_unstable"], "t0_rw": n["t0_unstable"], "t0_n": min(o["t0_n"], n["t0_n"]),
                          "t1_orig": o["t1_unstable"], "t1_rw": n["t1_unstable"], "t1_n": min(o["t1_n"], n["t1_n"]),
                          "pass_orig": o["pass_rate"], "pass_rw": n["pass_rate"],
-                         "maj_orig": o["maj"], "maj_rw": n["maj"]})
-    df = pd.DataFrame(rows)
+                         "maj_orig": o["maj"], "maj_rw": n["maj"],
+                         "g_orig": (go := _verdict(r, HELD_OUT, cid, TAGS["orig"], 0)),
+                         "g_rw": (gr := _verdict(r, HELD_OUT, cid, TAGS["rw"], 0)),
+                         # all four judges (J3 + GPT-5.5) give the same verdict
+                         "u4_orig": int(len({*o["j3_list"], go}) == 1) if go else None,
+                         "u4_rw": int(len({*n["j3_list"], gr}) == 1) if gr else None})
+    df_all = pd.DataFrame(rows)
+    df = df_all[~df_all["reverted"]] if len(df_all) else df_all
     out_csv = REPO_ROOT / "results" / "d1" / "oos.csv"
     out_csv.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(out_csv, index=False)
+    df_all.to_csv(out_csv, index=False)
     L = ["# D1 out-of-sample test: original vs rewritten criteria on answers the loop never saw", ""]
+    rej = oos_rejected()
+    if rej:
+        L += [f"Reverted after this test (excluded below, original text kept): "
+              + "; ".join(f"{t.split('/')[-1]} {c} ({why})" for (t, c), why in rej.items()), ""]
     if df.empty:
         L.append("No (answer, criterion) pair has full J3 grades in both forms yet.")
     else:
+        if reverted and df_all["reverted"].any():
+            L += [f"**Pre-registered set (all {len(live)} rewrites, before reverting)**: cross-judge split rate "
+                  f"{df_all.split_orig.mean():.1%} -> {df_all.split_rw.mean():.1%} ({_ci(df_all.split_orig, df_all.split_rw)}), "
+                  f"T=1 unstable {df_all.t1_orig.sum()}/{df_all.t1_n.sum()} -> {df_all.t1_rw.sum()}/{df_all.t1_n.sum()}, "
+                  f"pass {df_all.pass_orig.mean():.1%} -> {df_all.pass_rw.mean():.1%}. This is the unbiased headline: "
+                  "the tables below drop the reverted rewrite(s), chosen AFTER seeing these answers, so they are "
+                  "optimistic.", ""]
         L += [f"{len(df)} (answer, criterion) pairs: {df['run'].nunique()} new answers from {df['policy'].nunique()} "
-              f"policies, {df[['task', 'id']].drop_duplicates().shape[0]} of {len(live)} rewritten criteria.", "",
+              f"policies, {df[['task', 'id']].drop_duplicates().shape[0]} of {len(live) - len(reverted)} kept rewrites.", "",
               "| metric | original | rewritten | diff [95% CI] |", "|---|---|---|---|"]
         t0n, t1n = df["t0_n"].sum(), df["t1_n"].sum()
         L.append(f"| cross-judge split rate | {df.split_orig.mean():.1%} | {df.split_rw.mean():.1%} | "
@@ -189,13 +218,36 @@ def cmd_report(a) -> None:
         flips = df[(df.maj_orig != df.maj_rw)]
         L += ["", f"J3-majority verdict changed on {len(flips)} pairs "
                   f"({(flips.status == 'resolved').sum()} on resolved criteria, where a reading was chosen on purpose).", ""]
-        ins = [x for k, x in w.items() if k in live and x["in_n"]]
+        ins = [x for k, x in w.items() if k in live and k not in reverted and x["in_n"]]
         nb = sum(x["in_n"] for x in ins)
         L += ["**In-sample, for comparison** (loop answers, same criteria): split rate "
               f"{sum(x['in_xj'][0] or 0 for x in ins) / max(nb, 1):.1%} -> {sum(x['in_xj'][1] or 0 for x in ins) / max(nb, 1):.1%}; "
               f"original text re-graded fresh {sum(x['in_fresh'][0] or 0 for x in ins)}/{sum(x['in_fresh'][1] or 0 for x in ins)} splits "
               "(regression-to-the-mean control). Out of sample there is no selection on these answers, so "
               "'original' above is already an unselected baseline.", ""]
+        g = df.dropna(subset=["g_orig", "g_rw"])
+        if len(g):
+            def agree(form):
+                m = g[f"maj_{form}"]
+                return (g[f"g_{form}"] == m)[m.isin(["pass", "fail"])]
+            ao, ar = agree("orig"), agree("rw")
+            go, gr = (g.g_orig == "pass").astype(float), (g.g_rw == "pass").astype(float)
+            L += ["## Held-out judge: GPT-5.5", "",
+                  "GPT-5.5 saw neither the rewrite loop, its guardrails, nor the three judges' grades. If the rewrites only "
+                  "fitted the wording to DeepSeek/GLM/Sonnet, GPT-5.5 would not agree with them more on the rewritten text.", "",
+                  "| metric | original | rewritten | diff [95% CI] |", "|---|---|---|---|",
+                  f"| GPT-5.5 agrees with the J3 majority | {ao.mean():.1%} ({ao.sum()}/{len(ao)}) | {ar.mean():.1%} "
+                  f"({ar.sum()}/{len(ar)}) | {_ci((g.g_orig == g.maj_orig).astype(float), (g.g_rw == g.maj_rw).astype(float))} |",
+                  f"| all four judges agree | {g.u4_orig.mean():.1%} | {g.u4_rw.mean():.1%} | {_ci(g.u4_orig, g.u4_rw)} |",
+                  f"| GPT-5.5 pass rate | {go.mean():.1%} | {gr.mean():.1%} | {_ci(go, gr)} |", ""]
+            gp = g.assign(go=go, gr=gr).groupby("policy").agg(pairs=("id", "size"), go=("go", "mean"), gr=("gr", "mean"))
+            gp = gp[gp.pairs >= MIN_PAIRS_RANK].sort_values("go", ascending=False)
+            if len(gp) >= 2:
+                same = list(gp.index) == list(gp.sort_values("gr", ascending=False).index)
+                L += [f"Policy order by GPT-5.5 pass rate: {'unchanged' if same else 'CHANGED'} ("
+                      + ", ".join(f"{i} {x.go:.0%} -> {x.gr:.0%}" for i, x in gp.iterrows()) + ").", ""]
+        else:
+            L += ["Held-out judge (GPT-5.5): not graded yet (bash scripts/d1_oos.sh grade <runs> --gpt55).", ""]
         L += ["## By policy (ranking check)", "",
               "| policy | answers | pairs | split orig -> rw | pass orig -> rw |", "|---|---|---|---|---|"]
         g = df.groupby("policy")

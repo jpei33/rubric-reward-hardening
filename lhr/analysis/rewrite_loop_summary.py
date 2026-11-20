@@ -54,11 +54,13 @@ def rounds_done(arm: str, d1: Path) -> list[int]:
 
 def accepted_by_round(arm: str, d1: Path, upto: int, with_resolved: bool = False) -> dict[tuple[str, str], str]:
     """(task, criterion) -> score tag of its latest kept rewrite. A winner that FAILED confirmation on fresh
-    repeats is dropped (falls back to an earlier kept rewrite or the original)."""
+    repeats, or that was reverted after the out-of-sample test (data/d1/oos/rejected.jsonl), is dropped (falls
+    back to an earlier kept rewrite or the original)."""
     acc: dict[tuple[str, str], str] = {}
+    reverted = {(x["task"], x["id"]) for x in read_jsonl(d1 / "oos" / "rejected.jsonl")}  # failed out of sample
     for r in range(1, upto + 1):
         for x in read_jsonl(d1 / f"round{r}" / f"decisions{arm_suffix(arm)}.jsonl"):
-            if x.get("confirmed") is False:
+            if x.get("confirmed") is False or (x["task"], x["id"]) in reverted:
                 continue
             if x.get("accepted") or (with_resolved and x.get("resolved")):
                 acc[(x["task"], x["id"])] = x.get("tag") or arm_tag(arm, r)  # later supersedes earlier
