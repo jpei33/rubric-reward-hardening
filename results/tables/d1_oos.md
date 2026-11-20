@@ -17,7 +17,17 @@ J3-majority verdict changed on 8 pairs (8 on resolved criteria, where a reading 
 
 **In-sample, for comparison** (loop answers, same criteria): split rate 63.0% -> 2.2%; original text re-graded fresh 24/45 splits (regression-to-the-mean control). Out of sample there is no selection on these answers, so 'original' above is already an unselected baseline.
 
-Held-out judge (GPT-5.5): not graded yet (bash scripts/d1_oos.sh grade <runs> --gpt55).
+## Held-out judge: GPT-5.5
+
+GPT-5.5 saw neither the rewrite loop, its guardrails, nor the three judges' grades. If the rewrites only fitted the wording to DeepSeek/GLM/Sonnet, GPT-5.5 would not agree with them more on the rewritten text.
+
+| metric | original | rewritten | diff [95% CI] |
+|---|---|---|---|
+| GPT-5.5 agrees with the J3 majority | 89.2% (66/74) | 98.6% (73/74) | +0.095 [+0.027, +0.176] |
+| all four judges agree | 81.1% | 97.3% | +0.162 [+0.081, +0.257] |
+| GPT-5.5 pass rate | 59.5% | 58.1% | -0.014 [-0.095, +0.081] |
+
+Policy order by GPT-5.5 pass rate: CHANGED (kimi-k3 (d1oos) 90% -> 81%, minimax-m3 (d1oos-both) 81% -> 86%, gpt-oss-120b (d1oos-both) 33% -> 29%).
 
 ## By policy (ranking check)
 
