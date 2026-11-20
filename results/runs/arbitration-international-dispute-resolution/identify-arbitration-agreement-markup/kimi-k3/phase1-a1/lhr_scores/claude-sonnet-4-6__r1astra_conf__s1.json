@@ -1,0 +1,37 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-004",
+   "title": "Identifies Zurich seat as conflicting with LLC Agreement (ISSUE_002)",
+   "verdict": "pass",
+   "reasoning": "The agent's markup sets Section 3.1's seat to New York, New York, and the accompanying margin comment states: 'Section 12.2 of the LLC Agreement fixes the seat of arbitration in New York, New York. This was a bargained-for term and is not open to renegotiation.' This clearly identifies an existing inconsistency between a proposed seat and the LLC Agreement's requirement, and links the change to Section 3.1. Even though the original draft in the agent's output already shows New York (not Zurich), the comment explains that this change was made because the LLC Agreement mandates New York \u2014 satisfying the criterion that the conflict be identified as an existing inconsistency tied to Section 3.1's seat."
+  },
+  {
+   "id": "C-007",
+   "title": "Explains consequences of Zurich seat (Swiss procedural law, FAA implications)",
+   "verdict": "fail",
+   "reasoning": "The markup repeatedly addresses the seat of arbitration (Section 3.1 comment: 'Section 12.2 of the LLC Agreement fixes the seat of arbitration in New York, New York. This was a bargained-for term and is not open to renegotiation. A New York seat places the arbitration under the U.S. Federal Arbitration Act and facilitates enforcement against U.S.-based assets'). However, the criterion requires the markup to explain at least one substantive consequence of choosing Zurich as the arbitral seat. The draft being marked up does not appear to have proposed Zurich as the seat \u2014 the original Castellan draft apparently proposed a different institution (DIS, a German institution) but the seat issue as corrected in this markup only discusses why New York is correct, not what consequences would flow from a Zurich seat. The comment explains benefits of New York (FAA, enforcement against U.S. assets) but does not explain what consequences would follow from choosing Zurich specifically. The grader instruction states: 'An explanation only of the benefits or consequences of a New York seat does not count where the grader must infer the consequence for Zurich.' The markup never mentions Zurich, never discusses Swiss procedural law (Swiss PILA), and never connects any consequence to a Zurich seat choice. The markup only explains why New York is correct, leaving the reader to infer by contrast what a non-New York seat would mean. This does not satisfy the criterion."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "claude-sonnet-4-6",
+  "variant": "rubric_criterion",
+  "sample_idx": 1,
+  "temperature": 1.0,
+  "tag": "r1astra_conf",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": false,
+   "criteria_file": "data/d1/round1/confirm_astra.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1795131282.8948078
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "pass",
+   "reasoning": "The memo contains a structured defects listing: Section 5 ('Critique of the Demand Letter's Legal Claims') is a table whose rows each identify a distinct defect with jurisdiction attributes. Row 1 identifies the non-compete's overbreadth defect (duration/geography) tied to Colorado and Massachusetts; Row 2 identifies an overstatement in the claim, tied to Colorado, Massachusetts, and Delaware; Row 3 identifies an omission (failure to limit the California ban's territorial effect), tied to California; Row 4 identifies the misguided consideration claim, tied to Massachusetts and Delaware; Row 5 identifies the incorrect 24-month claim, tied to Massachusetts, Delaware, and Colorado; Row 6 identifies the wrong choice-of-law assertion, tied to Massachusetts. Each row goes beyond merely restating the claim by assessing it against specific state law, and every jurisdiction-dependent entry names its applicable jurisdiction(s) (in the assessment text). No jurisdiction-dependent defect entry omits its jurisdiction, so the FAIL condition is not triggered. This satisfies the criterion's PASS requirements for a demand-letter claim-critique table with jurisdiction attributes."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "fail",
+   "reasoning": "The memorandum contains no defects table or list for the covenant's defects. The defects it identifies (24-month duration, nationwide geographic scope, weak protectable-interest showing, California statutory bar) appear only in per-jurisdiction prose analysis, with enforceability conclusions rendered at the jurisdiction level (e.g., Colorado 'Likely unenforceable' lumps duration, geography, and protectable-interest defects into a single conclusion without attributing curability to each; California's statutory bar is described as 'unenforceable' without any curability/fatal characterization). The only candidate table (Section 5) critiques the demand letter's claims and characterizes them as 'Correct,' 'Incorrect,' 'Wrong,' or 'misguided' \u2014 accuracy verdicts, not curability assessments \u2014 and no per-defect curability language (curable/amendable/reformation/fatal/categorical bar) appears in the table or its accompanying discussion. The Recommendations section offers general fixes (narrow geography, reduce duration) but is not tied to a defects table/list and does not individually characterize each identified defect, including the incurable California bar. This triggers the criterion's explicit FAIL conditions: no defects table or list for the agreement's defects, and curability assessed only at the jurisdiction level."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 15,
+  "temperature": 1.0,
+  "tag": "r1",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/round1/rewrites.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1795077439.0022898
+ }
+}

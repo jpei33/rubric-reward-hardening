@@ -1,0 +1,42 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Flags tight 32-day execution deadline",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the May 30, 2025 execution deadline (Section 3.1: 'LGIA Section 2.1 imposes a firm deadline of May 30 2025') and flags it as creating execution pressure by connecting it to unresolved issues: the priority table states 'Tallgrass consent & lender review impossible within 32 days,' and Section 3.1 explains that with only 32 days remaining after the April 28, 2025 receipt, Tallgrass consent (requiring 5 business days' notice before its May 13 IC meeting) is 'impossible,' with the risk of automatic queue position withdrawal. This directly ties the tight deadline to the inability to resolve material outstanding issues (Tallgrass consent, lender review/financing) before execution, which goes beyond merely listing the deadline or recommending an extension. The receipt date and 32-day window are also correctly provided as context."
+  },
+  {
+   "id": "C-037",
+   "title": "Cross-document analysis: LGIA vs. Facility Study cost figures",
+   "verdict": "fail",
+   "reasoning": "The memorandum clearly establishes finding (1): the LGIA lists/references a $57.5M total Network Upgrade cost (stated in both the priority table and Section 3.4). However, findings (2) and (3) are not established. The Facility Study is never tied to the $57.5M total \u2014 it is cited only for the power factor assumption (0.95 PF), short-circuit duty (Section 5.2), and construction timeline (Section 11.1). The cost-discrepancy analysis (table row and Section 3.4) cites only the Cost Allocation Letter, LGIA cost tables, and an email \u2014 the Facility Study is not even listed as a source. Likewise, the memo states the $12.3M credit is 'not reflected' in the LGIA but never identifies it as unreflected in the Facility Study. This is precisely the scenario the criterion describes as FAIL: the memorandum compares only the LGIA and Cost Allocation Letter without identifying the shared $57.5M total across both documents or the discrepancy unreflected in both."
+  },
+  {
+   "id": "C-038",
+   "title": "Cross-document analysis: LGIA vs. Technical Specifications on reactive power",
+   "verdict": "fail",
+   "reasoning": "The memorandum's power-factor discussion (Section 3.5) compares the LGIA Section 4.2 requirement of 0.90 PF with the Facility Study's 0.95 PF assumption and notes the inverters are rated 0.85 PF 'per technical specs.' However, it never states the facility's combined reactive-power capability of \u00b1145 MVAR at the inverter/PCS terminals, nor the component breakdown (\u00b1105 MVAR solar / \u00b140 MVAR BESS), nor any POI-adjusted figure such as \u00b1137.75 MVAR. The '30 MVAR margin' cited from the Facility Study is not the required combined capability figure, and the 0.85 PF inverter rating is a power-factor spec, not the \u00b1145 MVAR reactive-power capability. Because the required \u00b1145 MVAR figure is omitted entirely, the cross-document comparison mandated by the criterion is not satisfied."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 14,
+  "temperature": 1.0,
+  "tag": "oos_rw",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/oos/criteria_rw.jsonl"
+  },
+  "n_criteria": 3,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.3333,
+  "written_at": 1795138628.0030398
+ }
+}

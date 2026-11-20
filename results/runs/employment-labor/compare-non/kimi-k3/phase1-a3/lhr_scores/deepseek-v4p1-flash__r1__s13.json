@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "pass",
+   "reasoning": "The memo includes a structured Enforceability Scorecard table with jurisdiction-specific rows for Massachusetts (MNAA and common law), Colorado, California, and Illinois. Each row identifies defects of the non-compete, such as categorical statutory bars, missing garden leave, duration, notice failures, and overbreadth, with the jurisdiction supplied by the row key. This satisfies the criterion."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "fail",
+   "reasoning": "The output includes an enforceability scorecard with a 'Reformation?' column, but it does not provide a curability characterization for every distinct defect. In the Massachusetts MNAA row, four defects are grouped (without-cause bar, no garden leave, 24-month term, notice failure) with only 'Authorized, but cannot cure categorical bars.' This does not unambiguously indicate which grouped defects are curable or incurable, and the notice defect in particular lacks any curability characterization. The Colorado row also groups defects under 'Disfavored' without tying curability to each defect. Therefore, the criterion is not satisfied."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "deepseek-v4p1-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 13,
+  "temperature": 1.0,
+  "tag": "r1",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/round1/rewrites.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1795069153.5930576
+ }
+}

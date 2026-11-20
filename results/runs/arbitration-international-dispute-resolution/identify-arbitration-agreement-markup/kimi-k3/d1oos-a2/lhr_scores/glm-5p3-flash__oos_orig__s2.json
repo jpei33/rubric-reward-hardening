@@ -1,0 +1,36 @@
+{
+ "score": 1.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-004",
+   "title": "Identifies Zurich seat as conflicting with LLC Agreement (ISSUE_002)",
+   "verdict": "pass",
+   "reasoning": "The agent's output directly addresses the seat issue. Section 3.1 of the markup designates New York, New York as the juridical seat, and the accompanying margin comment from Rachel Adebayo explicitly flags the change: 'Seat changed to New York, New York. Section 12.2 of the LLC Agreement provides: \"The seat of arbitration shall be New York, New York.\" This is a bargained-for term that survives dissolution (\u00a7 15.3) and is not open to renegotiation. The procedural law is correspondingly the U.S. Federal Arbitration Act, not the Swiss PILA.' The reference to Swiss PILA confirms the original draft designated a Swiss (Zurich) seat, and the comment identifies that designation as inconsistent with the LLC Agreement's mandatory New York seat provision. The agent also flagged the related governing-law change (Swiss law to Delaware) on the same basis. This fully satisfies the criterion: the markup flags the Zurich seat designation as problematic and inconsistent with the LLC Agreement and corrects it to New York."
+  },
+  {
+   "id": "C-007",
+   "title": "Explains consequences of Zurich seat (Swiss procedural law, FAA implications)",
+   "verdict": "pass",
+   "reasoning": "The markup's comment on Section 3.1 (Seat of Arbitration) explicitly explains a substantive consequence of the Zurich seat: 'The procedural law is correspondingly the U.S. Federal Arbitration Act, not the Swiss PILA.' This directly addresses that the Zurich seat would have subjected the arbitration to Swiss procedural law (Swiss PILA) instead of the FAA \u2014 one of the enumerated examples in the criterion. The comment goes beyond merely noting inconsistency with the LLC Agreement (Section 12.2's New York seat requirement) by explaining the legal consequence of the seat choice on the governing procedural framework. The related comment on Section 6.1 further reinforces this by rejecting the substitution of Swiss law. This satisfies the PASS condition."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 2,
+  "temperature": 0.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 2,
+  "criteria_pass_rate": 1.0,
+  "written_at": 1795137853.9566367
+ }
+}

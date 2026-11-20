@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-004",
+   "title": "Identifies Zurich seat as conflicting with LLC Agreement (ISSUE_002)",
+   "verdict": "fail",
+   "reasoning": "The output is a proposed draft arbitration agreement with no annotations, comments, or issue flags. Section 3.1 designates Zurich, Switzerland as the seat without any notation flagging it as problematic or inconsistent with the LLC Agreement. The document never mentions New York as the original seat or acknowledges any conflict arising from the change of seat. The only LLC Agreement cross-references (Sections 2.1 and Recital G) concern the selection of the DIS as the arbitral institution under Section 12.1(c), not the seat. Because the agent does not flag the Zurich seat issue anywhere in its output, the criterion is not met."
+  },
+  {
+   "id": "C-007",
+   "title": "Explains consequences of Zurich seat (Swiss procedural law, FAA implications)",
+   "verdict": "pass",
+   "reasoning": "Section 3.1 of the markup specifies the Zurich seat and expressly states that 'The procedural law governing the arbitration shall be the Swiss Federal Act on Private International Law (Swiss PILA, Chapter 12),' and Section 6.2 confirms that procedural law is determined by reference to that seat. This articulates a substantive consequence of the Zurich seat \u2014 subjecting the arbitration to Swiss procedural law (Swiss PILA) rather than the FAA \u2014 which is one of the enumerated qualifying consequences in the criterion. The markup therefore goes beyond merely flagging the seat or noting inconsistency with the LLC Agreement. While the markup does not additionally discuss vacatur standards, enforcement mechanisms, or judicial remedies flowing from the seat, only one substantive consequence is required for a PASS."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 13,
+  "temperature": 1.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1795130280.514655
+ }
+}

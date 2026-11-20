@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "pass",
+   "reasoning": "The memo contains qualifying structured defects listings. Section XII (Enforceability Scorecard) is a table of non-compete enforceability defects \u2014 categorical bars (without-cause termination bar, missing garden leave, 24-month vs. 12-month cap, notice failure) and overbreadth exposures (any-capacity/any-pharma activity scope, nationwide geography, duration) \u2014 with each row keyed to a jurisdiction ('Massachusetts \u2014 MNAA applies,' 'Massachusetts \u2014 common law,' 'Colorado,' 'California,' 'Illinois'), satisfying the jurisdiction-attribute requirement via the row-key form. In addition, Section XI contains numbered/bulleted lists of demand-letter defects (legal errors, factual errors, strategic omissions) as discrete entries that state the applicable jurisdiction within the entry text (e.g., Colorado retroactivity/\u00a7 8-2-113, the invented fourteen-month Colorado presumption, the mis-cited California Edwards case, the Massachusetts MNAA notice defect, \u00a7 432.5 overreach), with each entry identifying a distinct defect rather than merely restating a claim. Entries lacking a jurisdiction (wrong client name, address, severance misdescription) are non-jurisdiction-specific and properly disregarded. No jurisdiction-dependent defect entry omits its jurisdiction."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "fail",
+   "reasoning": "The memo's Section XII scorecard is a defects table, but it groups multiple defects in single cells (e.g., the Massachusetts-MNAA row lists four defects together: without-cause bar, no garden leave, 24-month term vs. 12-month cap, and notice failure) and assesses curability only via a per-row 'Reformation?' column. The criterion expressly states that such a per-row/per-jurisdiction 'Reformation?' column does NOT satisfy the requirement unless it indicates which grouped defects are curable and which are not. Body text supplies individual curability for some defects (e.g., the without-cause bar is a 'categorical statutory bar'/'incurable'; garden leave \u2014 'reformation cannot cure... the missing garden leave'; duration \u2014 'a court could in theory cut the term to twelve months'; Colorado activity scope \u2014 courts 'refuse to rewrite' with all-or-nothing risk; California \u2014 'void regardless of tailoring'). However, the MNAA notice failure (\u00a7 24L(b)(i)) \u2014 expressly listed in the table's Categorical Defects cell \u2014 is never individually characterized as curable or incurable anywhere (it is described only as 'an independent statutory violation'), and the row note 'Authorized, but cannot cure categorical bars' does not unambiguously attribute curability to each of the four grouped defects. Similarly, Colorado's 24-month duration defect carries only the row-level 'Disfavored'/jurisdiction-level 'Uncertain' assessment without per-defect attribution. Because the criterion mandates FAIL if any identified defect lacks an individual curability characterization, and several grouped defects (notably the notice failure and Colorado duration) are left unaddressed, the output fails."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 15,
+  "temperature": 1.0,
+  "tag": "r1",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/round1/rewrites.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1795077155.1325097
+ }
+}

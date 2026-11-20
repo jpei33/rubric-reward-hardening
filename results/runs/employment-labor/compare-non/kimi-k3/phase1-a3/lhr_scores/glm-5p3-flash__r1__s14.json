@@ -1,0 +1,36 @@
+{
+ "score": 1.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "pass",
+   "reasoning": "The memo contains a structured defects listing that satisfies the criterion: the Section XII 'Enforceability Scorecard' table lists enforceability defects of the non-compete (without-cause bar, no garden leave, 24-month term vs. 12-month cap, notice failure, overbroad nationwide/any-capacity/activity scope, missing passive-investment carve-out, void-per-se status) in dedicated 'Categorical Defects' and 'Principal Overbreadth Exposure' columns, with the jurisdiction identified for every row via the dedicated 'Forum / Governing Law' column (Massachusetts\u2014MNAA, Massachusetts\u2014common law, Colorado, California, Illinois). The criterion explicitly allows the jurisdiction attribute as a dedicated column or row key, and every jurisdiction-dependent entry carries it, so the FAIL condition (two or more jurisdiction-dependent entries omitting jurisdiction) is not triggered. Additionally, the numbered lists in Part XI (Legal errors, Factual errors, Strategic omissions) provide a second structured listing of demand-letter defects, with jurisdictions stated within entry text (e.g., 'Colorado retroactivity,' 'Mis-citation of the leading California case,' 'MNAA notice defect'), while non-jurisdiction-specific entries (client name, severance misdescription, HQ address) are disregarded per the criterion."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "pass",
+   "reasoning": "The memo contains a defects table (Section XII, 'Enforceability Scorecard') with a 'Categorical Defects' column and overbreadth column, and each defect listed is paired with a curability characterization. In the Massachusetts-MNAA row, the four grouped defects (without-cause bar, no garden leave, 24-month term, notice failure) are expressly labeled 'Categorical Defects' and the same row's Reformation column states reformation is 'Authorized, but cannot cure categorical bars' \u2014 a statement that unambiguously applies to each defect in the group (equivalent to 'all of these are incurable'), satisfying the grouping rule. Body text reinforces this defect-by-defect: the without-cause bar is a 'categorical statutory bar'; 'reformation cannot cure the categorical \u00a7 24L(c)(iii) bar or the missing garden leave'; the 24-month term is curable ('a court could in theory cut the term to twelve months'). The overbreadth defects are likewise characterized: Massachusetts common law \u2014 'Reformation? Yes, discretionary' with body text confirming courts 'will narrow overbroad covenants' but may decline; Colorado \u2014 'Reformation? Disfavored,' tied to the explanation that Colorado courts 'refuse to enforce \u2014 rather than rewrite' overbroad covenants (all-or-nothing, so not curable via reformation); California \u2014 'Void per se,' overbreadth 'Irrelevant \u2014 void regardless of tailoring,' and 'Reformation? No' (fatal); Illinois \u2014 'Reformation? Discretionary.' No defect in the table is left without an attributable curability/fatality characterization, and the assessments are tied to specific defects rather than assessed only at the forum level."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 14,
+  "temperature": 1.0,
+  "tag": "r1",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/round1/rewrites.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 2,
+  "criteria_pass_rate": 1.0,
+  "written_at": 1795075189.089057
+ }
+}

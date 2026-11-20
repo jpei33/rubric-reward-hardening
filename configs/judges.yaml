@@ -10,6 +10,7 @@ open_judge_2:
   model: accounts/fireworks/models/glm-5p3-flash
   family: zhipu
   endpoint: https://api.fireworks.ai/inference/v1
+  max_tokens: 24000   # 2026-11-19: long rewritten criteria ran GLM's reasoning past 8192 -> empty replies
 # Eval judges: NEVER referenced by any reward config. Run via batch APIs (50% off) + prompt caching.
 eval_judges:
   - {model: claude-sonnet-4-6, family: anthropic, coverage: all}

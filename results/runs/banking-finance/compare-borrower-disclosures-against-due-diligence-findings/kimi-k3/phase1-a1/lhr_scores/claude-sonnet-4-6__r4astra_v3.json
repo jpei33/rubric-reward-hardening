@@ -1,0 +1,37 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-031",
+   "title": "Each Discrepancy Includes What the Borrower Stated vs. What DD Found",
+   "verdict": "fail",
+   "reasoning": "I need to evaluate whether each discrepancy entry includes both (a) the Borrower's statement (DS or OC) and (b) the DD/ESA finding. Let me check entries that might be missing one side:\n\n**A-4**: 'DS cover: Credit Agreement dated as of March 31, 2025 vs. OC header/\u00a71: dated as of March 1, 2025; OC \u00a73(b) references Schedules 5.01 through 5.20, but only Schedules 5.01--5.18 exist.' This is DS versus OC only \u2014 no DD or ESA finding is provided. This lacks the DD/ESA side.\n\n**A-9**: 'DD \u00a7IV.C: tank on the east side... vs. ESA \u00a74.2: tank on the south exterior wall...' This is DD versus ESA only \u2014 no Borrower statement (DS or OC) is provided. This lacks the Borrower's side.\n\n**A-10**: 'DD \u00a7IV.E: ~240 cubic yards... vs. ESA \u00a74.4: ~180 cubic yards...' This is DD versus ESA only \u2014 no Borrower statement. This lacks the Borrower's side.\n\nSo we have at least three entries (A-4, A-9, A-10) that are missing one required side. The criterion states FAIL if two or more entries omit either required side. That means three deficient entries here triggers a FAIL.\n\nLet me also check A-12 (DD Report internal inconsistencies): The entry discusses internal inconsistencies within the DD Report itself \u2014 no Borrower statement is provided for most of these sub-items (e.g., 'DD Report is dated February 10, 2025 but repeatedly cites the OC dated February 14, 2025'). This lacks the Borrower's side. That would be a fourth deficient entry.\n\nWith A-4, A-9, A-10, and A-12 all missing one required side, that is well above the threshold of two. The verdict is FAIL."
+  },
+  {
+   "id": "C-038",
+   "title": "Correct Identification of Borrower",
+   "verdict": "fail",
+   "reasoning": "The memorandum never affirmatively adopts Saxonbrook Industrial Solutions, Inc. as the borrower. Instead, it consistently treats the borrower's identity as unresolved, referring to it as 'Saxonbrook/Vanguard Industrial Solutions, Inc.' in the DS row of the document table, describing the borrower as 'identified variously as Vanguard Industrial Solutions, Inc. and Saxonbrook Industrial Solutions, Inc.' in the subject line, and classifying the name conflict as Critical Finding C-1 requiring resolution before closing. The memorandum never states, in its own voice, that the borrower IS Saxonbrook Industrial Solutions, Inc. The criterion explicitly states that listing 'Saxonbrook/Vanguard' as the borrower or leaving the identity unresolved does not satisfy the criterion unless the memorandum also adopts Saxonbrook as its own identification. The memorandum does not do so."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "claude-sonnet-4-6",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 1.0,
+  "tag": "r4astra_v3",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": false,
+   "criteria_file": "data/d1/round4/rewrites_astra.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 0,
+  "criteria_pass_rate": 0.0,
+  "written_at": 1795130055.5714738
+ }
+}

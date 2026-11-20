@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-004",
+   "title": "Identifies Zurich seat as conflicting with LLC Agreement (ISSUE_002)",
+   "verdict": "pass",
+   "reasoning": "The markup changes Section 3.1's seat to New York, New York, and the accompanying margin comment on 'New York, New York' explicitly states: 'Section 12.2 of the LLC Agreement fixes the seat of arbitration in New York, New York. This was a bargained-for term and is not open to renegotiation.' This directly links the seat change to an explanation that the LLC Agreement fixes/requires a New York seat, identifying the inconsistency as an existing conflict (a bargained-for term being violated), not merely a concern to investigate. Zurich is not named, but the criterion expressly permits this treatment: 'The latter treatment counts even if Zurich is not named or retained in the markup.' The conflict is presented as an existing inconsistency, satisfying the PASS condition."
+  },
+  {
+   "id": "C-007",
+   "title": "Explains consequences of Zurich seat (Swiss procedural law, FAA implications)",
+   "verdict": "fail",
+   "reasoning": "The markup never mentions Zurich or a Swiss seat. The only seat-related discussion is the comment on Section 3.1 explaining the benefits of a New York seat (FAA applies, facilitates enforcement against U.S.-based assets), which the criterion expressly excludes absent a comparison connecting consequences to choosing Zurich. The only Swiss-law reference is the governing-law comment rejecting 'substituting Swiss law' for Delaware substantive law, which the criterion explicitly states does not count. No comment connects a Zurich seat to Swiss procedural law (PILA), vacatur, enforcement, or judicial-remedy consequences."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 12,
+  "temperature": 1.0,
+  "tag": "r1astra",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/round1/rewrites_astra.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1795082438.5111985
+ }
+}

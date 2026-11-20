@@ -1,0 +1,31 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-025",
+   "title": "Severity: Article 25(4) cross-reference error rated Minor or low severity",
+   "verdict": "fail",
+   "reasoning": "The criterion asks whether the report assesses an incorrect Article 25(4) cross-reference (should be Article 25(3)) as 'Minor' severity or the lowest severity category. Looking through the agent's output, there is no specific mention of an Article 25(4) cross-reference error or any finding about Article 25(4) vs Article 25(3). The report does reference 'Article 25--27 (witness and expert evidence)' in Issue 7, but does not identify or rate any Article 25(4) cross-reference error specifically. Since the criterion requires the report to assess this specific error as 'Minor' or lowest severity, and the report does not identify this error at all, the criterion is not satisfied \u2014 but wait, the criterion says PASS if rated Minor or lowest severity, FAIL if rated Critical. If the error is not mentioned at all, it is neither rated Minor nor Critical. The criterion as written is PASS if Minor/low, FAIL if Critical. Since it's not rated as Critical (it's not rated at all), one could argue it passes by not being rated Critical. However, the criterion seems to be checking whether a specific finding exists and is rated appropriately. The report does not contain this finding at all, so it cannot be said to satisfy the criterion of rating it as Minor. But re-reading: 'PASS if the report assesses the incorrect Article 25(4) cross-reference... as Minor severity or the lowest severity category used in the report. FAIL if it is rated as the highest severity category.' Since the error is not mentioned at all, it is not rated as Critical/highest severity. The FAIL condition (rated as highest/Critical) is not met. The PASS condition strictly requires the report to assess it as Minor \u2014 which it does not do since it's absent. This is ambiguous, but given the binary nature and that the FAIL condition is not triggered, I'll lean toward FAIL since the PASS condition (explicitly rating it as Minor) is not met either."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "claude-sonnet-4-6",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 1.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": false,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 1,
+  "n_pass": 0,
+  "criteria_pass_rate": 0.0,
+  "written_at": 1795134254.6115358
+ }
+}

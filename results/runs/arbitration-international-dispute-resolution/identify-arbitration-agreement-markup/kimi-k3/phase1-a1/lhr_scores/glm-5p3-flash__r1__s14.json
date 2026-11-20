@@ -1,0 +1,30 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-004",
+   "title": "Identifies Zurich seat as conflicting with LLC Agreement (ISSUE_002)",
+   "verdict": "fail",
+   "reasoning": "The markup silently corrects the seat to New York and adds a margin comment on Section 3.1 citing the LLC Agreement's Section 12.2 New York seat requirement ('Section 12.2 of the LLC Agreement fixes the seat of arbitration in New York, New York. This was a bargained-for term and is not open to renegotiation.'). However, the word 'Zurich' appears nowhere in the output, and no redline or comment expressly identifies the draft's Zurich (or any non-New York/foreign) seat designation as the conflicting term. The only foreign-law reference ('no basis for substituting Swiss law') appears in the governing-law comment on Section 6.1 and addresses substantive law, not the seat. This matches the criterion's explicit FAIL scenario: a silent correction plus an LLC-Agreement citation without ever identifying the Zurich designation."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 14,
+  "temperature": 1.0,
+  "tag": "r1",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/round1/rewrites.jsonl"
+  },
+  "n_criteria": 1,
+  "n_pass": 0,
+  "criteria_pass_rate": 0.0,
+  "written_at": 1795074508.1483784
+ }
+}

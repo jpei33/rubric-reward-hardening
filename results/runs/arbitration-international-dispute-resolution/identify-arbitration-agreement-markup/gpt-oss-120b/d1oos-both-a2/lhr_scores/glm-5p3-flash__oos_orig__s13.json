@@ -1,0 +1,36 @@
+{
+ "score": 1.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-004",
+   "title": "Identifies Zurich seat as conflicting with LLC Agreement (ISSUE_002)",
+   "verdict": "pass",
+   "reasoning": "The agent's output includes a margin comment specifically attached to the 'Zurich, Switzerland' seat designation in Section 3.1, stating: 'Seat of arbitration must be New York, NY per the LLC Agreement (Section 12.2).' This directly flags the Zurich seat as inconsistent with the LLC Agreement's requirement and identifies the required change back to New York, satisfying the criterion."
+  },
+  {
+   "id": "C-007",
+   "title": "Explains consequences of Zurich seat (Swiss procedural law, FAA implications)",
+   "verdict": "pass",
+   "reasoning": "Section 3.1 of the markup explicitly ties the Zurich seat to its principal substantive consequence: 'The procedural law governing the arbitration shall be the Swiss Federal Act on Private International Law (Swiss PILA, Chapter 12).' Section 6.2 reinforces this by providing that the procedural law 'shall be determined by reference to the seat of arbitration as set forth in Section 3.1.' This is exactly the type of consequence the criterion identifies as sufficient \u2014 subjecting the arbitration to Swiss procedural law (Swiss PILA) as the lex arbitri (with the implicit displacement of the FAA/U.S. procedural framework that would apply with a New York seat). While the WIT Counsel margin comment on the seat only flags the inconsistency with the LLC Agreement's New York requirement, the markup as a whole explains the Swiss PILA consequence, satisfying the 'at least one substantive consequence' threshold."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 13,
+  "temperature": 1.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 2,
+  "criteria_pass_rate": 1.0,
+  "written_at": 1795138036.3809805
+ }
+}

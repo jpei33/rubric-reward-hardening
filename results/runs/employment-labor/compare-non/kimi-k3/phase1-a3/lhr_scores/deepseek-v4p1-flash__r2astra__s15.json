@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "pass",
+   "reasoning": "The memo contains a jurisdiction-organized enforceability scorecard table (Section XII) with rows labeled by jurisdiction (Massachusetts MNAA, Massachusetts common law, Colorado, California, Illinois). It also includes a structured critique of the demand letter with defect entries identifying the relevant jurisdiction in the text. This satisfies the criterion."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "fail",
+   "reasoning": "The output includes an enforceability scorecard, but it is organized by jurisdiction and groups multiple individual defects into single cells. It does not attribute a curability assessment to each defect separately. For example, the Massachusetts MNAA row lists the without-cause bar, missing garden leave, excessive duration, and notice failure together, then gives only a general 'cannot cure categorical bars' assessment. Because those defects have differing curability (e.g., duration may be subject to reformation while the without-cause bar is fatal), the table fails the criterion's requirement to distinguish individual defect curability when assessments differ."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "deepseek-v4p1-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 15,
+  "temperature": 1.0,
+  "tag": "r2astra",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/round2/rewrites_astra.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1795122852.2308211
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "pass",
+   "reasoning": "The memo contains a structured defects table in Section XII ('Enforceability Scorecard (Section 3)') with jurisdiction as the row key/Forum/Governing Law column. Each row identifies the applicable jurisdiction and lists relevant enforceability defects such as categorical defects, overbreadth exposure, reformation availability, and realistic outcome. This satisfies the criterion."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "fail",
+   "reasoning": "The output includes a defects/scorecard table with a 'Reformation?' column, but curability is assessed at the forum/row level rather than for each distinct defect. For example, the Massachusetts MNAA row groups the without-cause bar, missing garden leave, duration defect, and notice defect under 'cannot cure categorical bars,' which does not specify which grouped defects are curable and which are not. The Colorado row similarly groups activity scope, duration, and reformation reluctance under 'Disfavored,' without individual curability characterizations. Some body text gives curability for certain defects (e.g., duration curable by reformation; without-cause bar incurable), but not every distinct defect in the table/list receives a clear individual curability assessment (e.g., the MNAA notice defect, missing passive-investment carve-out, equity/termination factor, and various Colorado/Illinois overbreadth defects). Therefore the criterion is not satisfied."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "deepseek-v4p1-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 12,
+  "temperature": 1.0,
+  "tag": "r1",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/round1/rewrites.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1795068744.9252348
+ }
+}

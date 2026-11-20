@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-004",
+   "title": "Identifies Zurich seat as conflicting with LLC Agreement (ISSUE_002)",
+   "verdict": "fail",
+   "reasoning": "The agent's output is a clean proposed draft of the arbitration agreement. Section 3.1 designates Zurich, Switzerland as the juridical seat of arbitration without any flag, comment, or annotation indicating that this designation is problematic or inconsistent with the LLC Agreement. Nowhere in the output does the agent identify the change of seat from New York to Zurich as an issue or reference any conflict between Section 3.1 and the LLC Agreement's dispute resolution provisions. Because the agent does not flag the Zurich seat issue at all, the criterion is not satisfied."
+  },
+  {
+   "id": "C-007",
+   "title": "Explains consequences of Zurich seat (Swiss procedural law, FAA implications)",
+   "verdict": "fail",
+   "reasoning": "The output flags the Zurich seat (Section 3.1, with 'Zurich, Switzerland' emphasized) and recites that Swiss PILA Chapter 12 governs procedure, but it never explains why the seat choice matters. There is no discussion of the FAA being displaced, no analysis of vacatur standards (e.g., that challenges would lie only before the Swiss Federal Supreme Court rather than US courts), no discussion of NY Convention enforcement implications, and no commentary or drafting notes analyzing the consequences of the Swiss seat or Swiss governing substantive law (Section 6.1). Section 6.2 merely restates that procedural law follows the seat, and Section 11.2's court-interim-measures provision is a generic carve-out not framed as a seat consequence. The Swiss PILA sentence is standard operative boilerplate that gives effect to the seat rather than explaining its significance. Under the criterion's FAIL prong, this is a flag without a substantive explanation of why the change matters."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 11,
+  "temperature": 1.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 0,
+  "criteria_pass_rate": 0.0,
+  "written_at": 1795130253.7399616
+ }
+}

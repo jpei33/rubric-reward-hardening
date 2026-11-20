@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-004",
+   "title": "Identifies Zurich seat as conflicting with LLC Agreement (ISSUE_002)",
+   "verdict": "fail",
+   "reasoning": "The agent's output contains no actual markup content \u2014 only a file reference indicating the document was not found ('File not found: arbitration-agreement-markup.docx'). Because no markup was produced, the agent did not flag Section 3.1's designation of Zurich, Switzerland as the seat of arbitration as problematic or inconsistent with the LLC Agreement. Since the criterion requires the markup to flag this issue (and specifies FAIL when the agent does not flag the seat change from New York to Zurich), the output fails."
+  },
+  {
+   "id": "C-007",
+   "title": "Explains consequences of Zurich seat (Swiss procedural law, FAA implications)",
+   "verdict": "fail",
+   "reasoning": "The agent's output contains no actual markup content\u2014the referenced file (arbitration-agreement-markup.docx) was not found. Since there is no markup at all, there can be no explanation of the substantive consequences of the Zurich seat (e.g., Swiss PILA procedural law, vacatur standards, FAA implications, or enforcement mechanisms). The criterion requires the markup to explain at least one such consequence, and an empty/nonexistent output cannot satisfy this requirement."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 13,
+  "temperature": 1.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 0,
+  "criteria_pass_rate": 0.0,
+  "written_at": 1795130282.8082175
+ }
+}

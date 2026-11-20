@@ -1,0 +1,31 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-025",
+   "title": "Severity: Article 25(4) cross-reference error rated Minor or low severity",
+   "verdict": "fail",
+   "reasoning": "The agent's report does not mention any Article 25(4) cross-reference error at all. The criterion asks to evaluate whether an incorrect Article 25(4) cross-reference (should be Article 25(3)) is rated as 'Minor' or low severity. Since this issue does not appear anywhere in the report, there is no rating assigned to it \u2014 it was simply not identified. The criterion requires the report to assess it as 'Minor' or lowest severity to pass. Since the report doesn't include this finding at all, it neither passes nor fails the specific rating requirement in a straightforward way. However, the criterion is specifically about whether it is rated 'Minor' vs 'Critical'. Since it's not rated at all (not present in the report), it certainly wasn't rated as 'Critical' (highest severity). The criterion says FAIL if rated as the highest severity category. Since it's not present/not rated at all, it was not rated Critical. But it also wasn't rated Minor. The criterion says PASS if assessed as Minor or lowest severity. Since it's absent from the report entirely, it doesn't satisfy the PASS condition either. However, reading the criterion more carefully: PASS if rated Minor or low severity, FAIL if rated Critical/highest. The absence of this finding means it was not rated Critical, so the FAIL condition is not triggered. But it also wasn't rated Minor. This is ambiguous, but the strict reading suggests the criterion requires the agent to have identified and rated this as Minor \u2014 which it didn't do. I'll interpret absence as failing to satisfy the PASS condition."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "claude-sonnet-4-6",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 1.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": false,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 1,
+  "n_pass": 0,
+  "criteria_pass_rate": 0.0,
+  "written_at": 1795134252.811438
+ }
+}

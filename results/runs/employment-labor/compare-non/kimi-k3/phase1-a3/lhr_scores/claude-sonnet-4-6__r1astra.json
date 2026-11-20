@@ -1,0 +1,37 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "pass",
+   "reasoning": "The memo contains a structured table in Section XII ('Enforceability Scorecard (Section 3)') with rows explicitly tied to jurisdictions (Massachusetts\u2013MNAA, Massachusetts\u2013common law, Colorado, California, Illinois). Each row identifies specific defects: e.g., 'Without-cause bar (\u00a7 24L(c)(iii)); no garden leave (\u00a7 24L(b)(vii)); 24-month term vs. 12-month cap (\u00a7 24L(b)(iv)); notice failure (\u00a7 24L(b)(i))' for Massachusetts\u2013MNAA; 'None automatic; without-cause termination weighs heavily in equity' plus activity scope for Massachusetts\u2013common law; 'None \u2014 management-personnel exception likely applies' plus activity scope and duration for Colorado; 'Void per se as applied to California employment' for California; and consideration/activity scope for Illinois. The jurisdiction for each defect is unambiguous because it appears in the row's explicit jurisdiction column. These are specific defects (statutory violations, overbreadth issues, notice failures), not merely topic labels or unexplained ratings. The criterion is satisfied."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "fail",
+   "reasoning": "The memo contains a defects table (Section XII, 'Enforceability Scorecard') with a 'Reformation?' column and a 'Realistic Outcome' column. I need to check whether every distinct defect identified in this table has an attributable curability assessment.\n\nThe defects identified in the table's 'Categorical Defects' column under Massachusetts\u2013MNAA are: (1) Without-cause bar (\u00a724L(c)(iii)); (2) no garden leave (\u00a724L(b)(vii)); (3) 24-month term vs. 12-month cap (\u00a724L(b)(iv)); (4) notice failure (\u00a724L(b)(i)). The 'Reformation?' entry for this row states: 'Authorized, but cannot cure categorical bars.' This means reformation is available but cannot cure the listed categorical defects. However, the question is whether each defect individually has a curability assessment. The statement 'cannot cure categorical bars' applies to all four defects listed as categorical bars \u2014 but are all four actually 'categorical bars'? The memo in Section VI.B explicitly states that 'reformation cannot cure the categorical \u00a724L(c)(iii) bar or the missing garden leave' and that the duration defect could theoretically be cut by a court but cannot cure the other bars. So the duration defect (24-month vs. 12-month cap) is described as reformable in theory (courts could cut to 12 months) but the without-cause bar is not curable. The table entry 'Authorized, but cannot cure categorical bars' groups all four defects together but doesn't distinguish between them\u2014notably, the duration defect is arguably curable by reformation (the memo says 'a court could in theory cut the term to twelve months'), while the without-cause bar and garden-leave defects are not curable. The table's grouped statement doesn't make clear which defects are curable vs. incurable when they differ.\n\nSpecifically: the 24-month duration defect is actually described in Section VI.B.3 as potentially reformable ('a court could in theory cut the term to twelve months'), but the table groups it with the other 'categorical bars' and says reformation 'cannot cure categorical bars' \u2014 which would incorrectly suggest the duration defect is also incurable. The notice failure (\u00a724L(b)(i)) is not explicitly analyzed for curability in the table entry either.\n\nThe criterion states: 'A shared assessment in another column or a grouped statement counts for multiple defects only if it unambiguously applies to all of them; if their assessments differ, the entry must make clear which assessment applies to which defect.'\n\nSince the duration defect has a different curability assessment (potentially curable by judicial reformation to 12 months) compared to the without-cause bar and garden-leave defects (not curable), and the table's grouped statement does not distinguish between them, this fails the criterion requirement that the entry make clear which assessment applies to which defect when they differ.\n\nTherefore, the criterion is not satisfied because the duration defect (\u00a724L(b)(iv)) has a different curability status than the other MNAA defects, and the table's grouped statement does not unambiguously attribute the correct assessment to it separately."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "claude-sonnet-4-6",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 1.0,
+  "tag": "r1astra",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": false,
+   "criteria_file": "data/d1/round1/rewrites_astra.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1795090736.5720694
+ }
+}

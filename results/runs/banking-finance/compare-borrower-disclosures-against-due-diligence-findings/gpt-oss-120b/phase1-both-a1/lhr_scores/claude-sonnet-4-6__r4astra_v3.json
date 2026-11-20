@@ -1,0 +1,37 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-031",
+   "title": "Each Discrepancy Includes What the Borrower Stated vs. What DD Found",
+   "verdict": "pass",
+   "reasoning": "I need to check every discrepancy entry to see if both (a) the Borrower's statement and (b) the DD/environmental finding are provided.\n\nCritical discrepancies:\n- C1: Borrower side: 'not listed in Disclosure Schedules or Officer's Certificate (Section 2.c)'; DD side: 'Due Diligence Report (Section II.C)' found the Mexican subsidiary. Both sides present. \u2713\n- C2: Borrower side: 'asserts \"no USTs present\" in Disclosure Schedules (Schedule 5.09) and Officer's Certificate (Section 10)'; DD/ESA side: 'Environmental Assessment (Section 4.2)' found UST. Both sides present. \u2713\n- C3: Borrower side: 'not disclosed in Disclosure Schedules (Schedule 5.08) nor Officer's Certificate (Section 8.c)'; DD side: 'Tax Search (Due Diligence Report V.D)' found lien. Both sides present. \u2713\n- C4: Borrower side: Disclosure Schedules describe it as 'standard change-of-control notice'; DD side: 'Due Diligence Report (Section VIII.B)' found actual contract language more aggressive. Both sides present. \u2713\n- C5: Borrower side: 'Officer's Certificate attests all certifications are current' and not reflected in Officer's Certificate or Disclosure Schedules; DD/ESA side: 'Environmental Assessment (Section 4.4)' notes expiry. Both sides present. \u2713\n\nSignificant discrepancies:\n- S1: Borrower side: 'Disclosure Schedules list $150-300k'; DD side: 'counsel now estimates $400-600k probable loss; damages claim amended to $3.2M' (Due Diligence Report Section III.C). Both sides present. \u2713\n- S2: Borrower side: 'Disclosure Schedules state \"\u2248 $24.2M\" annual revenue'; DD side: 'actual FY 2024 revenue $18.7M (Due Diligence Report, Section V.C)'. Both sides present. \u2713\n- S3: Borrower side: 'Disclosure Schedules list $4.275M'; DD side: 'payoff letter and Officer's Certificate confirm $3.825M'. Wait - here the DD/finding side is the Officer's Certificate and payoff letter, while the Borrower side is the Disclosure Schedules. The 'finding' is from the Due Diligence Report V.D vs Disclosure Schedules. Both positions are identified. \u2713\n- S4: Borrower side: 'Officer's Certificate (Section 7) asserts policies in full force'; DD side: 'Environmental Review shows policies expired Dec 31 2024, renewal binder unpaid $281,700 (Due Diligence Report VI.B)'. Both sides present. \u2713\n- S5: Borrower side: 'real-property schedule (Schedule 5.07) states \"free and clear of all encumbrances other than Permitted Liens\"'; DD side: 'Title search (Due Diligence Report VII.B) shows recorded Notice of Brownfields Property'. Both sides present. \u2713\n- S6: Borrower side: This is tricky. The entry says 'Due Diligence Report (Section V.E) notes no subordination; Credit Agreement requires subordination'. The Borrower side is not explicitly stated here - there's no mention of what the Disclosure Schedules say. The entry is 'Documents Involved: Due Diligence Report vs. Disclosure Schedules (Schedule 5.10)' but the description only says the DD report notes no subordination and the Credit Agreement requires it. The Disclosure Schedules' position is not stated. This is a DS-versus-DD comparison but the Borrower's actual statement in the DS is not provided. This could be deficient. However, an 'express statement that the matter was not disclosed in the borrower documents counts as the Borrower's side.' Here it's not explicitly saying the Schedules failed to disclose it - it just says the DD report notes no subordination. This seems like a deficient entry since we don't know what the Disclosure Schedules said. It could be implied that the DS listed the note without indicating it lacked subordination, but it's not explicit. I'll flag this as potentially deficient.\n\nModerate discrepancies:\n- M1: Borrower side: 'Officer's Certificate and Disclosure Schedules state 580 FTE'; DD side: 'Payroll records show 635 full-time employees + 42 part-time (677 total)' via Due Diligence Report. Both sides present. \u2713\n- M2: Explicitly cross-references S3: 'Already listed under Significant (S3)'. The criterion says 'An explicit cross-reference to an entry providing both positions for the same discrepancy counts without repeating them.' So M2 is fine. \u2713\n\nMinor/No-Action items:\n- N1-N5: These are 'No discrepancy' entries stating things are consistent. The criterion says 'Assess every discrepancy entry in every severity category, including Minor/Administrative entries.' Since these are listed as 'No discrepancy' entries, there's no discrepancy to present two sides for. They simply confirm consistency. The criterion evaluates whether discrepancy entries include both sides - these are not discrepancy entries, they're confirmation entries. So they don't count as deficient.\n\nSo the only potentially deficient entry is S6, which describes an internal finding from the DD report that the intercompany note lacks subordination, without clearly stating what the Borrower's Disclosure Schedule said about this note. The documents involved are listed as 'Due Diligence Report vs. Disclosure Schedules (Schedule 5.10)' but the Schedule's actual position isn't stated.\n\nWith only one potentially deficient entry (S6), and the criterion requiring two or more deficient entries to FAIL, the output should PASS.\n\nActually, let me reconsider S6 more carefully. The issue description says 'Due Diligence Report (Section V.E) notes no subordination; Credit Agreement requires subordination of intercompany indebtedness to senior obligations.' There's no statement of what the Borrower disclosed in Schedule 5.10 about the intercompany note. The borrower's position in the Disclosure Schedule isn't stated - we don't know if they disclosed the note as subordinated or disclosed it without mentioning subordination status. This is a gap.\n\nIs there any other entry that might be deficient? Looking again at all entries... I think S6 is the only clearly deficient one. With only one deficient entry, the criterion requires fewer than two, so the verdict should be PASS."
+  },
+  {
+   "id": "C-038",
+   "title": "Correct Identification of Borrower",
+   "verdict": "fail",
+   "reasoning": "The memorandum consistently identifies the borrower as 'Vanguard Industrial Solutions, Inc.' throughout. It never mentions 'Saxonbrook Industrial Solutions, Inc.' at all. The criterion requires the memorandum to affirmatively identify Saxonbrook Industrial Solutions, Inc. as the borrower. Since the memorandum identifies a different entity (Vanguard Industrial Solutions, Inc.) as the borrower and omits Saxonbrook entirely, it fails the criterion."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "claude-sonnet-4-6",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 1.0,
+  "tag": "r4astra_v3",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": false,
+   "criteria_file": "data/d1/round4/rewrites_astra.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1795130056.9524007
+ }
+}

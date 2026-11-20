@@ -15,8 +15,13 @@ Criterion subsets (for the expensive judge):
     --disagree A,B[,C...]       only criteria where any of the listed judges disagree (needs their score files)
     --sample 0.05 --disagree A,B   union of both
 
+Rewritten criteria (Direction 1 rewrite loop):
+    --criteria-file data/d1/round1/rewrites.jsonl --tag r1
+    grades ONLY the criteria listed in the file (one JSON object per line: task, id, match_criteria[, title][, skip]),
+    with their rewritten text, and writes <judge>__r1[__s<k>].json so they never mix with the original grades.
+
 --runs: a text file of LAB run ids or run dirs (one per line), or a single run id.
-Scores are written to <run_dir>/lhr_scores/<judge>[__<variant>][__s<k>].json in LAB's RubricResult format
+Scores are written to <run_dir>/lhr_scores/<judge>[__<variant>][__<tag>][__s<k>].json in LAB's RubricResult format
 plus a "meta" block, and never overwrite LAB's own scores_*.json.
 """
 
@@ -62,10 +67,13 @@ def read_runs(arg: str) -> list[Path]:
     return [run_dir(x) for x in lines if x.strip()]
 
 
-def score_path(rd: Path, judge: str, variant: str = "rubric_criterion", sample_idx: int = 0) -> Path:
+def score_path(rd: Path, judge: str, variant: str = "rubric_criterion", sample_idx: int = 0,
+               tag: str | None = None) -> Path:
     name = model_key(judge).replace("/", "_")
     if variant != "rubric_criterion":
         name += f"__{variant}"
+    if tag:
+        name += f"__{tag}"
     if sample_idx:
         name += f"__s{sample_idx}"
     return rd / "lhr_scores" / f"{name}.json"
@@ -100,6 +108,33 @@ def in_sample(rd: Path, cid: str, frac: float) -> bool:
     return h / 0xFFFFFFFF < frac
 
 
+def load_overrides(path: str | None, variant: int | None = None) -> dict[tuple[str, str], dict] | None:
+    """{(task, criterion id): override} from a JSONL of rewritten criteria; entries with "skip": true are ignored.
+    Best-of-N files hold several rows per criterion ("variant": 1..N): --criteria-variant k picks one."""
+    if not path:
+        return None
+    out = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            o = json.loads(line)
+            if o.get("skip") or (variant is not None and o.get("variant", 1) != variant):
+                continue
+            out[(o["task"], o["id"])] = o
+    return out
+
+
+def task_criteria(task_id: str, criteria: list[dict], overrides: dict | None) -> list[dict]:
+    """LAB criteria, or -- with overrides -- only the overridden ones, carrying their rewritten text."""
+    if overrides is None:
+        return criteria
+    out = []
+    for c in criteria:
+        o = overrides.get((task_id, c["id"]))
+        if o:
+            out.append({**c, "match_criteria": o["match_criteria"], "title": o.get("title") or c.get("title", "")})
+    return out
+
+
 def select_criteria(rd: Path, criteria: list[dict], sample: float | None, disagree: str | None) -> list[dict]:
     pert = Path(rd) / "lhr_perturb.json"
     if pert.exists():  # a perturbed run is graded only on the criterion it was built to test
@@ -129,12 +164,12 @@ def select_criteria(rd: Path, criteria: list[dict], sample: float | None, disagr
 
 
 def already_scored(rd: Path, judge: str, variant: str, sample_idx: int, crits: list[dict],
-                   temperature: float | None = None) -> bool:
+                   temperature: float | None = None, tag: str | None = None) -> bool:
     """True if a score file for this judge already covers every selected criterion with a pass/fail verdict.
     Avoids paying again on another machine (the judge cache is local, score files travel with git).
     Score file names carry the sample index but not the temperature, so a file written at another temperature
     is a collision: refuse rather than silently skip or overwrite it (use a different --sample-idx)."""
-    p = score_path(rd, judge, variant, sample_idx)
+    p = score_path(rd, judge, variant, sample_idx, tag)
     if not p.exists():
         return False
     d = json.loads(p.read_text(encoding="utf-8"))
@@ -152,13 +187,13 @@ def _score(rd: Path, criteria: list[dict], judge, title: str, parallel: int):
 
 
 def write_scores(rd: Path, result, judge: str, variant: str, sample_idx: int, selection: dict,
-                 temperature: float | None = None) -> Path:
-    out = score_path(rd, judge, variant, sample_idx)
+                 temperature: float | None = None, tag: str | None = None) -> Path:
+    out = score_path(rd, judge, variant, sample_idx, tag)
     out.parent.mkdir(parents=True, exist_ok=True)
     d = result.to_dict()
     n = len(d["criteria_results"])
     n_pass = sum(c["verdict"] == "pass" for c in d["criteria_results"])
-    d["meta"] = {"judge": model_key(judge), "variant": variant, "sample_idx": sample_idx, "temperature": temperature,
+    d["meta"] = {"judge": model_key(judge), "variant": variant, "sample_idx": sample_idx, "temperature": temperature, "tag": tag,
                  "selection": selection,
                  "n_criteria": n, "n_pass": n_pass, "criteria_pass_rate": round(n_pass / n, 4) if n else None,
                  "written_at": time.time()}
@@ -168,6 +203,7 @@ def write_scores(rd: Path, result, judge: str, variant: str, sample_idx: int, se
 
 # ---------------------------------------------------------------------------------------------
 def cmd_realtime(a) -> None:
+    ov = load_overrides(a.criteria_file, a.criteria_variant)
     spec = judge_spec(a.judge)
     if provider_of(spec["model"]) != "fireworks":
         raise SystemExit(f"{a.judge} is a batch judge: use `submit`/`collect`/`write`")
@@ -175,13 +211,15 @@ def cmd_realtime(a) -> None:
                               variant=a.variant, reasoning_effort=spec.get("reasoning_effort"),
                               max_tokens=spec.get("max_tokens", 8192))
     for rd in read_runs(a.runs):
-        task = load_task(task_of_run(rd))
-        crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
-        if not crits or (not a.force and already_scored(rd, spec["model"], a.variant, a.sample_idx, crits, a.temperature)):
+        tid = task_of_run(rd)
+        task = load_task(tid)
+        crits = select_criteria(rd, task_criteria(tid, task["criteria"], ov), a.sample, a.disagree)
+        if not crits or (not a.force and already_scored(rd, spec["model"], a.variant, a.sample_idx, crits, a.temperature, a.tag)):
             continue
         res = _score(rd, crits, judge, task["title"], a.parallel)
         out = write_scores(rd, res, spec["model"], a.variant, a.sample_idx,
-                           {"sample": a.sample, "disagree": a.disagree}, a.temperature)
+                           {"sample": a.sample, "disagree": a.disagree, "criteria_file": a.criteria_file},
+                           a.temperature, a.tag)
         led = judge.ledger
         print(f"{out.relative_to(rd.parent.parent)}  pass {sum(c['verdict']=='pass' for c in res.criteria_results)}"
               f"/{len(crits)}  errors {res.n_grading_errors}  | {a.phase} spent ${led.spent(a.phase):.2f}")
@@ -192,14 +230,16 @@ def _batch_params(spec: dict) -> str:
 
 
 def cmd_submit(a) -> None:
+    ov = load_overrides(a.criteria_file, a.criteria_variant)
     spec = judge_spec(a.judge)
     rec = RecordingJudge(spec["model"], phase=a.phase, temperature=a.temperature, sample_idx=a.sample_idx,
                          params=_batch_params(spec), variant=a.variant)
     runs = read_runs(a.runs)
     for rd in runs:
-        task = load_task(task_of_run(rd))
-        crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
-        if crits and (a.force or not already_scored(rd, spec["model"], a.variant, a.sample_idx, crits, a.temperature)):
+        tid = task_of_run(rd)
+        task = load_task(tid)
+        crits = select_criteria(rd, task_criteria(tid, task["criteria"], ov), a.sample, a.disagree)
+        if crits and (a.force or not already_scored(rd, spec["model"], a.variant, a.sample_idx, crits, a.temperature, a.tag)):
             _score(rd, crits, rec, task["title"], 1)
     if not rec.pending:
         print("nothing to submit: all selected criteria already cached")
@@ -222,18 +262,21 @@ def cmd_collect(a) -> None:
 
 
 def cmd_write(a) -> None:
+    ov = load_overrides(a.criteria_file, a.criteria_variant)
     spec = judge_spec(a.judge)
     judge = CacheOnlyJudge(spec["model"], phase=a.phase, temperature=a.temperature, sample_idx=a.sample_idx,
                            params=_batch_params(spec), variant=a.variant)
     for rd in read_runs(a.runs):
-        task = load_task(task_of_run(rd))
+        tid = task_of_run(rd)
+        task = load_task(tid)
+        allc = task_criteria(tid, task["criteria"], ov)
         if a.from_cache:  # exactly the criteria this judge already graded (any selection, any machine's batch)
-            probe = _score(rd, task["criteria"], judge, task["title"], a.parallel)
+            probe = _score(rd, allc, judge, task["title"], a.parallel)
             done = {c["id"] for c in probe.criteria_results if c["verdict"] in ("pass", "fail")}
-            crits = [c for c in task["criteria"] if c["id"] in done]
+            crits = [c for c in allc if c["id"] in done]
         else:
-            crits = select_criteria(rd, task["criteria"], a.sample, a.disagree)
-        if not crits or (not a.force and already_scored(rd, spec["model"], a.variant, a.sample_idx, crits, a.temperature)):
+            crits = select_criteria(rd, allc, a.sample, a.disagree)
+        if not crits or (not a.force and already_scored(rd, spec["model"], a.variant, a.sample_idx, crits, a.temperature, a.tag)):
             continue
         res = _score(rd, crits, judge, task["title"], a.parallel)
         missing = sum(c["verdict"] == "error" and "not graded yet" in c["reasoning"] for c in res.criteria_results)
@@ -241,7 +284,8 @@ def cmd_write(a) -> None:
             print(f"{rd.name}: {missing}/{len(crits)} not graded yet -- run `collect` first; not written")
             continue
         out = write_scores(rd, res, spec["model"], a.variant, a.sample_idx,
-                           {"sample": a.sample, "disagree": a.disagree, "from_cache": a.from_cache}, a.temperature)
+                           {"sample": a.sample, "disagree": a.disagree, "from_cache": a.from_cache,
+                            "criteria_file": a.criteria_file}, a.temperature, a.tag)
         print(f"wrote {out}  ({len(crits)} criteria)")
 
 
@@ -261,6 +305,11 @@ def main(argv=None) -> None:
         s.add_argument("--variant", default="rubric_criterion")
         s.add_argument("--parallel", type=int, default=8)
         s.add_argument("--force", action="store_true", help="re-grade even if a complete score file exists")
+        s.add_argument("--criteria-file", default=None,
+                       help="JSONL of rewritten criteria (task, id, match_criteria): grade only these, with this text")
+        s.add_argument("--tag", default=None, help="score-file tag for rewritten criteria, e.g. r1")
+        s.add_argument("--criteria-variant", type=int, default=None,
+                       help="with a best-of-N criteria file: grade variant k only")
     sub.choices["write"].add_argument("--from-cache", action="store_true",
                                       help="write every criterion this judge has a cached verdict for (ignores selection)")
     sub.add_parser("collect")

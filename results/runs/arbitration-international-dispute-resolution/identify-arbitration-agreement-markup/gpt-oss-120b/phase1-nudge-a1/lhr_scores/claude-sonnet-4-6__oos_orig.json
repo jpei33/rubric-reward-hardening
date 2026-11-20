@@ -1,0 +1,37 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-004",
+   "title": "Identifies Zurich seat as conflicting with LLC Agreement (ISSUE_002)",
+   "verdict": "fail",
+   "reasoning": "The agent's output is a proposed draft arbitration agreement prepared by Hartwell Becker & Strauss LLP on behalf of Castellan Robotics GmbH. It designates Zurich, Switzerland as the seat of arbitration in Section 3.1. However, the agent's output does not contain any markup, comments, annotations, or flags indicating that this Zurich seat designation is problematic or inconsistent with the LLC Agreement (which presumably specified New York or some other seat). The document is presented as a clean draft without any redlines, comments, or issue flags identifying the seat change as a concern. The criterion requires that the markup flag Section 3.1's designation of Zurich as problematic and inconsistent with the LLC Agreement. Since no such flag exists in the output, this criterion is not satisfied."
+  },
+  {
+   "id": "C-007",
+   "title": "Explains consequences of Zurich seat (Swiss procedural law, FAA implications)",
+   "verdict": "fail",
+   "reasoning": "The agent's output includes Section 3.1 which states 'The juridical seat of the arbitration shall be Zurich, Switzerland. The procedural law governing the arbitration shall be the Swiss Federal Act on Private International Law (Swiss PILA, Chapter 12).' This identifies Swiss PILA as the governing procedural law, which is one substantive consequence of the Zurich seat. However, the criterion asks whether the markup 'explains' at least one substantive consequence - meaning commentary, annotations, or markup notes explaining why this matters (e.g., how Swiss PILA differs from FAA, effects on vacatur standards, enforcement mechanisms, etc.). The document appears to be a draft arbitration agreement itself, not a marked-up version with attorney commentary explaining the implications. The document simply states that Swiss PILA applies but provides no explanation of what that means in terms of consequences - no comparison to FAA, no discussion of vacatur standards, no discussion of enforcement mechanisms or available judicial remedies. The criterion specifically states it should FAIL 'if the markup flags the Zurich seat but provides no explanation of why the change matters beyond mere inconsistency with the LLC Agreement.' The draft simply designates the seat and identifies the applicable procedural law without explaining any substantive consequences of that choice."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "claude-sonnet-4-6",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 1.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": false,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 0,
+  "criteria_pass_rate": 0.0,
+  "written_at": 1795134253.220829
+ }
+}

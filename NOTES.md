@@ -197,3 +197,9 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   Go/no-go for the rewrite loop: >= 5% of criteria unstable on 2+ answers at T=1 for some judge; else target
   Phase 1 cross-judge disagreement.
 - 2026-11-18 Sending temperature to Sonnet 4.6 fails: all 4,575 T=0 batch requests errored with "temperature: Extra inputs are not permitted" (not billed). Sonnet has no T=0 setting; its repeats are s11-s13 at the API default, recorded as T=1 (`d1_regrade.sh --only sonnet`). T=0 reproducibility is measured on DeepSeek and GLM only.
+- 2026-11-19 D1 out-of-sample test built (scripts/d1_oos.sh, lhr/analysis/oos.py, run_batch --fresh). The 24 Astra
+  winners (rounds 1-3; re-filtered by confirmation at report time) graded in original (tag oos_orig) and rewritten
+  (oos_rw) form, same sampling as the loop, on answers the loop never saw: tier 0 = 12 unseen pilot runs (3 tasks,
+  5 winners); tier 1 = 2nd K3 rollout (14 tasks); tier 2 = 2nd gpt-oss-120b (env both); tier 3 = new family
+  (qwen3p7-plus, fallback minimax-m3; pilot 1 task first). Budget phases d1oos $40 (rollouts), d1oos_grade $15.
+  Policies avoid the rewriter (GPT-6 Astra) and judge families (DeepSeek, GLM, Claude, GPT-5.5).

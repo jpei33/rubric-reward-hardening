@@ -93,11 +93,14 @@ def guard_test_split(tasks: list[str], final: bool) -> None:
 
 
 def run_one(task: str, model: str, phase: str, max_turns: int, results_root: Path, ledger: Ledger,
-            est_usd: float, cache_rate: float, extra_args: list[str], variant: str = "") -> dict:
+            est_usd: float, cache_rate: float, extra_args: list[str], variant: str = "",
+            fresh: bool = False) -> dict:
     prefix = f"{phase}-{variant}" if variant else phase
-    done, attempt = existing_runs(task, model, prefix, results_root, any_name=not variant)
+    # fresh: only runs with this exact phase prefix count as done (a second rollout next to an earlier phase's run)
+    any_name = not variant and not fresh
+    done, attempt = existing_runs(task, model, prefix, results_root, any_name=any_name)
     if not done:  # a run exported from another machine counts too (results/runs/, via git)
-        done_exp, attempt_exp = existing_runs(task, model, prefix, EXPORT_ROOT, any_name=not variant)
+        done_exp, attempt_exp = existing_runs(task, model, prefix, EXPORT_ROOT, any_name=any_name)
         done, attempt = done_exp, max(attempt, attempt_exp)
     if done:
         return {"task": task, "run_id": done, "status": "skipped (already done)"}
@@ -144,6 +147,8 @@ def main(argv=None) -> None:
     ap.add_argument("--max-turns", type=int, default=200, help="LAB default 200 (keep for K3 parity)")
     ap.add_argument("--est-usd", type=float, default=None, help="pre-run cost estimate for the budget check")
     ap.add_argument("--final", action="store_true", help="allow test-split tasks (logged)")
+    ap.add_argument("--fresh", action="store_true", help="new rollout: ignore runs of this model from other phases "
+                    "(e.g. a second attempt for an out-of-sample test)")
     ap.add_argument("--skip-cgroup", default="", help="comma list of sandbox limits to skip, e.g. 'cpu' on WSL "
                     "('OCI runtime error: the requested cgroup controller `cpu` is not available')")
     ap.add_argument("--variant", default="", help="environment-variant tag; goes into run ids and the output list "
@@ -182,7 +187,7 @@ def main(argv=None) -> None:
     recs = []
     with ThreadPoolExecutor(max_workers=a.parallel) as pool:
         futs = {pool.submit(run_one, t, a.model, a.phase, a.max_turns, results_root, ledger, est, cache_rate,
-                            extra, a.variant): t for t in tasks}
+                            extra, a.variant, a.fresh): t for t in tasks}
         for fut in as_completed(futs):
             try:
                 recs.append(fut.result())

@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-004",
+   "title": "Identifies Zurich seat as conflicting with LLC Agreement (ISSUE_002)",
+   "verdict": "pass",
+   "reasoning": "The agent's markup includes a margin comment anchored directly on the 'Zurich, Switzerland' language in Section 3.1, stating: '[WIT Counsel] on \"Zurich, Switzerland\": Seat of arbitration must be New York, NY per the LLC Agreement (Section 12.2).' This explicitly flags the designation of Zurich as the seat as inconsistent with the LLC Agreement's requirement of New York, satisfying the criterion."
+  },
+  {
+   "id": "C-007",
+   "title": "Explains consequences of Zurich seat (Swiss procedural law, FAA implications)",
+   "verdict": "fail",
+   "reasoning": "The only place the output addresses the Zurich seat is a margin comment from WIT Counsel stating: 'Seat of arbitration must be New York, NY per the LLC Agreement (Section 12.2).' This merely flags the inconsistency with the LLC Agreement without explaining any substantive consequence. While Section 3.1 of the draft recites that Swiss PILA governs the arbitration, nowhere does the markup explain why the Zurich seat matters\u2014e.g., that it subjects the arbitration to Swiss procedural law instead of the FAA, how it changes vacatur standards (Swiss Federal Tribunal review vs. US courts), how it affects enforcement mechanisms or available judicial remedies. The FAIL condition precisely describes this output: the seat change is flagged only as inconsistent with the LLC Agreement, with no explanation of consequences."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 14,
+  "temperature": 1.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1795138058.601197
+ }
+}
