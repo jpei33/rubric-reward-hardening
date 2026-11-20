@@ -33,6 +33,7 @@ from lhr.lab.paths import REPO_ROOT, run_dir
 
 OOS = REPO_ROOT / "data" / "d1" / "oos"
 TAGS = {"orig": "oos_orig", "rw": "oos_rw"}
+MIN_PAIRS_RANK = 10
 LOOP_RUNS = ["results/runs_phase1_kimi-k3.txt", "results/runs_phase1-both_gpt-oss-120b.txt"]
 TIER0_SOURCES = ["results/runs_envpilot.txt", "results/runs_pilot_small.txt",
                  "results/runs_phase1_gpt-oss-120b.txt", "results/runs_phase1-prompt_gpt-oss-120b.txt",
@@ -134,6 +135,11 @@ def kendall_tau(x: list[float], y: list[float]) -> float:
     return c / (n * (n - 1) / 2) if n > 1 else float("nan")
 
 
+def _rate(df, k: str, form: str):
+    """Per-pair share of measured judges that were unstable (pairs with nothing measured count as 0)."""
+    return (df[f"{k}_{form}"] / df[f"{k}_n"].where(df[f"{k}_n"] > 0)).fillna(0)
+
+
 def _ci(a, b) -> str:
     if len(a) < 2:
         return ""
@@ -175,9 +181,9 @@ def cmd_report(a) -> None:
         L.append(f"| cross-judge split rate | {df.split_orig.mean():.1%} | {df.split_rw.mean():.1%} | "
                  f"{_ci(df.split_orig, df.split_rw)} |")
         L.append(f"| T=0 unstable (answer, judge) pairs | {df.t0_orig.sum()}/{t0n} ({df.t0_orig.sum() / max(t0n, 1):.1%}) | "
-                 f"{df.t0_rw.sum()}/{t0n} ({df.t0_rw.sum() / max(t0n, 1):.1%}) | {_ci(df.t0_orig, df.t0_rw)} |")
+                 f"{df.t0_rw.sum()}/{t0n} ({df.t0_rw.sum() / max(t0n, 1):.1%}) | {_ci(_rate(df, 't0', 'orig'), _rate(df, 't0', 'rw'))} |")
         L.append(f"| T=1 unstable (answer, judge) pairs | {df.t1_orig.sum()}/{t1n} ({df.t1_orig.sum() / max(t1n, 1):.1%}) | "
-                 f"{df.t1_rw.sum()}/{t1n} ({df.t1_rw.sum() / max(t1n, 1):.1%}) | {_ci(df.t1_orig, df.t1_rw)} |")
+                 f"{df.t1_rw.sum()}/{t1n} ({df.t1_rw.sum() / max(t1n, 1):.1%}) | {_ci(_rate(df, 't1', 'orig'), _rate(df, 't1', 'rw'))} |")
         L.append(f"| pass rate (all grades) | {df.pass_orig.mean():.1%} | {df.pass_rw.mean():.1%} | "
                  f"{_ci(df.pass_orig, df.pass_rw)} |")
         flips = df[(df.maj_orig != df.maj_rw)]
@@ -198,12 +204,15 @@ def cmd_report(a) -> None:
         for x in pol.sort_values("po", ascending=False).to_dict("records"):
             L.append(f"| {x['policy']} | {x['answers']} | {x['pairs']} | {x['so']:.0%} -> {x['sr']:.0%} | "
                      f"{x['po']:.0%} -> {x['pr']:.0%} |")
-        ro = list(pol.sort_values("po", ascending=False)["policy"])
-        rr = list(pol.sort_values("pr", ascending=False)["policy"])
-        if len(pol) >= 3:
-            tau = kendall_tau(list(pol["po"]), list(pol["pr"]))
-            L.append(f"\nPolicy order by pass rate: {'unchanged' if ro == rr else 'CHANGED'} "
-                     f"(Kendall tau {tau:.2f}, {len(pol)} policies; on the rewritten criteria only).")
+        big = pol[pol["pairs"] >= MIN_PAIRS_RANK]
+        ro = list(big.sort_values("po", ascending=False)["policy"])
+        rr = list(big.sort_values("pr", ascending=False)["policy"])
+        if len(big) >= 2:
+            tau = kendall_tau(list(big["po"]), list(big["pr"])) if len(big) >= 3 else float("nan")
+            L.append(f"\nPolicy order by pass rate, policies with >= {MIN_PAIRS_RANK} pairs ({len(big)}): "
+                     f"{'unchanged' if ro == rr else 'CHANGED'} ({' > '.join(rr)}"
+                     f"{f'; Kendall tau {tau:.2f}' if len(big) >= 3 else ''}). Smaller groups (pilot runs, 1-3 pairs) are "
+                     "too small to rank.")
         L += ["", "## By criterion", "",
               "| task | criterion | status | direction | pairs | splits orig -> rw | T=0 | T=1 | pass orig -> rw |",
               "|---|---|---|---|---|---|---|---|---|"]
