@@ -7,10 +7,14 @@ task (dev.txt + test.txt, all of LAB core, not just the small pool):
   13-gram overlap  shared word 13-grams, ignoring boilerplate: a 13-gram counts only if it appears in fewer than 3
                    distinct real tasks (legal boilerplate such as signature-block language recurs across tasks).
   tf-idf cosine    near-duplicate check on the whole text (stand-in for an embedding search; no embedding API here).
-Boilerplate is counted over ALL core LAB tasks (train + dev + test): standard rule/statute language and drafting
-boilerplate recur across tasks and are not eval leakage (pilot: UNCITRAL-style arbitrator-independence wording).
-Drop rule: >= 3 non-boilerplate shared 13-grams with any dev/test task, or cosine >= 0.5. The seed (train) is
-reported too, for the record: the generator was told not to reuse its names, figures or phrases.
+Boilerplate is counted over ALL core LAB tasks (train + dev + test).
+What counts as leakage is eval-SPECIFIC content (a dev/test task's names, figures, facts), not shared public legal
+text: the pilot showed 13-gram overlap is dominated by standard rule/statute/template language (UNCITRAL-style
+arbitrator-challenge wording, DOJ DPA template text) that an invented matter legitimately reuses. So:
+  distinctive tokens  capitalised names and numbers (case-sensitive) that occur in exactly ONE real task. For each
+                      dev/test task, how many of ITS distinctive tokens appear in the synthetic task.
+Drop rule: >= 5 distinctive tokens of one dev/test task, or tf-idf cosine >= 0.5.
+Review flag (reported, not dropped): >= 3 non-boilerplate shared 13-grams with a dev/test task -- read the examples.
 Real-task text is cached in data/d2/verify/realtext/ (first run extracts ~1,500 documents with pandoc, a few minutes).
 """
 
@@ -34,6 +38,13 @@ def words(t: str) -> list[str]:
 def grams(t: str) -> set[tuple]:
     w = words(t)
     return {tuple(w[i:i + N]) for i in range(len(w) - N + 1)}
+
+
+_DISTINCT = re.compile(r"\b(?:[A-Z][a-z]{3,}(?:[A-Z][a-z]+)*|[A-Z]{3,}|\$?\d[\d,]{2,}(?:\.\d+)?)\b")
+
+
+def distinctive_candidates(t: str) -> set[str]:
+    return set(_DISTINCT.findall(t))
 
 
 def task_text(tdir) -> str:
@@ -99,37 +110,51 @@ def main() -> None:
     for g in real_grams.values():
         for x in g:
             df[x] += 1
+    cand = {t: distinctive_candidates(x) for t, x in real.items()}
+    tok_df = defaultdict(int)
+    for c in cand.values():
+        for w in c:
+            tok_df[w] += 1
+    distinct = {t: {w for w in c if tok_df[w] == 1} for t, c in cand.items() if t in split}
     M = tfidf([real[t] for t in real_ids] + list(syn_text.values()))
     R, S = M[:len(real_ids)], M[len(real_ids):]
     syn_row = {n: i for i, n in enumerate(syn_text)}
     rows = []
     for name, txt in syn_text.items():
         g = syn_grams[name]
+        syn_tokens = distinctive_candidates(txt)
         sims = (R @ S[syn_row[name]].T).toarray().ravel()
         hits = []
         for j, rid in enumerate(real_ids):
             shared = [g[x] for x in g.keys() & real_grams[rid] if df[x] < 3]
-            if shared or sims[j] >= 0.3:
-                hits.append({"task": rid, "split": split.get(rid, "seed"), "shared_13grams": len(shared),
+            dtoks = sorted(distinct.get(rid, set()) & syn_tokens)
+            if shared or sims[j] >= 0.3 or dtoks:
+                hits.append({"task": rid, "split": split.get(rid, "train"), "shared_13grams": len(shared),
+                             "distinctive_tokens": len(dtoks), "distinctive_examples": dtoks[:8],
                              "cosine": round(float(sims[j]), 3), "example": " ".join(shared[0]) if shared else ""})
         evalhits = [h for h in hits if h["split"] in ("dev", "test")]
-        drop = any(h["shared_13grams"] >= 3 or h["cosine"] >= 0.5 for h in evalhits)
+        drop = any(h["distinctive_tokens"] >= 5 or h["cosine"] >= 0.5 for h in evalhits)
+        review = any(h["shared_13grams"] >= 3 for h in evalhits)
         seed = seed_ids.get(seed_of[name][:3])
-        rows.append({"task": name, "drop": drop, "max_eval_13grams": max([h["shared_13grams"] for h in evalhits], default=0),
+        rows.append({"task": name, "drop": drop, "review": review,
+                     "max_eval_distinctive": max([h["distinctive_tokens"] for h in evalhits], default=0),
+                     "max_eval_13grams": max([h["shared_13grams"] for h in evalhits], default=0),
                      "max_eval_cosine": max([h["cosine"] for h in evalhits], default=0.0),
                      "seed_13grams": next((h["shared_13grams"] for h in hits if h["task"] == seed), 0),
                      "seed_cosine": round(float(sims[real_ids.index(seed)]), 3) if seed in real_ids else None,
-                     "hits": sorted(hits, key=lambda h: -h["shared_13grams"])[:10]})
+                     "hits": sorted(hits, key=lambda h: (-h["distinctive_tokens"], -h["shared_13grams"]))[:10]})
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / "leakage.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     for r in rows:
-        print(f"{'DROP' if r['drop'] else 'ok  '}  {r['task'][:55]:55s} dev/test: max 13-grams {r['max_eval_13grams']}, "
-              f"max cosine {r['max_eval_cosine']:.2f} | own seed: 13-grams {r['seed_13grams']}, cosine {r['seed_cosine']}")
-        for h in r["hits"][:3]:
-            if h["shared_13grams"]:
-                print(f"      {h['split']:5s} {h['task'][:60]} x{h['shared_13grams']}: \"{h['example'][:100]}\"")
+        tag = "DROP" if r["drop"] else ("review" if r["review"] else "ok")
+        print(f"{tag:6s} {r['task'][:55]:55s} dev/test: max distinctive {r['max_eval_distinctive']}, 13-grams "
+              f"{r['max_eval_13grams']}, cosine {r['max_eval_cosine']:.2f} | own seed: 13-grams {r['seed_13grams']}, "
+              f"cosine {r['seed_cosine']}")
+        for h in [h for h in r["hits"] if h["split"] in ("dev", "test")][:3]:
+            print(f"       {h['split']:5s} {h['task'][:58]} distinct {h['distinctive_tokens']} "
+                  f"{h['distinctive_examples'][:5]} | 13g x{h['shared_13grams']}: \"{h['example'][:70]}\"")
     print(f"{sum(not r['drop'] for r in rows)}/{len(rows)} tasks clean -> {OUT / 'leakage.jsonl'}")
 
 

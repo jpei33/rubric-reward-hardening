@@ -305,3 +305,9 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   is incorporated by reference") -> boilerplate now counted over all 1,251 core tasks; rerun on the Mac (agent VM
   extraction ~24 s/task). Also seen: s01v1 shares 18 13-grams with its own seed's rubric wording (train; allowed,
   but the rubric prompt's seed example is being echoed -- watch in the full set).
+- 2026-11-22 Leakage rule changed after the full run (1,251-task boilerplate counts): 13-gram overlap still flagged both
+  pilot tasks, all on public legal text (UNCITRAL-style arbitrator-challenge / jurisdiction-plea wording copied into the
+  invented GPAF rules; DOJ-DPA and credit-agreement template language). Leakage = eval-specific content, so the DROP
+  rule is now >= 5 "distinctive tokens" of one dev/test task in the synthetic task (capitalised names / numbers that
+  occur in exactly one real task) or cosine >= 0.5; >= 3 shared 13-grams is a REVIEW flag with examples. Pilot: both
+  clean (max 1 distinctive token: "Jonah", "830.0"), both "review" on standard text.
