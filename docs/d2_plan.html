@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D2 plan: synthetic LAB tasks + SFT, CoT vs no CoT</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #fffdf8; --surface-2: #efece4;
+    --fg: #1f1d1a; --fg-soft: #56514a; --fg-faint: #857e74; --rule: #ddd8cd;
+    --accent: #b5471f; --accent-soft: #e9d3c8;
+    --good: #2f6b3f; --good-bg: #dfeadd; --bad: #9a331f; --bad-bg: #f1dcd4;
+    --warn: #8a6100; --warn-bg: #f3e6c4;
+    --code-bg: #262320; --code-fg: #e9e4da;
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1816; --surface: #232019; --surface-2: #2b2721;
+      --fg: #ece7dd; --fg-soft: #b8b1a4; --fg-faint: #857e72; --rule: #38332b;
+      --accent: #e0885a; --accent-soft: #46352c;
+      --good: #8fc79a; --good-bg: #223026; --bad: #e39379; --bad-bg: #3a251f;
+      --warn: #e2c070; --warn-bg: #3a3220; --code-bg: #120f0d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); line-height: 1.55; font-size: 14.5px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 18px 70px; }
+  header { padding: 40px 0 22px; border-bottom: 2px solid var(--fg); margin-bottom: 24px; }
+  .kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-family: var(--font-display); font-weight: 600; font-size: 34px; line-height: 1.15; margin: 8px 0 10px; }
+  .dek { font-size: 16px; color: var(--fg-soft); margin: 0; }
+  .meta { font-family: var(--font-mono); font-size: 12px; color: var(--fg-faint); margin-top: 12px; }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: 23px; margin: 40px 0 6px; padding-top: 8px; border-top: 1px solid var(--rule); }
+  h2 .num { color: var(--accent); margin-right: 8px; }
+  h3 { font-size: 15.5px; font-weight: 600; margin: 24px 0 6px; }
+  h3 .sid { font-family: var(--font-mono); color: var(--accent); margin-right: 6px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+  li { margin: 3px 0; }
+  code { font-family: var(--font-mono); font-size: 12.5px; background: var(--surface-2); padding: 1px 4px; border-radius: 3px; }
+  pre { background: var(--code-bg); color: var(--code-fg); font-family: var(--font-mono); font-size: 12px; padding: 12px 14px; border-radius: 6px; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; color: inherit; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 13.5px; background: var(--surface); }
+  th, td { border: 1px solid var(--rule); padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 600; }
+  td.n { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+  tr.total td { font-weight: 600; background: var(--surface-2); }
+  .callout { border-left: 4px solid var(--accent); background: var(--surface); padding: 10px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
+  .callout.gate { border-color: var(--warn); background: var(--warn-bg); }
+  .callout.risk { border-color: var(--bad); background: var(--bad-bg); }
+  .callout.good { border-color: var(--good); background: var(--good-bg); }
+  .callout strong:first-child { display: block; margin-bottom: 2px; }
+  .pill { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  nav.toc { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 18px; margin-bottom: 26px; }
+  nav.toc ol { margin: 0; columns: 2; column-gap: 28px; font-size: 13.5px; }
+  nav.toc a { color: var(--fg); text-decoration: none; border-bottom: 1px dotted var(--fg-faint); }
+  .done { color: var(--fg-faint); }
+  @media print {
+    body { font-size: 11.5px; background: #fff; }
+    .wrap { max-width: none; padding: 0; }
+    header { padding-top: 0; }
+    h2 { break-after: avoid; }
+    h3 { break-after: avoid; }
+    .callout, pre, tr { break-inside: avoid; }
+    nav.toc ol { columns: 2; }
+    a { color: inherit; }
+  }
+  @page { size: Letter; margin: 16mm 15mm; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">rubric-reward-hardening · Direction 2</div>
+  <h1>Synthetic LAB tasks → SFT a small model, with CoT vs without</h1>
+  <p class="dek">Step-by-step plan for part 2 of v2. Direction 1 (rubric criterion rewrites) is done. This part generates LAB-like legal tasks, collects teacher trajectories, filters them, and SFTs Nemotron 3.5 30B-A3B on Tinker to ask whether synthetic data helps on real LAB, and whether teacher chain-of-thought matters.</p>
+  <div class="meta">Revised 2026-11-21 · v1 = 2 arms (K3 + CoT, Astra), ≈$280 · v2 adds 2 arms if needed, ≈$31 more · ensembles added at verification, fidelity and filter · eval on real LAB small-pool dev tasks, test split stays locked</div>
+</header>
+
+<nav class="toc"><ol>
+  <li><a href="#q">Questions and arms</a></li>
+  <li><a href="#s0">Step 0: prep and go/no-go checks</a></li>
+  <li><a href="#s1">Step 1: generate synthetic tasks</a></li>
+  <li><a href="#s2">Step 2: verify tasks and fidelity report</a></li>
+  <li><a href="#s3">Step 3: teacher rollouts</a></li>
+  <li><a href="#s4">Step 4: filter and select</a></li>
+  <li><a href="#s5">Step 5: build SFT datasets</a></li>
+  <li><a href="#s6">Step 6: train on Tinker</a></li>
+  <li><a href="#s7">Step 7: evaluate on real LAB</a></li>
+  <li><a href="#s8">Step 8: analysis and write-up</a></li>
+  <li><a href="#v2">Version 2: add arms B and D</a></li>
+  <li><a href="#budget">Budget</a></li>
+  <li><a href="#risks">Risks, gates, fallbacks</a></li>
+  <li><a href="#files">Code layout</a></li>
+</ol></nav>
+
+<h2 id="q"><span class="num">1</span>Questions and arms</h2>
+<p>One student, one set of synthetic tasks. <b>Version 1 trains two arms, A and C.</b> Arms B and D are added later only if v1's results call for them (<a href="#v2">§ Version 2</a>). Every arm trains on the same tasks with the same hyperparameters.</p>
+<table>
+  <tr><th>Arm</th><th>Version</th><th>Training trajectories</th><th>Reasoning in training data</th><th>Extra rollout cost</th></tr>
+  <tr><td><b>Base</b></td><td>v1</td><td>none (untrained Nemotron), evaluated with reasoning on and with reasoning off</td><td>–</td><td>none</td></tr>
+  <tr><td><b>A</b> K3 + CoT</td><td>v1</td><td>Kimi K3, best of 2 per task</td><td>K3's reasoning kept, in Nemotron's think block</td><td>K3 rollouts</td></tr>
+  <tr><td><b>C</b> Astra</td><td>v1</td><td>GPT-6 Astra, 1 per task, kept if it passes the filter</td><td>none (Astra hides its reasoning)</td><td>Astra rollouts</td></tr>
+  <tr><td><b>B</b> K3, CoT stripped</td><td>v2</td><td>the same trajectories as A</td><td>removed (reasoning-off mode)</td><td>none (reuses A)</td></tr>
+  <tr><td><b>D</b> K3 unfiltered</td><td>v2</td><td>K3, random 1 of 2 (finish checks only, no rubric filter)</td><td>kept, like A</td><td>none (reuses A's rollouts)</td></tr>
+</table>
+<table>
+  <tr><th>Question</th><th>Comparison</th><th>Version</th></tr>
+  <tr><td>Q1. Does SFT on synthetic tasks raise real LAB performance?</td><td>A vs Base (reasoning on); C vs Base (reasoning off)</td><td>v1</td></tr>
+  <tr><td>Q1b. Which teacher setup is better: open K3 with CoT, or closed Astra without?</td><td>A vs C (teacher and CoT change together)</td><td>v1</td></tr>
+  <tr><td>Q2. Does the teacher's CoT help, holding the teacher fixed?</td><td>A vs B</td><td>v2</td></tr>
+  <tr><td>Q3. Which teacher is better without CoT (open K3 vs closed Astra)?</td><td>B vs C</td><td>v2</td></tr>
+  <tr><td>Q4. Does filtering matter?</td><td>A vs D</td><td>v2</td></tr>
+</table>
+<div class="callout"><strong>What v1 can and can't say.</strong>A vs C changes two things at once: the teacher and whether reasoning is visible. So v1 can say which <i>setup</i> trains a better student, but not why. Arm B (v2) separates the two at zero rollout cost. v1 still collects everything v2 needs (K3's second rollout, all filter scores), so adding B and D later needs no new teacher runs.</div>
+<div class="callout"><strong>Expect most of the gain to be harness behaviour.</strong>The base Nemotron's main failures were tool-call format and not finishing (2026-11-09 pilot). With ~30 trajectories per arm, SFT will mostly teach "call tools correctly, read the documents, write the docx". So every result is reported twice: harness metrics (finish rate, valid deliverable, tool errors), and criteria pass <i>among runs that finished</i>. The second is the legal-content signal.</div>
+
+<h2 id="s0"><span class="num">2</span>Step 0: prep and go/no-go checks <span class="pill">~1 day · ~$5</span></h2>
+
+<h3><span class="sid">0.1</span>Confirm the student on Tinker</h3>
+<ul>
+  <li>Check Nemotron 3.5 30B-A3B on Tinker's current model list: max context (need ≥64K), LoRA support, training and sampling prices. Record them in <code>configs/costs.yaml</code>.</li>
+  <li>Find Tinker's renderer for it and read its chat template. Two facts drive Step 5: how it switches reasoning on and off, and whether earlier turns' reasoning stays in the context during a multi-turn tool-calling episode or is dropped.</li>
+</ul>
+
+<h3><span class="sid">0.2</span>Build the Tinker adapter for LAB and run the base model</h3>
+<ul>
+  <li>Fill in the <code>rl/policy_adapter</code> stub: a LAB <code>ModelAdapter</code> that renders messages with the Tinker renderer, samples from a Tinker sampling client (base weights or a LoRA checkpoint), and parses tool calls with the renderer's parser. Never re-tokenize chat text.</li>
+  <li>Run base Nemotron on 5 <code>small_pool_dev</code> tasks, reasoning on and off, with the small-policy env variant (prompt addendum + nudge 2, temperature 1.0), same as gpt-oss.</li>
+</ul>
+<div class="callout gate"><strong>Gate 0.</strong>Tool calls parse cleanly (no reasoning text leaking into arguments, which is what killed Nemotron on Fireworks) and at least 3 of 5 runs write a valid deliverable in one mode. If it fails: fix the renderer/parser first; if it's still broken, switch the student to gpt-oss-20b or gpt-oss-120b (both on Tinker; gpt-oss-120b already has a LAB baseline).</div>
+
+<h3><span class="sid">0.3</span>Make sure the teachers' transcripts keep what we train on</h3>
+<ul>
+  <li>K3 via Fireworks: check that LAB's transcript stores the per-turn reasoning (<code>reasoning_content</code>). If LAB's model response drops it, log it from the wrapper in <code>lhr/lab/lab_launcher.py</code> (no LAB fork), keyed by turn.</li>
+  <li>Astra: confirm LAB runs it through its OpenAI adapter and that tool calls and final text are complete. Don't use Astra's reasoning summaries; arm C is no-CoT by design.</li>
+  <li>Read OpenAI's terms on using outputs to train models before generating the Astra arm. If it's a problem, arm C becomes a different closed teacher or is dropped.</li>
+</ul>
+
+<h3><span class="sid">0.4</span>Budget plumbing</h3>
+<ul><li>Add <code>d2_gen</code>, <code>d2_teacher</code>, <code>d2_filter</code>, <code>d2_eval</code> caps to <code>configs/budget.yaml</code> (numbers in the <a href="#budget">budget table</a>). Log Tinker spend by hand in NOTES if the ledger can't see it.</li></ul>
+
+<h2 id="s1"><span class="num">3</span>Step 1: generate synthetic tasks <span class="pill">~1.5 days · ~$20</span></h2>
+
+<h3><span class="sid">1.1</span>Pick 20–30 seed tasks by taxonomy</h3>
+<ul>
+  <li>Seed only from <code>small_pool_train</code> (139 tasks: ≤50 criteria, ≤75k matter tokens, 1 deliverable). The generator never sees dev or test.</li>
+  <li>Stratify on practice area × deliverable type × criterion-type mix (tags from <code>lhr/criteria/wording.py</code> and <code>lhr/analysis/taxonomy.py</code>), so the seeds cover the train distribution instead of the generator's favourite kinds of task. Save as <code>data/d2/seeds.txt</code> with the stratum of each.</li>
+</ul>
+
+<h3><span class="sid">1.2</span>Generate ~2 tasks per seed (~50 candidates), backward from the answers</h3>
+<p>Generator: GPT-5.5, batch API. It's not a teacher, and evaluation is on real LAB tasks, so generator overlap with the eval judges doesn't matter here. Generate in this order so every task has known answers by construction:</p>
+<ol>
+  <li><b>Matter spec + planted-issue list.</b> A new matter that keeps the seed's structure (task type, deliverable, number and kinds of issues) but changes parties, facts, figures and jurisdiction. Each planted issue records: which document holds it, an exact evidence quote, the expected finding, and its severity. Include distractors and cross-document facts, as real LAB matters have.</li>
+  <li><b>Source documents.</b> Written to contain the issues, then rendered to docx/xlsx with python-docx/openpyxl. Keep matters compact (target ≤30k tokens of documents). That keeps teacher rollouts cheap and trajectories inside the student's context.</li>
+  <li><b>Instruction</b> in partner voice, mirroring the seed's.</li>
+  <li><b>Rubric</b> written from the issue list using the Direction 1 authoring checklist (<code>data/audit/rewrites.md</code>): settle the points D1 found judges split on (exact figure required? implicit fix counts? "likely" vs "may"). Criterion count scaled to the seed's.</li>
+</ol>
+<p>Package each task in LAB's task format under <code>data/d2/tasks/</code> so the harness runs it unchanged.</p>
+
+<h2 id="s2"><span class="num">4</span>Step 2: verify tasks and fidelity report <span class="pill">~1 day · ~$5</span></h2>
+
+<h3><span class="sid">2.1</span>Verify each task, drop failures</h3>
+<ul>
+  <li><b>Programmatic:</b> every evidence quote appears in the rendered document text after a docx round-trip (reuse the round-trip check from <code>lhr/perturb/verify.py</code>); every planted issue maps to at least one criterion; figures in criteria appear in the documents.</li>
+  <li><b>LLM check, ensembled</b>: DeepSeek V4.1 Flash and GLM 5.3 Flash each answer twice (4 votes per task): does each criterion ask only for something the documents support? Is any issue answerable without reading the documents (tests prior knowledge, not reading)? <b>Flag the task if any vote fails it.</b> High recall on purpose: a bad task poisons every arm, and dropping a good one costs little. Read the flagged reasons; fix cheap problems (one bad criterion) instead of dropping the task. ~$2.</li>
+  <li><b>Leakage:</b> 13-gram overlap and embedding near-duplicate search against dev and test tasks. Any hit is dropped.</li>
+  <li>Expect ~40 of ~50 to survive. Hold out 4 as a quick sanity-check set for training (not for model selection).</li>
+</ul>
+
+<h3><span class="sid">2.2</span>Fidelity report (evidence the data is LAB-like; you can't prove iid)</h3>
+<table>
+  <tr><th>Check</th><th>Method</th><th>Good result</th></tr>
+  <tr><td>Shape</td><td>Practice area, deliverable type, document count and length, criteria count, criterion-type mix vs the seeds and vs all of <code>small_pool_train</code></td><td>Distributions overlap; shorter documents are a known, stated difference</td></tr>
+  <tr><td>Indistinguishability</td><td>~30 pairs (real seed vs synthetic sibling); 3 discriminators from different families (DeepSeek, GLM, MiniMax M3) each guess which is real, in both pair orders to cancel position bias. Report each one's accuracy, not just the vote, so one model's blind spot can't make the data look real</td><td>Every discriminator near 50–65%; read their stated tells and fix the generator if they're cheap to fix</td></tr>
+  <tr><td>Difficulty</td><td>Teacher criteria pass on synthetic (Step 3) vs K3 on real tasks (91.7% Sonnet, Phase 1)</td><td>Similar, not much easier</td></tr>
+  <tr><td>Rubric reliability</td><td>Sonnet vs DeepSeek agreement on teacher rollouts, before and after the disagreement fix (Step 4.3)</td><td>No worse than on real LAB (Phase 1 kappa)</td></tr>
+  <tr><td>Usefulness</td><td>Step 7</td><td>The real test; the rest are proxies</td></tr>
+</table>
+
+<h2 id="s3"><span class="num">5</span>Step 3: teacher rollouts <span class="pill">~1.5 days · ~$160</span></h2>
+
+<h3><span class="sid">3.1</span>Hint design: give teachers the planted issues, then remove them</h3>
+<ul>
+  <li>The teacher's prompt gets the task plus a note listing the planted issues, with an instruction to find each one in the documents and cite it.</li>
+  <li>The hint is <b>removed from the training transcript</b>: the student sees only the plain task.</li>
+</ul>
+<div class="callout risk"><strong>Risk: the student learns to assert findings it never read.</strong>A hinted teacher can write the right conclusion without opening the document that supports it. Imitating that teaches confident unsupported claims. Two defences: (1) a read-before-claim check in Step 4 (the document holding each issue's evidence must have been opened before the deliverable was written), and (2) in K3's reasoning, drop trajectories that mention the hint ("as listed", "the planted issue"). Arm B and C have no visible reasoning, so only (1) applies there.</div>
+
+<h3><span class="sid">3.2</span>Pilot on 5 tasks</h3>
+<ul>
+  <li>K3 with and without the hint (10 runs), Astra with the hint (5 runs). Unmodified LAB harness, each model's normal settings.</li>
+  <li>Measure: $ per run, criteria pass, hint effect (pass rate and read-before-claim rate), transcript completeness (reasoning captured for K3), trajectory length in student tokens.</li>
+</ul>
+<div class="callout gate"><strong>Gate 1: set N.</strong>Pick the number of tasks N so v1 fits about $280 at the measured costs (v2 adds no teacher runs). Planning numbers: K3 ≈ $0.8 per run and Astra ≈ $3 per run on compact matters (from the cost ledger's K3 runs, scaled; Astra from list price). That gives N ≈ 32. If the hint doesn't raise teacher quality, drop it (simpler, no leakage risk).</div>
+
+<h3><span class="sid">3.3</span>Full rollouts</h3>
+<ul>
+  <li>K3: 2 rollouts on each of the N tasks. Astra: 1 rollout per task. Pilot runs with the final setup count toward these.</li>
+  <li>Run through <code>run_batch</code> with a <code>d2</code> tag and the cost ledger on; export runs as usual.</li>
+</ul>
+
+<h2 id="s4"><span class="num">6</span>Step 4: filter and select <span class="pill">~1 day · ~$40</span></h2>
+<p>Every teacher run is filtered, including K3's second rollout, so the selections for v2's arms can be saved now.</p>
+
+<h3><span class="sid">4.1</span>Finish checks (free)</h3>
+<p>Deliverable written and valid, no tool-call errors, run ended normally, trajectory fits the student's context after rendering.</p>
+
+<h3><span class="sid">4.2</span>Grounding check (free)</h3>
+<p>Run <code>lhr/checks</code> extract/verify on the deliverable; drop trajectories with wrong figures or quotes not in the documents. Plus the read-before-claim and hint-leak checks from 3.1. Programmatic, so no ensemble.</p>
+
+<h3><span class="sid">4.3</span>Rubric scores, ensembled, and a disagreement fix (debate step)</h3>
+<ol>
+  <li><b>Sonnet 4.6 grades every run twice</b> (batch, 2 independent samples; Sonnet has no temperature 0, so the samples differ). The <b>selection score</b> is the mean criteria pass over the 2 samples.</li>
+  <li><b>DeepSeek V4.1 Flash grades every run once.</b> It is <i>not</i> part of the selection score (it's an eval judge, Step 7). It's used only to find ambiguous criteria and to measure rubric reliability.</li>
+  <li><b>Find disputed criteria:</b> per synthetic task, a criterion is disputed if Sonnet's two samples split, or Sonnet's majority and DeepSeek disagree, on 2 or more of that task's 3 runs (2 K3 + 1 Astra). As D1 found, that points to the criterion's wording, not to one borderline answer.</li>
+  <li><b>Fix them, mini D1 loop (one round):</b> GPT-5.5, the model that wrote the rubric, gets the criterion, the planted issue it was written for (known ground truth from 1.2), and both judges' verdicts and reasons. It must either rewrite the criterion to settle the disputed point or drop it. Guardrails from D1:
+    <ul>
+      <li>the rewrite must still test the same planted issue (DeepSeek meaning check against the issue list);</li>
+      <li>no vacuous criteria (it must still fail a deliverable that misses the issue);</li>
+      <li>if more than ~15% of a task's criteria end up disputed, drop the task instead.</li>
+    </ul>
+    Re-grade only the changed criteria (Sonnet ×2 + DeepSeek), then recompute selection scores.</li>
+</ol>
+
+<h3><span class="sid">4.4</span>Threshold and select</h3>
+<ul>
+  <li>Threshold: ≥ ~80% mean Sonnet criteria pass to start. Set it from the pilot's distribution, e.g. near the median of K3's runs, so the filter removes a real share.</li>
+  <li><b>A (v1):</b> the higher-scoring of K3's 2 runs that passed 4.1–4.2 and the threshold.</li>
+  <li><b>C (v1):</b> Astra's run, same rules.</li>
+  <li>Keep only tasks where both A and C have a kept run, so the arms train on the same tasks.</li>
+  <li><b>Saved now for v2:</b> B = A's selection (reasoning stripped later); D = one of K3's 2 runs at random among those passing 4.1, same task set. Write all of it to <code>data/d2/selection.jsonl</code>.</li>
+</ul>
+
+<div class="callout"><strong>Why the filter score is ensembled.</strong>Best-of-2 with one noisy judge sample is close to a coin flip when the two runs score near each other. Averaging two Sonnet samples halves that noise for about $16. Without it, the selection is barely selecting, and v2's A vs D comparison would show nothing even if filtering helps.</div>
+<div class="callout"><strong>Filter judge ≠ eval judges.</strong>Only Sonnet decides which runs are kept; DeepSeek + GLM evaluate the student (Step 7). Otherwise the student is trained to please the grader that scores it. One small leak to state: DeepSeek's votes help pick which <i>criteria</i> get rewritten in 4.3, so the synthetic rubrics lean slightly toward its readings. It never scores a run for selection.</div>
+<div class="callout"><strong>Known asymmetry.</strong>K3 gets best-of-2 and Astra gets 1-of-1, because a second Astra rollout costs about as much as all of K3's. So A vs C in v1 also mixes in a selection difference. v2's A vs D measures how much selection is worth; if it's small, the asymmetry doesn't matter. Report it either way.</div>
+
+<h2 id="s5"><span class="num">7</span>Step 5: build SFT datasets <span class="pill">~1 day · $0</span></h2>
+<ol>
+  <li><b>Convert</b> each kept LAB transcript to the student's chat format with the Tinker renderer: system prompt and tool schemas exactly as LAB sends them at eval time (with the same env variant), user task without the hint, assistant turns with tool calls, tool results.</li>
+  <li><b>Loss mask:</b> train on assistant tokens only (reasoning, text, tool calls). Tool results and documents are context only.</li>
+  <li><b>Reasoning handling</b> (decided by what you found in 0.1):
+    <ul>
+      <li>A (and D in v2): K3's reasoning goes in Nemotron's think block for each assistant turn.</li>
+      <li>C (and B in v2): empty think block / reasoning-off mode, matching how the model is run at eval.</li>
+      <li>If the template drops earlier turns' reasoning at inference, train the same way: split each trajectory into one example per assistant turn, with earlier reasoning removed from the context. Training on context the model never sees at inference is a silent mismatch.</li>
+    </ul>
+  </li>
+  <li><b>Length:</b> drop anything over the student's context. Report examples and tokens per arm. A carries more tokens than C (reasoning) for the same number of examples; arms are matched on examples, not tokens, and that's stated.</li>
+  <li><b>Unit tests</b> (<code>tests/d2</code>): render → tokenize → decode round-trip; tool calls in the rendered data parse back with the same parser the adapter uses at eval; no hint text anywhere in the data; loss mask covers only assistant spans.</li>
+</ol>
+
+<h2 id="s6"><span class="num">8</span>Step 6: train on Tinker <span class="pill">~0.5 day · ~$10</span></h2>
+<ul>
+  <li>v1 trains A and C. Same settings for every arm, now and in v2: LoRA rank 32, learning rate from Tinker's LoRA learning-rate helper for this model, ~3 epochs, batch ~8, one seed.</li>
+  <li>Use the <b>final checkpoint</b>. No checkpoint selection on LAB, so the eval isn't tuned.</li>
+  <li>Sanity checks: training loss falls; on the 4 held-out synthetic tasks, sample once per arm and confirm the model calls tools, reads documents and writes a deliverable. This catches broken formatting before you pay for LAB eval.</li>
+</ul>
+
+<h2 id="s7"><span class="num">9</span>Step 7: evaluate on real LAB <span class="pill">~1 day · ~$43</span></h2>
+<ul>
+  <li><b>Eval set:</b> the 40 <code>small_pool_dev</code> tasks. The generator and teachers never saw them. The test split stays locked.</li>
+  <li><b>Models (v1):</b> Base (reasoning on), Base (reasoning off), A, C. Each runs in the mode it was trained in (A with reasoning on, C off). All use the same env variant and temperature.</li>
+  <li><b>Rollouts:</b> 1 per task per model (160 runs). With only 4 models, a second rollout for all four is affordable if v1's differences come out close to the noise (~$43 more).</li>
+  <li><b>Grading:</b> DeepSeek V4.1 Flash + GLM 5.3 Flash on LAB's original criteria (disjoint from the Sonnet filter). For the D1 tasks in the eval set, also grade with the rewritten criteria and report both. That ties D1 to D2: cleaner criteria should mean less eval noise. Optional: GPT-5.5 on a small sample per arm as a held-out check.</li>
+</ul>
+<p><b>Metrics</b>, all paired by task, with task-clustered bootstrap CIs (<code>lhr/analysis/stats.py</code>):</p>
+<ol>
+  <li>Harness: finish rate, valid deliverable rate, tool-call error rate, nudges used, turns, documents read.</li>
+  <li>Criteria pass rate, overall and among finished runs.</li>
+  <li>All-pass rate (expect near zero for all; report anyway).</li>
+  <li>Grounding errors in deliverables (<code>lhr/checks</code>).</li>
+</ol>
+
+<h2 id="s8"><span class="num">10</span>Step 8: analysis and write-up <span class="pill">~1 day</span></h2>
+<ul>
+  <li>Results table: Q1 and Q1b for v1 (Q2–Q4 added if v2 runs), differences with CIs, harness metrics and content metrics side by side.</li>
+  <li>One figure: criteria pass among finished runs per arm, with CIs, plus finish rate.</li>
+  <li>README "Direction 2" section in the same shape as D1: claim, setup, method, results, limitations, cost, reproduce. NOTES entries for each gate decision. Add a D2 paragraph to <code>docs/d1_onepager.md</code> or a separate one-pager.</li>
+  <li>Limitations to state up front: ~20–30 training trajectories per arm, one training seed, 40 eval tasks, compact synthetic matters vs real LAB sizes, best-of-2 vs 1-of-1 selection, A vs C mixes teacher and CoT (until v2), no lawyer review.</li>
+</ul>
+<div class="callout good"><strong>The interview story.</strong>Direction 1 cleaned the criteria and measured the judges; Direction 2 uses that checklist to write synthetic rubrics and uses the measured judges as filter and eval. Filter and eval are kept separate on purpose: the number training optimizes and the number you trust are never the same number.</div>
+
+<h2 id="v2"><span class="num">11</span>Version 2: add arms B and D <span class="pill">~1.5 days · ~$31</span></h2>
+<p>Only if v1's results call for it. v1 already saved everything these arms need (K3's second rollouts, all filter scores, <code>data/d2/selection.jsonl</code>), so v2 is build → train → eval, with no new teacher runs or task work.</p>
+<table>
+  <tr><th>Add</th><th>When it's worth it</th></tr>
+  <tr><td><b>B</b> (K3, CoT stripped)</td><td>A and C differ clearly (CI excludes 0). B then says whether the gap comes from the reasoning (A vs B) or from the teacher (B vs C). If A ≈ C, B is lower priority.</td></tr>
+  <tr><td><b>D</b> (K3, unfiltered)</td><td>You want to claim the filter matters (a good Data &amp; Evals talking point), or you worry that A's edge over C comes from best-of-2 selection rather than the teacher.</td></tr>
+</table>
+<ol>
+  <li><b>Build</b> B and D datasets from <code>selection.jsonl</code> (Step 5; B in reasoning-off mode, D with reasoning).</li>
+  <li><b>Train</b> with exactly v1's settings (Step 6).</li>
+  <li><b>Eval</b> on the same 40 tasks with the same rollouts per task as v1 (B with reasoning off, D on). Reuse v1's Base, A and C eval runs only if the LAB commit, env variant, temperature and judge versions are unchanged; otherwise re-run them too.</li>
+  <li><b>Add Q2–Q4</b> to the results table and figure.</li>
+</ol>
+
+<h2 id="budget"><span class="num">12</span>Budget (planning numbers; re-set at Gate 1)</h2>
+<table>
+  <tr><th>Item</th><th>Basis</th><th>Est. $</th></tr>
+  <tr><td colspan="3"><b>Version 1 (arms A and C)</b></td></tr>
+  <tr><td>Step 0 smoke tests</td><td>Tinker sampling, 10 base runs</td><td class="n">5</td></tr>
+  <tr><td>Task generation</td><td>~50 candidates, GPT-5.5 batch</td><td class="n">20</td></tr>
+  <tr><td>Task verification + fidelity</td><td>DeepSeek + GLM × 2 votes per task; 3 discriminators × 30 pairs × 2 orders</td><td class="n">8</td></tr>
+  <tr><td>Teacher pilot</td><td>10 K3 + 5 Astra runs</td><td class="n">23</td></tr>
+  <tr><td>K3 rollouts</td><td>N=32 × 2, ≈$0.8 each, minus the pilot runs reused</td><td class="n">45</td></tr>
+  <tr><td>Astra rollouts</td><td>N=32 × 1, ≈$3 each, minus the pilot runs reused</td><td class="n">85</td></tr>
+  <tr><td>Filter grading</td><td>~96 runs: Sonnet batch × 2 samples + DeepSeek × 1</td><td class="n">36</td></tr>
+  <tr><td>Disputed-criteria fix</td><td>GPT-5.5 rewrites + meaning check + re-grade changed criteria</td><td class="n">5</td></tr>
+  <tr><td>Tinker training</td><td>2 arms, ~1–2M tokens × 3 epochs each</td><td class="n">10</td></tr>
+  <tr><td>Tinker eval sampling</td><td>160 runs (4 models × 40 tasks)</td><td class="n">14</td></tr>
+  <tr><td>Eval grading</td><td>160 runs × DeepSeek + GLM (~$0.18/run)</td><td class="n">29</td></tr>
+  <tr class="total"><td>Version 1 total</td><td></td><td class="n">≈ 280</td></tr>
+  <tr><td colspan="3"><b>Version 2 (add arms B and D)</b></td></tr>
+  <tr><td>Tinker training</td><td>2 arms</td><td class="n">10</td></tr>
+  <tr><td>Tinker eval sampling</td><td>80 runs</td><td class="n">7</td></tr>
+  <tr><td>Eval grading</td><td>80 runs × DeepSeek + GLM</td><td class="n">14</td></tr>
+  <tr class="total"><td>Version 2 add-on</td><td></td><td class="n">≈ 31</td></tr>
+  <tr class="total"><td>Both versions</td><td></td><td class="n">≈ 311</td></tr>
+</table>
+<p>Tinker and Astra numbers are estimates: check current prices at Step 0. Both versions together go slightly over $300, which is accepted. If the pilot comes in high, cut in this order: GLM grades only a sample at eval → N down to ~25 → drop the hint pilot. A second eval rollout per task (to tighten v1's CIs) costs ~$43 and is decided after v1's first results.</p>
+
+<h2 id="risks"><span class="num">13</span>Risks, gates, fallbacks</h2>
+<table>
+  <tr><th>Risk</th><th>Detected at</th><th>Fallback</th></tr>
+  <tr><td>Nemotron tool calls still corrupt via Tinker</td><td>Gate 0</td><td>Fix renderer/parser; else gpt-oss-20b/120b as student</td></tr>
+  <tr><td>K3 reasoning missing from transcripts</td><td>0.3</td><td>Log it from the wrapper; if impossible, A becomes "K3 reasoning summary" or Q2 is dropped</td></tr>
+  <tr><td>Astra terms or cost</td><td>0.3 / Gate 1</td><td>Smaller N for C only (report unequal N), or swap the closed teacher</td></tr>
+  <tr><td>Synthetic tasks too easy or obviously fake</td><td>Fidelity report</td><td>Fix the generator's tells, add distractors, re-generate a batch</td></tr>
+  <tr><td>Too few kept trajectories (both teachers must pass)</td><td>Step 4</td><td>Lower the threshold; report it</td></tr>
+  <tr><td>Student gains are all format, no content</td><td>Step 7</td><td>That is a result: report "pass among finished runs" as the content number</td></tr>
+  <tr><td>Differences smaller than noise</td><td>Step 7</td><td>Second rollout per task; second training seed for the arms in question</td></tr>
+</table>
+
+<h2 id="files"><span class="num">14</span>Code layout</h2>
+<pre><code>lhr/synth/seeds.py          # 1.1  taxonomy-stratified seed pick from small_pool_train
+lhr/synth/generate.py       # 1.2  spec + issues -> docs -> instruction -> rubric (GPT-5.5 batch)
+lhr/synth/render.py         # 1.2  markdown -> docx/xlsx, LAB task packaging
+lhr/synth/verify.py         # 2.1  evidence present, coverage, leakage
+lhr/synth/fidelity.py       # 2.2  shape stats, discriminator, difficulty, reliability
+lhr/synth/fix_criteria.py   # 4.3  disputed criteria -> GPT-5.5 rewrite or drop (reuses lhr/criteria/rewrite.py)
+lhr/sft/select.py           # 4    finish/grounding/read-before-claim checks, Sonnet x2 mean, selection.jsonl for all arms
+lhr/sft/build_dataset.py    # 5    LAB transcript -> Tinker datums, CoT on/off, loss mask
+lhr/sft/train.py            # 6    Tinker LoRA SFT, one config for all arms
+rl/policy_adapter.py        # 0.2  LAB ModelAdapter over a Tinker sampling client
+lhr/analysis/d2_report.py   # 7-8  paired CIs, tables, figure
+scripts/d2.sh               # gen | verify | teach | grade | fix | select | build | train | eval | report  (--arms A,C for v1)
+configs/d2.yaml             # N, K, thresholds, Sonnet samples, LoRA settings, judges per role, arms
+tests/d2/                   # round-trip, parser, no-hint, loss-mask tests</code></pre>
+
+</div>
+</body>
+</html>

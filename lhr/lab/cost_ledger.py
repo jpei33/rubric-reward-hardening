@@ -24,7 +24,7 @@ from pathlib import Path
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-_PREFIXES = ("accounts/fireworks/models/", "fireworks/", "anthropic/", "openai/")
+_PREFIXES = ("accounts/fireworks/models/", "fireworks/", "anthropic/", "openai/", "vllm/")
 
 
 class BudgetExceeded(RuntimeError):
@@ -60,6 +60,8 @@ class Ledger:
         """USD for one call. input_tokens is the TOTAL prompt size; cached_tokens is the cached part of it.
         Output tokens include any reasoning/thinking tokens (providers bill them as output)."""
         key = model_key(model)
+        if key not in self.prices and "--" in key:  # tinker-<profile>--<checkpoint tag> is priced as its profile
+            key = key.split("--", 1)[0]
         if key not in self.prices:
             raise KeyError(f"no price for model {key!r} in configs/costs.yaml")
         p = self.prices[key]

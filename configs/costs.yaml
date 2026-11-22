@@ -13,3 +13,16 @@ gpt-oss-120b:                   {input: 0.15, cached_input: 0.015, output: 0.60,
 # D1 out-of-sample policies (Fireworks serverless, third-party listing 2026-08; cached price unknown -> no discount)
 qwen3p7-plus:                   {input: 0.40, cached_input: 0.40, output: 1.60, assumed_cache_rate: 0.0, est_run_usd: 0.60}
 minimax-m3:                     {input: 0.30, cached_input: 0.30, output: 1.20, assumed_cache_rate: 0.0, est_run_usd: 0.50}
+# D2 student candidates on Tinker ($/1M tokens; tinker-docs.thinkingmachines.ai/tinker/models, read 2026-11-21).
+# Nemotron rows are a "limited-time 50% discount" with no end date (list: prefill 0.368, sample 0.99, train 0.88 / 1.60).
+# Tinker spend is not seen by the cost ledger -> log it by hand in NOTES.
+tinker-nemotron-3p5-lightning-64k:  {prefill: 0.184, cached_prefill: 0.0368, sample: 0.495, train: 0.44}   # nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+tinker-nemotron-3p5-lightning-256k: {prefill: 0.184, cached_prefill: 0.0368, sample: 0.495, train: 0.80}   # ...-BF16:peft:262144
+tinker-gpt-oss-120b-128k:           {prefill: 0.33,  cached_prefill: 0.066,  sample: 0.84,  train: 2.33}   # fallback student; 32K row too short for LAB
+# Ledger rows for LAB runs through lhr/rl/policy_adapter.py (`--model vllm/<profile>`): input=prefill, output=sample.
+# Tinker's prefix-cache use across turns is unknown -> no cache discount assumed (conservative).
+tinker-nemotron-think:              {input: 0.184, cached_input: 0.0368, output: 0.495, assumed_cache_rate: 0.0, est_run_usd: 0.30}
+tinker-nemotron-nothink:            {input: 0.184, cached_input: 0.0368, output: 0.495, assumed_cache_rate: 0.0, est_run_usd: 0.20}
+tinker-nemotron256-think:           {input: 0.184, cached_input: 0.0368, output: 0.495, assumed_cache_rate: 0.0, est_run_usd: 1.00}
+tinker-nemotron256-nothink:         {input: 0.184, cached_input: 0.0368, output: 0.495, assumed_cache_rate: 0.0, est_run_usd: 1.00}
+tinker-gpt-oss-20b-32k:             {prefill: 0.18,  cached_prefill: 0.036,  sample: 0.45,  train: 0.396}  # 32K only -> NOT viable for LAB

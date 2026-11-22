@@ -37,7 +37,8 @@ _print_lock = threading.Lock()
 # LAB's harness runs unchanged unless an env tweak is requested (--skip-cgroup / --nudge / --prompt-addendum);
 # then it is started through lhr/lab/lab_launcher.py (executed with LAB's python, so it imports nothing from lhr).
 _LAUNCHER_SRC = (Path(__file__).parent / "lab_launcher.py").read_text(encoding="utf-8")
-_ENV_KEYS = ("LHR_SKIP_CGROUP", "LHR_NUDGE", "LHR_PROMPT_ADDENDUM")
+_ENV_KEYS = ("LHR_SKIP_CGROUP", "LHR_NUDGE", "LHR_PROMPT_ADDENDUM", "LHR_TINKER_ADAPTER")
+_TINKER_ADAPTER = REPO_ROOT / "lhr" / "rl" / "policy_adapter.py"  # D2: `--model vllm/tinker-...` (see that file)
 
 
 def harness_cmd(model: str, task: str, rid: str, max_turns: int, extra_args: list[str],
@@ -168,6 +169,8 @@ def main(argv=None) -> None:
         os.environ["LHR_NUDGE"] = str(a.nudge)
     if a.prompt_addendum:
         os.environ["LHR_PROMPT_ADDENDUM"] = "1"
+    if model_key(a.model).startswith("tinker-"):
+        os.environ["LHR_TINKER_ADAPTER"] = str(_TINKER_ADAPTER)
     extra = [*a.extra, *(["--temperature", str(a.temperature)] if a.temperature is not None else [])]
     p = Path(a.tasks)
     tasks = [t for t in (p.read_text().split() if p.is_file() else [a.tasks]) if t]

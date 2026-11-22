@@ -8,6 +8,9 @@ so it must NOT import anything from this repo. Configured only through environme
   LHR_NUDGE=<n>                     if the model replies with no tool call before calling `finish`, add a
                                     neutral user message and ask again, at most n times per run
                                     (default LAB behaviour: the run ends on the first such reply)
+  LHR_TINKER_ADAPTER=<path>         load TinkerAdapter from this file (lhr/rl/policy_adapter.py, executed here, so it
+                                    must not depend on this repo's package) and route `--model vllm/<tinker profile>` to it.
+                                    Needs tinker + tinker-cookbook in LAB's venv (scripts/d2_setup_lab_venv.sh).
 
 Every intervention is written to <run_dir>/lhr_env.json (settings + each nudge: turn, kind, reply preview),
 so analysis can separate unassisted runs from nudged ones. LAB's transcript.jsonl is left as LAB writes it
@@ -85,17 +88,37 @@ def install() -> dict:
         "skip_cgroup": [c for c in os.environ.get("LHR_SKIP_CGROUP", "").split(",") if c],
         "prompt_addendum": os.environ.get("LHR_PROMPT_ADDENDUM", "") == "1",
         "nudge_budget": int(os.environ.get("LHR_NUDGE", "0") or 0),
+        "tinker_adapter": os.environ.get("LHR_TINKER_ADAPTER", ""),
     }
     if settings["skip_cgroup"]:
         skip, orig = set(settings["skip_cgroup"]), sb._cgroup_controller_available
         sb._cgroup_controller_available = lambda c: c not in skip and orig(c)
 
-    if settings["prompt_addendum"] or settings["nudge_budget"]:
+    if settings["tinker_adapter"]:
+        # run.py does `from lab_core.harness.adapters.openai import OpenAIAdapter` when runpy executes it, so
+        # replacing the module attribute here routes `vllm/<tinker profile>` models; any other model is untouched.
+        import lab_core.harness.adapters.openai as oa
+        ns = runpy.run_path(settings["tinker_adapter"])
+        # Must stay a class: LAB subclasses OpenAIAdapter (MetaAdapter). __new__ returns a TinkerAdapter (not an
+        # instance of cls, so OpenAIAdapter.__init__ is skipped) only when this exact class is asked for a
+        # tinker profile; subclasses and every other model construct normally.
+        class OpenAIOrTinker(oa.OpenAIAdapter):
+            def __new__(cls, *args, **kw):
+                model = kw.get("model", args[0] if args else "")
+                if cls is OpenAIOrTinker and ns["is_tinker_model"](model):
+                    return ns["TinkerAdapter"](model, temperature=kw.get("temperature", 0.0),
+                                               reasoning_effort=kw.get("reasoning_effort"))
+                return super().__new__(cls)
+
+        oa.OpenAIAdapter = OpenAIOrTinker
+
+    if settings["prompt_addendum"] or settings["nudge_budget"] or settings["tinker_adapter"]:
         orig_run_agent = al.run_agent
 
         def run_agent(adapter, system_prompt, user_prompt, tool_executor, tools=None, max_turns=200,
                       transcript_path=None):
             log: list = []
+            tinker_stats = getattr(adapter, "stats", None)  # TinkerAdapter's per-run counters (same dict, live)
             if settings["prompt_addendum"]:
                 system_prompt = system_prompt.rstrip("\n") + AUTONOMY_ADDENDUM
             if settings["nudge_budget"]:
@@ -104,7 +127,8 @@ def install() -> dict:
                                     max_turns=max_turns, transcript_path=transcript_path)
             if transcript_path:
                 out = Path(transcript_path).parent / "lhr_env.json"
-                out.write_text(json.dumps({**settings, "nudges_used": len(log), "nudges": log}, indent=1),
+                extra = {"tinker": tinker_stats} if tinker_stats is not None else {}
+                out.write_text(json.dumps({**settings, "nudges_used": len(log), "nudges": log, **extra}, indent=1),
                                encoding="utf-8")
             return result
 

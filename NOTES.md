@@ -209,3 +209,49 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   data/d1/oos/rejected.jsonl (curve + oos report fall back to the original text). The 24-rewrite numbers above are the
   pre-registered headline; the 23-rewrite tables are post-hoc (optimistic). Held-out GPT-5.5 on the oos answers:
   d1_oos.sh grade/write --gpt55; d1oos_grade cap 15 -> 20.
+
+## Direction 2 (D2): synthetic LAB tasks + SFT (plan: docs/d2_plan.html)
+- 2026-11-21 Step 0.1 (Tinker docs + tinker-cookbook 8bf7dd6 source; the API itself is not reachable from the agent VM,
+  confirm with get_server_capabilities on the Mac). Student = nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:
+  64K context (256K variant = ...-BF16:peft:262144, train 0.80 vs 0.44 $/1M), LoRA, hybrid reasoning. Prices in
+  configs/costs.yaml (limited-time 50% off, no end date). Renderers: nemotron3_ultra (reasoning on),
+  nemotron3_ultra_disable_thinking (off: generation suffix <think></think>), nemotron3_ultra_preserve_thinking.
+  Tool calls are Qwen3.5-style XML <tool_call><function=...>; the renderer's parse_response does the parsing.
+  History reasoning: the default renderer strips <think> only from assistant turns BEFORE the last user message.
+  Tool results are not user messages, so a LAB episode keeps all its reasoning in context; but our nudges ARE user
+  messages (lab_launcher NudgingAdapter), so on a nudged run reasoning before the nudge collapses to <think></think>.
+  Teachers run on unmodified LAB (no nudges) -> K3 transcripts have one user turn, all reasoning kept. Decision for
+  Step 5: build A's SFT data with the same nemotron3_ultra renderer used at eval; no per-turn split needed.
+  Fallback change: gpt-oss-20b on Tinker is 32K context only -> not viable for LAB; the fallback is gpt-oss-120b (128K
+  row, train $2.33/1M, ~5x Nemotron's training cost). LR helper: tinker_cookbook.hyperparam_utils.get_lr covers Lightning.
+- 2026-11-21 Step 0.2 built, not yet run: lhr/rl/policy_adapter.py = TinkerAdapter (LAB ModelAdapter over a Tinker
+  sampling client; renders + parses with the tinker_cookbook renderer; never re-tokenizes chat text). Profiles
+  tinker-nemotron-think / -nothink pin base model + renderer; select with `--model vllm/<profile>` (a trained
+  checkpoint: `vllm/<profile>--<tag>` + LHR_TINKER_MODEL_PATH). Loaded by lab_launcher via LHR_TINKER_ADAPTER (run_batch
+  sets it for tinker-* models), which swaps LAB's OpenAIAdapter import for tinker profiles only. Per-run counters
+  (parsed/unparsed tool calls, malformed, truncated, coerced args, overflow) -> lhr_env.json "tinker". Unparsed tool
+  calls stay in the reply text so the format nudge fires. String args the XML parser json-decoded ("123") are turned
+  back into strings per the tool schema. Prompt too long for 64K -> "context_length_exceeded" -> LAB context_overflow.
+  Ledger: vllm/ prefix stripped; tinker-* rows priced from Tinker (prefill/sample), cap d2_smoke $10.
+  Gate 0 on the Mac: scripts/d2_setup_lab_venv.sh, then scripts/d2_gate0.sh check | run | report.
+- 2026-11-21 Gate 0 run 1 (64K profiles, 5 small_pool_dev tasks x think/nothink, env both, T=1.0; ledger est $1.36):
+  tool calls PASS: ~300 parsed, 0 unparsed, 0 malformed, 0 truncated, 0 nudges needed (Fireworks corruption gone).
+  Finish: nothink 2/5 finish_tool, think 1/5; docx written 3/5 in each mode. 7/10 ended context_overflow: both banking
+  tasks at turn 3-5 (one turn read 4 docs, ~280K chars -> 71.8K-token prompt > 64K); arbitration tasks after 21-41 turns
+  of accumulated reads (0.7-1.8M input tokens per run). Verdict: parsing gate passed; finish gate blocked by context,
+  not by capability. Added 256K profiles (tinker-nemotron256-think/-nothink, base ...-BF16:peft:262144) and made them the
+  d2_gate0.sh default. Open: whether Tinker samples base weights from the :peft:262144 id, and the real cost per run
+  (ledger assumes no prefix caching; compare with the Tinker console bill).
+- 2026-11-21 Gate 0 run 2 (256K profiles, same 5 tasks/env): 10/10 finish_tool, 0 overflow, 0 unparsed/malformed,
+  0 nudges, every run wrote a docx. Tinker samples base weights from ...-BF16:peft:262144 fine. Input tokens: think
+  4.2M total (8-37 turns, $0.16/run est), nothink 14.4M ($0.54/run; one 128-turn run alone 9.8M ~ $1.80). Reasoning-on is
+  ~3x cheaper and uses fewer turns. Projected student eval (Base on/off + A + C, 160 runs) ~ $56 at list prefill with no
+  cache vs $14 planned -> check the Tinker bill for the real cache rate before Step 7. Some runs leave scratch files
+  (test.docx, test2.docx) in output/. Remaining Gate 0 item: DeepSeek criteria pass (d2_gate0.sh grade; baseline on
+  these 5 tasks: gpt-oss-120b 39.0%, K3 91.4% on 4).
+- 2026-11-22 GATE 0 PASSED. DeepSeek criteria pass, 5 Gate 0 tasks, 1 rollout each (scripts/d2_gate0.sh grade):
+  Nemotron256 think 63.9%, nothink 55.3%, vs gpt-oss-120b 39.0% (same env, same tasks) and K3 91.4% (4 tasks).
+  Per task think/nothink: 52.8/30.6, 85.4/75.6, 57.9/28.9, 52.4/85.7, 71.1/55.6 -> large run-to-run spread, n=5, so
+  treat as "clearly above 0 and in gpt-oss's range or better", not a ranking. Student = Nemotron 3.5 Lightning 256K.
+  Headroom to K3 ~28 pts (smaller than planned); with 40 eval tasks x 1 rollout, SE of a paired difference is roughly
+  3 pts if per-task SD ~20 -> plan the 2nd eval rollout. d2_smoke ledger $5.68 of $10 (Tinker estimates + grading).
