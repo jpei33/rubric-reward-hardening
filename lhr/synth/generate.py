@@ -114,7 +114,8 @@ def doc_items(n_seeds, variants) -> dict[str, str]:
             planted += [x["evidence_quote"] for x in spec.get("distractors", []) if x["document"] == fn]
             rule, shape = prompts.DOC_FORMAT[d["format"]]
             items[f"{cid}__{fn}"] = prompts.DOC.format(
-                target_tokens=d.get("target_tokens", 4000), fmt_rule=rule, json_shape=shape, matter=_matter_view(spec),
+                target_words=int(0.75 * d.get("target_tokens", 4000)),  # pilot: "~N tokens" overshot ~2x
+                max_words=int(0.9 * d.get("target_tokens", 4000)), fmt_rule=rule, json_shape=shape, matter=_matter_view(spec),
                 document=json.dumps(d, indent=1), planted="\n".join(f"- {q}" for q in planted) or "(none)")
     return items
 

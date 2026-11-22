@@ -51,7 +51,8 @@ Hard requirements:
 1. Include EVERY quote listed under PLANTED TEXT exactly as written (verbatim, same punctuation and numbers), each once,
    in a natural place. Do not flag, highlight, comment on or hint at them.
 2. Agree with the matter's key facts everywhere else. Do not introduce other errors or inconsistencies.
-3. Length about {target_tokens} tokens.
+3. Length: about {target_words} words, and NEVER more than {max_words} words. Keep it compact: real-looking
+   but no filler (do not pad with long boilerplate, repeated recitals or extra schedules).
 4. Format: {fmt_rule}
 
 Return ONLY a JSON object: {json_shape}

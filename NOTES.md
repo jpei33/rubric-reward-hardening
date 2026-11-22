@@ -292,3 +292,6 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
 - 2026-11-22 Step 2.1 programmatic verifier: lhr/synth/verify.py (quotes verbatim in the named rendered doc, issue/
   distractor coverage by criteria, criterion figures present in docs, compared by value so "$24.0 million" ==
   "24,000,000"). Pilot: both pass; quotes 24/25 + 1 near (xlsx cell) and 26/26.
+- 2026-11-22 Approved: d2_gen cap 30 -> 50. Doc prompt now asks for ~0.75 x target_tokens words with a hard max of
+  0.9 x target_tokens words (pilot docs overshot ~2x on "~N tokens"). The two pilot tasks (s01v1, s02v1) are kept as
+  generated under the old prompt (cached; longer docs) -- note when comparing matter sizes.
