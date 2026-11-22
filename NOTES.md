@@ -266,3 +266,12 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   no using Output "to develop artificial intelligence models that compete with OpenAI's products and services",
   except Permitted Exceptions (s17: non-distributed classifiers; fine-tuning OpenAI's own models). "Compete" is not
   defined. Arm C (Nemotron LoRA on Astra trajectories) is not covered by an exception -> decision needed.
+- 2026-11-22 Teacher probe (scripts/d2_probe_teachers.py): K3 (Fireworks, reasoning_effort null) returns
+  reasoning_content per turn (196 chars on a 2-read first turn) + parallel tool calls; Astra (Responses API, no effort)
+  returns 2 function_call items, no reasoning items. Step 0 done except the arm C (Astra terms) decision.
+- 2026-11-22 Step 1.1: lhr/synth/seeds.py -> data/d2/seeds.tsv, 25 seeds from small_pool_train (seed 20261122).
+  Strata = work type (review/analyze/other) x numeric-heavy vs qualitative criteria (share tagged money/date/deadline/
+  percent/section by lhr.criteria.wording, split at train median 0.47); proportional seats, min 1 per stratum (so
+  draft/research "other" gets 3 of 25 vs 8/139 in train); area-rotating picks -> 22 of 24 areas. Seeds vs train means:
+  docs 5.7/5.6, matter tokens 57.2K/57.0K, criteria 40.6/41.9, numeric share 0.49/0.48. (lhr/analysis/taxonomy.py is a
+  stub, so it is not used.)
