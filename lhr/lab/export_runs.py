@@ -8,6 +8,7 @@ LAB writes runs to <LAB_ROOT>/results/<run_id>/ (gitignored, one machine only). 
 
     config.json, metrics.json            run settings + tokens/turns/finish reason
     lhr_env.json                         env-variant settings + every nudge (if the run used lhr_launcher)
+    lhr_messages.jsonl.gz                full conversation incl. reasoning (runs with --save-messages; D2 SFT source)
     output/**                            the deliverables (docx/xlsx/md...) -- what judges grade
     scores_*.json, lhr_scores/*.json     every judge's verdicts (LAB's and ours)
     transcript.jsonl -> transcript.jsonl.gz   (gzip; for the failure taxonomy; skip with --no-transcripts)
@@ -30,7 +31,7 @@ from pathlib import Path
 from lhr.env import load_env
 from lhr.lab.paths import EXPORT_ROOT, lab_root
 
-KEEP_FILES = ("config.json", "metrics.json", "lhr_env.json")
+KEEP_FILES = ("config.json", "metrics.json", "lhr_env.json", "lhr_messages.jsonl.gz")  # last: --save-messages (D2)
 SKIP_DIRS = {"workspace"}
 
 

@@ -255,3 +255,14 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   treat as "clearly above 0 and in gpt-oss's range or better", not a ranking. Student = Nemotron 3.5 Lightning 256K.
   Headroom to K3 ~28 pts (smaller than planned); with 40 eval tasks x 1 rollout, SE of a paired difference is roughly
   3 pts if per-task SD ~20 -> plan the 2nd eval rollout. d2_smoke ledger $5.68 of $10 (Tinker estimates + grading).
+- 2026-11-22 Step 0.3. (a) LAB's transcript.jsonl does NOT keep reasoning (turn text + tool calls only; checked a
+  Phase 1 K3 run). LAB's agent loop returns the full in-memory conversation, so run_batch --save-messages
+  (LHR_SAVE_MESSAGES) makes lab_launcher write <run_dir>/lhr_messages.jsonl.gz with every message as the adapter
+  returned it (Fireworks reasoning_content included). Recording only, not an env variant; export_runs copies it.
+  All D2 teacher runs use --save-messages. (b) LAB routes gpt-* to its OpenAI adapter (Responses API; each turn stores
+  its output items), so `--model gpt-6-astra` works unchanged. (c) Live check pending on the Mac:
+  scripts/d2_probe_teachers.py (one tool-calling request each; does K3 with reasoning_effort null return
+  reasoning_content; does Astra return function_call items). (d) OpenAI Services Agreement s3.3(e) (eff. 2026-01-01):
+  no using Output "to develop artificial intelligence models that compete with OpenAI's products and services",
+  except Permitted Exceptions (s17: non-distributed classifiers; fine-tuning OpenAI's own models). "Compete" is not
+  defined. Arm C (Nemotron LoRA on Astra trajectories) is not covered by an exception -> decision needed.

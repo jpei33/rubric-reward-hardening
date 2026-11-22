@@ -37,7 +37,7 @@ _print_lock = threading.Lock()
 # LAB's harness runs unchanged unless an env tweak is requested (--skip-cgroup / --nudge / --prompt-addendum);
 # then it is started through lhr/lab/lab_launcher.py (executed with LAB's python, so it imports nothing from lhr).
 _LAUNCHER_SRC = (Path(__file__).parent / "lab_launcher.py").read_text(encoding="utf-8")
-_ENV_KEYS = ("LHR_SKIP_CGROUP", "LHR_NUDGE", "LHR_PROMPT_ADDENDUM", "LHR_TINKER_ADAPTER")
+_ENV_KEYS = ("LHR_SKIP_CGROUP", "LHR_NUDGE", "LHR_PROMPT_ADDENDUM", "LHR_TINKER_ADAPTER", "LHR_SAVE_MESSAGES")
 _TINKER_ADAPTER = REPO_ROOT / "lhr" / "rl" / "policy_adapter.py"  # D2: `--model vllm/tinker-...` (see that file)
 
 
@@ -157,6 +157,8 @@ def main(argv=None) -> None:
     ap.add_argument("--nudge", type=int, default=0, help="max neutral 'continue' nudges per run (see lab_launcher)")
     ap.add_argument("--prompt-addendum", action="store_true", help="append the autonomy section to the system prompt")
     ap.add_argument("--temperature", type=float, default=None, help="sampling temperature (LAB default 0.0)")
+    ap.add_argument("--save-messages", action="store_true", help="record the full conversation incl. reasoning to "
+                    "<run_dir>/lhr_messages.jsonl.gz (recording only; not an env variant). D2 teacher runs need this.")
     ap.add_argument("--extra", nargs=argparse.REMAINDER, default=[], help="extra args passed to lab_core.harness.run")
     a = ap.parse_args(argv)
 
@@ -169,6 +171,8 @@ def main(argv=None) -> None:
         os.environ["LHR_NUDGE"] = str(a.nudge)
     if a.prompt_addendum:
         os.environ["LHR_PROMPT_ADDENDUM"] = "1"
+    if a.save_messages:
+        os.environ["LHR_SAVE_MESSAGES"] = "1"
     if model_key(a.model).startswith("tinker-"):
         os.environ["LHR_TINKER_ADAPTER"] = str(_TINKER_ADAPTER)
     extra = [*a.extra, *(["--temperature", str(a.temperature)] if a.temperature is not None else [])]

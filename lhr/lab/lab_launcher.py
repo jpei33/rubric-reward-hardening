@@ -11,12 +11,17 @@ so it must NOT import anything from this repo. Configured only through environme
   LHR_TINKER_ADAPTER=<path>         load TinkerAdapter from this file (lhr/rl/policy_adapter.py, executed here, so it
                                     must not depend on this repo's package) and route `--model vllm/<tinker profile>` to it.
                                     Needs tinker + tinker-cookbook in LAB's venv (scripts/d2_setup_lab_venv.sh).
+  LHR_SAVE_MESSAGES=1               also write the full conversation LAB kept in memory (each message exactly as the
+                                    adapter returned it, e.g. Fireworks `reasoning_content`) to
+                                    <run_dir>/lhr_messages.jsonl.gz. Recording only: the run itself is unchanged.
+                                    LAB's transcript.jsonl drops reasoning; D2 SFT data is built from this file.
 
 Every intervention is written to <run_dir>/lhr_env.json (settings + each nudge: turn, kind, reply preview),
 so analysis can separate unassisted runs from nudged ones. LAB's transcript.jsonl is left as LAB writes it
 (it logs the final reply of each turn; the replies that triggered a nudge are in lhr_env.json).
 """
 
+import gzip
 import json
 import os
 import re
@@ -89,6 +94,7 @@ def install() -> dict:
         "prompt_addendum": os.environ.get("LHR_PROMPT_ADDENDUM", "") == "1",
         "nudge_budget": int(os.environ.get("LHR_NUDGE", "0") or 0),
         "tinker_adapter": os.environ.get("LHR_TINKER_ADAPTER", ""),
+        "save_messages": os.environ.get("LHR_SAVE_MESSAGES", "") == "1",
     }
     if settings["skip_cgroup"]:
         skip, orig = set(settings["skip_cgroup"]), sb._cgroup_controller_available
@@ -112,7 +118,7 @@ def install() -> dict:
 
         oa.OpenAIAdapter = OpenAIOrTinker
 
-    if settings["prompt_addendum"] or settings["nudge_budget"] or settings["tinker_adapter"]:
+    if any(settings[k] for k in ("prompt_addendum", "nudge_budget", "tinker_adapter", "save_messages")):
         orig_run_agent = al.run_agent
 
         def run_agent(adapter, system_prompt, user_prompt, tool_executor, tools=None, max_turns=200,
@@ -125,6 +131,12 @@ def install() -> dict:
                 adapter = NudgingAdapter(adapter, tool_executor, settings["nudge_budget"], log)
             result = orig_run_agent(adapter, system_prompt, user_prompt, tool_executor, tools=tools,
                                     max_turns=max_turns, transcript_path=transcript_path)
+            if transcript_path and settings["save_messages"]:
+                def _jsonable(o):
+                    return o.model_dump() if hasattr(o, "model_dump") else str(o)
+                with gzip.open(Path(transcript_path).parent / "lhr_messages.jsonl.gz", "wt", encoding="utf-8") as f:
+                    for m in result.get("messages", []):
+                        f.write(json.dumps(m, default=_jsonable) + "\n")
             if transcript_path:
                 out = Path(transcript_path).parent / "lhr_env.json"
                 extra = {"tinker": tinker_stats} if tinker_stats is not None else {}
