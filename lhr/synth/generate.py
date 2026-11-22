@@ -28,6 +28,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from lhr.env import load_env
 from lhr.lab.paths import REPO_ROOT, lab_root
 from lhr.synth import llm, prompts
 
@@ -199,6 +200,7 @@ def main(argv=None) -> None:
     ap.add_argument("--batch", action="store_true", help="Batch API (half price); then run `collect`")
     ap.add_argument("--parallel", type=int, default=8)
     a = ap.parse_args(argv)
+    load_env()  # OPENAI_API_KEY etc. from .env (every stage, not only those that happen to read LAB tasks)
     builders = {"spec": spec_items, "docs": doc_items, "rubric": rubric_items}
     if a.stage in builders:
         items = builders[a.stage](a.n_seeds, a.variants)
