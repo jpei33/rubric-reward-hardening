@@ -57,10 +57,28 @@ def real_text(task_id: str) -> str:
     return f.read_text(encoding="utf-8")
 
 
-def main() -> None:
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.metrics.pairwise import cosine_similarity
+def tfidf(texts: list[str]):
+    """Row-normalised sublinear tf-idf (scipy sparse), like sklearn's TfidfVectorizer(sublinear_tf=True) -- without
+    making scikit-learn (a dev extra) a requirement. Rows dot-multiplied = cosine similarity."""
+    import numpy as np
+    from scipy.sparse import csr_matrix
+    vocab: dict[str, int] = {}
+    rows, cols, vals = [], [], []
+    for i, t in enumerate(texts):
+        c: dict[int, int] = defaultdict(int)
+        for w in words(t):
+            c[vocab.setdefault(w, len(vocab))] += 1
+        for j, n in c.items():
+            rows.append(i), cols.append(j), vals.append(1.0 + np.log(n))
+    m = csr_matrix((vals, (rows, cols)), shape=(len(texts), len(vocab)))
+    df = np.bincount(m.indices, minlength=len(vocab))
+    m = m.multiply(np.log((1 + len(texts)) / (1 + df)) + 1.0).tocsr()
+    norms = np.sqrt(m.multiply(m).sum(axis=1)).A.ravel()
+    norms[norms == 0] = 1.0
+    return csr_matrix(m.multiply(1.0 / norms[:, None]))
 
+
+def main() -> None:
     split = {t: s for s in ("dev", "test") for t in (REPO_ROOT / f"data/splits/{s}.txt").read_text().split()}
     syn = [t for t in sorted(TASKS.iterdir()) if t.is_dir() and (KEYS / f"{t.name}.json").exists()]
     seed_of = {t.name: json.loads((KEYS / f"{t.name}.json").read_text())["candidate"] for t in syn}
@@ -81,12 +99,13 @@ def main() -> None:
     for g in real_grams.values():
         for x in g:
             df[x] += 1
-    vec = TfidfVectorizer(sublinear_tf=True, min_df=1).fit(list(real.values()) + list(syn_text.values()))
-    R = vec.transform([real[t] for t in real_ids])
+    M = tfidf([real[t] for t in real_ids] + list(syn_text.values()))
+    R, S = M[:len(real_ids)], M[len(real_ids):]
+    syn_row = {n: i for i, n in enumerate(syn_text)}
     rows = []
     for name, txt in syn_text.items():
         g = syn_grams[name]
-        sims = cosine_similarity(vec.transform([txt]), R)[0]
+        sims = (R @ S[syn_row[name]].T).toarray().ravel()
         hits = []
         for j, rid in enumerate(real_ids):
             shared = [g[x] for x in g.keys() & real_grams[rid] if df[x] < 3]
