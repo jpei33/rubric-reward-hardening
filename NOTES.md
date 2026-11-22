@@ -284,3 +284,11 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   d2-synth excluded from the task index and wording survey. Offline render test passes. Cost estimate ~ $2/task
   realtime, ~$1/task batch (output-heavy: ~60K out incl. reasoning) -> 50 candidates ~ $50 batch vs $20 planned
   (d2_gen cap $30); the 2-seed pilot measures it.
+- 2026-11-22 Step 1.2 pilot (2 seeds x 1 variant, realtime): s01v1 HelioGrid DPA (6 docs, 12 issues, 38 criteria),
+  s02v1 irrigation arbitration audit with an invented institution's rules as a document (4 docs, 12 issues, 42
+  criteria). Cost $2.22 / $1.39 per task realtime (docs ~70%) -> ~$0.90/task batch -> 50 candidates ~ $45 vs d2_gen
+  cap $30. Rendered matter size 66K / 32K tokens vs 30K / 18.7K planned (doc writer overshoots ~2x; real seeds ~57K).
+  Cross-document issues 11/12 and 12/12 (prompt asked >= 2). Bug fixed: generate.py did not load .env (docs stage).
+- 2026-11-22 Step 2.1 programmatic verifier: lhr/synth/verify.py (quotes verbatim in the named rendered doc, issue/
+  distractor coverage by criteria, criterion figures present in docs, compared by value so "$24.0 million" ==
+  "24,000,000"). Pilot: both pass; quotes 24/25 + 1 near (xlsx cell) and 26/26.
