@@ -79,7 +79,7 @@
   <div class="kicker">rubric-reward-hardening · Direction 2</div>
   <h1>Synthetic LAB tasks → SFT a small model, with CoT vs without</h1>
   <p class="dek">Step-by-step plan for part 2 of v2. Direction 1 (rubric criterion rewrites) is done. This part generates LAB-like legal tasks, collects teacher trajectories, filters them, and SFTs Nemotron 3.5 30B-A3B on Tinker to ask whether synthetic data helps on real LAB, and whether teacher chain-of-thought matters.</p>
-  <div class="meta">Revised 2026-11-21 · v1 = 2 arms (K3 + CoT, Astra), ≈$280 · v2 adds 2 arms if needed, ≈$31 more · ensembles added at verification, fidelity and filter · eval on real LAB small-pool dev tasks, test split stays locked</div>
+  <div class="meta">Revised 2026-11-22 · v1 = 2 arms (K3 + CoT, Astra), <b>1 rollout per teacher per task</b>, teachers always get the planted-issue hint, ≈$300 · student = Nemotron 3.5 Lightning 256K (Gate 0 passed) · eval on real LAB small-pool dev tasks, test split stays locked</div>
 </header>
 
 <nav class="toc"><ol>
@@ -104,10 +104,10 @@
 <table>
   <tr><th>Arm</th><th>Version</th><th>Training trajectories</th><th>Reasoning in training data</th><th>Extra rollout cost</th></tr>
   <tr><td><b>Base</b></td><td>v1</td><td>none (untrained Nemotron), evaluated with reasoning on and with reasoning off</td><td>–</td><td>none</td></tr>
-  <tr><td><b>A</b> K3 + CoT</td><td>v1</td><td>Kimi K3, best of 2 per task</td><td>K3's reasoning kept, in Nemotron's think block</td><td>K3 rollouts</td></tr>
+  <tr><td><b>A</b> K3 + CoT</td><td>v1</td><td>Kimi K3, 1 rollout per task, kept if it passes the filter</td><td>K3's reasoning kept, in Nemotron's think block</td><td>K3 rollouts</td></tr>
   <tr><td><b>C</b> Astra</td><td>v1</td><td>GPT-6 Astra, 1 per task, kept if it passes the filter</td><td>none (Astra hides its reasoning)</td><td>Astra rollouts</td></tr>
   <tr><td><b>B</b> K3, CoT stripped</td><td>v2</td><td>the same trajectories as A</td><td>removed (reasoning-off mode)</td><td>none (reuses A)</td></tr>
-  <tr><td><b>D</b> K3 unfiltered</td><td>v2</td><td>K3, random 1 of 2 (finish checks only, no rubric filter)</td><td>kept, like A</td><td>none (reuses A's rollouts)</td></tr>
+  <tr><td><b>D</b> K3 unfiltered</td><td>v2</td><td>K3 runs on tasks the filter rejected (finish checks only); needs new K3 runs if too few</td><td>kept, like A</td><td>some K3 rollouts</td></tr>
 </table>
 <table>
   <tr><th>Question</th><th>Comparison</th><th>Version</th></tr>
@@ -117,7 +117,7 @@
   <tr><td>Q3. Which teacher is better without CoT (open K3 vs closed Astra)?</td><td>B vs C</td><td>v2</td></tr>
   <tr><td>Q4. Does filtering matter?</td><td>A vs D</td><td>v2</td></tr>
 </table>
-<div class="callout"><strong>What v1 can and can't say.</strong>A vs C changes two things at once: the teacher and whether reasoning is visible. So v1 can say which <i>setup</i> trains a better student, but not why. Arm B (v2) separates the two at zero rollout cost. v1 still collects everything v2 needs (K3's second rollout, all filter scores), so adding B and D later needs no new teacher runs.</div>
+<div class="callout"><strong>What v1 can and can't say.</strong>A vs C changes two things at once: the teacher and whether reasoning is visible. So v1 can say which <i>setup</i> trains a better student, but not why. Arm B (v2) separates the two at zero rollout cost. v1 keeps every run and all filter scores, so arm B later needs no new teacher runs (D may need a few).</div>
 <div class="callout"><strong>Expect most of the gain to be harness behaviour.</strong>The base Nemotron's main failures were tool-call format and not finishing (2026-11-09 pilot). With ~30 trajectories per arm, SFT will mostly teach "call tools correctly, read the documents, write the docx". So every result is reported twice: harness metrics (finish rate, valid deliverable, tool errors), and criteria pass <i>among runs that finished</i>. The second is the legal-content signal.</div>
 
 <h2 id="s0"><span class="num">2</span>Step 0: prep and go/no-go checks <span class="pill">~1 day · ~$5</span></h2>
@@ -183,30 +183,30 @@
   <tr><td>Usefulness</td><td>Step 7</td><td>The real test; the rest are proxies</td></tr>
 </table>
 
-<h2 id="s3"><span class="num">5</span>Step 3: teacher rollouts <span class="pill">~1.5 days · ~$160</span></h2>
+<h2 id="s3"><span class="num">5</span>Step 3: teacher rollouts <span class="pill">~1.5 days · ~$122</span></h2>
 
-<h3><span class="sid">3.1</span>Hint design: give teachers the planted issues, then remove them</h3>
+<h3><span class="sid">3.1</span>Hint: teachers get the planted issues; the student never sees them</h3>
 <ul>
-  <li>The teacher's prompt gets the task plus a note listing the planted issues, with an instruction to find each one in the documents and cite it.</li>
+  <li>Decided 2026-11-22: every teacher run gets the task plus a note listing the planted issues, with an instruction to find each one in the documents and cite it. No with/without-hint comparison (saves ~$8).</li>
   <li>The hint is <b>removed from the training transcript</b>: the student sees only the plain task.</li>
 </ul>
-<div class="callout risk"><strong>Risk: the student learns to assert findings it never read.</strong>A hinted teacher can write the right conclusion without opening the document that supports it. Imitating that teaches confident unsupported claims. Two defences: (1) a read-before-claim check in Step 4 (the document holding each issue's evidence must have been opened before the deliverable was written), and (2) in K3's reasoning, drop trajectories that mention the hint ("as listed", "the planted issue"). Arm B and C have no visible reasoning, so only (1) applies there.</div>
+<div class="callout risk"><strong>Risk: the student learns to assert findings it never read.</strong>A hinted teacher can write the right conclusion without opening the document that supports it. Two defences: (1) a read-before-claim check in Step 4 (the document holding each issue's evidence must have been opened before the deliverable was written), and (2) in K3's reasoning, drop trajectories that mention the hint ("as listed", "the planted issue"). Astra has no visible reasoning, so only (1) applies there.</div>
 
 <h3><span class="sid">3.2</span>Pilot on 5 tasks</h3>
 <ul>
-  <li>K3 with and without the hint (10 runs), Astra with the hint (5 runs). Unmodified LAB harness, each model's normal settings.</li>
-  <li>Measure: $ per run, criteria pass, hint effect (pass rate and read-before-claim rate), transcript completeness (reasoning captured for K3), trajectory length in student tokens.</li>
+  <li>K3 (5 runs) and Astra (5 runs), both hinted, run_batch <code>--save-messages</code> (LAB's transcript drops reasoning; the saved conversation keeps K3's <code>reasoning_content</code>).</li>
+  <li>Measure: $ per run (incl. OpenAI cached-input share for Astra), criteria pass, read-before-claim rate, K3 reasoning captured, trajectory length in student tokens.</li>
 </ul>
-<div class="callout gate"><strong>Gate 1: set N.</strong>Pick the number of tasks N so v1 fits about $280 at the measured costs (v2 adds no teacher runs). Planning numbers: K3 ≈ $0.8 per run and Astra ≈ $3 per run on compact matters (from the cost ledger's K3 runs, scaled; Astra from list price). That gives N ≈ 32. If the hint doesn't raise teacher quality, drop it (simpler, no leakage risk).</div>
+<div class="callout gate"><strong>Gate 1: set N.</strong>Pick the number of tasks N from the measured $/run. Planning numbers: K3 ≈ $0.8/run, Astra ≈ $3/run at list price (likely lower with cached input) → N ≈ 32 for ≈$120 of teacher runs. Pilot runs count toward the totals.</div>
 
 <h3><span class="sid">3.3</span>Full rollouts</h3>
 <ul>
-  <li>K3: 2 rollouts on each of the N tasks. Astra: 1 rollout per task. Pilot runs with the final setup count toward these.</li>
-  <li>Run through <code>run_batch</code> with a <code>d2</code> tag and the cost ledger on; export runs as usual.</li>
+  <li><b>One rollout per teacher per task</b> (decided 2026-11-22): K3 × N, Astra × N. Same number of attempts for both teachers, so A vs C is not tilted by selection.</li>
+  <li>Run through <code>run_batch --save-messages</code> with a <code>d2</code> tag and the cost ledger on. Astra runs stay local (gitignored).</li>
 </ul>
 
-<h2 id="s4"><span class="num">6</span>Step 4: filter and select <span class="pill">~1 day · ~$40</span></h2>
-<p>Every teacher run is filtered, including K3's second rollout, so the selections for v2's arms can be saved now.</p>
+<h2 id="s4"><span class="num">6</span>Step 4: filter and select <span class="pill">~1 day · ~$29</span></h2>
+<p>Every teacher run is filtered; the filter decides which runs become SFT data (rejected runs are not used for training).</p>
 
 <h3><span class="sid">4.1</span>Finish checks (free)</h3>
 <p>Deliverable written and valid, no tool-call errors, run ended normally, trajectory fits the student's context after rendering.</p>
@@ -218,7 +218,7 @@
 <ol>
   <li><b>Sonnet 4.6 grades every run twice</b> (batch, 2 independent samples; Sonnet has no temperature 0, so the samples differ). The <b>selection score</b> is the mean criteria pass over the 2 samples.</li>
   <li><b>DeepSeek V4.1 Flash grades every run once.</b> It is <i>not</i> part of the selection score (it's an eval judge, Step 7). It's used only to find ambiguous criteria and to measure rubric reliability.</li>
-  <li><b>Find disputed criteria:</b> per synthetic task, a criterion is disputed if Sonnet's two samples split, or Sonnet's majority and DeepSeek disagree, on 2 or more of that task's 3 runs (2 K3 + 1 Astra). As D1 found, that points to the criterion's wording, not to one borderline answer.</li>
+  <li><b>Find disputed criteria:</b> per synthetic task, a criterion is disputed if Sonnet's two samples split, or Sonnet's majority and DeepSeek disagree, on <b>both</b> of that task's runs (1 K3 + 1 Astra). As D1 found, a split on two different answers points to the criterion's wording, not to one borderline answer.</li>
   <li><b>Fix them, mini D1 loop (one round):</b> GPT-5.5, the model that wrote the rubric, gets the criterion, the planted issue it was written for (known ground truth from 1.2), and both judges' verdicts and reasons. It must either rewrite the criterion to settle the disputed point or drop it. Guardrails from D1:
     <ul>
       <li>the rewrite must still test the same planted issue (DeepSeek meaning check against the issue list);</li>
@@ -231,15 +231,15 @@
 <h3><span class="sid">4.4</span>Threshold and select</h3>
 <ul>
   <li>Threshold: ≥ ~80% mean Sonnet criteria pass to start. Set it from the pilot's distribution, e.g. near the median of K3's runs, so the filter removes a real share.</li>
-  <li><b>A (v1):</b> the higher-scoring of K3's 2 runs that passed 4.1–4.2 and the threshold.</li>
+  <li><b>A (v1):</b> K3's run, if it passes 4.1–4.2 and the threshold.</li>
   <li><b>C (v1):</b> Astra's run, same rules.</li>
   <li>Keep only tasks where both A and C have a kept run, so the arms train on the same tasks.</li>
-  <li><b>Saved now for v2:</b> B = A's selection (reasoning stripped later); D = one of K3's 2 runs at random among those passing 4.1, same task set. Write all of it to <code>data/d2/selection.jsonl</code>.</li>
+  <li>Write every run's checks, scores and keep/drop decision to <code>data/d2/selection.jsonl</code> (v2's B = A's selection with reasoning stripped).</li>
 </ul>
 
-<div class="callout"><strong>Why the filter score is ensembled.</strong>Best-of-2 with one noisy judge sample is close to a coin flip when the two runs score near each other. Averaging two Sonnet samples halves that noise for about $16. Without it, the selection is barely selecting, and v2's A vs D comparison would show nothing even if filtering helps.</div>
+<div class="callout"><strong>Why the filter score is ensembled.</strong>A single noisy Sonnet sample near the threshold is close to a coin flip on keep vs drop. Averaging two samples halves that noise, so the filter keeps runs that are actually good.</div>
 <div class="callout"><strong>Filter judge ≠ eval judges.</strong>Only Sonnet decides which runs are kept; DeepSeek + GLM evaluate the student (Step 7). Otherwise the student is trained to please the grader that scores it. One small leak to state: DeepSeek's votes help pick which <i>criteria</i> get rewritten in 4.3, so the synthetic rubrics lean slightly toward its readings. It never scores a run for selection.</div>
-<div class="callout"><strong>Known asymmetry.</strong>K3 gets best-of-2 and Astra gets 1-of-1, because a second Astra rollout costs about as much as all of K3's. So A vs C in v1 also mixes in a selection difference. v2's A vs D measures how much selection is worth; if it's small, the asymmetry doesn't matter. Report it either way.</div>
+<div class="callout"><strong>Equal attempts.</strong>Both teachers get exactly one run per task (2026-11-22), so A vs C compares teachers without a selection advantage for either. The remaining difference is the one by design: K3's reasoning is in A's data, Astra's is not.</div>
 
 <h2 id="s5"><span class="num">7</span>Step 5: build SFT datasets <span class="pill">~1 day · $0</span></h2>
 <ol>
@@ -263,11 +263,11 @@
   <li>Sanity checks: training loss falls; on the 4 held-out synthetic tasks, sample once per arm and confirm the model calls tools, reads documents and writes a deliverable. This catches broken formatting before you pay for LAB eval.</li>
 </ul>
 
-<h2 id="s7"><span class="num">9</span>Step 7: evaluate on real LAB <span class="pill">~1 day · ~$43</span></h2>
+<h2 id="s7"><span class="num">9</span>Step 7: evaluate on real LAB <span class="pill">~1 day · ~$85</span></h2>
 <ul>
   <li><b>Eval set:</b> the 40 <code>small_pool_dev</code> tasks. The generator and teachers never saw them. The test split stays locked.</li>
   <li><b>Models (v1):</b> Base (reasoning on), Base (reasoning off), A, C. Each runs in the mode it was trained in (A with reasoning on, C off). All use the same env variant and temperature.</li>
-  <li><b>Rollouts:</b> 1 per task per model (160 runs). With only 4 models, a second rollout for all four is affordable if v1's differences come out close to the noise (~$43 more).</li>
+  <li><b>Rollouts:</b> 1 per task per model (160 runs). A second rollout for all four (~$85 incl. Tinker sampling) is decided after v1's first results, if differences are close to the noise.</li>
   <li><b>Grading:</b> DeepSeek V4.1 Flash + GLM 5.3 Flash on LAB's original criteria (disjoint from the Sonnet filter). For the D1 tasks in the eval set, also grade with the rewritten criteria and report both. That ties D1 to D2: cleaner criteria should mean less eval noise. Optional: GPT-5.5 on a small sample per arm as a held-out check.</li>
 </ul>
 <p><b>Metrics</b>, all paired by task, with task-clustered bootstrap CIs (<code>lhr/analysis/stats.py</code>):</p>
@@ -283,16 +283,16 @@
   <li>Results table: Q1 and Q1b for v1 (Q2–Q4 added if v2 runs), differences with CIs, harness metrics and content metrics side by side.</li>
   <li>One figure: criteria pass among finished runs per arm, with CIs, plus finish rate.</li>
   <li>README "Direction 2" section in the same shape as D1: claim, setup, method, results, limitations, cost, reproduce. NOTES entries for each gate decision. Add a D2 paragraph to <code>docs/d1_onepager.md</code> or a separate one-pager.</li>
-  <li>Limitations to state up front: ~20–30 training trajectories per arm, one training seed, 40 eval tasks, compact synthetic matters vs real LAB sizes, best-of-2 vs 1-of-1 selection, A vs C mixes teacher and CoT (until v2), no lawyer review.</li>
+  <li>Limitations to state up front: ~20–30 training trajectories per arm, one training seed, 40 eval tasks, compact synthetic matters vs real LAB sizes, A vs C mixes teacher and CoT (until v2), one rollout per teacher per task, no lawyer review.</li>
 </ul>
 <div class="callout good"><strong>The interview story.</strong>Direction 1 cleaned the criteria and measured the judges; Direction 2 uses that checklist to write synthetic rubrics and uses the measured judges as filter and eval. Filter and eval are kept separate on purpose: the number training optimizes and the number you trust are never the same number.</div>
 
 <h2 id="v2"><span class="num">11</span>Version 2: add arms B and D <span class="pill">~1.5 days · ~$31</span></h2>
-<p>Only if v1's results call for it. v1 already saved everything these arms need (K3's second rollouts, all filter scores, <code>data/d2/selection.jsonl</code>), so v2 is build → train → eval, with no new teacher runs or task work.</p>
+<p>Only if v1's results call for it. v1 keeps every run and all filter scores (<code>data/d2/selection.jsonl</code>), so B is build → train → eval; D may need a few extra K3 runs.</p>
 <table>
   <tr><th>Add</th><th>When it's worth it</th></tr>
   <tr><td><b>B</b> (K3, CoT stripped)</td><td>A and C differ clearly (CI excludes 0). B then says whether the gap comes from the reasoning (A vs B) or from the teacher (B vs C). If A ≈ C, B is lower priority.</td></tr>
-  <tr><td><b>D</b> (K3, unfiltered)</td><td>You want to claim the filter matters (a good Data &amp; Evals talking point), or you worry that A's edge over C comes from best-of-2 selection rather than the teacher.</td></tr>
+  <tr><td><b>D</b> (K3, unfiltered)</td><td>You want to claim the filter matters (a good Data &amp; Evals talking point). Uses K3 runs the filter rejected; may need a few extra K3 runs.</td></tr>
 </table>
 <ol>
   <li><b>Build</b> B and D datasets from <code>selection.jsonl</code> (Step 5; B in reasoning-off mode, D with reasoning).</li>
@@ -304,27 +304,24 @@
 <h2 id="budget"><span class="num">12</span>Budget (planning numbers; re-set at Gate 1)</h2>
 <table>
   <tr><th>Item</th><th>Basis</th><th>Est. $</th></tr>
-  <tr><td colspan="3"><b>Version 1 (arms A and C)</b></td></tr>
-  <tr><td>Step 0 smoke tests</td><td>Tinker sampling, 10 base runs</td><td class="n">5</td></tr>
-  <tr><td>Task generation</td><td>~50 candidates, GPT-5.5 batch</td><td class="n">20</td></tr>
-  <tr><td>Task verification + fidelity</td><td>DeepSeek + GLM × 2 votes per task; 3 discriminators × 30 pairs × 2 orders</td><td class="n">8</td></tr>
-  <tr><td>Teacher pilot</td><td>10 K3 + 5 Astra runs</td><td class="n">23</td></tr>
-  <tr><td>K3 rollouts</td><td>N=32 × 2, ≈$0.8 each, minus the pilot runs reused</td><td class="n">45</td></tr>
-  <tr><td>Astra rollouts</td><td>N=32 × 1, ≈$3 each, minus the pilot runs reused</td><td class="n">85</td></tr>
-  <tr><td>Filter grading</td><td>~96 runs: Sonnet batch × 2 samples + DeepSeek × 1</td><td class="n">36</td></tr>
-  <tr><td>Disputed-criteria fix</td><td>GPT-5.5 rewrites + meaning check + re-grade changed criteria</td><td class="n">5</td></tr>
-  <tr><td>Tinker training</td><td>2 arms, ~1–2M tokens × 3 epochs each</td><td class="n">10</td></tr>
-  <tr><td>Tinker eval sampling</td><td>160 runs (4 models × 40 tasks)</td><td class="n">14</td></tr>
+  <tr><td colspan="3"><b>Version 1 (arms A and C), re-estimated 2026-11-22</b></td></tr>
+  <tr><td>Spent so far</td><td>Gate 0 smoke runs + grading ($5.7); generation pilot + 48 specs ($10.0)</td><td class="n">16</td></tr>
+  <tr><td>Task generation (rest)</td><td>274 documents + 48 rubrics, GPT-5.5 batch</td><td class="n">30–37</td></tr>
+  <tr><td>Task verification + fidelity</td><td>DeepSeek + GLM × 2 votes per task; 3 discriminators × pairs × 2 orders</td><td class="n">5</td></tr>
+  <tr><td>Teacher runs (pilot included)</td><td>N=32 × (K3 ≈$0.8 + Astra ≈$3), hinted, 1 each; Astra may be lower with cached input</td><td class="n">122</td></tr>
+  <tr><td>Filter grading + disputed-criteria fix</td><td>64 runs: Sonnet batch × 2 + DeepSeek × 1; GPT-5.5 rewrites</td><td class="n">29</td></tr>
+  <tr><td>Tinker training</td><td>2 arms, 256K row ($0.80/M), ~3 epochs</td><td class="n">10</td></tr>
+  <tr><td>Tinker eval sampling</td><td>160 runs (Base on/off, A, C × 40 tasks); no prefix-cache discount assumed</td><td class="n">56</td></tr>
   <tr><td>Eval grading</td><td>160 runs × DeepSeek + GLM (~$0.18/run)</td><td class="n">29</td></tr>
-  <tr class="total"><td>Version 1 total</td><td></td><td class="n">≈ 280</td></tr>
+  <tr class="total"><td>Version 1 total</td><td>likely ~$255–270 if Astra and Tinker caching apply</td><td class="n">≈ 300</td></tr>
   <tr><td colspan="3"><b>Version 2 (add arms B and D)</b></td></tr>
   <tr><td>Tinker training</td><td>2 arms</td><td class="n">10</td></tr>
   <tr><td>Tinker eval sampling</td><td>80 runs</td><td class="n">7</td></tr>
   <tr><td>Eval grading</td><td>80 runs × DeepSeek + GLM</td><td class="n">14</td></tr>
   <tr class="total"><td>Version 2 add-on</td><td></td><td class="n">≈ 31</td></tr>
-  <tr class="total"><td>Both versions</td><td></td><td class="n">≈ 311</td></tr>
+  <tr class="total"><td>Both versions</td><td></td><td class="n">≈ 335</td></tr>
 </table>
-<p>Tinker and Astra numbers are estimates: check current prices at Step 0. Both versions together go slightly over $300, which is accepted. If the pilot comes in high, cut in this order: GLM grades only a sample at eval → N down to ~25 → drop the hint pilot. A second eval rollout per task (to tighten v1's CIs) costs ~$43 and is decided after v1's first results.</p>
+<p>Biggest uncertainties: Astra $/run (cached-input share, measured in the teacher pilot) and Tinker sampling (whether prefix caching is billed at the cached rate). Optional second eval rollout ≈ $85, decided after v1's first results.</p>
 
 <h2 id="risks"><span class="num">13</span>Risks, gates, fallbacks</h2>
 <table>

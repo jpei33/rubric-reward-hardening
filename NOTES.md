@@ -311,3 +311,9 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   rule is now >= 5 "distinctive tokens" of one dev/test task in the synthetic task (capitalised names / numbers that
   occur in exactly one real task) or cosine >= 0.5; >= 3 shared 13-grams is a REVIEW flag with examples. Pilot: both
   clean (max 1 distinctive token: "Jonah", "830.0"), both "review" on standard text.
+- 2026-11-22 DECISIONS (Step 3/4 design): ONE rollout per teacher per task (K3 x N, Astra x N; was K3 best-of-2) so
+  A vs C has equal attempts; teachers ALWAYS get the planted-issue hint (no with/without pilot, -$8). Filter still
+  selects: a run becomes SFT data only if it passes finish/grounding/read-before-claim checks and the Sonnet x2
+  threshold; tasks kept only where both teachers pass. Disputed criterion = judge split on BOTH of a task's runs.
+  v2 arm D now needs extra K3 runs. Re-estimated v1 total ~$300 (likely $255-270 with Astra/Tinker caching):
+  teachers ~$122, filter ~$29, eval ~$85, generation ~$45-50, rest ~$30. docs/d2_plan.html updated.
