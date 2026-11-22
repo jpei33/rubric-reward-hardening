@@ -295,3 +295,13 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
 - 2026-11-22 Approved: d2_gen cap 30 -> 50. Doc prompt now asks for ~0.75 x target_tokens words with a hard max of
   0.9 x target_tokens words (pilot docs overshot ~2x on "~N tokens"). The two pilot tasks (s01v1, s02v1) are kept as
   generated under the old prompt (cached; longer docs) -- note when comparing matter sizes.
+- 2026-11-22 Step 2 tools built (lhr/synth): llm_check.py (DeepSeek + GLM Flash x 2 samples; flag on any vote that a
+  criterion is unsupported, or that an ISSUE criterion passes without the documents), leakage.py (13-gram overlap +
+  tf-idf cosine vs all dev/test tasks; boilerplate = 13-grams in >= 3 real tasks counted over train+dev+test; drop at
+  >= 3 non-boilerplate shared 13-grams or cosine >= 0.5), fidelity.py (shape vs seeds vs small_pool_train; DeepSeek /
+  GLM / MiniMax M3 discriminators on real-seed vs synthetic pairs, both orders). llm.run_chat added for Fireworks.
+  Leakage on the pilot with dev+test-only boilerplate counts flagged both tasks on standard legal language
+  (UNCITRAL-style "justifiable doubts as to the arbitrator's independence or impartiality"; DPA "statement of facts
+  is incorporated by reference") -> boilerplate now counted over all 1,251 core tasks; rerun on the Mac (agent VM
+  extraction ~24 s/task). Also seen: s01v1 shares 18 13-grams with its own seed's rubric wording (train; allowed,
+  but the rubric prompt's seed example is being echoed -- watch in the full set).
