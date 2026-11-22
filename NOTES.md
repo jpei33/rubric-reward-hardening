@@ -275,3 +275,12 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   draft/research "other" gets 3 of 25 vs 8/139 in train); area-rotating picks -> 22 of 24 areas. Seeds vs train means:
   docs 5.7/5.6, matter tokens 57.2K/57.0K, criteria 40.6/41.9, numeric share 0.49/0.48. (lhr/analysis/taxonomy.py is a
   stub, so it is not used.)
+- 2026-11-22 Arm C decision: keep GPT-6 Astra (no CoT) as planned; personal exploration, not published, C model not
+  released. Astra runs and C data/checkpoints are gitignored so they never reach the public repo.
+- 2026-11-22 Step 1.2 built (not run): lhr/synth/{llm,prompts,generate}.py. Stages spec -> docs + rubric -> render,
+  cached per key in data/d2/gen/, realtime (pilot) or Batch API (--batch, then collect). GPT-5.5, effort medium for
+  spec/rubric, low for docs. Tasks -> data/d2/tasks/<sNNvK-slug>/ (task.json with docs_dir so LAB resolves the real
+  path), answer keys -> data/d2/answer_keys/ (outside the task dir), LAB sees them via symlink tasks/d2-synth.
+  d2-synth excluded from the task index and wording survey. Offline render test passes. Cost estimate ~ $2/task
+  realtime, ~$1/task batch (output-heavy: ~60K out incl. reasoning) -> 50 candidates ~ $50 batch vs $20 planned
+  (d2_gen cap $30); the 2-seed pilot measures it.

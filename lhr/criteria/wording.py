@@ -20,7 +20,7 @@ from collections import Counter
 
 from lhr.lab.paths import REPO_ROOT, lab_root
 
-EXTENSIONS = ("contracts", "firm-knowledge", "diligence")
+EXTENSIONS = ("contracts", "firm-knowledge", "diligence", "d2-synth")  # d2-synth: our synthetic tasks (D2)
 TAGS = {
     "money ($)": r"\$\s?\d|\busd\b|\bdollars?\b",
     "date": r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4}|\b\d{1,2}/\d{1,2}/\d{4}\b",

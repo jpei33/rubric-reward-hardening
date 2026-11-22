@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pandas as pd
 
-EXTENSION_AREAS = {"contracts", "firm-knowledge", "diligence"}
+EXTENSION_AREAS = {"contracts", "firm-knowledge", "diligence", "d2-synth"}  # d2-synth: D2 synthetic tasks
 CHARS_PER_TOKEN = 4.0  # rough; exact counts need parsing docx -> text (done later on demand)
 
 
