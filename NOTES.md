@@ -327,3 +327,9 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   LLM check: 39/50 flagged (any of 4 votes on any criterion). Flagged criteria by agreeing votes: 1:90, 2:48, 3:20,
   4:25. Themes: unplanted document inconsistencies (wrong section refs, duplicate request numbers, conflicting entity
   details), severity criteria with no severity scale in the instructions, computed figures.
+- 2026-11-23 Step 2.3 repair pass built (lhr/synth/repair.py, scripts/d2_repair.sh; approved). Plan: drop 7 (2 missing
+  planted quote, 5 with >= 5 criteria flagged by 2+ votes), repair 38 (159 criteria incl. programmatic missing-figure
+  flags), clean 5. GPT-5.5 per task: rewrite / drop / keep each flagged criterion, optional severity scale appended to
+  instructions; apply is idempotent from the originals (kept in task.json _original and key criteria_original).
+  Round-1 re-check (llm_check --round 1) on repaired tasks; finalize removes criteria still flagged by 2+ votes (task
+  dropped if > 3 or < 20 criteria left) -> data/d2/tasks_final.txt.

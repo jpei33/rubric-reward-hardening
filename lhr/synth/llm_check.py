@@ -47,8 +47,16 @@ Return ONLY JSON: {{"criteria": [{{"id": "C-001", "supported": true, "needs_docu
 """
 
 
-def tasks():
-    return [t for t in sorted(TASKS.iterdir()) if t.is_dir() and (KEYS / f"{t.name}.json").exists()]
+def tasks(round_: int = 0):
+    ts = [t for t in sorted(TASKS.iterdir()) if t.is_dir() and (KEYS / f"{t.name}.json").exists()]
+    if round_:  # re-check only the tasks the repair pass changed
+        plan = json.loads((OUT / "repair_plan.json").read_text(encoding="utf-8"))
+        ts = [t for t in ts if t.name in plan["repair"]]
+    return ts
+
+
+def stage(round_: int) -> str:
+    return "llm_check" if not round_ else f"llm_check_r{round_}"
 
 
 def prompt_for(tdir) -> str:
@@ -58,25 +66,25 @@ def prompt_for(tdir) -> str:
     return PROMPT.format(instructions=task["instructions"], documents=docs, rubric=rubric)
 
 
-def run(parallel: int) -> None:
+def run(parallel: int, round_: int = 0) -> None:
     for jname, model in JUDGES.items():
         items = {}
-        for t in tasks():
+        for t in tasks(round_):
             p = prompt_for(t)
             for s in range(1, SAMPLES + 1):
                 items[f"{t.name}__{jname}__s{s}"] = p
-        print(jname, llm.run_chat("llm_check", items, model=model, temperature=1.0, parallel=parallel, est_out=4000))
+        print(jname, llm.run_chat(stage(round_), items, model=model, temperature=1.0, parallel=parallel, est_out=4000))
 
 
-def report() -> list[dict]:
+def report(round_: int = 0) -> list[dict]:
     rows = []
-    for t in tasks():
+    for t in tasks(round_):
         key = json.loads((KEYS / f"{t.name}.json").read_text(encoding="utf-8"))
         issue_of = {c["id"]: (c.get("issue_id") or "") for c in key["criteria"]}
         reasons, votes = [], 0
         for jname in JUDGES:
             for s in range(1, SAMPLES + 1):
-                out = llm.cached("llm_check", f"{t.name}__{jname}__s{s}")
+                out = llm.cached(stage(round_), f"{t.name}__{jname}__s{s}")
                 if out is None:
                     continue
                 votes += 1
@@ -93,7 +101,7 @@ def report() -> list[dict]:
         rows.append({"task": t.name, "votes": votes, "flagged": bool(crit_flags), "flagged_criteria": sorted(crit_flags),
                      "reasons": reasons})
     OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / "llm_check.jsonl", "w", encoding="utf-8") as f:
+    with open(OUT / f"{stage(round_)}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     for r in rows:
@@ -101,7 +109,7 @@ def report() -> list[dict]:
               f"criteria flagged: {', '.join(r['flagged_criteria']) or '-'}")
         for x in r["reasons"][:12]:
             print(f"      {x['vote']:11s} {x['kind']:15s} {x['criterion'] or '':6s} {x['problem'][:150]}")
-    print(f"{sum(not r['flagged'] for r in rows)}/{len(rows)} tasks unflagged -> {OUT / 'llm_check.jsonl'}")
+    print(f"{sum(not r['flagged'] for r in rows)}/{len(rows)} tasks unflagged -> {OUT / (stage(round_) + '.jsonl')}")
     return rows
 
 
@@ -109,9 +117,10 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["run", "report"])
     ap.add_argument("--parallel", type=int, default=8)
+    ap.add_argument("--round", type=int, default=0, help="1 = re-check the tasks changed by lhr.synth.repair")
     a = ap.parse_args(argv)
     load_env()
-    run(a.parallel) if a.cmd == "run" else report()
+    run(a.parallel, a.round) if a.cmd == "run" else report(a.round)
 
 
 if __name__ == "__main__":
