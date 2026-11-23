@@ -1,0 +1,236 @@
+{
+ "key": "s04v1",
+ "model": "gpt-5.5",
+ "usage": [
+  6213,
+  0,
+  8725
+ ],
+ "output": {
+  "title": "Compare Property Tax Records against Seller Disclosure Statement \u2014 Discrepancy Report for Texas Cold-Chain Food Logistics Portfolio Acquisition",
+  "slug": "texas-cold-chain-tax-discrepancy",
+  "work_type": "analyze",
+  "tags": [
+   "real-estate",
+   "property-tax",
+   "due-diligence",
+   "commercial-acquisition",
+   "texas"
+  ],
+  "matter_summary": "Meridian Food Infrastructure Fund LLC is evaluating the acquisition of a three-property cold-chain and food logistics portfolio in Paloma Bay County, Texas from Blue Heron Cold Chain LLC. The buyer has asked for a discrepancy report comparing the seller disclosure statement against the broker portfolio summary and county property tax records. The documents contain inconsistent tax amounts, valuation figures, special assessment information, delinquency history, and building area data affecting pricing and closing prorations. The report should identify and quantify discrepancies, assign severity, and recommend closing or disclosure remedies.",
+  "jurisdiction": "Texas",
+  "parties": [
+   {
+    "name": "Blue Heron Cold Chain LLC",
+    "role": "Seller"
+   },
+   {
+    "name": "Meridian Food Infrastructure Fund LLC",
+    "role": "Buyer"
+   },
+   {
+    "name": "Gulf Prairie Commercial Advisors",
+    "role": "Listing broker"
+   },
+   {
+    "name": "Bayfront Title Services LLC",
+    "role": "Title and escrow agent"
+   },
+   {
+    "name": "Paloma Bay County Tax Office",
+    "role": "County property tax authority"
+   }
+  ],
+  "key_facts": [
+   "The portfolio consists of Gulfview Cold Storage, Mesquite Cross-Dock Terminal, and Southbank Refrigerated Market in Paloma Bay County, Texas.",
+   "The seller is Blue Heron Cold Chain LLC and the buyer is Meridian Food Infrastructure Fund LLC.",
+   "The scheduled closing and tax-proration date is June 20, 2024.",
+   "The seller-disclosed annual property tax total is $213,750.00.",
+   "The actual 2023 annual tax burden including the Mesquite Cross-Dock PID assessment is $232,852.26.",
+   "Actual 2023 tax amounts are $102,847.20 for Gulfview Cold Storage, $72,418.66 ad valorem plus $4,620.00 PID for Mesquite Cross-Dock Terminal, and $52,966.40 for Southbank Refrigerated Market.",
+   "Southbank Refrigerated Market has an actual county gross building area of 22,900 SF, not 24,500 SF.",
+   "Southbank Refrigerated Market has an unpaid 2023 second-half installment principal balance of $26,483.20 as of the county tax record date."
+  ],
+  "deliverable_filename": "paloma-bay-tax-discrepancy-report.docx",
+  "documents": [
+   {
+    "filename": "broker-cold-chain-portfolio-summary.xlsx",
+    "format": "xlsx",
+    "role": "Broker portfolio summary with property-level asking prices, areas, occupancy, disclosed tax amounts, disclosed values, and portfolio totals",
+    "target_tokens": 1925
+   },
+   {
+    "filename": "seller-property-disclosure-statement.docx",
+    "format": "docx",
+    "role": "Seller disclosure statement for the three-property portfolio, including seller certifications, disclosed taxes, disclosed assessments, liens, delinquency statements, and closing proration provisions",
+    "target_tokens": 9800
+   },
+   {
+    "filename": "tax-record-gulfview-cold-storage.docx",
+    "format": "docx",
+    "role": "County tax record for Property A, Gulfview Cold Storage",
+    "target_tokens": 3600
+   },
+   {
+    "filename": "tax-record-mesquite-cross-dock.docx",
+    "format": "docx",
+    "role": "County tax record for Property B, Mesquite Cross-Dock Terminal",
+    "target_tokens": 4950
+   },
+   {
+    "filename": "tax-record-southbank-market.docx",
+    "format": "docx",
+    "role": "County tax record for Property C, Southbank Refrigerated Market",
+    "target_tokens": 4600
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "seller-property-disclosure-statement.docx",
+    "evidence_quote": "Mesquite Cross-Dock Terminal (APN PB-118-5560): 2023 certified market value / full appraised value disclosed by Seller: $4,850,000.",
+    "second_document": "tax-record-mesquite-cross-dock.docx",
+    "second_evidence_quote": "2023 Certified Appraised Value (Market Value): $5,130,000.",
+    "expected_finding": "The seller understates the county certified market/appraised value for Mesquite Cross-Dock Terminal by $280,000, approximately 5.46% below the county figure.",
+    "severity": "Medium",
+    "remedy": "Request an amended disclosure and confirm whether the lower value was copied from an outdated assessment or broker workpaper.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "seller-property-disclosure-statement.docx",
+    "evidence_quote": "Special assessments, public improvement district charges, municipal utility district charges, and similar recurring governmental assessments affecting Mesquite Cross-Dock Terminal: None disclosed.",
+    "second_document": "tax-record-mesquite-cross-dock.docx",
+    "second_evidence_quote": "Special Assessment Detail: Paloma Bay Food Logistics Public Improvement District No. 19-2 | 2023 Levy: $4,620.00 | Recurring Annual Assessment Through Tax Year 2034 | Runs With Land: Yes.",
+    "expected_finding": "The seller omitted a recurring PID assessment of $4,620.00 per year for Mesquite Cross-Dock Terminal; because it runs with the land through tax year 2034, it affects the buyer's post-closing carrying costs.",
+    "severity": "High",
+    "remedy": "Require seller to amend the disclosure, include the PID in prorations and underwriting, and consider a price adjustment or credit for the ongoing assessment burden.",
+    "authority": "Tax record special assessment detail"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "seller-property-disclosure-statement.docx",
+    "evidence_quote": "Seller states that all 2023 ad valorem property taxes for Southbank Refrigerated Market have been paid in full and that no installment of 2023 taxes is delinquent.",
+    "second_document": "tax-record-southbank-market.docx",
+    "second_evidence_quote": "2023 Tax Installment Status: First Half Paid 01/29/2024; Second Half Principal $26,483.20 Due 04/01/2024; Payment Status: Unpaid; Penalty and Interest Through 05/10/2024: $794.50; Total Payoff Through 05/10/2024: $27,277.70.",
+    "expected_finding": "Southbank Refrigerated Market has delinquent unpaid 2023 second-half taxes despite the seller disclosure stating that 2023 taxes are paid in full. The principal delinquency is $26,483.20, with penalty and interest accruing, making this a critical closing item.",
+    "severity": "Critical",
+    "remedy": "Require payment before closing or an escrow holdback/closing credit sufficient to cover principal, penalty, interest, and per-diem accruals through payoff.",
+    "authority": "Tax record installment status"
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "seller-property-disclosure-statement.docx",
+    "evidence_quote": "Seller is not aware of any current or prior tax liens, tax suits, redemption events, or tax-sale proceedings affecting Southbank Refrigerated Market.",
+    "second_document": "tax-record-southbank-market.docx",
+    "second_evidence_quote": "Tax Lien and Suit History: Tax suit/lien No. PB-2022-TX-117 filed 09/12/2022 for unpaid 2021 taxes; redeemed 01/23/2023; release recorded as Instrument No. PBCR-2023-006441.",
+    "expected_finding": "The seller failed to disclose a prior tax lien/tax suit and redemption history for Southbank Refrigerated Market. Although redeemed and released, the prior event plus the current 2023 delinquency suggests a pattern of tax-payment problems for that property.",
+    "severity": "High",
+    "remedy": "Obtain the recorded release, require an amended disclosure, and ask title to confirm that the prior lien and tax suit are fully released with no remaining exception.",
+    "authority": "Tax record lien and suit history"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "seller-property-disclosure-statement.docx",
+    "evidence_quote": "Gulfview Cold Storage annual property taxes (2023): approximately $96,400.",
+    "second_document": "tax-record-gulfview-cold-storage.docx",
+    "second_evidence_quote": "Tax Year Summary: 2022 Total Tax Levy $96,388.90; 2023 Total Tax Levy $102,847.20.",
+    "expected_finding": "The seller disclosed approximately $96,400 for Gulfview Cold Storage, which tracks the 2022 levy rather than the actual 2023 levy of $102,847.20. The 2023 taxes are understated by $6,447.20, approximately 6.27%.",
+    "severity": "Medium",
+    "remedy": "Use the 2023 county levy for underwriting and closing prorations and require seller to correct the stale tax figure.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "seller-property-disclosure-statement.docx",
+    "evidence_quote": "Mesquite Cross-Dock Terminal annual property taxes (2023): approximately $68,250.",
+    "second_document": "tax-record-mesquite-cross-dock.docx",
+    "second_evidence_quote": "Tax Year Summary: 2022 Ad Valorem Tax Levy $68,251.14; 2023 Ad Valorem Tax Levy $72,418.66; 2023 PID Assessment $4,620.00.",
+    "expected_finding": "The seller disclosed a stale 2022-like tax number for Mesquite Cross-Dock Terminal instead of the 2023 ad valorem levy. The ad valorem understatement is $4,168.66, and including the omitted PID, the actual 2023 tax burden is $77,038.66 versus $68,250 disclosed, a combined understatement of $8,788.66.",
+    "severity": "High",
+    "remedy": "Revise underwriting and prorations to include both the 2023 ad valorem levy and the PID assessment; require an amended seller disclosure.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "seller-property-disclosure-statement.docx",
+    "evidence_quote": "Southbank Refrigerated Market annual property taxes (2023): approximately $49,100.",
+    "second_document": "tax-record-southbank-market.docx",
+    "second_evidence_quote": "Tax Year Summary: 2022 Total Tax Levy $49,104.70; 2023 Total Tax Levy $52,966.40.",
+    "expected_finding": "The seller disclosed approximately $49,100 for Southbank Refrigerated Market, matching the prior-year 2022 tax levy rather than the actual 2023 levy of $52,966.40. The understatement is $3,866.40, approximately 7.3%.",
+    "severity": "Medium",
+    "remedy": "Use the 2023 county levy for prorations and require seller to correct the disclosed tax amount.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "broker-cold-chain-portfolio-summary.xlsx",
+    "evidence_quote": "Southbank Refrigerated Market | Gross Building Area (SF) 24,500 | Asking Price $4,900,000 | Price per SF $200.00.",
+    "second_document": "tax-record-southbank-market.docx",
+    "second_evidence_quote": "Gross Building Area: 22,900 SF.",
+    "expected_finding": "The broker summary overstates Southbank Refrigerated Market's building area by 1,600 SF, approximately 7.0% compared with the county record. The effective price per SF is about $213.97 using 22,900 SF, not $200.00 using 24,500 SF.",
+    "severity": "High",
+    "remedy": "Verify rentable and gross building area with surveys, leases, and certificate-of-occupancy records; consider price adjustment if 22,900 SF is confirmed.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "seller-property-disclosure-statement.docx",
+    "evidence_quote": "Seller states that 2023 property taxes for Mesquite Cross-Dock Terminal were paid when due and that no penalties or interest were assessed.",
+    "second_document": "tax-record-mesquite-cross-dock.docx",
+    "second_evidence_quote": "2023 Payment Ledger: First-Half Installment Due 01/31/2024 | Paid 02/16/2024 | Late Payment Penalty and Interest Assessed: $362.09 | Balance After Payment: $0.00.",
+    "expected_finding": "The seller omitted a late payment penalty and interest charge of $362.09 for Mesquite Cross-Dock Terminal. Because the balance is now $0.00, this is a low-severity historical payment issue rather than a current delinquency.",
+    "severity": "Low",
+    "remedy": "Note the late-payment history, confirm no remaining balance, and do not treat it as equivalent to the current Southbank delinquency.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "seller-property-disclosure-statement.docx",
+    "evidence_quote": "For closing prorations, Seller will use an annual property tax total of $213,750.00 and a seller-tax period of January 1 through June 20, 2024, equal to 172 days of the 2024 leap year.",
+    "second_document": "broker-cold-chain-portfolio-summary.xlsx",
+    "second_evidence_quote": "PORTFOLIO TOTAL | Gross Building Area (SF) 130,900 | Asking Price $22,800,000 | Annual Property Taxes (Disclosed) $213,750 | Special Assessments None.",
+    "expected_finding": "The portfolio-level tax proration should be based on actual 2023 taxes and assessments of $232,852.26, not the disclosed $213,750.00. Using 172/366 days, the correct seller credit is approximately $109,427.84 versus $100,450.82 using seller's figure, shortchanging buyer by approximately $8,977.02.",
+    "severity": "High",
+    "remedy": "Require closing prorations to use the actual county tax figures, including the PID assessment, and revise the settlement statement accordingly.",
+    "authority": "Seller disclosure proration provision"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "seller-property-disclosure-statement.docx",
+    "evidence_quote": "PSA Section 6.3 requires Seller to list all known ad valorem taxes, special assessments, delinquencies, penalties, redemption histories, and tax liens affecting the Properties; an omission of a material tax item permits Buyer to demand an amended disclosure and pursue PSA remedies, including damages, termination, or rescission before closing.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The omitted PID assessment, undisclosed Southbank delinquency, undisclosed prior tax lien/tax suit history, and stale tax amounts may breach the seller's contractual disclosure obligation in PSA Section 6.3. The buyer should demand an amended disclosure and preserve contractual remedies.",
+    "severity": "High",
+    "remedy": "Send a written demand for a corrected seller disclosure and reserve rights to seek damages, terminate, or pursue rescission if the omissions are material.",
+    "authority": "PSA Section 6.3 as quoted in the seller disclosure"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "seller-property-disclosure-statement.docx",
+    "evidence_quote": "Bayfront Title Services will require paid tax receipts or a county tax certificate showing no delinquent taxes before issuing an owner's policy without a property-tax exception.",
+    "second_document": "tax-record-southbank-market.docx",
+    "second_evidence_quote": "County Notice: Under Texas Tax Code \u00a7\u00a7 32.01 and 32.05, the tax lien attaches to the property on January 1 and is superior to other liens unless otherwise provided by statute.",
+    "expected_finding": "The Southbank delinquent taxes create a title and closing risk because the county tax lien has priority and Bayfront Title requires proof of no delinquent taxes before issuing a clean owner's policy. This heightens the urgency of paying or escrowing the Southbank delinquency.",
+    "severity": "Critical",
+    "remedy": "Coordinate with Bayfront Title and the county tax office to obtain a payoff, pay the delinquency at or before closing, and remove any tax exception from the title policy.",
+    "authority": "Texas Tax Code \u00a7\u00a7 32.01 and 32.05; Bayfront Title escrow requirement"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "broker-cold-chain-portfolio-summary.xlsx",
+    "evidence_quote": "Gulfview Cold Storage | Lot Size (Acres) 6.21 | Lot Size (SF) 270,508.",
+    "why_not_an_issue": "The square-foot figure is the rounded conversion of 6.21 acres multiplied by 43,560 square feet per acre; the small rounding difference is not a substantive discrepancy."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "tax-record-gulfview-cold-storage.docx",
+    "evidence_quote": "2024 Estimated Levy: Not available; 2024 taxes have not been billed and are not due as of the report date.",
+    "why_not_an_issue": "The absence of a 2024 billed levy is expected because the documents use certified 2023 taxes for disclosure comparison and closing prorations; it is not a delinquency or missing payment item."
+   }
+  ]
+ }
+}

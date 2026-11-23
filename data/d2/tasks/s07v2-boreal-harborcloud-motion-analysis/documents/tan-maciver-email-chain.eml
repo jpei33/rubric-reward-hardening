@@ -1,0 +1,166 @@
+From: Marek MacIver <marek.maciver@borealgrocers.ca>
+To: Olivia Tan <olivia.tan@harborcloud.com>
+Cc: Sanjay Mehta <sanjay.mehta@borealgrocers.ca>; Priya Desai <priya.desai@borealgrocers.ca>; Nadia Rahman <nadia.rahman@harborcloud.com>; Daniel Cho <daniel.cho@harborcloud.com>
+Date: Fri, 4 Mar 2022 16:42:18 -0500
+Subject: RE: Boreal / CoreDemand - Capability Brief and implementation assumptions
+
+Olivia,
+
+Thank you for sending the brief and for turning around the integration answers so quickly after Wednesday's session. I have circulated the attachment internally to the procurement committee, our SAP Retail team, and operations analytics.
+
+Subject to legal review of the MSA when it comes over, the commercial and technical points we need to be able to put in front of the committee next week are as follows. Please confirm that my understanding is accurate:
+
+1. HarborCloud can implement CoreDemand for Boreal's Ontario grocery and pharmacy network against our existing SAP Retail environment without requiring Boreal to replace SAP Retail, stand up an interim data mart, or manually export daily files.
+
+2. The SAP Retail connector is native to CoreDemand and will be production-ready within 45 days after execution, assuming Boreal provides the standard RFC/API access, data dictionary, SKU hierarchy, store/location list, and testing support described in the brief.
+
+3. The SKU-location processing capacity for the CoreDemand inventory-forecasting workflow is sufficient for our current and planned volumes, including peak promotional weeks, and is not dependent on reducing our assortment or running overnight batches outside our current replenishment windows.
+
+4. The dashboard latency figure in the brief is a live operating target, not a lab-only benchmark, for the categories we discussed (ambient grocery, frozen, health and beauty, and pharmacy front-shop), with appropriate refresh intervals for store and regional users.
+
+5. HarborCloud's Toronto field engineering group will be available for implementation workshops and cutover support. We understand your corporate contracting entity is HarborCloud Analytics Pte. Ltd., but the implementation and sales resources presented to Boreal have been local, including your team at 222 Bay Street.
+
+6. The proposed monthly subscription fee of CAD 65,000 covers the CoreDemand platform, standard support, SAP Retail connector use, implementation configuration identified in the scope assumptions, and the dashboard users described in the pricing schedule you showed. Any exceptions should be identified before we seek approval.
+
+If there are qualifications to any of these items, please put them in writing now. We have had several vendors overstate SAP Retail compatibility in the past, and we cannot recommend a platform to the committee unless the native connector, processing capacity, and latency assumptions are clear.
+
+For process: Priya in legal has asked that we keep the technical representations, price, and implementation commitments together with the MSA package when it is issued. She is not asking you to draft legal terms today, but if the brief is intended to be superseded or materially limited by future contract language, we need to know that before committee approval rather than after.
+
+Regards,
+
+Marek MacIver
+Chief Information Officer
+Boreal Grocers Ltd.
+5600 Argentia Road
+Mississauga, Ontario L5N 8L2
+T: 905-555-0188
+E: marek.maciver@borealgrocers.ca
+
+Confidentiality Notice: This email and any attachments are intended only for the recipients named above and may contain confidential business information of Boreal Grocers Ltd. If you received this message in error, please delete it and notify the sender.
+
+-----Original Message-----
+From: Olivia Tan <olivia.tan@harborcloud.com>
+Sent: Friday, March 4, 2022 2:18 PM
+To: Marek MacIver <marek.maciver@borealgrocers.ca>
+Cc: Sanjay Mehta <sanjay.mehta@borealgrocers.ca>; Priya Desai <priya.desai@borealgrocers.ca>; Nadia Rahman <nadia.rahman@harborcloud.com>; Daniel Cho <daniel.cho@harborcloud.com>
+Subject: Boreal / CoreDemand - Capability Brief and implementation assumptions
+
+Marek,
+
+Thank you again for hosting us on March 2 and for the detailed walkthrough of Boreal's current replenishment stack, SAP Retail configuration, assortment structure, promotional calendar, and pharmacy front-shop reporting needs. As discussed, I am attaching HarborCloud's Boreal-specific CoreDemand Capability Brief dated March 4, 2022 for your procurement committee and technical evaluation team.
+
+The attached Capability Brief is for your procurement committee's review and is separate from the Master Subscription Agreement that legal will circulate after commercial approval.
+
+For convenience, I have also summarized below the points we covered with you, Sanjay, and Priya. The attachment provides the fuller technical notes, assumptions, and implementation sequence.
+
+A. Proposed solution and subscription
+
+HarborCloud proposes to provide Boreal with access to the CoreDemand inventory-forecasting platform under a hosted SaaS subscription. The commercial model we discussed is a monthly subscription of CAD 65,000, invoiced monthly in advance, with standard support and the implementation services described in the attached brief. The subscription includes CoreDemand demand forecasting, replenishment recommendation dashboards, exception alerts, and standard user access for the store, category, supply chain, and executive dashboard groups identified during the demo.
+
+The contracting entity will be HarborCloud Analytics Pte. Ltd. Our Canadian field engineering office at 222 Bay Street, Suite 1810, Toronto will support the Canadian implementation work, including discovery workshops, connector configuration, mock load testing, cutover planning, and hypercare. I will remain the commercial lead from Toronto. Daniel Cho will coordinate field engineering, and Nadia Rahman's product team will be available for architecture and escalation reviews.
+
+B. SAP Retail integration
+
+Based on the system details provided by Boreal, CoreDemand supports native integration with SAP Retail through HarborCloud's SAP Retail connector. The connector is designed to read and write the data objects required for the use cases in scope, including article master, site master, merchandise category hierarchy, inventory positions, sales history, purchase orders, transfer orders, vendor lead times, promotional attributes, and replenishment recommendations.
+
+Our implementation plan assumes that Boreal provides the access and cooperation items listed in section 3 of the brief: API/RFC credentials in the agreed environment, a data dictionary for custom fields, sample extracts for validation, business owner availability for mapping decisions, and test users for acceptance cycles. With those prerequisites available on a timely basis, HarborCloud's target is to have the SAP Retail connector configured, validated, and ready for production use within 45 days after agreement execution.
+
+We do not anticipate requiring Boreal to abandon SAP Retail, maintain a duplicate replenishment system, or conduct manual flat-file exports as the operating integration model. As with any enterprise implementation, final cutover timing will depend on environment access, data quality, and completion of acceptance testing, but the brief reflects our current implementation plan for Boreal and the capability we are proposing.
+
+C. Volume and performance assumptions
+
+You asked specifically whether CoreDemand can support Boreal's SKU-location volume without degrading forecasting or dashboards during promotional periods. The answer is yes, subject to the assumptions in the brief regarding reasonable data hygiene, standard replenishment intervals, and agreed batch windows for historical backfill.
+
+For the inventory-forecasting workflow, the Boreal configuration is sized for processing up to 60,000 SKU-location updates per hour for the in-scope categories and locations identified to us. The platform is also designed to support dashboard refresh under two seconds for the standard operational dashboard views demonstrated on March 2, including category, store, regional, exception, and item-location drilldowns. The brief distinguishes between live dashboard refresh, scheduled forecast model training, and initial historical data migration, because those are different workloads.
+
+If Boreal materially expands the scope beyond the store count, SKU count, historical data range, or category set described in the brief, we would revisit sizing with you. We are not asking Boreal to reduce the current assortment or exclude promotional activity in order to meet the stated processing capacity. Our expectation is to validate the volumes during the first technical sprint and again during mock cutover.
+
+D. Implementation sequence
+
+The proposed sequence is:
+
+1. Commercial approval and agreement execution.
+2. Kickoff and access provisioning.
+3. SAP Retail connector configuration and mapping.
+4. Historical data load and validation.
+5. Forecast model calibration using Boreal sales, inventory, promotion, and lead-time data.
+6. Dashboard configuration for category managers, replenishment analysts, store operations, and executive users.
+7. User acceptance testing.
+8. Cutover readiness review.
+9. Production launch.
+10. Hypercare and stabilization.
+
+We estimate approximately 90 days from agreement execution to production launch for the initial CoreDemand deployment, with the SAP Retail connector workstream running in the first 45 days. If Boreal wants to accelerate launch for a subset of categories, we can discuss a phased cutover, but my recommendation is to keep the committee materials aligned to the full grocery and pharmacy front-shop operating scope we reviewed.
+
+E. Items for legal and procurement
+
+Our legal team will circulate HarborCloud's standard Master Subscription Agreement once Boreal confirms commercial approval and vendor selection. I understand Priya will want to review governing law, forum, confidentiality, data security, limitation of liability, service levels, suspension, and termination provisions. Nothing in this email is intended to replace counsel's review of the agreement, but it should give the procurement committee the technical and commercial basis for approval.
+
+The attached brief and this message summarize HarborCloud's proposed capability and implementation approach for Boreal. Please let us know if your committee would like a live technical session next week. Nadia can join to address product architecture, and Daniel can walk through the connector workplan and testing schedule in more detail.
+
+Regards,
+
+Olivia Tan
+Vice President, Retail Solutions
+HarborCloud Analytics Pte. Ltd.
+222 Bay Street, Suite 1810
+Toronto, Ontario M5K 1A1
+M: 416-555-0142
+E: olivia.tan@harborcloud.com
+www.harborcloud.com
+
+Attachment: HarborCloud_CoreDemand_Capability_Brief_Boreal_2022-03-04.pdf
+
+This message and any attachments are confidential and may be privileged. They are intended only for the addressee(s). If you are not an intended recipient, please notify the sender and delete this message. HarborCloud Analytics Pte. Ltd. does not accept responsibility for changes made to this message after transmission.
+
+-----Original Message-----
+From: Marek MacIver <marek.maciver@borealgrocers.ca>
+Sent: Thursday, March 3, 2022 10:07 AM
+To: Olivia Tan <olivia.tan@harborcloud.com>
+Cc: Sanjay Mehta <sanjay.mehta@borealgrocers.ca>; Priya Desai <priya.desai@borealgrocers.ca>
+Subject: RE: Boreal technical follow-up from CoreDemand demo
+
+Olivia,
+
+Thanks for yesterday's demo. Before we take HarborCloud to the procurement committee, please send the written capability note we discussed. The committee is meeting late next week, and we need the paper record by Friday if HarborCloud is to remain in the recommendation package.
+
+Please address the following in the note:
+
+- SAP Retail integration, including whether the connector is native or custom for Boreal, what data objects are supported, and the expected timing from execution to a production-ready connector.
+- Processing capacity for SKU-location updates. Our replenishment team is planning around current and near-term volumes, and we cannot rely on a tool that slows during promotional periods or pharmacy front-shop seasonal resets.
+- Dashboard refresh expectations for store/category users and regional operations.
+- What is included in the CAD 65,000 monthly subscription price you quoted, including support, implementation configuration, connector use, and user access.
+- Whether your Toronto team will be assigned through implementation. The local support point matters to our operations group.
+
+As mentioned on the call, Boreal is incorporated and headquartered in Ontario, with our IT and procurement approvals run out of Mississauga. Our preference is to select a vendor that can support the deployment locally while providing a product mature enough for our SAP Retail environment. We are not looking for a proof of concept; we are looking for a production system capable of supporting the business.
+
+Priya has also asked me to note that any future MSA will need to match the implementation representations used for approval. We understand the lawyers will have their own language, but the committee will be relying on the technical note and pricing assumptions in deciding whether to proceed.
+
+Regards,
+
+Marek
+
+-----Original Message-----
+From: Olivia Tan <olivia.tan@harborcloud.com>
+Sent: Wednesday, March 2, 2022 5:36 PM
+To: Marek MacIver <marek.maciver@borealgrocers.ca>
+Cc: Sanjay Mehta <sanjay.mehta@borealgrocers.ca>; Priya Desai <priya.desai@borealgrocers.ca>; Daniel Cho <daniel.cho@harborcloud.com>
+Subject: Boreal technical follow-up from CoreDemand demo
+
+Marek,
+
+Thank you for the time today. We appreciated the opportunity to review CoreDemand with you, Sanjay, Priya, and the replenishment team. Your questions on SAP Retail, high-volume SKU-location processing, and operational dashboards were exactly the right ones for a production deployment.
+
+I will send a Boreal-specific capability brief by Friday. It will cover the SAP Retail connector, data objects, indicative implementation plan, performance sizing, dashboard refresh expectations, and pricing assumptions. I will also include the proposed CAD 65,000 monthly subscription and a short description of how our Toronto field engineering office supports implementation.
+
+Based on today's discussion, we believe CoreDemand is a strong fit for Boreal's grocery and pharmacy front-shop requirements. We can support a full implementation workplan after commercial approval and agreement execution. Daniel and I will coordinate internally with Nadia's product team so the brief reflects both sales and product input.
+
+Regards,
+
+Olivia Tan
+Vice President, Retail Solutions
+HarborCloud Analytics Pte. Ltd.
+222 Bay Street, Suite 1810
+Toronto, Ontario M5K 1A1
+M: 416-555-0142
+E: olivia.tan@harborcloud.com

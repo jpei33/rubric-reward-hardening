@@ -1,0 +1,255 @@
+{
+ "key": "s08v1",
+ "model": "gpt-5.5",
+ "usage": [
+  5965,
+  0,
+  7616
+ ],
+ "output": {
+  "title": "Identify Errors and Vulnerabilities in Plaintiff's Post-Trial Brief \u2014 Issue-Spotting Memorandum",
+  "slug": "helidose-post-trial-brief-review",
+  "work_type": "analyze",
+  "tags": [
+   "patent-litigation",
+   "post-trial-briefing",
+   "issue-spotting",
+   "damages",
+   "claim-construction",
+   "medical-devices"
+  ],
+  "matter_summary": "Counsel for Northbridge Devices Inc. needs an issue-spotting memorandum identifying errors, omissions, and exploitable vulnerabilities in HelioDose Medical Systems LLC's post-trial brief. The case concerns alleged infringement of a patent covering adaptive pressure-control technology in infusion pumps. The review should compare the plaintiff's brief against the claim-construction order, prosecution history, license comparables, trial testimony, and prior-art publication excerpts. The deliverable should prioritize issues for Northbridge's response brief and recommend how to use the record.",
+  "jurisdiction": "United States District Court for the District of Delaware",
+  "parties": [
+   {
+    "name": "HelioDose Medical Systems LLC",
+    "role": "Plaintiff and asserted patent owner"
+   },
+   {
+    "name": "Northbridge Devices Inc.",
+    "role": "Defendant and accused infusion-pump manufacturer"
+   },
+   {
+    "name": "Dr. Talia Renner",
+    "role": "Named inventor of U.S. Patent No. 10,642,918"
+   },
+   {
+    "name": "Dr. Kenji Sato",
+    "role": "HelioDose damages expert"
+   },
+   {
+    "name": "Dr. Amara Voss",
+    "role": "HelioDose technical expert"
+   },
+   {
+    "name": "Dr. Nabil Imani",
+    "role": "Northbridge technical expert"
+   },
+   {
+    "name": "Ellen Park",
+    "role": "Northbridge damages and apportionment expert"
+   }
+  ],
+  "key_facts": [
+   "The asserted patent is U.S. Patent No. 10,642,918, titled 'Adaptive Pressure Control for Infusion Delivery Systems.'",
+   "The patent application was filed on February 3, 2014, and the patent issued on May 5, 2020.",
+   "HelioDose asserts Claims 1, 7, 12, and 16 against Northbridge's VenaFlow Pro infusion pump.",
+   "The case is HelioDose Medical Systems LLC v. Northbridge Devices Inc., Civil Action No. 1:23-cv-00841-LMS, in the District of Delaware.",
+   "The complaint was filed on August 4, 2023, and the bench trial occurred from May 5 through May 14, 2025.",
+   "The Markman order was entered on November 14, 2024.",
+   "VenaFlow Pro commercially launched on April 20, 2022, with first customer shipment on April 22, 2022.",
+   "Northbridge's accused VenaFlow Pro revenue through December 31, 2024, is $920,000,000.",
+   "HelioDose's damages expert applies a 7.25% royalty rate to the accused revenue base.",
+   "Northbridge's VenaFlow Pro controller uses six candidate pressure profiles recalculated every thirty minutes.",
+   "The pressure sensor on each VenaFlow Pro channel samples line pressure every sixty-eight milliseconds.",
+   "Northbridge's damages expert testified that adaptive pressure control accounts for approximately 9% of VenaFlow Pro value."
+  ],
+  "deliverable_filename": "post-trial-issue-spotting-memo.docx",
+  "documents": [
+   {
+    "filename": "infusion-license-comparables.xlsx",
+    "format": "xlsx",
+    "role": "Spreadsheet summarizing license agreements and damages inputs relied on or discussed by the parties' damages experts.",
+    "target_tokens": 2500
+   },
+   {
+    "filename": "claim-construction-order.docx",
+    "format": "docx",
+    "role": "Court's Markman order construing disputed terms in the asserted infusion-pump patent.",
+    "target_tokens": 6000
+   },
+   {
+    "filename": "patent-prosecution-summary.docx",
+    "format": "docx",
+    "role": "Defense counsel work-product summary of the asserted patent's claims, amendments, examiner rejections, and prosecution arguments.",
+    "target_tokens": 4500
+   },
+   {
+    "filename": "helidose-post-trial-brief.docx",
+    "format": "docx",
+    "role": "Plaintiff HelioDose's post-trial brief seeking findings of infringement, validity, and damages.",
+    "target_tokens": 9000
+   },
+   {
+    "filename": "trial-transcript-excerpts.docx",
+    "format": "docx",
+    "role": "Selected bench-trial transcript excerpts from technical experts, damages experts, and Northbridge fact witnesses.",
+    "target_tokens": 6500
+   },
+   {
+    "filename": "kovalenko-article-excerpts.docx",
+    "format": "docx",
+    "role": "Excerpts from a 2012 biomedical-engineering publication used by Northbridge as prior art.",
+    "target_tokens": 1500
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section III.A: The Court construed 'adaptive pressure selecting' to mean 'selecting an infusion pressure path during operation based on sensed line conditions, without solely pre-set pressure thresholds.'",
+    "second_document": "claim-construction-order.docx",
+    "second_evidence_quote": "The Court construes 'adaptive pressure selecting' to mean 'selecting an infusion pressure path during operation based on sensed line conditions, without pre-set pressure thresholds.'",
+    "expected_finding": "HelioDose misquotes the claim construction by inserting 'solely.' The insertion materially broadens the construction because a hybrid system using pre-set thresholds plus runtime choice could fit the altered wording, while the actual construction excludes pre-set pressure thresholds.",
+    "severity": "Critical",
+    "remedy": "In the response brief, quote the Markman construction verbatim, state that HelioDose altered the Court's language, and argue that VenaFlow Pro's use of six pre-set profiles does not meet the actual construction.",
+    "authority": "claim-construction-order.docx"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section IV.B: Dr. Imani conceded that Northbridge's recalculation of pump profiles every thirty minutes constitutes adaptive pressure selecting during operation.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "A. Northbridge's controller recalculates its six candidate pressure profiles every thirty minutes, but I do not agree that this is real-time adaptive pressure selecting under the Court's construction.",
+    "expected_finding": "HelioDose converts a qualified acknowledgment into an unqualified concession. Dr. Imani acknowledged thirty-minute recalculation but expressly maintained that it was not real-time adaptive pressure selecting under the Court's construction.",
+    "severity": "High",
+    "remedy": "Use the transcript to show the omitted qualification and argue that HelioDose's characterization should receive no weight.",
+    "authority": "trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.A: Applying Dr. Sato's 7.25% reasonable royalty to Northbridge's $920,000,000 VenaFlow Pro revenue yields damages of $69,600,000.",
+    "second_document": "infusion-license-comparables.xlsx",
+    "second_evidence_quote": "Damages Inputs | Accused product revenue through 12/31/2024 | $920,000,000 | Dr. Sato applied royalty rate | 7.25%",
+    "expected_finding": "The damages arithmetic is wrong. $920,000,000 multiplied by 7.25% equals $66,700,000, not $69,600,000, overstating damages by $2,900,000 before any apportionment challenge.",
+    "severity": "High",
+    "remedy": "Correct the calculation in the response brief and frame the $2.9 million overstatement as an independent reason to reject HelioDose's proposed damages figure.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section V.C: The forward alarm-confirmation routine in VenaFlow Pro meets the 'closed-loop occlusion confirmation cycle' limitation because the software predicts an occlusion and sends an alarm packet to the nurse console.",
+    "second_document": "patent-prosecution-summary.docx",
+    "second_evidence_quote": "On March 18, 2019, applicant amended independent claim 1 to add 'a closed-loop occlusion confirmation cycle' and argued that Singh and Morales disclose only one-way alarm prediction, not sensor feedback that returns to alter pump actuation.",
+    "expected_finding": "HelioDose ignores prosecution history that added the closed-loop limitation to overcome prior art. The prosecution arguments prevent HelioDose from treating a one-way forward alarm routine as the claimed closed-loop cycle.",
+    "severity": "Critical",
+    "remedy": "Lead with prosecution history estoppel or disclaimer: HelioDose surrendered one-way alarm prediction and cannot recapture it for infringement.",
+    "authority": "patent-prosecution-summary.docx"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.B: HelioDose applies the 7.25% royalty to all $920,000,000 of VenaFlow Pro revenue because pressure control drives 100% of value; without reliable pressure control, an infusion pump cannot administer medication.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "A. In my component valuation, the adaptive pressure-control function accounts for approximately nine percent of the VenaFlow Pro's value, separate from pumping mechanics, battery management, wireless charting, display, and disposable-cassette compatibility.",
+    "expected_finding": "HelioDose's entire-product royalty base is vulnerable because its stated justification equates functional necessity with demand-driving value. The record contains contrary apportionment testimony that adaptive pressure control accounts for only about 9% of product value.",
+    "severity": "Critical",
+    "remedy": "Argue that the entire market value rule is not satisfied, emphasize the difference between necessary operation and customer demand, and use the 9% testimony to press for apportionment.",
+    "authority": "LaserDynamics, Inc. v. Quanta Computer, Inc.; VirnetX, Inc. v. Cisco Systems, Inc.; trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.C: License B is the closest comparable because it reflects a 9.0% rate for the same patented technology in a comparable infusion pump setting.",
+    "second_document": "infusion-license-comparables.xlsx",
+    "second_evidence_quote": "License B | Orison Fluidics | PaxVale Therapeutics | 2018 | 9.0% | Revenue base not disclosed | Networked infusion safety software, dose-error reduction, alarm routing, cloud analytics, and pump-control algorithms | All medication-delivery platforms | Portfolio of 43 patents and pending applications | Broad platform portfolio; U.S. 10,642,918 had not issued.",
+    "expected_finding": "License B is not the same patented technology. It covers a broad medication-delivery software portfolio and was executed in 2018, before the asserted patent issued in 2020.",
+    "severity": "High",
+    "remedy": "Attack License B as non-comparable based on scope and timing, and argue that it cannot support HelioDose's 7.25% rate for a single asserted patent.",
+    "authority": "infusion-license-comparables.xlsx"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section V.D: Claim 7 is met because VenaFlow Pro achieves an effective pressure-adjustment rate below 50 milliseconds when eight pump channels are processed in parallel.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "A. The pressure sensor on each VenaFlow Pro pumping channel samples line pressure every sixty-eight milliseconds; no individual channel is sampled at an interval under fifty milliseconds.",
+    "expected_finding": "HelioDose's Claim 7 infringement theory conflicts with the product evidence. Parallel processing across channels does not change the per-channel sampling interval, which is 68 milliseconds rather than below 50 milliseconds.",
+    "severity": "High",
+    "remedy": "Argue that Claim 7 requires the claimed circuit or channel interval, not an aggregate throughput metric, and cite the unrebutted 68-millisecond testimony.",
+    "authority": "trial-transcript-excerpts.docx; patent-prosecution-summary.docx"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section IV.A: Dr. Mara Voss confirmed that VenaFlow Pro's alarm-confirmation architecture is a closed-loop occlusion confirmation cycle.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "Q. You did not inspect the VenaFlow Pro firmware or bench-test its alarm-confirmation architecture yourself, correct? A. Correct; I relied on Northbridge's technical manuals and the excerpts of source-code documentation provided to me.",
+    "expected_finding": "HelioDose omits an admission that weakens Dr. Voss's technical opinion. Her testimony about the architecture rests on documents supplied to her, not personal firmware inspection or bench testing.",
+    "severity": "Medium",
+    "remedy": "Use the admission to reduce the weight of Dr. Voss's opinion and contrast it with Northbridge's product and source-code testimony.",
+    "authority": "trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.A: The damages period begins on January 1, 2022, the first day Northbridge recorded VenaFlow Pro revenue.",
+    "second_document": "infusion-license-comparables.xlsx",
+    "second_evidence_quote": "Sales Ledger Summary | VenaFlow Pro commercial launch date | April 20, 2022 | First customer shipment | April 22, 2022 | Revenue before April 20, 2022 | $0",
+    "expected_finding": "The brief states a damages start date that conflicts with the sales ledger. VenaFlow Pro did not commercially launch until April 20, 2022, and the ledger shows no revenue before that date.",
+    "severity": "Medium",
+    "remedy": "Correct the damages-period start date and require HelioDose to explain or remove any January-through-April revenue assumptions.",
+    "authority": "infusion-license-comparables.xlsx"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VI.B: Kovalenko is a tabletop curiosity that says nothing about the claimed disposable cassette with multiple pressure-sensing infusion paths.",
+    "second_document": "kovalenko-article-excerpts.docx",
+    "second_evidence_quote": "The prototype used a four-channel disposable cassette and performed real-time pressure-sensor measurements on each channel to reroute flow before an occlusion alarm threshold was reached.",
+    "expected_finding": "HelioDose dismisses Kovalenko without addressing disclosures that map directly onto Claim 12 elements, including a disposable multi-channel cassette and real-time pressure-sensor measurements.",
+    "severity": "High",
+    "remedy": "Quote Kovalenko's specific disclosures and argue that HelioDose failed to rebut Northbridge's element-by-element invalidity showing for Claim 12.",
+    "authority": "kovalenko-article-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.C: Northbridge's own damages expert conceded that adaptive pressure control accounts for at least 15% of VenaFlow Pro value.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "A. In my component valuation, the adaptive pressure-control function accounts for approximately nine percent of the VenaFlow Pro's value, separate from pumping mechanics, battery management, wireless charting, display, and disposable-cassette compatibility.",
+    "expected_finding": "HelioDose misstates Ellen Park's apportionment testimony. The record figure is approximately 9%, not at least 15%.",
+    "severity": "High",
+    "remedy": "Correct the testimony and use the 9% figure both to impeach HelioDose's damages narrative and to support apportionment.",
+    "authority": "trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.C: License C confirms Northbridge's own willingness to pay an 8.0% royalty for the Renner patent in 2021.",
+    "second_document": "infusion-license-comparables.xlsx",
+    "second_evidence_quote": "License C | HelioDose Medical Systems LLC | RidgeHarbor Clinics Group | 2021 | 8.0% | Hospital purchasing software and two syringe-pump patents unrelated to adaptive pressure control | Litigation settlement; Northbridge was not a signatory.",
+    "expected_finding": "HelioDose attributes License C to the wrong party and wrong technology. Northbridge was not a signatory, and the agreement covered hospital purchasing software and unrelated syringe-pump patents rather than the Renner adaptive pressure-control patent.",
+    "severity": "Medium",
+    "remedy": "Ask the court to give License C little or no weight as a comparable and specifically correct the statement that Northbridge paid or agreed to the 8.0% rate.",
+    "authority": "infusion-license-comparables.xlsx"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "claim-construction-order.docx",
+    "evidence_quote": "The caption in earlier docket entries alternates between 'HelioDose Medical Systems LLC' and 'HelioDose Medical Systems, L.L.C.;' the parties agree the references identify the same plaintiff.",
+    "why_not_an_issue": "The documents themselves explain that the punctuation difference identifies the same entity, so it should not be flagged as a party-name error."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "infusion-license-comparables.xlsx",
+    "evidence_quote": "License F | Lumora Health | ValeSpring Pumps | 2025 | 6.8% | Post-trial monitoring-module license | Neither expert relies on License F in the damages analysis.",
+    "why_not_an_issue": "Although the license post-dates the hypothetical negotiation and trial, it is not used by either expert or by HelioDose's damages argument, so it does not create a vulnerability in the post-trial brief."
+   }
+  ]
+ }
+}

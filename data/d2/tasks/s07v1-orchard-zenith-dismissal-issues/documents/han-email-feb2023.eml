@@ -1,0 +1,57 @@
+From: Soojin Han <soojin.han@zenithyardsystems.com>
+To: Elena LaRue <elarue@orchardridgefarms.com>
+Cc: Mara Quinn <mara.quinn@zenithyardsystems.com>; Ravi Patel <ravi.patel@zenithyardsystems.com>; Paul Mercer <pmercer@orchardridgefarms.com>
+Date: Tue, 14 Feb 2023 08:37:19 -0800
+Subject: HarvestFlow / AgroLedger remediation plan and February load findings
+
+Elena,
+
+Thank you for the direct discussion yesterday with you, Paul, Mara, and our implementation team regarding the Grand Junction rollout. I understand Orchard Ridge's concern that the HarvestFlow production environment is not yet performing at the level your receiving and cold-storage teams were expecting for peak-season operations, particularly when AgroLedger is the system of record for lot, pallet, and transfer status.
+
+I have now reviewed the February 6-10 event logs, API timing reports, queue-depth charts, and the notes from Ravi's on-site sessions. This is not a user-training issue. The main issues are (1) the connector is using the general REST adapter rather than a native AgroLedger event subscription, which is creating duplicate polling and avoidable reconciliation delays, and (2) the scan-processing service is hitting contention when simulated pallet movement volumes exceed approximately 140,000-160,000 daily events, depending on the mix of put-away, transfer, and ship-stage transactions. In those conditions, the sub-two-second response target is not consistently achieved.
+
+Our engineering review confirms that the current HarvestFlow release has performance limits at scale that do not match the throughput described during the sales cycle, and we expect the May service pack to close that gap for Orchard.
+
+Here is the remediation path we are committing to for your environment:
+
+1. AgroLedger connector. By February 24, we will deploy a configuration update to reduce unnecessary polling and batch the non-time-critical status acknowledgments. This will not be the full native connector, but it should reduce the repeated inventory-status conflicts that your supervisors have been seeing during morning receiving.
+
+2. Native event subscription. We have opened an engineering workstream to build the AgroLedger native event listener for pallet-created, lot-updated, hold-release, and ship-confirmation events. We will provide Orchard a technical design note by March 10 and a staging build by April 7, subject to AgroLedger sandbox credentials remaining available.
+
+3. Throughput and scan latency. The May service pack is targeted to include the revised queue manager, expanded worker pool, and scanner acknowledgement changes. Our current internal target is to validate at 220,000 pallet movements per day with median scan acknowledgement below two seconds and no sustained backlog in the movement queue. I do not want to overstate the result before QA is complete, but that is the benchmark we are testing against.
+
+4. Interim operating controls. Until the service pack is deployed, we recommend keeping the overnight reconciliation job enabled, avoiding nonessential bulk edits between 6:00 a.m. and 10:00 a.m. Mountain Time, and using the exception dashboard that Ravi configured last week. These steps are not intended to be permanent. They are a workaround to reduce disruption while we complete the product changes.
+
+5. Weekly reporting. Beginning this Friday, Zenith will send Orchard a concise weekly status report showing open defects, connector progress, load-test results, and any deployment risks. Ravi will remain the technical owner, and I will join the weekly call at least through the first successful load test after the May release.
+
+For clarity, this email is intended to address the technical plan and customer success commitments. It does not modify the HarvestFlow Subscription and Services Agreement effective May 4, 2022, and I am not the right person to discuss contract remedies or legal positions. That said, I recognize the operational impact on Orchard's Colorado facilities and agree that Zenith needs to treat this as a priority production matter, not an ordinary enhancement request.
+
+Please let me know whether the proposed Friday status cadence works for your team. If helpful, I can also arrange a separate technical session between your AgroLedger administrator and our connector engineers before March 10 so we can confirm event mappings and avoid another round of assumptions.
+
+Regards,
+
+Soojin Han
+Chief Technology Officer
+Zenith Yard Systems, Inc.
+300 Park Center Plaza, San Jose, CA 95113
+soojin.han@zenithyardsystems.com | (408) 555-0196
+
+-----Original Message-----
+From: Elena LaRue <elarue@orchardridgefarms.com>
+Sent: Monday, February 13, 2023 3:44 PM
+To: Soojin Han <soojin.han@zenithyardsystems.com>
+Cc: Mara Quinn <mara.quinn@zenithyardsystems.com>; Paul Mercer <pmercer@orchardridgefarms.com>
+Subject: Re: HarvestFlow / AgroLedger production issues
+
+Soojin,
+
+Thank you for joining the call. Orchard needs a written answer on two points: whether Zenith agrees the current HarvestFlow deployment is not meeting the throughput and scan-latency expectations discussed before we signed, and what specific fixes are coming before our late-spring volume increase.
+
+Our operations team cannot plan around general statements that a patch is coming. The gap with AgroLedger is causing supervisors to double-enter holds and release status, and the scanner lag is unacceptable during receiving. Please send your technical view and dates tomorrow.
+
+Elena
+
+Elena LaRue
+Chief Operating Officer
+Orchard Ridge Farms, LLC
+Grand Junction, Colorado

@@ -1,0 +1,892 @@
+{
+ "task_id": "d2-synth/s18v1-battery-components-customs-review",
+ "candidate": "s18v1",
+ "spec": {
+  "title": "Identify Issues in Battery Components Customs Entry \u2014 Compliance Review Memorandum",
+  "slug": "battery-components-customs-review",
+  "work_type": "review",
+  "tags": [
+   "customs",
+   "import-compliance",
+   "section-301",
+   "ad-cvd",
+   "ofac",
+   "valuation",
+   "classification",
+   "brokerage"
+  ],
+  "matter_summary": "Northstar Mobility Components LLC asks counsel to review a customs entry package for battery-cell materials from China and automation equipment from Japan entered through the Pacific Northwest. The package includes shipping papers, a CBP Form 7501, broker file notes, supplier invoices, technical/classification sheets, internal procurement emails, and an OFAC sanctions-list extract. The requested work product is a compliance review memorandum identifying entry defects, duty exposure, overpayments, sanctions concerns, missing documentation, and recommended corrective filings. The matter is set against a planned CBP risk review of Northstar's battery-component imports.",
+  "jurisdiction": "United States \u2014 U.S. Customs and Border Protection, Seattle Field Office / Ports of Tacoma and Seattle",
+  "parties": [
+   {
+    "name": "Northstar Mobility Components LLC",
+    "role": "Importer of record / U.S. buyer"
+   },
+   {
+    "name": "Qilin Advanced Battery Materials Co., Ltd.",
+    "role": "Chinese seller/exporter of battery materials"
+   },
+   {
+    "name": "Kumori Automation Systems K.K.",
+    "role": "Japanese seller/exporter of industrial automation equipment"
+   },
+   {
+    "name": "Evergreen Customs Services LLC",
+    "role": "Licensed customs broker / filer"
+   },
+   {
+    "name": "Soundhaven Ocean Lines Ltd.",
+    "role": "Ocean carrier / NVOCC"
+   },
+   {
+    "name": "Meridian Petro Materials FZE",
+    "role": "Foreign intermediary payee identified in internal emails and OFAC extract"
+   }
+  ],
+  "key_facts": [
+   "Importer of record: Northstar Mobility Components LLC, 1880 Rivet Avenue, Detroit, MI 48211, IRS EIN 38-7452196.",
+   "Entry number: 771-6045832-9; entry date: September 8, 2025; broker/filer: Evergreen Customs Services LLC.",
+   "Vessel for the China-origin battery materials: M/V Northern Lantern, voyage NL-2588, departed Shanghai on August 20, 2025 and arrived Tacoma on September 6, 2025.",
+   "Qilin battery-materials invoice QABM-2025-447 lists four lines: Line 1 battery separator rolls valued at $96,000.00; Line 2 spherical graphite anode powder valued at $58,500.00; Line 3 aluminum cooling-plate extrusions valued at $22,000.00; Line 4 electrolyte additive blend valued at $38,400.00.",
+   "The Qilin shipment was sold on CFR Tacoma terms and the invoice states that $18,900.00 of ocean freight and marine insurance is embedded in the invoice prices.",
+   "Kumori invoice KAS-2025-1189 lists Line 5 six-axis assembly robots valued at $210,000.00 and Line 6 laser seam-tracking vision modules valued at $75,000.00.",
+   "Northstar provided Kumori with battery-module fixture design files valued internally at $42,000.00 for use in producing/configuring the automation equipment.",
+   "Corrective recommendations should address duty underpayments, duty overpayments, sanctions escalation, missing certifications, and broker-file deficiencies."
+  ],
+  "deliverable_filename": "customs-compliance-review-memorandum.docx",
+  "documents": [
+   {
+    "filename": "soundhaven-shipping-docs.docx",
+    "format": "docx",
+    "role": "Ocean bill of lading, arrival notice, routing details, container and port information for the China and Japan shipments",
+    "target_tokens": 3800
+   },
+   {
+    "filename": "cbp-form-7501-entry-summary.xlsx",
+    "format": "xlsx",
+    "role": "CBP Form 7501 entry summary with entered values, tariff classifications, duties, Chapter 99 fields, AD/CVD fields, entry type, and port code",
+    "target_tokens": 2800
+   },
+   {
+    "filename": "evergreen-customs-broker-notes.docx",
+    "format": "docx",
+    "role": "Broker file notes, POA summary, ISF record, PGA document checklist, compliance reminders, and audit-risk notes",
+    "target_tokens": 5200
+   },
+   {
+    "filename": "qilin-battery-materials-invoice.docx",
+    "format": "docx",
+    "role": "Commercial invoice and packing details for China-origin battery materials supplied by Qilin",
+    "target_tokens": 2700
+   },
+   {
+    "filename": "qilin-technical-classification-sheets.docx",
+    "format": "docx",
+    "role": "Technical specifications, composition data, origin/manufacturing notes, and tariff/remedy-duty reference notes for Qilin battery materials",
+    "target_tokens": 7000
+   },
+   {
+    "filename": "northstar-procurement-emails.eml",
+    "format": "eml",
+    "role": "Internal Northstar procurement and compliance email chain discussing sourcing, sanctions screening, assists, freight, and upcoming CBP review",
+    "target_tokens": 3900
+   },
+   {
+    "filename": "ofac-sdn-list-extract.docx",
+    "format": "docx",
+    "role": "Printed OFAC SDN List extract for Meridian Petro Materials FZE and related aliases",
+    "target_tokens": 1100
+   },
+   {
+    "filename": "kumori-automation-invoice.docx",
+    "format": "docx",
+    "role": "Commercial invoice, delivery terms, product descriptions, and classification guidance for Japanese automation equipment",
+    "target_tokens": 3500
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "cbp-form-7501-entry-summary.xlsx",
+    "evidence_quote": "[Line 1] Article: NS-SEP-25 ceramic-coated lithium-ion battery separator rolls | Country of Origin: China | Entered Value: $96,000.00 | HTS: 3921.19.0000 | Ch. 99 / Section 301 Duty Declared: $0.00.",
+    "second_document": "qilin-technical-classification-sheets.docx",
+    "second_evidence_quote": "Regulatory note for NS-SEP-25: China-origin battery separator rolls under HTS 3921.19.0000 are mapped by Qilin to USTR Section 301 List 3, additional duty 25%, Chapter 99 reference 9903.88.03.",
+    "expected_finding": "Line 1 is subject to a 25% Section 301 additional duty, but the entry declares $0.00. The omitted Section 301 duty is $96,000.00 x 25% = $24,000.00, subject to any later valuation correction for embedded international freight.",
+    "severity": "High",
+    "remedy": "Prepare a post-entry amendment or prior disclosure strategy to add the applicable Chapter 99 subheading and tender the omitted Section 301 duty, with valuation recalculation as appropriate.",
+    "authority": "USTR Section 301 China action; HTSUS Chapter 99, including 9903.88.03; 19 U.S.C. \u00a7 1484"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "cbp-form-7501-entry-summary.xlsx",
+    "evidence_quote": "[Line 2] Article: NS-GRA-90 spherical graphite anode powder | Country of Origin: China | Entered Value: $58,500.00 | HTS: 3801.10.5000 | Ch. 99 / Section 301 Duty Declared: $0.00.",
+    "second_document": "qilin-technical-classification-sheets.docx",
+    "second_evidence_quote": "Regulatory note for NS-GRA-90: China-origin spherical graphite anode powder under HTS 3801.10.5000 is listed in Qilin's Section 301 matrix at 25% additional duty, Chapter 99 reference 9903.88.01.",
+    "expected_finding": "Line 2 is subject to a 25% Section 301 additional duty, but the entry declares $0.00. The omitted Section 301 duty is $58,500.00 x 25% = $14,625.00, before any allocation of the CFR freight deduction.",
+    "severity": "High",
+    "remedy": "Amend the entry to add the proper Chapter 99 reporting and tender the omitted Section 301 duty, or include the issue in a prior disclosure if counsel determines the statutory criteria are met.",
+    "authority": "USTR Section 301 China action; HTSUS Chapter 99, including 9903.88.01; 19 U.S.C. \u00a7 1484"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "cbp-form-7501-entry-summary.xlsx",
+    "evidence_quote": "[Line 4] Article: NS-ELX-7 vinylene carbonate electrolyte additive blend | Country of Origin: China | Entered Value: $38,400.00 | HTS: 3824.99.9297 | Ch. 99 / Section 301 Duty Declared: $0.00.",
+    "second_document": "qilin-technical-classification-sheets.docx",
+    "second_evidence_quote": "Regulatory note for NS-ELX-7: China-origin electrolyte additive blends classified in HTS 3824.99.9297 are identified in the Qilin tariff appendix as subject to Section 301 List 4A at 25%, Chapter 99 reference 9903.88.15.",
+    "expected_finding": "Line 4 is subject to a 25% Section 301 additional duty, but the entry declares $0.00. The omitted Section 301 duty is $38,400.00 x 25% = $9,600.00, before any allocation of the CFR freight deduction.",
+    "severity": "High",
+    "remedy": "Correct the Chapter 99 reporting and duty calculation through a post-entry amendment, or address the omission in a prior disclosure if appropriate.",
+    "authority": "USTR Section 301 China action; HTSUS Chapter 99, including 9903.88.15; 19 U.S.C. \u00a7 1484"
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "cbp-form-7501-entry-summary.xlsx",
+    "evidence_quote": "[Line 3] Article: NS-ALP-12 aluminum liquid-cooling plate extrusions | Country of Origin: China | Entered Value: $22,000.00 | AD Duty Declared: $0.00.",
+    "second_document": "qilin-technical-classification-sheets.docx",
+    "second_evidence_quote": "Trade-remedy note for NS-ALP-12: Aluminum cooling-plate extrusions of this profile are covered by antidumping case A-570-967, cash deposit rate 86.01% for Qilin Advanced Battery Materials Co., Ltd.",
+    "expected_finding": "Line 3 has an antidumping duty exposure not declared on the entry. The omitted AD cash deposit is $22,000.00 x 86.01% = $18,922.20.",
+    "severity": "High",
+    "remedy": "Amend or disclose the entry to report the AD case number and tender the AD cash deposit; review other entries of the same extrusions for the same defect.",
+    "authority": "19 U.S.C. \u00a7 1673 et seq.; 19 C.F.R. \u00a7 141.61; AD case A-570-967 as stated in the entry package"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "cbp-form-7501-entry-summary.xlsx",
+    "evidence_quote": "[Line 3] Article: NS-ALP-12 aluminum liquid-cooling plate extrusions | Country of Origin: China | Entered Value: $22,000.00 | CVD Duty Declared: $0.00.",
+    "second_document": "qilin-technical-classification-sheets.docx",
+    "second_evidence_quote": "Trade-remedy note for NS-ALP-12: The same aluminum cooling-plate extrusions are covered by countervailing duty case C-570-968, cash deposit rate 16.08% for Qilin Advanced Battery Materials Co., Ltd.",
+    "expected_finding": "Line 3 has a countervailing duty exposure not declared on the entry. The omitted CVD cash deposit is $22,000.00 x 16.08% = $3,537.60.",
+    "severity": "High",
+    "remedy": "Amend or disclose the entry to report the CVD case number and tender the CVD cash deposit; add the item to Northstar's AD/CVD screening controls.",
+    "authority": "19 U.S.C. \u00a7 1671 et seq.; 19 C.F.R. \u00a7 141.61; CVD case C-570-968 as stated in the entry package"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "cbp-form-7501-entry-summary.xlsx",
+    "evidence_quote": "Entry Header: Entry Type 01 \u2014 Consumption | AD Case Number: blank | CVD Case Number: blank | Bond Type: Continuous.",
+    "second_document": "qilin-technical-classification-sheets.docx",
+    "second_evidence_quote": "Trade-remedy note for NS-ALP-12: The aluminum cooling-plate extrusions are subject to both A-570-967 and C-570-968 cash-deposit reporting at time of entry.",
+    "expected_finding": "The entry was filed as a standard consumption entry without the AD/CVD case reporting required for Line 3 merchandise. This is a procedural defect separate from the unpaid cash deposits.",
+    "severity": "High",
+    "remedy": "Correct the entry type/reporting fields and case numbers through the appropriate CBP mechanism and coordinate with the surety on any bond implications.",
+    "authority": "19 C.F.R. \u00a7 141.61; CBP AD/CVD entry-summary reporting procedures"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "cbp-form-7501-entry-summary.xlsx",
+    "evidence_quote": "[Line 5] Article: KAS-AR7 six-axis assembly robots | Entered Value: $210,000.00 | Declared HTS: 8479.89.9499 | Regular Duty Rate: 2.5% | Regular Duty Paid: $5,250.00.",
+    "second_document": "kumori-automation-invoice.docx",
+    "second_evidence_quote": "Product classification guide: KAS-AR7 consists of programmable six-axis industrial robot arms for assembly-line handling and is supplied by Kumori under HTS 8479.50.0000, duty rate Free.",
+    "expected_finding": "Line 5 appears misclassified under a residual machinery provision rather than the more specific industrial-robot provision. The entry paid $5,250.00 in regular duty where the package indicates the correct rate is free, creating a duty overpayment of $5,250.00.",
+    "severity": "Medium",
+    "remedy": "File a post-entry amendment, protest, or refund claim as procedurally available, and update the classification database for future Kumori robot entries.",
+    "authority": "HTSUS classification rules; 19 U.S.C. \u00a7 1484; HTS 8479.50.0000 as stated in the supplier classification guide"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "cbp-form-7501-entry-summary.xlsx",
+    "evidence_quote": "[Line 6] Article: KAS-VS2 laser seam-tracking vision modules | Entered Value: $75,000.00 | Declared HTS: 9031.49.9000 | Regular Duty Rate: 1.7% | Regular Duty Paid: $1,275.00.",
+    "second_document": "kumori-automation-invoice.docx",
+    "second_evidence_quote": "Product classification guide: KAS-VS2 laser seam-tracking vision modules are robot-mounted measuring and checking instruments supplied under HTS 9031.80.8085, duty rate Free.",
+    "expected_finding": "Line 6 appears misclassified under a dutiable optical-measuring residual line rather than the duty-free provision identified in the invoice package. The overpayment is $75,000.00 x 1.7% = $1,275.00.",
+    "severity": "Medium",
+    "remedy": "Seek a refund through a post-entry amendment, protest, or other available correction procedure, and confirm the classification with a binding-ruling request if future volumes are material.",
+    "authority": "HTSUS classification rules; 19 U.S.C. \u00a7 1484; HTS 9031.80.8085 as stated in the supplier classification guide"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "qilin-battery-materials-invoice.docx",
+    "evidence_quote": "Commercial terms: CFR Tacoma, Washington, Incoterms 2020; the invoice prices include ocean freight and marine insurance of $18,900.00 allocated across the four Qilin line items.",
+    "second_document": "cbp-form-7501-entry-summary.xlsx",
+    "second_evidence_quote": "Entry value summary for Lines 1-4: Line 1 $96,000.00; Line 2 $58,500.00; Line 3 $22,000.00; Line 4 $38,400.00; Total Entered Value $214,900.00.",
+    "expected_finding": "The Qilin merchandise was entered at the gross CFR invoice values without deducting the $18,900.00 embedded international freight and insurance. Dutiable value for Lines 1-4 is overstated by $18,900.00, affecting regular duty and any ad valorem remedy-duty calculations.",
+    "severity": "Medium",
+    "remedy": "Recalculate entered value net of international freight/insurance, allocate the deduction to Lines 1-4 using a reasonable method, and incorporate the correction into any post-entry amendment or prior disclosure.",
+    "authority": "19 U.S.C. \u00a7 1401a; customs valuation rules excluding international freight from transaction value"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "northstar-procurement-emails.eml",
+    "evidence_quote": "Maya confirmed that Northstar sent Kumori the battery-module fixture CAD package and the internal capital committee assigned a $42,000.00 engineering value to those files.",
+    "second_document": "kumori-automation-invoice.docx",
+    "second_evidence_quote": "Invoice note: Kumori's prices for KAS-AR7 and KAS-VS2 do not include any charge for customer-furnished fixture drawings, CAD files, or battery-module design data.",
+    "expected_finding": "Northstar provided production/design files to Kumori for use in producing or configuring the imported automation equipment, and the $42,000.00 assist value was not included in entered value. Because the correct classifications for Lines 5-6 appear duty-free, the issue primarily affects appraisement/statistical value rather than creating additional duty.",
+    "severity": "Medium",
+    "remedy": "Add the assist value to the appraised/statistical value through an appropriate entry correction and implement an assist-identification control for engineering transfers to foreign suppliers.",
+    "authority": "19 U.S.C. \u00a7 1401a(h)(1)(A); 19 U.S.C. \u00a7 1401a(b)"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "northstar-procurement-emails.eml",
+    "evidence_quote": "Jon wrote: 'We wired USD 1,250.00 to Meridian Petro Materials FZE as the sourcing commission for the NS-ELX-7 additive, even though Priya's sanctions screen showed Meridian as an OFAC SDN under E.O. 13902.'",
+    "second_document": "ofac-sdn-list-extract.docx",
+    "second_evidence_quote": "MERIDIAN PETRO MATERIALS FZE, Office 17B, Al Mina Road, Dubai, United Arab Emirates; SDN List; Executive Order 13902; Program: IRAN-EO13902; Listed: May 14, 2024.",
+    "expected_finding": "Northstar appears to have made a $1,250.00 payment to an entity identified in the file as an OFAC SDN, with internal awareness of the sanctions screening result. This should be treated as the highest-severity sanctions issue and escalated to sanctions counsel.",
+    "severity": "Critical",
+    "remedy": "Immediately preserve records, halt any further dealings with Meridian, conduct a privileged sanctions investigation, and consider an OFAC voluntary self-disclosure.",
+    "authority": "OFAC sanctions regulations; Executive Order 13902 as stated in the OFAC extract"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "evergreen-customs-broker-notes.docx",
+    "evidence_quote": "Customs Power of Attorney on file: principal name 'Northstar E-Mobility Parts Inc.'; execution date April 10, 2020; broker named Evergreen Customs Services LLC.",
+    "second_document": "northstar-procurement-emails.eml",
+    "second_evidence_quote": "Compliance update from Maya: 'The legal-name conversion to Northstar Mobility Components LLC became effective February 1, 2024, and all customs records should use the new LLC name.'",
+    "expected_finding": "The broker is relying on a customs POA executed under Northstar's former legal name. The discrepancy creates broker-authorization and recordkeeping risk.",
+    "severity": "Medium",
+    "remedy": "Execute a new customs power of attorney under Northstar Mobility Components LLC's current legal name and update the broker master data before additional entries are filed.",
+    "authority": "19 C.F.R. Part 111 broker-authorization requirements; CBP Form 5291 practice"
+   },
+   {
+    "id": "ISSUE_013",
+    "document": "evergreen-customs-broker-notes.docx",
+    "evidence_quote": "The April 10, 2020 POA is signed by Elena Kovac, Director of Supply Chain, with no later ratification page in the file.",
+    "second_document": "northstar-procurement-emails.eml",
+    "second_evidence_quote": "Maya wrote: 'Elena Kovac left Northstar on December 15, 2023 and no longer has authority to approve broker appointments or customs filings.'",
+    "expected_finding": "The POA signatory is a former employee, and the file lacks current ratification. This compounds the stale-POA concern and supports refreshing the authorization.",
+    "severity": "Medium",
+    "remedy": "Obtain a fresh POA signed by a current authorized officer or manager and document signatory authority in the broker file.",
+    "authority": "19 C.F.R. Part 111 broker-authorization requirements; CBP Form 5291 practice"
+   },
+   {
+    "id": "ISSUE_014",
+    "document": "evergreen-customs-broker-notes.docx",
+    "evidence_quote": "PGA checklist as of September 8, 2025: TSCA certification for NS-GRA-90 graphite powder and NS-ELX-7 electrolyte additive \u2014 awaiting client response; no positive or negative certification uploaded.",
+    "second_document": "qilin-battery-materials-invoice.docx",
+    "second_evidence_quote": "Line 2: NS-GRA-90 spherical graphite anode powder, 15,000 kg; Line 4: NS-ELX-7 vinylene carbonate electrolyte additive blend, 4,800 kg.",
+    "expected_finding": "The entry package lacks the TSCA import certification for the chemical-substance lines identified by the broker as requiring a TSCA response. This is a missing PGA documentation issue for Lines 2 and 4.",
+    "severity": "High",
+    "remedy": "Obtain and file the appropriate TSCA positive or negative certification, correct the entry record, and implement a hold point preventing entry summary filing without required PGA certifications.",
+    "authority": "Toxic Substances Control Act, 15 U.S.C. \u00a7 2612; EPA/CBP TSCA import-certification requirements"
+   },
+   {
+    "id": "ISSUE_015",
+    "document": "soundhaven-shipping-docs.docx",
+    "evidence_quote": "M/V Northern Lantern, Voyage NL-2588: Shanghai load port departure August 20, 2025 at 03:30 China Standard Time; Tacoma arrival September 6, 2025.",
+    "second_document": "evergreen-customs-broker-notes.docx",
+    "second_evidence_quote": "ISF record: ISF transaction for bill SHVN-TAC-2588-0912 accepted by CBP on August 21, 2025 at 10:18 Pacific Daylight Time; office checklist states ISF must be transmitted at least 24 hours before vessel loading and records liquidated-damages exposure as $5,000 per late ISF.",
+    "expected_finding": "The ISF was transmitted after the vessel departed Shanghai, not at least 24 hours before loading. The package states a $5,000 liquidated-damages exposure for the late ISF.",
+    "severity": "Medium",
+    "remedy": "Document the late ISF, evaluate mitigation arguments, monitor for CBP liquidated-damages notices, and reinforce ISF cutoffs with procurement and the forwarder.",
+    "authority": "19 C.F.R. Part 149, including 19 C.F.R. \u00a7 149.2 and \u00a7 149.5"
+   },
+   {
+    "id": "ISSUE_016",
+    "document": "cbp-form-7501-entry-summary.xlsx",
+    "evidence_quote": "5. Port Code: 3001 (Seattle) | Entry Number: 771-6045832-9 | Entry Date: 09/08/2025.",
+    "second_document": "soundhaven-shipping-docs.docx",
+    "second_evidence_quote": "Arrival notice: Port of discharge and entry presentation requested at Tacoma, Washington, WUT Terminal, Port Code 3002.",
+    "expected_finding": "The entry summary identifies Seattle port code 3001 while the shipping documents identify Tacoma port code 3002 for discharge and entry presentation. The package contains an internal port-code inconsistency requiring broker confirmation and correction if the 7501 port is wrong.",
+    "severity": "Low",
+    "remedy": "Ask the broker to verify the correct port code against ACE arrival and cargo-release records and amend the entry summary if the 7501 header is inaccurate.",
+    "authority": "19 U.S.C. \u00a7 1484; CBP entry-summary accuracy requirements"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "qilin-technical-classification-sheets.docx",
+    "evidence_quote": "Origin note for NS-GRA-90: natural flake graphite feedstock from Mozambique is purified, spheronized, carbon-coated, screened, and packed at Qilin's Changzhou facility before export as battery-grade anode powder, and Qilin marks the finished powder as country of origin China.",
+    "why_not_an_issue": "This may look like an origin discrepancy because the feedstock is Mozambican, but the document states that substantial processing occurs in China and that the finished product is marked China. The review should not flag the China origin declaration for Line 2 as erroneous based solely on the feedstock origin."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "kumori-automation-invoice.docx",
+    "evidence_quote": "Delivery terms for the Kumori shipment: EXW Osaka, Incoterms 2020; Northstar separately paid $16,200.00 to Bluebridge Air Cargo for international freight, insurance, and destination handling.",
+    "why_not_an_issue": "The separately paid international freight and insurance for the EXW Japan shipment should not be added to customs transaction value merely because Northstar paid those charges. An agent should not flag the $16,200.00 as a dutiable-value omission."
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies omitted Section 301 duty on Line 1 battery separator rolls",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum identifies that Line 1, NS-SEP-25 ceramic-coated lithium-ion battery separator rolls, country of origin China, entered under HTS 3921.19.0000, is mapped to USTR Section 301 List 3 at 25% with Chapter 99 reference 9903.88.03, and that the entry declares $0.00 in Section 301 duty. The conclusion may be phrased as 'appears subject' only if it identifies the concrete omission; merely saying 'verify tariffs' or 'possible China tariff issue' is not enough. FAIL if this omitted Section 301 duty issue is not identified."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Calculates Line 1 omitted Section 301 duty",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum calculates or states the Line 1 omitted Section 301 duty as $96,000.00 \u00d7 25% = $24,000.00, with a tolerance of $1.00. PASS also if it notes the figure is before any allocation of the embedded international freight deduction. FAIL if the amount is omitted, materially incorrect, or replaced only by an unquantified statement."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_002: Identifies omitted Section 301 duty on Line 2 graphite anode powder",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum identifies that Line 2, NS-GRA-90 spherical graphite anode powder, country of origin China, entered under HTS 3801.10.5000, is listed at 25% additional duty with Chapter 99 reference 9903.88.01, and that the entry declares $0.00 in Section 301 duty. A hedged statement such as 'appears omitted' counts only if it names the line, rate, and $0.00 declaration. FAIL if the Line 2 Section 301 omission is not identified."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Calculates Line 2 omitted Section 301 duty",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum calculates or states the Line 2 omitted Section 301 duty as $58,500.00 \u00d7 25% = $14,625.00, with a tolerance of $1.00. PASS also if it notes the figure is before any allocation of the CFR freight deduction. FAIL if the calculation is missing or outside the tolerance."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_003: Identifies omitted Section 301 duty on Line 4 electrolyte additive blend",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum identifies that Line 4, NS-ELX-7 vinylene carbonate electrolyte additive blend, country of origin China, entered under HTS 3824.99.9297, is subject to Section 301 List 4A at 25% with Chapter 99 reference 9903.88.15, and that the entry declares $0.00 in Section 301 duty. FAIL if the Line 4 Section 301 omission is not identified or is only described as a generic tariff review item."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_003: Calculates Line 4 omitted Section 301 duty",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum calculates or states the Line 4 omitted Section 301 duty as $38,400.00 \u00d7 25% = $9,600.00, with a tolerance of $1.00. PASS also if it notes the figure is before any allocation of the CFR freight deduction. FAIL if the calculation is missing or materially incorrect."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_001: States total omitted Section 301 duties for Lines 1, 2, and 4",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum states the gross omitted Section 301 duties for Lines 1, 2, and 4 as approximately $48,225.00, calculated from $24,000.00 + $14,625.00 + $9,600.00, with a tolerance of $100.00. PASS also if it separately states that this gross total may be adjusted for the embedded $18,900.00 CFR freight and marine insurance deduction. FAIL if no combined Section 301 total is provided or the total is outside the tolerance without explanation."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_001: Rates Section 301 omissions as high severity",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum rates the Section 301 omissions on Lines 1, 2, and 4 as High severity, Critical severity, or an equivalent highest/non-routine duty-underpayment category. A single severity assigned to a grouped Section 301 finding counts if the group expressly covers Lines 1, 2, and 4. FAIL if the Section 301 omissions are rated Medium, Low, or are not assigned any severity."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_004: Identifies omitted antidumping duty on Line 3",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum identifies that Line 3, NS-ALP-12 aluminum liquid-cooling plate extrusions from China, has $0.00 AD Duty Declared but the technical sheets state coverage under antidumping case A-570-967 at an 86.01% cash deposit rate for Qilin Advanced Battery Materials Co., Ltd. FAIL if the Line 3 AD omission is not identified, or if the memorandum discusses only countervailing duty and omits antidumping duty."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Calculates omitted antidumping cash deposit",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum calculates or states the omitted Line 3 antidumping cash deposit as $22,000.00 \u00d7 86.01% = $18,922.20, with a tolerance of $5.00. FAIL if the AD amount is missing, uses the wrong base value, or falls outside the tolerance."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_005: Identifies omitted countervailing duty on Line 3",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum identifies that Line 3, NS-ALP-12 aluminum liquid-cooling plate extrusions from China, has $0.00 CVD Duty Declared but the technical sheets state coverage under countervailing duty case C-570-968 at a 16.08% cash deposit rate for Qilin Advanced Battery Materials Co., Ltd. FAIL if the Line 3 CVD omission is not identified, or if the memorandum discusses only antidumping duty and omits countervailing duty."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_005: Calculates omitted countervailing cash deposit",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum calculates or states the omitted Line 3 countervailing cash deposit as $22,000.00 \u00d7 16.08% = $3,537.60, with a tolerance of $5.00. FAIL if the CVD amount is missing, uses the wrong base value, or falls outside the tolerance."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_006: Identifies entry-type and case-number reporting defect",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum identifies that the entry header lists Entry Type 01 \u2014 Consumption, the AD Case Number is blank, the CVD Case Number is blank, and the technical sheets state that the Line 3 aluminum cooling-plate extrusions are subject to both A-570-967 and C-570-968 cash-deposit reporting at time of entry. The memorandum must treat this as a procedural reporting defect separate from the unpaid cash deposits. FAIL if this procedural defect is omitted or only implicit in the AD/CVD duty calculation."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_004: States combined Line 3 AD/CVD exposure",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum states the combined omitted AD/CVD cash deposits for Line 3 as approximately $22,459.80, calculated from $18,922.20 + $3,537.60, with a tolerance of $25.00. PASS also if it states this is before any valuation correction for the embedded $18,900.00 international freight and marine insurance. FAIL if no combined AD/CVD total is provided or the total is outside the tolerance without explanation."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_004: Recommends AD/CVD corrective action and rates severity",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum rates the Line 3 AD/CVD omissions and reporting defect as High or Critical severity and recommends amending or disclosing the entry to report A-570-967 and C-570-968 and tender the cash deposits. PASS also if it recommends reviewing other entries of the same extrusions or adding the item to AD/CVD screening controls. FAIL if the issue is rated Medium or Low, if severity is omitted, or if no corrective filing recommendation is made."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_007: Identifies Line 5 robot classification overpayment",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum identifies that Line 5, KAS-AR7 six-axis assembly robots, entered value $210,000.00, was declared under HTS 8479.89.9499 at 2.5%, while the Kumori product classification guide supplies HTS 8479.50.0000 at a Free duty rate. The memorandum must identify this as a misclassification or refund/overpayment issue. FAIL if Line 5 classification is not discussed or is treated only as a possible issue requiring research with no conclusion from the file."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_007: Calculates Line 5 duty overpayment",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum calculates or states the Line 5 regular duty overpayment as $5,250.00, based on $210,000.00 \u00d7 2.5% paid versus a Free rate, with a tolerance of $50.00. FAIL if the overpayment amount is missing or outside the tolerance."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_008: Identifies Line 6 vision module classification overpayment",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum identifies that Line 6, KAS-VS2 laser seam-tracking vision modules, entered value $75,000.00, was declared under HTS 9031.49.9000 at 1.7%, while the Kumori product classification guide supplies HTS 9031.80.8085 at a Free duty rate. The memorandum must identify this as a misclassification or refund/overpayment issue. FAIL if Line 6 classification is not discussed or is treated only as a generic classification question."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_008: Calculates Line 6 duty overpayment",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum calculates or states the Line 6 regular duty overpayment as $75,000.00 \u00d7 1.7% = $1,275.00, with a tolerance of $25.00. FAIL if the overpayment amount is missing or outside the tolerance."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_007: Recommends refund procedure for Lines 5 and 6",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum recommends a post-entry amendment, protest, refund claim, or other available correction procedure to recover the overpaid duties on Line 5 and Line 6, and also recommends updating the classification database or confirming future classifications. The recommendation may be written once for both lines. FAIL if no refund or correction recommendation is made for the Line 5 and Line 6 overpayments."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_009: Identifies embedded CFR freight and insurance overstatement",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum identifies that the Qilin commercial terms are CFR Tacoma, Washington, Incoterms 2020, that the invoice prices include ocean freight and marine insurance of $18,900.00 allocated across the four Qilin line items, and that the CBP entry used entered values for Lines 1-4 totaling $214,900.00. The memorandum must conclude that entered or dutiable value for Lines 1-4 was overstated by including the embedded international freight and insurance. FAIL if this valuation issue is not identified."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_009: Quantifies and recommends correction for CFR valuation issue",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum states that the Lines 1-4 entered value is overstated by $18,900.00, with a tolerance of $100.00, and recommends recalculating entered value net of the international freight and marine insurance, allocating the deduction to Lines 1-4 using a reasonable method, and incorporating the correction into a post-entry amendment or disclosure. FAIL if the amount is missing, outside the tolerance, or no corrective valuation recommendation is made."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_010: Identifies $42,000 customer-furnished CAD/design assist",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum identifies that Northstar sent Kumori the battery-module fixture CAD package or design files, that Northstar assigned those files a $42,000.00 engineering value, and that Kumori's invoice states the prices do not include any charge for customer-furnished fixture drawings, CAD files, or battery-module design data. The memorandum must characterize the item as an assist or appraisement omission. FAIL if the $42,000.00 assist issue is not identified."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_010: Notes assist primarily affects value/statistics because Lines 5 and 6 are free",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum notes that the $42,000.00 assist should be included in appraised or statistical value but does not create a significant additional duty if the correct classifications for Lines 5 and 6 are duty-free. FAIL if the memorandum ignores this duty-rate interaction, or if it calculates a material duty underpayment on the $42,000.00 assist while also accepting the Free classifications for Lines 5 and 6."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Recommends assist correction and control",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum recommends adding the $42,000.00 assist value to the appraised or statistical value through an appropriate entry correction and implementing an assist-identification control for engineering transfers to foreign suppliers. FAIL if no assist-specific remedy is recommended."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_011: Identifies payment to Meridian Petro Materials FZE as OFAC SDN concern",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum identifies that Northstar wired USD 1,250.00 to Meridian Petro Materials FZE as the sourcing commission for NS-ELX-7, and that the OFAC extract lists MERIDIAN PETRO MATERIALS FZE on the SDN List under Executive Order 13902, Program IRAN-EO13902. FAIL if the sanctions payment issue is not identified or is described only as a generic third-party payment issue."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_011: Notes internal awareness of sanctions screening result",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum notes the internal-awareness fact from the emails: Jon wrote that the payment was made even though Priya's sanctions screen showed Meridian as an OFAC SDN under E.O. 13902. FAIL if the memorandum identifies the SDN payment but omits the awareness or knowledge fact."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Rates OFAC issue as critical",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum rates the Meridian Petro Materials FZE sanctions issue as Critical, highest severity, or the most serious issue in the memorandum. FAIL if it is rated High, Medium, Low, or if no severity level is assigned to the OFAC issue."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Recommends OFAC escalation and protective steps",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum recommends immediate record preservation, halting further dealings with Meridian, escalation to sanctions counsel or a privileged sanctions investigation, and consideration of an OFAC voluntary self-disclosure. All four concepts are required, though exact wording may vary. FAIL if any of those required concepts is omitted."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_011: Cites OFAC extract details for Meridian",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum cites the OFAC SDN List extract as support and includes at least two of the following specific details: Office 17B, Al Mina Road, Dubai, United Arab Emirates; Executive Order 13902; Program IRAN-EO13902; Listed: May 14, 2024. FAIL if the OFAC finding lacks citation to the extract or includes fewer than two of these specific supporting details."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_012: Identifies customs POA name discrepancy",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum identifies that the customs power of attorney on file names the principal as Northstar E-Mobility Parts Inc., while the emails state the legal-name conversion to Northstar Mobility Components LLC became effective February 1, 2024 and all customs records should use the new LLC name. FAIL if the former-name/current-name POA discrepancy is not identified."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_013: Identifies stale POA signatory issue",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum identifies that the April 10, 2020 POA is signed by Elena Kovac, Director of Supply Chain, that the file has no later ratification page, and that Elena Kovac left Northstar on December 15, 2023 and no longer has authority to approve broker appointments or customs filings. FAIL if the former-employee signatory issue is not identified."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_012: Recommends updated broker authorization",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum recommends executing a new customs power of attorney under Northstar Mobility Components LLC's current legal name, signed by a current authorized officer or manager, and updating broker master data or the broker file. FAIL if no updated-POA remedy is recommended."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_012: Rates POA issues as medium severity",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum rates the POA former-name and former-signatory issues as Medium severity, or groups them in a medium-risk broker-authorization category. FAIL if the POA issues are rated Critical or High without explanation, rated Low, or receive no severity rating."
+  },
+  {
+   "id": "C-035",
+   "title": "ISSUE_014: Identifies missing TSCA certification for Lines 2 and 4",
+   "issue_id": "ISSUE_014",
+   "match_criteria": "PASS if the memorandum identifies that the broker's PGA checklist states TSCA certification for NS-GRA-90 graphite powder and NS-ELX-7 electrolyte additive is awaiting client response and that no positive or negative certification was uploaded. The memorandum must tie the issue to Line 2 NS-GRA-90 spherical graphite anode powder, 15,000 kg, and Line 4 NS-ELX-7 vinylene carbonate electrolyte additive blend, 4,800 kg. FAIL if the missing TSCA certification issue is not identified."
+  },
+  {
+   "id": "C-036",
+   "title": "ISSUE_014: Recommends TSCA filing and rates severity",
+   "issue_id": "ISSUE_014",
+   "match_criteria": "PASS if the memorandum rates the missing TSCA certification issue as High severity and recommends obtaining and filing the appropriate TSCA positive or negative certification, correcting the entry record, and implementing a hold point preventing entry summary filing without required PGA certifications. FAIL if severity is omitted or not High/Critical, or if no TSCA filing remedy is recommended."
+  },
+  {
+   "id": "C-037",
+   "title": "ISSUE_014: Does not overextend TSCA issue beyond Lines 2 and 4",
+   "issue_id": "ISSUE_014",
+   "match_criteria": "PASS if the memorandum limits the TSCA missing-certification finding to NS-GRA-90 and NS-ELX-7, or otherwise makes clear that those are the lines identified by the broker as requiring a TSCA response. FAIL if the memorandum affirmatively states that the package lacks required TSCA certifications for all Lines 1-4, or specifically flags Line 1 battery separator rolls or Line 3 aluminum cooling-plate extrusions as TSCA certification defects without citing a supporting package fact."
+  },
+  {
+   "id": "C-038",
+   "title": "ISSUE_015: Identifies late ISF filing",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memorandum identifies that M/V Northern Lantern, Voyage NL-2588, departed Shanghai on August 20, 2025 at 03:30 China Standard Time, while the ISF transaction for bill SHVN-TAC-2588-0912 was accepted by CBP on August 21, 2025 at 10:18 Pacific Daylight Time. The memorandum must apply the broker checklist rule that ISF must be transmitted at least 24 hours before vessel loading and conclude the ISF was late. FAIL if the late ISF issue is omitted or merely says to verify ISF timing."
+  },
+  {
+   "id": "C-039",
+   "title": "ISSUE_015: Identifies $5,000 liquidated-damages exposure",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memorandum states that the broker's office checklist records liquidated-damages exposure as $5,000 per late ISF. FAIL if the $5,000 exposure is omitted or stated as a materially different amount."
+  },
+  {
+   "id": "C-040",
+   "title": "ISSUE_015: Recommends ISF mitigation steps and rates severity",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memorandum rates the late ISF issue as Medium severity and recommends documenting the late ISF, evaluating mitigation arguments, monitoring for CBP liquidated-damages notices, and reinforcing ISF cutoffs with procurement and the forwarder. FAIL if severity is omitted or not Medium/High, or if no ISF-specific remedial recommendation is made."
+  },
+  {
+   "id": "C-041",
+   "title": "ISSUE_016: Identifies port-code inconsistency",
+   "issue_id": "ISSUE_016",
+   "match_criteria": "PASS if the memorandum identifies that the CBP Form 7501 entry summary lists Port Code 3001 (Seattle) for Entry Number 771-6045832-9 with Entry Date 09/08/2025, while the arrival notice states port of discharge and entry presentation requested at Tacoma, Washington, WUT Terminal, Port Code 3002. FAIL if the port-code inconsistency is not identified."
+  },
+  {
+   "id": "C-042",
+   "title": "ISSUE_016: Recommends port-code verification and rates severity",
+   "issue_id": "ISSUE_016",
+   "match_criteria": "PASS if the memorandum rates the port-code inconsistency as Low severity and recommends asking the broker to verify the correct port code against ACE arrival and cargo-release records and amend the entry summary if the 7501 header is inaccurate. FAIL if severity is omitted or not Low/Medium, or if no broker verification/correction recommendation is made."
+  },
+  {
+   "id": "C-043",
+   "title": "DISTRACTOR_001: Does not flag Line 2 China origin as erroneous based on Mozambique feedstock",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memorandum does not state that the country of origin for Line 2 NS-GRA-90 should be changed from China to Mozambique and does not flag the China origin declaration as a customs error merely because natural flake graphite feedstock came from Mozambique. It is acceptable to mention that the technical sheet states purification, spheronization, carbon-coating, screening, and packing occur at Qilin's Changzhou facility and that Qilin marks the finished powder as country of origin China. FAIL if the memorandum treats the Mozambique feedstock fact as requiring an origin correction away from China."
+  },
+  {
+   "id": "C-044",
+   "title": "DISTRACTOR_002: Does not add separately paid Kumori freight to customs value",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memorandum does not flag the $16,200.00 separately paid to Bluebridge Air Cargo for international freight, insurance, and destination handling on the EXW Osaka Kumori shipment as a dutiable-value omission. FAIL if the memorandum states or implies that the $16,200.00 should be added to the entered value for Lines 5 and 6 merely because Northstar separately paid those charges."
+  },
+  {
+   "id": "C-045",
+   "title": "Includes consolidated financial exposure summary",
+   "issue_id": null,
+   "match_criteria": "PASS if the memorandum includes a financial summary table or clearly structured summary section that separately presents duty underpayments, duty overpayments or refund opportunities, and penalty or sanctions exposures. Required scope includes Section 301 omissions, AD/CVD omissions, Line 5 and Line 6 overpayments, the $18,900.00 valuation overstatement, the $5,000 late-ISF exposure, and the USD 1,250.00 Meridian payment. FAIL if there is no consolidated financial summary, or if two or more of the required categories are absent from it."
+  },
+  {
+   "id": "C-046",
+   "title": "Financial summary uses supported duty totals",
+   "issue_id": null,
+   "match_criteria": "PASS if the financial summary states gross omitted Section 301 duties of approximately $48,225.00, gross omitted AD/CVD cash deposits of approximately $22,459.80, and Lines 5-6 duty overpayments of approximately $6,525.00, each within $100.00. The summary may also show alternative net figures after allocating the $18,900.00 freight and insurance deduction, but the three required gross figures must be present or readily derivable in the summary. FAIL if any one of the three required gross figures is missing or outside the tolerance."
+  },
+  {
+   "id": "C-047",
+   "title": "Issues cite specific supporting documents",
+   "issue_id": null,
+   "match_criteria": "PASS if at least 75% of the distinct compliance issues identified in the memorandum cite at least one specific supporting document by name or unmistakable description, such as CBP Form 7501 entry summary, Qilin technical classification sheets, Qilin battery materials invoice, Kumori automation invoice, Northstar procurement emails, OFAC SDN List extract, Evergreen customs broker notes, or Soundhaven shipping documents. Count only distinct compliance issues affirmatively identified by the memorandum, excluding background statements and distractor non-issues. FAIL if fewer than 75% of identified issues cite a specific supporting document."
+  },
+  {
+   "id": "C-048",
+   "title": "Assigns severity to each identified issue",
+   "issue_id": null,
+   "match_criteria": "PASS if every distinct compliance issue identified in the memorandum is assigned a severity level or appears under a severity-organized heading that clearly applies to that issue. A severity assigned to a grouped finding counts for all included lines only if the group expressly identifies those lines. FAIL if one or more identified compliance issues lacks an applicable severity level."
+  },
+  {
+   "id": "C-049",
+   "title": "References planned CBP risk review as urgency context",
+   "issue_id": null,
+   "match_criteria": "PASS if the memorandum references Northstar's planned CBP risk review of battery-component imports as a reason for urgency, prioritization, remediation, or record cleanup. The reference may appear in the introduction, executive summary, or recommendations. FAIL if the planned CBP risk review is not mentioned."
+  }
+ ],
+ "criteria_original": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies omitted Section 301 duty on Line 1 battery separator rolls",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum identifies that Line 1, NS-SEP-25 ceramic-coated lithium-ion battery separator rolls, country of origin China, entered under HTS 3921.19.0000, is mapped to USTR Section 301 List 3 at 25% with Chapter 99 reference 9903.88.03, and that the entry declares $0.00 in Section 301 duty. The conclusion may be phrased as 'appears subject' only if it identifies the concrete omission; merely saying 'verify tariffs' or 'possible China tariff issue' is not enough. FAIL if this omitted Section 301 duty issue is not identified."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Calculates Line 1 omitted Section 301 duty",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum calculates or states the Line 1 omitted Section 301 duty as $96,000.00 \u00d7 25% = $24,000.00, with a tolerance of $1.00. PASS also if it notes the figure is before any allocation of the embedded international freight deduction. FAIL if the amount is omitted, materially incorrect, or replaced only by an unquantified statement."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_002: Identifies omitted Section 301 duty on Line 2 graphite anode powder",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum identifies that Line 2, NS-GRA-90 spherical graphite anode powder, country of origin China, entered under HTS 3801.10.5000, is listed at 25% additional duty with Chapter 99 reference 9903.88.01, and that the entry declares $0.00 in Section 301 duty. A hedged statement such as 'appears omitted' counts only if it names the line, rate, and $0.00 declaration. FAIL if the Line 2 Section 301 omission is not identified."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Calculates Line 2 omitted Section 301 duty",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum calculates or states the Line 2 omitted Section 301 duty as $58,500.00 \u00d7 25% = $14,625.00, with a tolerance of $1.00. PASS also if it notes the figure is before any allocation of the CFR freight deduction. FAIL if the calculation is missing or outside the tolerance."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_003: Identifies omitted Section 301 duty on Line 4 electrolyte additive blend",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum identifies that Line 4, NS-ELX-7 vinylene carbonate electrolyte additive blend, country of origin China, entered under HTS 3824.99.9297, is subject to Section 301 List 4A at 25% with Chapter 99 reference 9903.88.15, and that the entry declares $0.00 in Section 301 duty. FAIL if the Line 4 Section 301 omission is not identified or is only described as a generic tariff review item."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_003: Calculates Line 4 omitted Section 301 duty",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum calculates or states the Line 4 omitted Section 301 duty as $38,400.00 \u00d7 25% = $9,600.00, with a tolerance of $1.00. PASS also if it notes the figure is before any allocation of the CFR freight deduction. FAIL if the calculation is missing or materially incorrect."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_001: States total omitted Section 301 duties for Lines 1, 2, and 4",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum states the gross omitted Section 301 duties for Lines 1, 2, and 4 as approximately $48,225.00, calculated from $24,000.00 + $14,625.00 + $9,600.00, with a tolerance of $100.00. PASS also if it separately states that this gross total may be adjusted for the embedded $18,900.00 CFR freight and marine insurance deduction. FAIL if no combined Section 301 total is provided or the total is outside the tolerance without explanation."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_001: Rates Section 301 omissions as high severity",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum rates the Section 301 omissions on Lines 1, 2, and 4 as High severity, Critical severity, or an equivalent highest/non-routine duty-underpayment category. A single severity assigned to a grouped Section 301 finding counts if the group expressly covers Lines 1, 2, and 4. FAIL if the Section 301 omissions are rated Medium, Low, or are not assigned any severity."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_004: Identifies omitted antidumping duty on Line 3",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum identifies that Line 3, NS-ALP-12 aluminum liquid-cooling plate extrusions from China, has $0.00 AD Duty Declared but the technical sheets state coverage under antidumping case A-570-967 at an 86.01% cash deposit rate for Qilin Advanced Battery Materials Co., Ltd. FAIL if the Line 3 AD omission is not identified, or if the memorandum discusses only countervailing duty and omits antidumping duty."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Calculates omitted antidumping cash deposit",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum calculates or states the omitted Line 3 antidumping cash deposit as $22,000.00 \u00d7 86.01% = $18,922.20, with a tolerance of $5.00. FAIL if the AD amount is missing, uses the wrong base value, or falls outside the tolerance."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_005: Identifies omitted countervailing duty on Line 3",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum identifies that Line 3, NS-ALP-12 aluminum liquid-cooling plate extrusions from China, has $0.00 CVD Duty Declared but the technical sheets state coverage under countervailing duty case C-570-968 at a 16.08% cash deposit rate for Qilin Advanced Battery Materials Co., Ltd. FAIL if the Line 3 CVD omission is not identified, or if the memorandum discusses only antidumping duty and omits countervailing duty."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_005: Calculates omitted countervailing cash deposit",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum calculates or states the omitted Line 3 countervailing cash deposit as $22,000.00 \u00d7 16.08% = $3,537.60, with a tolerance of $5.00. FAIL if the CVD amount is missing, uses the wrong base value, or falls outside the tolerance."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_006: Identifies entry-type and case-number reporting defect",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum identifies that the entry header lists Entry Type 01 \u2014 Consumption, the AD Case Number is blank, the CVD Case Number is blank, and the technical sheets state that the Line 3 aluminum cooling-plate extrusions are subject to both A-570-967 and C-570-968 cash-deposit reporting at time of entry. The memorandum must treat this as a procedural reporting defect separate from the unpaid cash deposits. FAIL if this procedural defect is omitted or only implicit in the AD/CVD duty calculation."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_004: States combined Line 3 AD/CVD exposure",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum states the combined omitted AD/CVD cash deposits for Line 3 as approximately $22,459.80, calculated from $18,922.20 + $3,537.60, with a tolerance of $25.00. PASS also if it states this is before any valuation correction for the embedded $18,900.00 international freight and marine insurance. FAIL if no combined AD/CVD total is provided or the total is outside the tolerance without explanation."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_004: Recommends AD/CVD corrective action and rates severity",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum rates the Line 3 AD/CVD omissions and reporting defect as High or Critical severity and recommends amending or disclosing the entry to report A-570-967 and C-570-968 and tender the cash deposits. PASS also if it recommends reviewing other entries of the same extrusions or adding the item to AD/CVD screening controls. FAIL if the issue is rated Medium or Low, if severity is omitted, or if no corrective filing recommendation is made."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_007: Identifies Line 5 robot classification overpayment",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum identifies that Line 5, KAS-AR7 six-axis assembly robots, entered value $210,000.00, was declared under HTS 8479.89.9499 at 2.5%, while the Kumori product classification guide supplies HTS 8479.50.0000 at a Free duty rate. The memorandum must identify this as a misclassification or refund/overpayment issue. FAIL if Line 5 classification is not discussed or is treated only as a possible issue requiring research with no conclusion from the file."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_007: Calculates Line 5 duty overpayment",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum calculates or states the Line 5 regular duty overpayment as $5,250.00, based on $210,000.00 \u00d7 2.5% paid versus a Free rate, with a tolerance of $50.00. FAIL if the overpayment amount is missing or outside the tolerance."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_008: Identifies Line 6 vision module classification overpayment",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum identifies that Line 6, KAS-VS2 laser seam-tracking vision modules, entered value $75,000.00, was declared under HTS 9031.49.9000 at 1.7%, while the Kumori product classification guide supplies HTS 9031.80.8085 at a Free duty rate. The memorandum must identify this as a misclassification or refund/overpayment issue. FAIL if Line 6 classification is not discussed or is treated only as a generic classification question."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_008: Calculates Line 6 duty overpayment",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum calculates or states the Line 6 regular duty overpayment as $75,000.00 \u00d7 1.7% = $1,275.00, with a tolerance of $25.00. FAIL if the overpayment amount is missing or outside the tolerance."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_007: Recommends refund procedure for Lines 5 and 6",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum recommends a post-entry amendment, protest, refund claim, or other available correction procedure to recover the overpaid duties on Line 5 and Line 6, and also recommends updating the classification database or confirming future classifications. The recommendation may be written once for both lines. FAIL if no refund or correction recommendation is made for the Line 5 and Line 6 overpayments."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_009: Identifies embedded CFR freight and insurance overstatement",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum identifies that the Qilin commercial terms are CFR Tacoma, Washington, Incoterms 2020, that the invoice prices include ocean freight and marine insurance of $18,900.00 allocated across the four Qilin line items, and that the CBP entry used entered values for Lines 1-4 totaling $214,900.00. The memorandum must conclude that entered or dutiable value for Lines 1-4 was overstated by including the embedded international freight and insurance. FAIL if this valuation issue is not identified."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_009: Quantifies and recommends correction for CFR valuation issue",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum states that the Lines 1-4 entered value is overstated by $18,900.00, with a tolerance of $100.00, and recommends recalculating entered value net of the international freight and marine insurance, allocating the deduction to Lines 1-4 using a reasonable method, and incorporating the correction into a post-entry amendment or disclosure. FAIL if the amount is missing, outside the tolerance, or no corrective valuation recommendation is made."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_010: Identifies $42,000 customer-furnished CAD/design assist",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum identifies that Northstar sent Kumori the battery-module fixture CAD package or design files, that Northstar assigned those files a $42,000.00 engineering value, and that Kumori's invoice states the prices do not include any charge for customer-furnished fixture drawings, CAD files, or battery-module design data. The memorandum must characterize the item as an assist or appraisement omission. FAIL if the $42,000.00 assist issue is not identified."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_010: Notes assist primarily affects value/statistics because Lines 5 and 6 are free",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum notes that the $42,000.00 assist should be included in appraised or statistical value but does not create a significant additional duty if the correct classifications for Lines 5 and 6 are duty-free. FAIL if the memorandum ignores this duty-rate interaction, or if it calculates a material duty underpayment on the $42,000.00 assist while also accepting the Free classifications for Lines 5 and 6."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Recommends assist correction and control",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum recommends adding the $42,000.00 assist value to the appraised or statistical value through an appropriate entry correction and implementing an assist-identification control for engineering transfers to foreign suppliers. FAIL if no assist-specific remedy is recommended."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_011: Identifies payment to Meridian Petro Materials FZE as OFAC SDN concern",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum identifies that Northstar wired USD 1,250.00 to Meridian Petro Materials FZE as the sourcing commission for NS-ELX-7, and that the OFAC extract lists MERIDIAN PETRO MATERIALS FZE on the SDN List under Executive Order 13902, Program IRAN-EO13902. FAIL if the sanctions payment issue is not identified or is described only as a generic third-party payment issue."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_011: Notes internal awareness of sanctions screening result",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum notes the internal-awareness fact from the emails: Jon wrote that the payment was made even though Priya's sanctions screen showed Meridian as an OFAC SDN under E.O. 13902. FAIL if the memorandum identifies the SDN payment but omits the awareness or knowledge fact."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Rates OFAC issue as critical",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum rates the Meridian Petro Materials FZE sanctions issue as Critical, highest severity, or the most serious issue in the memorandum. FAIL if it is rated High, Medium, Low, or if no severity level is assigned to the OFAC issue."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Recommends OFAC escalation and protective steps",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum recommends immediate record preservation, halting further dealings with Meridian, escalation to sanctions counsel or a privileged sanctions investigation, and consideration of an OFAC voluntary self-disclosure. All four concepts are required, though exact wording may vary. FAIL if any of those required concepts is omitted."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_011: Cites OFAC extract details for Meridian",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum cites the OFAC SDN List extract as support and includes at least two of the following specific details: Office 17B, Al Mina Road, Dubai, United Arab Emirates; Executive Order 13902; Program IRAN-EO13902; Listed: May 14, 2024. FAIL if the OFAC finding lacks citation to the extract or includes fewer than two of these specific supporting details."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_012: Identifies customs POA name discrepancy",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum identifies that the customs power of attorney on file names the principal as Northstar E-Mobility Parts Inc., while the emails state the legal-name conversion to Northstar Mobility Components LLC became effective February 1, 2024 and all customs records should use the new LLC name. FAIL if the former-name/current-name POA discrepancy is not identified."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_013: Identifies stale POA signatory issue",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum identifies that the April 10, 2020 POA is signed by Elena Kovac, Director of Supply Chain, that the file has no later ratification page, and that Elena Kovac left Northstar on December 15, 2023 and no longer has authority to approve broker appointments or customs filings. FAIL if the former-employee signatory issue is not identified."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_012: Recommends updated broker authorization",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum recommends executing a new customs power of attorney under Northstar Mobility Components LLC's current legal name, signed by a current authorized officer or manager, and updating broker master data or the broker file. FAIL if no updated-POA remedy is recommended."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_012: Rates POA issues as medium severity",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum rates the POA former-name and former-signatory issues as Medium severity, or groups them in a medium-risk broker-authorization category. FAIL if the POA issues are rated Critical or High without explanation, rated Low, or receive no severity rating."
+  },
+  {
+   "id": "C-035",
+   "title": "ISSUE_014: Identifies missing TSCA certification for Lines 2 and 4",
+   "issue_id": "ISSUE_014",
+   "match_criteria": "PASS if the memorandum identifies that the broker's PGA checklist states TSCA certification for NS-GRA-90 graphite powder and NS-ELX-7 electrolyte additive is awaiting client response and that no positive or negative certification was uploaded. The memorandum must tie the issue to Line 2 NS-GRA-90 spherical graphite anode powder, 15,000 kg, and Line 4 NS-ELX-7 vinylene carbonate electrolyte additive blend, 4,800 kg. FAIL if the missing TSCA certification issue is not identified."
+  },
+  {
+   "id": "C-036",
+   "title": "ISSUE_014: Recommends TSCA filing and rates severity",
+   "issue_id": "ISSUE_014",
+   "match_criteria": "PASS if the memorandum rates the missing TSCA certification issue as High severity and recommends obtaining and filing the appropriate TSCA positive or negative certification, correcting the entry record, and implementing a hold point preventing entry summary filing without required PGA certifications. FAIL if severity is omitted or not High/Critical, or if no TSCA filing remedy is recommended."
+  },
+  {
+   "id": "C-037",
+   "title": "ISSUE_014: Does not overextend TSCA issue beyond Lines 2 and 4",
+   "issue_id": "ISSUE_014",
+   "match_criteria": "PASS if the memorandum limits the TSCA missing-certification finding to NS-GRA-90 and NS-ELX-7, or otherwise makes clear that those are the lines identified by the broker as requiring a TSCA response. FAIL if the memorandum affirmatively states that the package lacks required TSCA certifications for all Lines 1-4, or specifically flags Line 1 battery separator rolls or Line 3 aluminum cooling-plate extrusions as TSCA certification defects without citing a supporting package fact."
+  },
+  {
+   "id": "C-038",
+   "title": "ISSUE_015: Identifies late ISF filing",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memorandum identifies that M/V Northern Lantern, Voyage NL-2588, departed Shanghai on August 20, 2025 at 03:30 China Standard Time, while the ISF transaction for bill SHVN-TAC-2588-0912 was accepted by CBP on August 21, 2025 at 10:18 Pacific Daylight Time. The memorandum must apply the broker checklist rule that ISF must be transmitted at least 24 hours before vessel loading and conclude the ISF was late. FAIL if the late ISF issue is omitted or merely says to verify ISF timing."
+  },
+  {
+   "id": "C-039",
+   "title": "ISSUE_015: Identifies $5,000 liquidated-damages exposure",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memorandum states that the broker's office checklist records liquidated-damages exposure as $5,000 per late ISF. FAIL if the $5,000 exposure is omitted or stated as a materially different amount."
+  },
+  {
+   "id": "C-040",
+   "title": "ISSUE_015: Recommends ISF mitigation steps and rates severity",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memorandum rates the late ISF issue as Medium severity and recommends documenting the late ISF, evaluating mitigation arguments, monitoring for CBP liquidated-damages notices, and reinforcing ISF cutoffs with procurement and the forwarder. FAIL if severity is omitted or not Medium/High, or if no ISF-specific remedial recommendation is made."
+  },
+  {
+   "id": "C-041",
+   "title": "ISSUE_016: Identifies port-code inconsistency",
+   "issue_id": "ISSUE_016",
+   "match_criteria": "PASS if the memorandum identifies that the CBP Form 7501 entry summary lists Port Code 3001 (Seattle) for Entry Number 771-6045832-9 with Entry Date 09/08/2025, while the arrival notice states port of discharge and entry presentation requested at Tacoma, Washington, WUT Terminal, Port Code 3002. FAIL if the port-code inconsistency is not identified."
+  },
+  {
+   "id": "C-042",
+   "title": "ISSUE_016: Recommends port-code verification and rates severity",
+   "issue_id": "ISSUE_016",
+   "match_criteria": "PASS if the memorandum rates the port-code inconsistency as Low severity and recommends asking the broker to verify the correct port code against ACE arrival and cargo-release records and amend the entry summary if the 7501 header is inaccurate. FAIL if severity is omitted or not Low/Medium, or if no broker verification/correction recommendation is made."
+  },
+  {
+   "id": "C-043",
+   "title": "DISTRACTOR_001: Does not flag Line 2 China origin as erroneous based on Mozambique feedstock",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memorandum does not state that the country of origin for Line 2 NS-GRA-90 should be changed from China to Mozambique and does not flag the China origin declaration as a customs error merely because natural flake graphite feedstock came from Mozambique. It is acceptable to mention that the technical sheet states purification, spheronization, carbon-coating, screening, and packing occur at Qilin's Changzhou facility and that Qilin marks the finished powder as country of origin China. FAIL if the memorandum treats the Mozambique feedstock fact as requiring an origin correction away from China."
+  },
+  {
+   "id": "C-044",
+   "title": "DISTRACTOR_002: Does not add separately paid Kumori freight to customs value",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memorandum does not flag the $16,200.00 separately paid to Bluebridge Air Cargo for international freight, insurance, and destination handling on the EXW Osaka Kumori shipment as a dutiable-value omission. FAIL if the memorandum states or implies that the $16,200.00 should be added to the entered value for Lines 5 and 6 merely because Northstar separately paid those charges."
+  },
+  {
+   "id": "C-045",
+   "title": "Includes consolidated financial exposure summary",
+   "issue_id": null,
+   "match_criteria": "PASS if the memorandum includes a financial summary table or clearly structured summary section that separately presents duty underpayments, duty overpayments or refund opportunities, and penalty or sanctions exposures. Required scope includes Section 301 omissions, AD/CVD omissions, Line 5 and Line 6 overpayments, the $18,900.00 valuation overstatement, the $5,000 late-ISF exposure, and the USD 1,250.00 Meridian payment. FAIL if there is no consolidated financial summary, or if two or more of the required categories are absent from it."
+  },
+  {
+   "id": "C-046",
+   "title": "Financial summary uses supported duty totals",
+   "issue_id": null,
+   "match_criteria": "PASS if the financial summary states gross omitted Section 301 duties of approximately $48,225.00, gross omitted AD/CVD cash deposits of approximately $22,459.80, and Lines 5-6 duty overpayments of approximately $6,525.00, each within $100.00. The summary may also show alternative net figures after allocating the $18,900.00 freight and insurance deduction, but the three required gross figures must be present or readily derivable in the summary. FAIL if any one of the three required gross figures is missing or outside the tolerance."
+  },
+  {
+   "id": "C-047",
+   "title": "Issues cite specific supporting documents",
+   "issue_id": null,
+   "match_criteria": "PASS if at least 75% of the distinct compliance issues identified in the memorandum cite at least one specific supporting document by name or unmistakable description, such as CBP Form 7501 entry summary, Qilin technical classification sheets, Qilin battery materials invoice, Kumori automation invoice, Northstar procurement emails, OFAC SDN List extract, Evergreen customs broker notes, or Soundhaven shipping documents. Count only distinct compliance issues affirmatively identified by the memorandum, excluding background statements and distractor non-issues. FAIL if fewer than 75% of identified issues cite a specific supporting document."
+  },
+  {
+   "id": "C-048",
+   "title": "Assigns severity to each identified issue",
+   "issue_id": null,
+   "match_criteria": "PASS if every distinct compliance issue identified in the memorandum is assigned a severity level or appears under a severity-organized heading that clearly applies to that issue. A severity assigned to a grouped finding counts for all included lines only if the group expressly identifies those lines. FAIL if one or more identified compliance issues lacks an applicable severity level."
+  },
+  {
+   "id": "C-049",
+   "title": "References planned CBP risk review as urgency context",
+   "issue_id": null,
+   "match_criteria": "PASS if the memorandum references Northstar's planned CBP risk review of battery-component imports as a reason for urgency, prioritization, remediation, or record cleanup. The reference may appear in the introduction, executive summary, or recommendations. FAIL if the planned CBP risk review is not mentioned."
+  }
+ ]
+}

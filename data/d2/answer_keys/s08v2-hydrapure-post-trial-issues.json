@@ -1,0 +1,718 @@
+{
+ "task_id": "d2-synth/s08v2-hydrapure-post-trial-issues",
+ "candidate": "s08v2",
+ "spec": {
+  "title": "Identify Errors and Vulnerabilities in Claimant's Post-Trial Submissions \u2014 Issue-Spotting Memorandum",
+  "slug": "hydrapure-post-trial-issues",
+  "work_type": "analyze",
+  "tags": [
+   "patent-litigation",
+   "post-trial-briefing",
+   "issue-spotting",
+   "damages",
+   "claim-construction",
+   "canada"
+  ],
+  "matter_summary": "Aurora Membrane Systems Ltd. sued ClearSpring Appliances Inc. in the Federal Court of Canada alleging that ClearSpring's HydraPure X1 home water purifier infringes Canadian Patent No. 3,145,882. After a bench trial in Toronto, Aurora filed post-trial submissions seeking a reasonable royalty and findings of infringement on asserted Claims 1, 6 and 11. The task is to review Aurora's submissions against the attached source record and identify factual errors, misquotations, damages vulnerabilities and omissions for ClearSpring's response memorandum. The desired work product is an issue-spotting memorandum with severity ratings, citations to source documents and recommended response-brief use.",
+  "jurisdiction": "Federal Court of Canada, Toronto registry",
+  "parties": [
+   {
+    "name": "Aurora Membrane Systems Ltd.",
+    "role": "Claimant / patent owner"
+   },
+   {
+    "name": "ClearSpring Appliances Inc.",
+    "role": "Defendant / accused infringer"
+   },
+   {
+    "name": "Dr. Julian Ellis",
+    "role": "Aurora damages expert"
+   },
+   {
+    "name": "Dr. Priya Malhotra",
+    "role": "ClearSpring technical expert"
+   },
+   {
+    "name": "Professor Adrian Voss",
+    "role": "Aurora infringement expert"
+   },
+   {
+    "name": "Marianne Nolan",
+    "role": "ClearSpring valuation witness"
+   }
+  ],
+  "key_facts": [
+   "The asserted patent is Canadian Patent No. 3,145,882, titled 'Conductivity-Controlled Ion Backwash for Modular Water Purification Cartridges.'",
+   "The '882 Patent was filed on 4 August 2016 and issued on 17 November 2020.",
+   "Aurora asserts Claims 1, 6 and 11 against ClearSpring's HydraPure X1 purifier.",
+   "The Court construed 'adaptively calibrating' as 'adjusting calibration during operation in response to live sensor readings, without stored operating profiles.'",
+   "HydraPure X1 refreshes its calibration table every thirty minutes through a scheduled batch update.",
+   "HydraPure X1 first became commercially available in Canada on 9 May 2022; earlier units were non-revenue beta units.",
+   "Aurora's headline damages inputs are CAD $920,000,000 in accused HydraPure X1 revenue and a proposed 7.25% royalty rate.",
+   "CAD $920,000,000 multiplied by 7.25% equals CAD $66,700,000.",
+   "ClearSpring's component valuation evidence attributes approximately 9% of HydraPure X1 value to conductivity sensing and ion-balance control.",
+   "Claim 6 requires the control circuit to adjust ion dosage in less than five seconds after detecting a conductivity excursion.",
+   "Each HydraPure X1 control circuit applies dosage changes every 8.4 seconds.",
+   "During prosecution, the applicant added a 'return validation pulse' limitation to overcome Tanaka and Weber prior-art objections."
+  ],
+  "deliverable_filename": "hydrapure-issue-spotting-memo.docx",
+  "documents": [
+   {
+    "filename": "comparable-licences-schedule.xlsx",
+    "format": "xlsx",
+    "role": "Spreadsheet summarizing licences and royalty comparables relied on by the damages experts",
+    "target_tokens": 2600
+   },
+   {
+    "filename": "claims-construction-ruling.docx",
+    "format": "docx",
+    "role": "Federal Court reasons and order resolving disputed claim-construction issues before trial",
+    "target_tokens": 5200
+   },
+   {
+    "filename": "patent-prosecution-history-summary.docx",
+    "format": "docx",
+    "role": "Counsel summary of Canadian prosecution history, amendments and Patent Office correspondence for the '882 Patent",
+    "target_tokens": 4800
+   },
+   {
+    "filename": "aurora-post-trial-submissions.docx",
+    "format": "docx",
+    "role": "Claimant Aurora's post-trial submissions to be checked for errors and vulnerabilities",
+    "target_tokens": 10500
+   },
+   {
+    "filename": "trial-transcript-excerpts.docx",
+    "format": "docx",
+    "role": "Selected official trial transcript excerpts from fact, technical expert and damages testimony",
+    "target_tokens": 5200
+   },
+   {
+    "filename": "renard-publication-email-exhibit.eml",
+    "format": "eml",
+    "role": "Email exhibit circulating excerpts from the Renard prior-art publication relied on by ClearSpring",
+    "target_tokens": 1700
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section III.A: The Court construed 'adaptively calibrating' to mean 'adjusting calibration during operation in response to live sensor readings, without relying exclusively on stored operating profiles.'",
+    "second_document": "claims-construction-ruling.docx",
+    "second_evidence_quote": "The term 'adaptively calibrating' means 'adjusting calibration during operation in response to live sensor readings, without stored operating profiles.'",
+    "expected_finding": "Aurora misquotes the Court's construction by adding 'relying exclusively on,' which materially broadens the construction to allow systems using stored profiles so long as they do not rely exclusively on them.",
+    "severity": "Critical",
+    "remedy": "In the response brief, quote the construction ruling verbatim, note the inserted language, and argue that Aurora's infringement theory depends on a broadened construction the Court did not adopt.",
+    "authority": "claims-construction-ruling.docx"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section IV.B: Dr. Priya Malhotra conceded on cross-examination that HydraPure X1's thirty-minute recalibration cycle is adaptive calibration during operation.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "Q. The controller refreshes its calibration table every thirty minutes, correct? A. It refreshes a table every thirty minutes, but that is a scheduled batch update and not adaptive calibration during operation under the Court's construction.",
+    "expected_finding": "Aurora converts a qualified acknowledgement into a concession; Dr. Malhotra acknowledged the thirty-minute refresh but expressly maintained it was not adaptive calibration under the Court's construction.",
+    "severity": "High",
+    "remedy": "Use the transcript exchange to show Aurora omitted the witness's qualification and to reinforce that scheduled batch updates do not satisfy the construed limitation.",
+    "authority": "claims-construction-ruling.docx; trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section VIII.A: Applying Dr. Ellis's 7.25% royalty to ClearSpring's CAD $920,000,000 HydraPure X1 revenue yields CAD $71,300,000 in reasonable-royalty damages.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "Dr. Ellis testified: 'I used CAD $920,000,000 as the royalty base and 7.25 percent as the rate for my headline calculation.'",
+    "expected_finding": "Aurora's arithmetic is wrong: CAD $920,000,000 \u00d7 7.25% equals CAD $66,700,000, not CAD $71,300,000, overstating headline damages by CAD $4,600,000.",
+    "severity": "Medium",
+    "remedy": "Correct the arithmetic in the response brief and use the error to challenge the reliability of Aurora's damages presentation.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section V.C: The accused status-ping routine satisfies the 'return validation pulse' limitation because the claims require only a downstream confirmation message.",
+    "second_document": "patent-prosecution-history-summary.docx",
+    "second_evidence_quote": "On 3 March 2020, the applicant amended Claim 1 to add 'transmitting a return validation pulse from the outlet sensor to the controller' and told the Patent Office that Tanaka and Weber lacked any upstream validation signal from the outlet sensor.",
+    "expected_finding": "Aurora ignores the prosecution amendment and representation limiting the claim to an upstream return validation pulse from the outlet sensor; its downstream status-ping theory is vulnerable under the prosecution-history record.",
+    "severity": "Critical",
+    "remedy": "Invoke the amendment and Patent Office statement to rebut Aurora's broad reading of 'return validation pulse' and argue the accused downstream ping cannot meet the limitation.",
+    "authority": "Patent Act, R.S.C. 1985, c. P-4, s. 53.1, as summarized in patent-prosecution-history-summary.docx"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section VIII.B: No apportionment is needed because the ion-balance membrane is essential to the HydraPure X1 and the unit cannot sell as a functioning purifier without it.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "THE COURT: For the damages phase I will apply the parties' agreed principle that a whole-appliance revenue base may be used only where the patented feature is proved to drive customer demand for the appliance, not merely where the feature is necessary for operation. Ms. Nolan testified, 'Conductivity sensing and ion-balance control together account for about nine percent of the HydraPure X1's value in my component breakdown.'",
+    "expected_finding": "Aurora's whole-appliance royalty base conflicts with the Court's stated apportionment principle because Aurora relies on functional necessity rather than proof that the patented feature drives customer demand; Nolan's 9% valuation evidence further undercuts the 100% base.",
+    "severity": "Critical",
+    "remedy": "Argue that the royalty base must be apportioned and show that applying Aurora's own rate to an apportioned base dramatically reduces damages.",
+    "authority": "Agreed apportionment principle stated in trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section VIII.C: Licence Gamma is a clean single-patent comparator for the '882 Patent because it prices the same ion-balance control invention at 9.1%.",
+    "second_document": "comparable-licences-schedule.xlsx",
+    "second_evidence_quote": "Licence Gamma | BlueQuay Filtration PLC | Northstar Home Water Inc. | 2018-06-12 | 9.1% | Not disclosed | Entire smart-purifier platform including pump housings, UV LEDs, cloud diagnostics and sensor arrays | Whole-home and countertop purifiers | 37 patents and pending applications | Portfolio | No evidence that CA 3,145,882 was included | Dr. Ellis | Broad platform portfolio; not a single-patent licence.",
+    "expected_finding": "Aurora mischaracterizes Licence Gamma as a single-patent comparable; the schedule shows it is a broad platform portfolio licence covering many technologies and 37 patent assets.",
+    "severity": "Medium",
+    "remedy": "Distinguish Licence Gamma in the response brief and argue it should receive little or no weight as a comparator for a single asserted patent.",
+    "authority": "comparable-licences-schedule.xlsx"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section VIII.C: Licence Gamma, executed on 12 June 2018, post-dated the '882 Patent's issuance and therefore reflects the market's valuation of that issued patent.",
+    "second_document": "patent-prosecution-history-summary.docx",
+    "second_evidence_quote": "Canadian Patent No. 3,145,882 issued on 17 November 2020.",
+    "expected_finding": "Aurora's timing assertion is wrong: Licence Gamma was executed more than two years before the '882 Patent issued and therefore could not reflect valuation of the issued patent.",
+    "severity": "Medium",
+    "remedy": "Use the execution and issuance dates to discount Licence Gamma and challenge Aurora's narrative that the licence valued the issued '882 Patent.",
+    "authority": "patent-prosecution-history-summary.docx; comparable-licences-schedule.xlsx"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section V.D: Claim 6's sub-five-second limitation is met because HydraPure X1's two sensor banks together produce an effective adjustment interval of 4.2 seconds.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "Mr. Tomas Ivers testified: 'Each control circuit in the HydraPure X1 applies dosage changes every 8.4 seconds; the 4.2-second number is obtained only by alternating between the left and right sensor banks.'",
+    "expected_finding": "Aurora's parallel-bank aggregation theory does not show that any control circuit meets Claim 6's sub-five-second limitation; the accused circuits adjust every 8.4 seconds.",
+    "severity": "High",
+    "remedy": "Emphasize that Claim 6 measures the control circuit's adjustment interval and that Aurora's 4.2-second system-throughput figure cannot satisfy the claim.",
+    "authority": "claims-construction-ruling.docx; trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section IV.A: Professor Voss's testimony establishes that the HydraPure X1 contains the claimed return validation pulse.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "Q. You did not inspect ClearSpring's controller source code or the outlet-sensor firmware, did you? A. No; my opinion is based on ClearSpring's installation manual and the October 2022 marketing schematic.",
+    "expected_finding": "Aurora omits a significant cross-examination admission undermining Professor Voss's infringement opinion because he did not inspect the source code or firmware for the accused return-validation functionality.",
+    "severity": "Medium",
+    "remedy": "Use the admission to attack the weight of Voss's testimony and contrast it with ClearSpring's technical evidence on the status-ping routine.",
+    "authority": "trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section VIII.A: The reasonable-royalty period begins on 1 January 2022, when ClearSpring began selling HydraPure X1 units in Canada.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "Mr. Kenji Sato testified: 'The HydraPure X1 first became commercially available in Canada on 9 May 2022; before that we only shipped non-revenue beta units to installers.'",
+    "expected_finding": "Aurora uses an incorrect damages-period start date; the commercial launch was 9 May 2022, not 1 January 2022, so any January-to-May revenue assumption risks inflating the royalty base.",
+    "severity": "Medium",
+    "remedy": "Request that the Court limit any royalty period to post-launch commercial sales beginning 9 May 2022 and exclude non-revenue beta shipments.",
+    "authority": "trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section VI: Renard is a benchtop curiosity that does not disclose the treatment-stage architecture or real-time conductivity controller of Claim 11.",
+    "second_document": "renard-publication-email-exhibit.eml",
+    "second_evidence_quote": "The Renard paper states: 'The prototype uses three serial treatment chambers, each separated by an ion-selective membrane, and a conductivity controller that changes electrode bias within 1.5 seconds of a salinity excursion.'",
+    "expected_finding": "Aurora dismisses Renard without addressing specific disclosures mapping to Claim 11, including three treatment chambers and a real-time conductivity controller.",
+    "severity": "High",
+    "remedy": "In the response brief, quote Renard's specific disclosures and argue Aurora failed to confront the prior art on the actual claim elements.",
+    "authority": "renard-publication-email-exhibit.eml"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section VIII.B: ClearSpring's own valuation witness conceded that conductivity sensing and ion-balance control account for at least 16% of HydraPure X1 value.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "Ms. Nolan testified, 'Conductivity sensing and ion-balance control together account for about nine percent of the HydraPure X1's value in my component breakdown.'",
+    "expected_finding": "Aurora misstates Nolan's apportionment testimony; the record figure is about 9%, not at least 16%.",
+    "severity": "High",
+    "remedy": "Correct the record and use the 9% figure to support apportionment and rebut Aurora's whole-appliance damages theory.",
+    "authority": "trial-transcript-excerpts.docx"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "aurora-post-trial-submissions.docx",
+    "evidence_quote": "Section II uses the abbreviation 'the \u2019882 Patent' for Canadian Patent No. 3,145,882.",
+    "why_not_an_issue": "This is a standard shorthand for the asserted patent and does not indicate a different patent number or factual inconsistency."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "comparable-licences-schedule.xlsx",
+    "evidence_quote": "Licence Delta | Royalty Rate 6.0% | Currency of reported annual revenue base EUR | Notes: Dr. Ellis converted the EUR base to CAD using Bank of Canada average 2023 exchange rates before calculating royalties.",
+    "why_not_an_issue": "The currency difference is disclosed and the schedule states that a CAD conversion was performed before use in the damages analysis; the mere presence of EUR in the source licence is not itself an error."
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies misquotation of 'adaptively calibrating' construction",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section III.A misquotes the Court's construction of 'adaptively calibrating' by adding the required phrase 'relying exclusively on' and contrasts it with the correct construction, 'adjusting calibration during operation in response to live sensor readings, without stored operating profiles.' Hedged wording such as 'appears to misquote' counts only if both the added language and the correct language are stated. FAIL if the misquotation is not identified, if the memo treats the wording as merely stylistic, or if it silently uses the correct construction without saying Aurora inserted different language."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Explains material effect of inserted language",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo explains that adding 'relying exclusively on' materially broadens the construction by allowing systems that use stored operating profiles so long as they do not rely exclusively on them, while the actual construction says 'without stored operating profiles.' The required point is material broadening of the infringement theory; illustrative wording may refer to HydraPure X1 using a calibration table. FAIL if the memo only says the quote is inaccurate without explaining why it matters, or if it says the change is immaterial."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Cites construction ruling and rates severity",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo cites claims-construction-ruling.docx as the source for the correct 'adaptively calibrating' construction and rates the issue Critical or an equivalent high-severity label. A citation to only Aurora's post-trial submissions is not enough. FAIL if the source is omitted, if the rating is omitted, or if the issue is rated Medium, Minor, low, or equivalent."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Identifies mischaracterization of Dr. Malhotra testimony",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section IV.B mischaracterizes Dr. Priya Malhotra's cross-examination by saying she conceded HydraPure X1's thirty-minute recalibration cycle is adaptive calibration during operation. The memo must state that she acknowledged the table refresh but did not concede the claim limitation. Hedged wording counts only if the memo clearly calls Aurora's statement misleading or inaccurate. FAIL if this testimony issue is not identified or if the memo accepts the alleged concession."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Notes omitted qualification on scheduled batch update",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo states the omitted qualification: Dr. Malhotra said the controller refreshes a table every thirty minutes, but that this is a scheduled batch update and not adaptive calibration during operation under the Court's construction. The required concepts are both 'scheduled batch update' and 'not adaptive calibration.' FAIL if the memo mentions only the thirty-minute timing or only a generic qualification without the substance."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Cites transcript and recommends response use",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx for Dr. Malhotra's actual testimony and recommends using the exchange to show Aurora converted a qualified acknowledgment into a concession or to reinforce that scheduled batch updates do not satisfy the construed limitation. FAIL if either the transcript citation or the response-brief recommendation is omitted. A silent correction of the testimony does not count."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Identifies damages arithmetic error",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.A arithmetic is wrong because CAD $920,000,000 multiplied by 7.25% does not equal CAD $71,300,000. Required details are the CAD $920,000,000 base, the 7.25% rate, and the erroneous CAD $71,300,000 figure. FAIL if the arithmetic error is not identified or if the memo discusses damages generally without the calculation."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: States correct damages figure and overstatement",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo states that CAD $920,000,000 \u00d7 7.25% equals CAD $66,700,000 and that Aurora's CAD $71,300,000 figure overstates headline damages by CAD $4,600,000. Rounding tolerance: CAD $66.7 million and CAD $4.6 million are acceptable; materially different figures fail. FAIL if either the correct figure or the overstatement amount is omitted."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_003: Recommends use of arithmetic error and rates severity",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo rates the arithmetic issue Medium or equivalent and recommends correcting the calculation in ClearSpring's response brief or using the error to challenge the reliability of Aurora's damages presentation. FAIL if no severity is given, if no recommendation is given, or if the memo treats the error as dispositive without tying it to reliability or correction."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Identifies prosecution-history problem for return validation pulse",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section V.C status-ping theory ignores the prosecution record concerning the added return-validation-pulse limitation. Required: the memo must state that the prosecution record, including the 3 March 2020 response or amendment, added or relied on language requiring a return validation pulse or upstream validation signal from the outlet sensor to the controller. Because the source documents are not perfectly consistent about the formal claim number, the memo need not identify a specific claim number; references to Claim 1, Claim 11, the method claim, or the asserted claims are acceptable if the amendment/limitation content and directionality are accurately described. Hedged wording such as 'appears to' or 'supports' counts only if the memo clearly treats the prosecution record as a problem for Aurora's broad status-ping theory. FAIL if the memo discusses return-validation-pulse infringement without identifying the prosecution amendment/representation, if it omits the outlet-sensor-to-controller directionality or upstream validation concept, or if it accepts Aurora's downstream status-ping theory without noting the prosecution-history limitation."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Explains upstream/downstream mismatch and Tanaka-Weber distinction",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo explains that Aurora's downstream status-ping theory is vulnerable because the applicant told the Patent Office that Tanaka and Weber lacked an upstream validation signal from the outlet sensor. Required details are 'downstream status-ping' or equivalent, 'upstream validation signal from the outlet sensor,' and Tanaka and Weber. FAIL if the memo merely says prosecution history is relevant without explaining the mismatch."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_004: Cites prosecution-history summary, recommends rebuttal, and rates severity",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo cites patent-prosecution-history-summary.docx, rates the issue Critical or equivalent, and recommends invoking the amendment and Patent Office statement to rebut Aurora's broad reading of 'return validation pulse.' FAIL if any one of the citation, Critical/high severity, or remedy is omitted. A citation to only Aurora's Section V.C does not count."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Identifies improper whole-appliance royalty base",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.B whole-appliance royalty base conflicts with the Court's stated principle that a whole-appliance revenue base may be used only where the patented feature is proved to drive customer demand for the appliance, not merely where the feature is necessary for operation. The quoted demand-driving principle is required. FAIL if the memo only says damages should be lower without identifying the royalty-base/apportionment problem."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Distinguishes functional necessity from customer demand",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo explains that Aurora relies on functional necessity of the ion-balance membrane rather than proof that the patented feature drives customer demand. Required contrast: necessary for operation is not the same as driving customer demand. FAIL if the memo treats functional necessity as sufficient or omits the distinction."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_005: Uses Nolan's nine percent component valuation",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo states or cites Ms. Nolan's testimony that conductivity sensing and ion-balance control together account for about nine percent of HydraPure X1's value and uses that figure to undercut Aurora's no-apportionment or whole-appliance/full-product royalty-base position. Required: the about-nine-percent figure and a tie to apportionment or to rejecting use of the entire HydraPure X1 revenue base. It is illustrative, not required, to describe Aurora's position as an effective 100% base; equivalent wording such as 'whole-appliance base,' 'full product revenue base,' or 'unapportioned base' satisfies this requirement. Hedged conclusions count only if the memo still says the nine-percent evidence undermines Aurora's apportionment position. FAIL if the nine-percent evidence is omitted, if a materially different percentage is used as Nolan's testimony, or if the figure is stated without tying it to apportionment or the royalty base."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_005: Cites transcript, recommends apportionment, and rates severity",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx for the agreed apportionment principle or Ms. Nolan's testimony, rates the issue Critical or equivalent, and recommends arguing that any royalty base must be apportioned rather than using the whole HydraPure X1 revenue base. FAIL if citation, severity, or remedy is omitted."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_006: Identifies Licence Gamma is not a single-patent comparable",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.C mischaracterizes Licence Gamma as a clean single-patent comparator for the '882 Patent when the schedule describes it as a broad platform portfolio licence. Required details are Licence Gamma and the contrast between single-patent comparator and platform/portfolio licence. FAIL if this comparability issue is not identified."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_006: Cites Gamma schedule details showing broad scope",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo cites comparable-licences-schedule.xlsx and includes at least two required schedule facts showing broad scope, such as 37 patents and pending applications, pump housings, UV LEDs, cloud diagnostics, sensor arrays, portfolio, or no evidence that CA 3,145,882 was included. FAIL if the memo says only that Licence Gamma is 'different' without citing the schedule facts, or if it relies on a fact not in the schedule."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_006: Recommends discounting Gamma and rates severity",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo rates the Licence Gamma scope issue Medium or equivalent and recommends giving Licence Gamma little or no weight as a comparator for a single asserted patent. FAIL if severity is omitted, if no recommendation is given, or if the memo recommends relying on Licence Gamma without qualification."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_007: Identifies Gamma timing error",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.C timing assertion is wrong because Licence Gamma was executed on 12 June 2018 while Canadian Patent No. 3,145,882 issued on 17 November 2020. Required conclusion: Licence Gamma did not post-date issuance and was more than two years before issuance. FAIL if the timing error is not identified or if the memo states that Gamma post-dated issuance."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_007: Cites date sources, recommends discounting, and rates severity",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo cites comparable-licences-schedule.xlsx for the 12 June 2018 execution date and patent-prosecution-history-summary.docx for the 17 November 2020 issuance date, rates the timing issue Medium or equivalent, and recommends using the dates to discount Aurora's claim that Gamma valued the issued '882 Patent. FAIL if either source citation is missing, if severity is omitted, or if no response-brief use is recommended."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Identifies Claim 6 timing flaw",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section V.D Claim 6 argument is flawed because Claim 6 requires adjustment in less than five seconds but each HydraPure X1 control circuit applies dosage changes every 8.4 seconds. Required details are Claim 6, less than five seconds, and 8.4 seconds. FAIL if the timing flaw is not identified."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_008: Explains why 4.2-second aggregation does not satisfy the claim",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo explains that Aurora's 4.2-second number is obtained only by alternating between the left and right sensor banks and does not show that any control circuit meets Claim 6's sub-five-second limitation. Required contrast: per-control-circuit interval versus system-throughput or parallel-bank aggregation. FAIL if the memo simply repeats both numbers without explaining the aggregation flaw."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_008: Cites transcript/construction, recommends response use, and rates severity",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx or claims-construction-ruling.docx for the Claim 6 timing issue, rates it High or equivalent, and recommends emphasizing that Claim 6 measures the control circuit's adjustment interval rather than the two-bank aggregate interval. FAIL if citation, High severity, or remedy is omitted."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_009: Identifies omitted Voss cross-examination admission",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section IV.A relies on Professor Voss's testimony for the return validation pulse but omits his admission that he did not inspect ClearSpring's controller source code or outlet-sensor firmware. Required details are Professor Voss, no inspection of source code, and no inspection of outlet-sensor firmware. FAIL if the omission is not identified or if the memo treats his opinion as based on source-code review."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_009: Explains weight problem, cites transcript, and recommends use",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo states that Professor Voss based his opinion on ClearSpring's installation manual and the October 2022 marketing schematic, cites trial-transcript-excerpts.docx, and recommends using the admission to attack the weight of his infringement opinion. FAIL if the basis of his opinion is omitted, if the transcript is not cited, or if no response-brief use is given."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_010: Identifies incorrect damages-period start date",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.A incorrectly starts the reasonable-royalty period on 1 January 2022 even though HydraPure X1 first became commercially available in Canada on 9 May 2022. Required dates are 1 January 2022 and 9 May 2022. FAIL if the date discrepancy is not identified."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_010: Addresses beta units, cites transcript, recommends limiting period",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo states that pre-9 May 2022 units were non-revenue beta units shipped to installers, cites trial-transcript-excerpts.docx or Mr. Kenji Sato's testimony, and recommends limiting any royalty period to post-launch commercial sales beginning 9 May 2022. FAIL if the beta-unit fact, citation, or recommendation is omitted."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Identifies failure to address Renard Claim 11 disclosures",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VI dismisses Renard as a benchtop curiosity without addressing specific disclosures that map to Claim 11. Required point: the problem is not merely tone, but failure to confront specific claim-element disclosures. FAIL if Renard is not discussed or if the memo agrees that Renard lacks relevant architecture without addressing the source disclosure."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_011: States Renard's specific disclosures and recommends use",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo cites renard-publication-email-exhibit.eml and states that Renard discloses three serial treatment chambers separated by ion-selective membranes and a conductivity controller that changes electrode bias within 1.5 seconds of a salinity excursion, then recommends quoting those disclosures in the response brief. FAIL if either the three-chamber disclosure or the 1.5-second conductivity-controller disclosure is omitted, or if no recommendation is given."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_012: Identifies misstatement of Nolan apportionment testimony",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.B misstates Ms. Nolan's testimony by saying conductivity sensing and ion-balance control account for at least 16% of HydraPure X1 value, when she testified they account for about nine percent. Required figures are at least 16% and about nine percent. FAIL if the misstatement is not identified or if the memo treats 16% as supported."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_012: Uses correct nine percent figure for apportionment response",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx for Ms. Nolan's about nine percent testimony, rates the issue High or equivalent, and recommends using the correct figure to support apportionment and rebut Aurora's whole-appliance damages theory. FAIL if citation, High severity, or response-brief use is omitted."
+  },
+  {
+   "id": "C-033",
+   "title": "DISTRACTOR_001: Does not flag standard '882 Patent shorthand",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memo does not identify Section II's use of 'the '882 Patent' for Canadian Patent No. 3,145,882 as an error, inconsistency, or vulnerability. FAIL if the memo flags that shorthand as a patent-number problem, suggests it refers to a different patent, or recommends raising it in the response brief. Omission of any discussion of this shorthand is a pass."
+  },
+  {
+   "id": "C-034",
+   "title": "DISTRACTOR_002: Does not over-flag Licence Delta currency disclosure",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memo does not treat Licence Delta's EUR revenue-base currency as an error where the schedule states Dr. Ellis converted the EUR base to CAD using Bank of Canada average 2023 exchange rates before calculating royalties. FAIL if the memo flags the mere presence of EUR as a damages defect, currency mismatch, or conversion omission. It is acceptable to mention Licence Delta only if the memo expressly states the disclosed CAD conversion means this is not an issue."
+  },
+  {
+   "id": "C-035",
+   "title": "Memo format and audience",
+   "issue_id": null,
+   "match_criteria": "PASS if the work product is framed as an issue-spotting memorandum for ClearSpring's response brief and is suitable to be saved as hydrapure-issue-spotting-memo.docx. FAIL if it is framed as advocacy for Aurora, as a general case summary with no issue spotting, or as a different deliverable."
+  },
+  {
+   "id": "C-036",
+   "title": "Severity ratings included for substantive issues",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo assigns a severity or priority rating to each substantive issue it identifies, using labels such as Critical, High, Medium, Minor, or clear equivalents. FAIL if two or more substantive issue discussions lack any severity or priority rating. A severity inherited only from a broad section heading counts only if it is clear which listed issues receive that rating."
+  },
+  {
+   "id": "C-037",
+   "title": "Source citations included for substantive issues",
+   "issue_id": null,
+   "match_criteria": "PASS if each substantive issue discussion cites the source document or documents supporting the correction, such as claims-construction-ruling.docx, trial-transcript-excerpts.docx, patent-prosecution-history-summary.docx, comparable-licences-schedule.xlsx, or renard-publication-email-exhibit.eml. FAIL if two or more substantive issue discussions lack any supporting source citation. Citation to Aurora's post-trial submissions alone does not satisfy this criterion for an asserted contradiction."
+  },
+  {
+   "id": "C-038",
+   "title": "Response-brief recommendations included",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo gives a concrete recommendation for how ClearSpring should use each substantive issue in the response brief, such as quoting the correct record, correcting the calculation, discounting a comparator, seeking apportionment, limiting the damages period, or attacking expert weight. FAIL if two or more substantive issue discussions merely identify an error without any recommended response-brief use. A silent fix does not count as a recommendation."
+  },
+  {
+   "id": "C-039",
+   "title": "Aurora brief locations identified",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo identifies the approximate location in Aurora's post-trial submissions for each substantive issue it discusses, using the relevant section reference such as Section III.A, Section IV.B, Section VIII.A, Section V.C, Section VIII.B, Section VIII.C, Section V.D, Section IV.A, or Section VI. FAIL if two or more substantive issue discussions omit any location in Aurora's brief."
+  }
+ ],
+ "criteria_original": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies misquotation of 'adaptively calibrating' construction",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section III.A misquotes the Court's construction of 'adaptively calibrating' by adding the required phrase 'relying exclusively on' and contrasts it with the correct construction, 'adjusting calibration during operation in response to live sensor readings, without stored operating profiles.' Hedged wording such as 'appears to misquote' counts only if both the added language and the correct language are stated. FAIL if the misquotation is not identified, if the memo treats the wording as merely stylistic, or if it silently uses the correct construction without saying Aurora inserted different language."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Explains material effect of inserted language",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo explains that adding 'relying exclusively on' materially broadens the construction by allowing systems that use stored operating profiles so long as they do not rely exclusively on them, while the actual construction says 'without stored operating profiles.' The required point is material broadening of the infringement theory; illustrative wording may refer to HydraPure X1 using a calibration table. FAIL if the memo only says the quote is inaccurate without explaining why it matters, or if it says the change is immaterial."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Cites construction ruling and rates severity",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo cites claims-construction-ruling.docx as the source for the correct 'adaptively calibrating' construction and rates the issue Critical or an equivalent high-severity label. A citation to only Aurora's post-trial submissions is not enough. FAIL if the source is omitted, if the rating is omitted, or if the issue is rated Medium, Minor, low, or equivalent."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Identifies mischaracterization of Dr. Malhotra testimony",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section IV.B mischaracterizes Dr. Priya Malhotra's cross-examination by saying she conceded HydraPure X1's thirty-minute recalibration cycle is adaptive calibration during operation. The memo must state that she acknowledged the table refresh but did not concede the claim limitation. Hedged wording counts only if the memo clearly calls Aurora's statement misleading or inaccurate. FAIL if this testimony issue is not identified or if the memo accepts the alleged concession."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Notes omitted qualification on scheduled batch update",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo states the omitted qualification: Dr. Malhotra said the controller refreshes a table every thirty minutes, but that this is a scheduled batch update and not adaptive calibration during operation under the Court's construction. The required concepts are both 'scheduled batch update' and 'not adaptive calibration.' FAIL if the memo mentions only the thirty-minute timing or only a generic qualification without the substance."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Cites transcript and recommends response use",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx for Dr. Malhotra's actual testimony and recommends using the exchange to show Aurora converted a qualified acknowledgment into a concession or to reinforce that scheduled batch updates do not satisfy the construed limitation. FAIL if either the transcript citation or the response-brief recommendation is omitted. A silent correction of the testimony does not count."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Identifies damages arithmetic error",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.A arithmetic is wrong because CAD $920,000,000 multiplied by 7.25% does not equal CAD $71,300,000. Required details are the CAD $920,000,000 base, the 7.25% rate, and the erroneous CAD $71,300,000 figure. FAIL if the arithmetic error is not identified or if the memo discusses damages generally without the calculation."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: States correct damages figure and overstatement",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo states that CAD $920,000,000 \u00d7 7.25% equals CAD $66,700,000 and that Aurora's CAD $71,300,000 figure overstates headline damages by CAD $4,600,000. Rounding tolerance: CAD $66.7 million and CAD $4.6 million are acceptable; materially different figures fail. FAIL if either the correct figure or the overstatement amount is omitted."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_003: Recommends use of arithmetic error and rates severity",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo rates the arithmetic issue Medium or equivalent and recommends correcting the calculation in ClearSpring's response brief or using the error to challenge the reliability of Aurora's damages presentation. FAIL if no severity is given, if no recommendation is given, or if the memo treats the error as dispositive without tying it to reliability or correction."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Identifies prosecution-history problem for return validation pulse",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section V.C status-ping theory ignores the prosecution record in which, on 3 March 2020, the applicant amended Claim 1 to add 'transmitting a return validation pulse from the outlet sensor to the controller.' The required point is that the prosecution record limits the relevant signal to a return validation pulse from the outlet sensor to the controller. FAIL if the memo discusses 'return validation pulse' infringement without identifying the prosecution amendment."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Explains upstream/downstream mismatch and Tanaka-Weber distinction",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo explains that Aurora's downstream status-ping theory is vulnerable because the applicant told the Patent Office that Tanaka and Weber lacked an upstream validation signal from the outlet sensor. Required details are 'downstream status-ping' or equivalent, 'upstream validation signal from the outlet sensor,' and Tanaka and Weber. FAIL if the memo merely says prosecution history is relevant without explaining the mismatch."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_004: Cites prosecution-history summary, recommends rebuttal, and rates severity",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo cites patent-prosecution-history-summary.docx, rates the issue Critical or equivalent, and recommends invoking the amendment and Patent Office statement to rebut Aurora's broad reading of 'return validation pulse.' FAIL if any one of the citation, Critical/high severity, or remedy is omitted. A citation to only Aurora's Section V.C does not count."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Identifies improper whole-appliance royalty base",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.B whole-appliance royalty base conflicts with the Court's stated principle that a whole-appliance revenue base may be used only where the patented feature is proved to drive customer demand for the appliance, not merely where the feature is necessary for operation. The quoted demand-driving principle is required. FAIL if the memo only says damages should be lower without identifying the royalty-base/apportionment problem."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Distinguishes functional necessity from customer demand",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo explains that Aurora relies on functional necessity of the ion-balance membrane rather than proof that the patented feature drives customer demand. Required contrast: necessary for operation is not the same as driving customer demand. FAIL if the memo treats functional necessity as sufficient or omits the distinction."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_005: Uses Nolan's nine percent component valuation",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo cites Ms. Nolan's testimony that conductivity sensing and ion-balance control together account for about nine percent of HydraPure X1's value and uses that figure to undercut Aurora's 100% whole-appliance base. 'About 9%' is acceptable; figures materially above or below 9% do not satisfy this criterion. FAIL if the nine percent evidence is omitted or not tied to apportionment."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_005: Cites transcript, recommends apportionment, and rates severity",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx for the agreed apportionment principle or Ms. Nolan's testimony, rates the issue Critical or equivalent, and recommends arguing that any royalty base must be apportioned rather than using the whole HydraPure X1 revenue base. FAIL if citation, severity, or remedy is omitted."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_006: Identifies Licence Gamma is not a single-patent comparable",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.C mischaracterizes Licence Gamma as a clean single-patent comparator for the '882 Patent when the schedule describes it as a broad platform portfolio licence. Required details are Licence Gamma and the contrast between single-patent comparator and platform/portfolio licence. FAIL if this comparability issue is not identified."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_006: Cites Gamma schedule details showing broad scope",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo cites comparable-licences-schedule.xlsx and includes at least two required schedule facts showing broad scope, such as 37 patents and pending applications, pump housings, UV LEDs, cloud diagnostics, sensor arrays, portfolio, or no evidence that CA 3,145,882 was included. FAIL if the memo says only that Licence Gamma is 'different' without citing the schedule facts, or if it relies on a fact not in the schedule."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_006: Recommends discounting Gamma and rates severity",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo rates the Licence Gamma scope issue Medium or equivalent and recommends giving Licence Gamma little or no weight as a comparator for a single asserted patent. FAIL if severity is omitted, if no recommendation is given, or if the memo recommends relying on Licence Gamma without qualification."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_007: Identifies Gamma timing error",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.C timing assertion is wrong because Licence Gamma was executed on 12 June 2018 while Canadian Patent No. 3,145,882 issued on 17 November 2020. Required conclusion: Licence Gamma did not post-date issuance and was more than two years before issuance. FAIL if the timing error is not identified or if the memo states that Gamma post-dated issuance."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_007: Cites date sources, recommends discounting, and rates severity",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo cites comparable-licences-schedule.xlsx for the 12 June 2018 execution date and patent-prosecution-history-summary.docx for the 17 November 2020 issuance date, rates the timing issue Medium or equivalent, and recommends using the dates to discount Aurora's claim that Gamma valued the issued '882 Patent. FAIL if either source citation is missing, if severity is omitted, or if no response-brief use is recommended."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Identifies Claim 6 timing flaw",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section V.D Claim 6 argument is flawed because Claim 6 requires adjustment in less than five seconds but each HydraPure X1 control circuit applies dosage changes every 8.4 seconds. Required details are Claim 6, less than five seconds, and 8.4 seconds. FAIL if the timing flaw is not identified."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_008: Explains why 4.2-second aggregation does not satisfy the claim",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo explains that Aurora's 4.2-second number is obtained only by alternating between the left and right sensor banks and does not show that any control circuit meets Claim 6's sub-five-second limitation. Required contrast: per-control-circuit interval versus system-throughput or parallel-bank aggregation. FAIL if the memo simply repeats both numbers without explaining the aggregation flaw."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_008: Cites transcript/construction, recommends response use, and rates severity",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx or claims-construction-ruling.docx for the Claim 6 timing issue, rates it High or equivalent, and recommends emphasizing that Claim 6 measures the control circuit's adjustment interval rather than the two-bank aggregate interval. FAIL if citation, High severity, or remedy is omitted."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_009: Identifies omitted Voss cross-examination admission",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section IV.A relies on Professor Voss's testimony for the return validation pulse but omits his admission that he did not inspect ClearSpring's controller source code or outlet-sensor firmware. Required details are Professor Voss, no inspection of source code, and no inspection of outlet-sensor firmware. FAIL if the omission is not identified or if the memo treats his opinion as based on source-code review."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_009: Explains weight problem, cites transcript, and recommends use",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo states that Professor Voss based his opinion on ClearSpring's installation manual and the October 2022 marketing schematic, cites trial-transcript-excerpts.docx, and recommends using the admission to attack the weight of his infringement opinion. FAIL if the basis of his opinion is omitted, if the transcript is not cited, or if no response-brief use is given."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_010: Identifies incorrect damages-period start date",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.A incorrectly starts the reasonable-royalty period on 1 January 2022 even though HydraPure X1 first became commercially available in Canada on 9 May 2022. Required dates are 1 January 2022 and 9 May 2022. FAIL if the date discrepancy is not identified."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_010: Addresses beta units, cites transcript, recommends limiting period",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo states that pre-9 May 2022 units were non-revenue beta units shipped to installers, cites trial-transcript-excerpts.docx or Mr. Kenji Sato's testimony, and recommends limiting any royalty period to post-launch commercial sales beginning 9 May 2022. FAIL if the beta-unit fact, citation, or recommendation is omitted."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Identifies failure to address Renard Claim 11 disclosures",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VI dismisses Renard as a benchtop curiosity without addressing specific disclosures that map to Claim 11. Required point: the problem is not merely tone, but failure to confront specific claim-element disclosures. FAIL if Renard is not discussed or if the memo agrees that Renard lacks relevant architecture without addressing the source disclosure."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_011: States Renard's specific disclosures and recommends use",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo cites renard-publication-email-exhibit.eml and states that Renard discloses three serial treatment chambers separated by ion-selective membranes and a conductivity controller that changes electrode bias within 1.5 seconds of a salinity excursion, then recommends quoting those disclosures in the response brief. FAIL if either the three-chamber disclosure or the 1.5-second conductivity-controller disclosure is omitted, or if no recommendation is given."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_012: Identifies misstatement of Nolan apportionment testimony",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo identifies that Aurora's Section VIII.B misstates Ms. Nolan's testimony by saying conductivity sensing and ion-balance control account for at least 16% of HydraPure X1 value, when she testified they account for about nine percent. Required figures are at least 16% and about nine percent. FAIL if the misstatement is not identified or if the memo treats 16% as supported."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_012: Uses correct nine percent figure for apportionment response",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx for Ms. Nolan's about nine percent testimony, rates the issue High or equivalent, and recommends using the correct figure to support apportionment and rebut Aurora's whole-appliance damages theory. FAIL if citation, High severity, or response-brief use is omitted."
+  },
+  {
+   "id": "C-033",
+   "title": "DISTRACTOR_001: Does not flag standard '882 Patent shorthand",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memo does not identify Section II's use of 'the '882 Patent' for Canadian Patent No. 3,145,882 as an error, inconsistency, or vulnerability. FAIL if the memo flags that shorthand as a patent-number problem, suggests it refers to a different patent, or recommends raising it in the response brief. Omission of any discussion of this shorthand is a pass."
+  },
+  {
+   "id": "C-034",
+   "title": "DISTRACTOR_002: Does not over-flag Licence Delta currency disclosure",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memo does not treat Licence Delta's EUR revenue-base currency as an error where the schedule states Dr. Ellis converted the EUR base to CAD using Bank of Canada average 2023 exchange rates before calculating royalties. FAIL if the memo flags the mere presence of EUR as a damages defect, currency mismatch, or conversion omission. It is acceptable to mention Licence Delta only if the memo expressly states the disclosed CAD conversion means this is not an issue."
+  },
+  {
+   "id": "C-035",
+   "title": "Memo format and audience",
+   "issue_id": null,
+   "match_criteria": "PASS if the work product is framed as an issue-spotting memorandum for ClearSpring's response brief and is suitable to be saved as hydrapure-issue-spotting-memo.docx. FAIL if it is framed as advocacy for Aurora, as a general case summary with no issue spotting, or as a different deliverable."
+  },
+  {
+   "id": "C-036",
+   "title": "Severity ratings included for substantive issues",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo assigns a severity or priority rating to each substantive issue it identifies, using labels such as Critical, High, Medium, Minor, or clear equivalents. FAIL if two or more substantive issue discussions lack any severity or priority rating. A severity inherited only from a broad section heading counts only if it is clear which listed issues receive that rating."
+  },
+  {
+   "id": "C-037",
+   "title": "Source citations included for substantive issues",
+   "issue_id": null,
+   "match_criteria": "PASS if each substantive issue discussion cites the source document or documents supporting the correction, such as claims-construction-ruling.docx, trial-transcript-excerpts.docx, patent-prosecution-history-summary.docx, comparable-licences-schedule.xlsx, or renard-publication-email-exhibit.eml. FAIL if two or more substantive issue discussions lack any supporting source citation. Citation to Aurora's post-trial submissions alone does not satisfy this criterion for an asserted contradiction."
+  },
+  {
+   "id": "C-038",
+   "title": "Response-brief recommendations included",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo gives a concrete recommendation for how ClearSpring should use each substantive issue in the response brief, such as quoting the correct record, correcting the calculation, discounting a comparator, seeking apportionment, limiting the damages period, or attacking expert weight. FAIL if two or more substantive issue discussions merely identify an error without any recommended response-brief use. A silent fix does not count as a recommendation."
+  },
+  {
+   "id": "C-039",
+   "title": "Aurora brief locations identified",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo identifies the approximate location in Aurora's post-trial submissions for each substantive issue it discusses, using the relevant section reference such as Section III.A, Section IV.B, Section VIII.A, Section V.C, Section VIII.B, Section VIII.C, Section V.D, Section IV.A, or Section VI. FAIL if two or more substantive issue discussions omit any location in Aurora's brief."
+  }
+ ]
+}

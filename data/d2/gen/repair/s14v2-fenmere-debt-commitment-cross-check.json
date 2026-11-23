@@ -1,0 +1,49 @@
+{
+ "key": "s14v2-fenmere-debt-commitment-cross-check",
+ "model": "gpt-5.5",
+ "usage": [
+  35788,
+  0,
+  4128
+ ],
+ "output": {
+  "severity_scale": "For severity grading, Critical means the report's top-tier risk (for example, a deviation that threatens completion, committed financing availability, or a material purchase-price/funding outcome); High means a serious deviation requiring a signing/closing drafting or process fix; Medium means a moderate timing, covenant, allocation, or mechanics issue that should be conformed but is less likely to prevent completion by itself; Low means a minor drafting, presentation, or process point. If a report uses different labels, grade by the equivalent tier and any issue-specific allowance in the rubric.",
+  "decisions": [
+   {
+    "id": "C-017",
+    "action": "rewrite",
+    "title": "ISSUE_009: Identifies net debt exclusions inconsistent with SPA Indebtedness treatment",
+    "match_criteria": "PASS if the report identifies that the share-purchase-agreement.docx Indebtedness provisions include finance lease liabilities and performance bond exposure, and that fenmere-financial-summary.xlsx Net Debt Bridge / seller bridge excludes finance leases of \u00a33,600,000 and standby performance bonds of \u00a32,400,000 from the \u00a335,300,000 Estimated Net Debt figure. The REQUIRED elements are: the \u00a33,600,000 finance leases, the \u00a32,400,000 standby performance bonds, the \u00a335,300,000 seller bridge / Estimated Net Debt figure, and a link to the SPA Indebtedness treatment. Citations to Clause 3.1, Clause 5.4, Schedule 3.3, or Schedule 3.4 are illustrative; any clear citation to the SPA Indebtedness provisions counts. Hedged wording such as 'appears inconsistent' or 'requires reconciliation' counts if paired with the required figures and SPA-definition link. FAIL if the report omits either excluded item, omits the SPA definition/treatment link, treats the exclusions as acceptable without saying the SPA definition or bridge must be changed, or omits this issue entirely.",
+    "reason": "The operative SPA and financial summary support the planted net-debt exclusion issue, but the original wording could be read too rigidly in light of the deal-team email's less precise comment about performance bonds. The rewrite anchors grading to the documents and figures a grader can verify."
+   },
+   {
+    "id": "C-023",
+    "action": "rewrite",
+    "title": "ISSUE_012: Identifies CMA clearance timing and commitment-extension gap",
+    "match_criteria": "PASS if the report identifies that Section 7.1(a) of the share-purchase-agreement.docx makes Completion conditional on CMA clearance, non-reference to Phase 2, or expiry of the applicable statutory/review period, and also identifies that the debt-commitment-letter.docx recognises CMA clearance/expiry as relevant to Initial Utilisation or Completion, including through Schedule 2 item 1.3, Schedule 2 item 1.2, or clause 12.5. The report must also identify the funding-availability gap: the debt commitments terminate on 15 September 2026 unless Initial Utilisation has occurred and the commitment letter does not provide an automatic CMA-delay extension through the SPA Long-Stop Date of 30 September 2026. REQUIRED elements are the SPA CMA condition, the debt commitment's CMA acknowledgement or condition, and the absence of an automatic extension/availability protection for CMA delay through the SPA long-stop. References to the exact Schedule 2 item numbers are illustrative if the content is clearly identified. Hedged wording such as 'could leave a timing gap' counts if it includes the required documents and extension gap. FAIL if the report omits the CMA timing/extension issue entirely, says the commitment letter is silent on CMA clearance without acknowledging Schedule 2 item 1.3 or equivalent CMA language, treats CMA clearance as irrelevant to funding, or fails to connect the point to commitment availability.",
+    "reason": "The original criterion was contradicted by the debt commitment letter because Schedule 2 item 1.3 expressly requires evidence of CMA clearance/expiry. The supportable planted issue is the CMA-delay/commitment-expiry extension gap, not Schedule 2 silence."
+   },
+   {
+    "id": "C-025",
+    "action": "rewrite",
+    "title": "ISSUE_001 rated Critical, High, or equivalent top-tier risk",
+    "match_criteria": "PASS if the Long-Stop Date versus commitment-expiry issue is rated Critical or High, or is placed in the report's highest risk tier if the report uses labels other than Critical/High/Medium/Low. A source-document-consistent 'High' rating counts even if the report has no separate 'Critical' category. The REQUIRED element is an unambiguous severity/risk ranking attached to this issue or to a section that contains only this issue. Hedged phrases such as 'important' or 'could be serious' do not count unless they are part of a clear severity label or risk tier. FAIL if the issue is rated Medium, Low, informational, unrated, placed below the report's top serious-risk tier, or omitted entirely.",
+    "reason": "The deal-team materials use High as the proposed top tier and do not provide a Critical label. Requiring Critical and failing High would unfairly penalize a report that follows the documents."
+   },
+   {
+    "id": "C-026",
+    "action": "rewrite",
+    "title": "ISSUE_002 rated High or Medium risk",
+    "match_criteria": "PASS if the Accounts Warranty mismatch is rated High or Medium, or an equivalent serious or moderate non-low risk tier. The REQUIRED element is an unambiguous severity/risk ranking attached to this issue or to a section that contains only this issue. Hedged phrases such as 'could be important' do not count as a severity rating unless paired with a clear High/Medium or equivalent label. FAIL if the issue is rated Critical, Low, informational, unrated, or omitted entirely.",
+    "reason": "The documents contain the warranty-list mismatch, but they do not provide a specific severity for it and one deal-team email generally downplays warranty inconsistencies. Allowing High or Medium makes the severity grading document-fair while still requiring the issue to be treated as more than a low/informational point."
+   },
+   {
+    "id": "C-028",
+    "action": "rewrite",
+    "title": "ISSUE_009 rated Critical, High, or equivalent top-tier/serious risk",
+    "match_criteria": "PASS if the net debt understatement from excluded finance leases and standby performance bonds is rated Critical or High, or is placed in the report's highest or serious-risk tier if the report uses different labels. A 'High' rating expressly counts, including where High is the report's top available category. The REQUIRED element is an unambiguous severity/risk ranking attached to this net debt issue or to a section that contains only this issue. Hedged phrases such as 'could affect value' do not count unless paired with a clear severity label or risk tier. FAIL if the issue is rated Medium, Low, informational, unrated, not clearly tied to the net debt issue, or omitted entirely.",
+    "reason": "The financial summary and deal-team email rank the net debt/performance bond issue as High, not Critical. The rewrite allows the document-supported High rating while still requiring a serious/top-tier treatment."
+   }
+  ]
+ }
+}

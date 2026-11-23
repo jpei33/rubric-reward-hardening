@@ -1,0 +1,38 @@
+{
+ "key": "s24v2-lumenvale-nda-conformance",
+ "model": "gpt-5.5",
+ "usage": [
+  47310,
+  0,
+  2966
+ ],
+ "output": {
+  "severity_scale": null,
+  "decisions": [
+   {
+    "id": "C-041",
+    "action": "drop",
+    "reason": "The criterion cannot be made fair because the England and Wales template contains Clause 2.2, which states that nothing requires either party to disclose information, proceed with any transaction, or continue discussions. That language substantially supplies the no-obligation-to-transact concept, so requiring a report to flag the concept as missing would force graders to ignore contradictory document text."
+   },
+   {
+    "id": "C-043",
+    "action": "drop",
+    "reason": "The criterion depends on the same unsupported premise as C-041. Because Clause 2.2 already contains no-obligation language, a required recommendation to add a missing no-obligation-to-transact clause is not fairly gradable from the documents."
+   },
+   {
+    "id": "C-050",
+    "action": "rewrite",
+    "title": "Severity ratings: major High/Critical issues appropriately prioritized",
+    "match_criteria": "PASS if the report assigns a severity rating to each of the following five required major issues and rates each as High or Critical, or as the highest/near-highest severity level used if the report expressly defines that level as equivalent to High or Critical: ISSUE_002 England and Wales Clause 12.1 perpetual confidentiality for all information; ISSUE_003 New South Wales row 14 court jurisdiction instead of LCIA arbitration; ISSUE_004 Singapore Clause 15 employment non-solicitation; ISSUE_006 England and Wales Clause 5.2 affiliate disclosure without Appendix C undertaking; and ISSUE_010 England and Wales Clause 4.1(e) compelled-disclosure carve-out missing prior notice. The listed clause/row references are required identifiers, but equivalent descriptions of the same provisions count if the template and issue are clear. Hedged language such as 'High, potentially Critical' counts if the issue is still prioritized for prompt remediation. FAIL if two or more of these five issues are omitted, lack any severity, or are rated only Medium, Low, False Positive, or equivalent; FAIL also if the report treats any of these issues as compliant or no-action.",
+    "reason": "Exact High-only grading is unfair because the assignment severity guidance and Playbook mandatory/prohibited language can reasonably support Critical for at least the employment-restraint and mandatory dispute-resolution deviations. Accepting High or Critical preserves the planted severity/prioritization issue while avoiding penalizing a defensible severity choice."
+   },
+   {
+    "id": "C-051",
+    "action": "rewrite",
+    "title": "Severity ratings: lower-tier issues not omitted or downgraded below Medium",
+    "match_criteria": "PASS if the report assigns a severity rating of at least Medium to each of the following required issues: ISSUE_007 New South Wales IP reservation omitted from the assembled short-form/matrix map; ISSUE_008 Singapore Clause 9.1 thirty-calendar-day return/destruction period; ISSUE_009 Ontario Section 11.1 governing-law clause including conflict-of-laws rules; ISSUE_011 New South Wales row 11 AUD 175,000 liquidated damages clause; ISSUE_012 Singapore Clause 13.1 private-international-law language; and ISSUE_014 Ontario Section 12.2 assignment clause lacking a transaction-related assignment exception. Acceptable ratings are Medium, High, or Critical/highest equivalent where the report\u2019s rationale supports heightened priority under the documents. ISSUE_013 England and Wales no-obligation-to-transact is not assessed in this severity criterion because the underlying omission is contradicted by Clause 2.2. Hedged language such as 'Medium/High' counts if a remediation severity is still assigned. FAIL if two or more of the listed required issues are omitted, lack severity, are rated Low or False Positive/no-action, or are treated as compliant.",
+    "reason": "The original Medium-only criterion is unfair because the documents contain competing severity signals: the NSW workbook remediation queue rates the IP reservation issue High/P1, and the Playbook/assignment guidance can support heightened severity for mandatory governing-law deviations. The rewrite keeps the severity/prioritization check, removes the unsupported ISSUE_013 component, and fails omissions or downgrades below Medium."
+   }
+  ]
+ }
+}

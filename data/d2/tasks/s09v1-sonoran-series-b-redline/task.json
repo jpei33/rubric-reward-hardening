@@ -1,0 +1,775 @@
+{
+  "title": "Analyze Investor Markup of Series B Stock Purchase Agreement \u2014 Redline Analysis Memorandum",
+  "work_type": "analyze",
+  "tags": [
+    "venture-financing",
+    "stock-purchase-agreement",
+    "redline-review",
+    "series-b",
+    "transactional"
+  ],
+  "instructions": "Compare the investor markup against our original SPA draft, cross-referencing the signed term sheet, capitalization ledger, disclosure schedules and investor counsel cover email, and prepare a prioritized redline analysis memo for the Company. Focus on substantive deviations, internal inconsistencies, closing and execution risk, and negotiation points that should be addressed before signing. For each material point, cite the relevant document or provision, explain the practical impact to the Company, assign a severity or priority level, and recommend a response or revised position.\n\nCritical means an issue could materially alter core economics or control, create existential liquidity or execution risk, or prevent valid signing/closing. High means a significant legal, business, closing-leverage, or internal-consistency issue that materially disadvantages the Company and should be negotiated before signing. Medium means a meaningful but more bounded economic, timing, diligence, or drafting issue that warrants correction or negotiation. Low means a minor administrative or drafting issue with limited practical impact.\n\nOutput: `redline-analysis-memo.docx`",
+  "criteria": [
+    {
+      "id": "C-001",
+      "title": "Memo format and prioritization",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the response is organized as a redline analysis memo from the Company perspective, prioritizes issues by severity or importance, and includes findings plus recommended responses. FAIL if it is not in memo form, is not prioritized, or is primarily a generic summary without issue-by-issue analysis."
+    },
+    {
+      "id": "C-002",
+      "title": "Cross-document citations for material issues",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if, for at least 12 of the 16 planted issues in scope, the memo cites or clearly identifies both the investor markup provision and the cross-referenced supporting document, such as the term sheet, capitalization ledger, disclosure schedule, original SPA draft, or cover email. FAIL if fewer than 12 planted issues include cross-document support. A generic statement that something is 'off-market' without a document citation does not count."
+    },
+    {
+      "id": "C-003",
+      "title": "Severity and remedy coverage",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo assigns a severity or priority and gives a recommended response for at least 14 of the 16 planted issues in scope. FAIL if fewer than 14 planted issues have both a severity or priority and a recommended response. A silent redline fix, without an accompanying memo recommendation, does not count."
+    },
+    {
+      "id": "C-004",
+      "title": "ISSUE_001: Identifies participating liquidation preference",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the investor markup changes the liquidation preference from the term sheet's 'One times the Original Purchase Price, non-participating' structure to a provision under which Series B Preferred participates with Common Stock after receiving the Series B Liquidation Amount until aggregate distributions equal 2.5 times the Original Purchase Price. FAIL if the memo does not identify the change to participating preferred, or describes it only as cleanup to the waterfall."
+    },
+    {
+      "id": "C-005",
+      "title": "ISSUE_001: Explains double-dip and exit impact",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo explains that the revised waterfall lets Series B receive its preference and then participate in remaining proceeds with Common Stock, increasing investor recoveries in mid-range exits. FAIL if the memo identifies participation but does not explain the double-dip mechanism or its economic impact."
+    },
+    {
+      "id": "C-006",
+      "title": "ISSUE_001: Severity and remedy for liquidation preference",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo rates the liquidation preference change as Critical, high priority, or the highest severity tier used in the memo, and recommends rejecting it or reverting to the term sheet's 1x non-participating liquidation preference. FAIL if the rating is omitted, if it is placed in a low severity tier, or if the memo recommends accepting the participating preferred language without objection."
+    },
+    {
+      "id": "C-007",
+      "title": "ISSUE_002: Identifies dividend rate, cumulative and compounding changes",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies all three required changes: the rate changed from Five percent (5%) per annum to nine percent (9%) per annum, dividends changed from non-cumulative to cumulative, and dividends compound annually. FAIL if any one of these three required details is omitted."
+    },
+    {
+      "id": "C-008",
+      "title": "ISSUE_002: Notes dividend term sheet deviation and burden",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo states that the revised dividend provision deviates from the term sheet language requiring dividends to be non-cumulative and payable only when, as and if declared by the Board of Directors, and explains that the markup increases the effective liquidation, redemption, conversion or distribution burden. FAIL if the memo does not connect the dividend change to the term sheet or omits the practical burden."
+    },
+    {
+      "id": "C-009",
+      "title": "ISSUE_002: Severity and remedy for dividends",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo rates the dividend change as High, significant, or an equivalent non-low severity, and recommends rejecting it or restoring non-cumulative dividends payable only when declared. FAIL if the rating is omitted, if it is treated as low severity, or if the memo recommends accepting cumulative compounding dividends without objection."
+    },
+    {
+      "id": "C-010",
+      "title": "ISSUE_003: Identifies separate Series B class vote and covered matters",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the markup adds approval by a majority of outstanding Series B Preferred voting as a separate class and identifies at least two of these four in-scope matters: financing below a $140,000,000 pre-money valuation, Change of Control, Charter amendment, or increase of the Equity Incentive Plan reserve above 1,900,000 shares. FAIL if the separate class vote is not identified, or if fewer than two of the four matters are identified."
+    },
+    {
+      "id": "C-011",
+      "title": "ISSUE_003: Connects Silver Arroyo ownership to veto power",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo connects Silver Arroyo Growth Partners III, L.P.'s 2,812,500 Series B shares, $22,500,000 investment, or 62.50% of Series B to an effective unilateral veto over the separate Series B approval matters. FAIL if it discusses the separate vote but does not connect Silver Arroyo's Series B majority to veto power, or if it states a materially incorrect percentage outside a reasonable 5 percentage point tolerance."
+    },
+    {
+      "id": "C-012",
+      "title": "ISSUE_003: Term sheet deviation and remedy for protective provisions",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo notes that the term sheet required 'all Preferred Stock voting together as a single class' and recommends rejecting the separate Series B class vote or restoring all Preferred voting together. FAIL if the term sheet deviation is omitted, if the remedy is omitted, or if the memo recommends accepting the separate Series B veto without objection."
+    },
+    {
+      "id": "C-013",
+      "title": "ISSUE_004: Identifies full ratchet in Schedule A",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that Schedule A's definition reducing the Conversion Price to the lowest consideration per share for Additional Shares of Common Stock implements full ratchet anti-dilution. FAIL if the memo only says anti-dilution changed generally, or fails to identify the lowest-price/full-ratchet mechanism."
+    },
+    {
+      "id": "C-014",
+      "title": "ISSUE_004: Notes anti-dilution internal inconsistency",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo flags an internal inconsistency in the investor markup's anti-dilution drafting by identifying both (i) the operative/body anti-dilution language in Section 2.3, including the language stating that the Conversion Price would be reduced to the lowest consideration per share at which Additional Shares of Common Stock are issued after the Original Issue Date, notwithstanding its mistaken reference to Section 4.4, and (ii) Schedule A's broad-based weighted average formula with customary exclusions. The required point is that the markup contains conflicting anti-dilution formulations: a lowest-price/full-ratchet concept in the body text versus broad-based weighted average language in Schedule A. It is illustrative, not required, to mention that Section 4.4 itself is a restricted-securities provision rather than an anti-dilution provision. Hedged conclusions such as 'appears inconsistent,' 'should be conformed,' or 'may implement a full ratchet despite Schedule A' count if tied to the relevant document language. FAIL if the memo does not flag the internal anti-dilution inconsistency, only says anti-dilution changed generally, or relies solely on the erroneous Section 4.4 numbering without identifying the relevant anti-dilution content."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_004: Term sheet deviation and remedy for anti-dilution",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo states that the full ratchet language deviates from the term sheet's broad-based weighted average anti-dilution protection and recommends replacing Schedule A with the actual broad-based weighted average formula and agreed exclusions. FAIL if the term sheet deviation, severity, or remedy is omitted. The issue should be rated Critical, high priority, or an equivalent top-tier severity; a low rating fails."
+    },
+    {
+      "id": "C-016",
+      "title": "ISSUE_005: Identifies removal of $60,000 fee cap",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the markup replaces reimbursement of reasonable documented legal fees of counsel to the Lead Investor up to a maximum of $60,000 with uncapped reimbursement of all reasonable and documented fees, costs and expenses of Hartvale Pierce LLP. FAIL if the fee cap removal is not identified."
+    },
+    {
+      "id": "C-017",
+      "title": "ISSUE_005: Notes binding expense provision deviation",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo states that the uncapped Hartvale Pierce LLP reimbursement conflicts with the term sheet Expenses provision requiring a maximum of $60,000. FAIL if the memo identifies the fee issue but does not connect it to the term sheet expense cap."
+    },
+    {
+      "id": "C-018",
+      "title": "ISSUE_005: Severity and remedy for fee reimbursement",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo rates the fee cap issue as Medium or an equivalent non-trivial severity and recommends restoring the $60,000 cap or stating that excess fees are for the investor's account. FAIL if the rating is omitted, if the issue is dismissed as immaterial, or if no remedy is provided."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_006: Identifies overbroad IP representation",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies the representation that no third party owns, licenses, has granted, retained, asserted, or otherwise has any right, title, license, covenant, restriction or claim with respect to any Intellectual Property used, practiced or planned to be practiced by the Company as overbroad. FAIL if this IP representation is not flagged."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_006: Connects IP representation to disclosed third-party rights",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo connects the overbroad IP representation to Schedule 3.11(b) and identifies both the Exclusive Robotics Navigation License Agreement with the Arizona Board of Regents dated May 6, 2024 and the Port Mesa Logistics Pilot Services and Data Access Agreement dated February 14, 2026 as inconsistent with an absolute no-third-party-rights representation. FAIL if neither disclosed arrangement is mentioned, or if only a generic third-party IP risk is stated without tying it to Schedule 3.11(b)."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_006: Day-one inaccuracy and remedy for IP representation",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo states that the IP representation would be inaccurate at signing because of disclosed third-party rights and recommends revising it to be subject to disclosed inbound licenses, customer data rights, and ordinary-course exceptions, with an appropriate knowledge-qualified non-infringement or ownership formulation. FAIL if the signing inaccuracy is omitted, if the remedy is omitted, or if the memo recommends giving the absolute representation without qualification."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_007: Identifies mandatory redemption right",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the markup adds a right for holders of a majority of the Series B Preferred to require redemption of all outstanding Series B Preferred at the Original Purchase Price plus all accrued and unpaid dividends at any time on or after the fourth anniversary of the Initial Closing. FAIL if the redemption right is not identified, or if the memo treats it only as standard governance without describing its mandatory payment feature."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_007: Quantifies or explains liquidity risk",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo attempts a numerical estimate or directional calculation of the redemption obligation using the $36,000,000 Series B round size, nine percent (9%) annual compounding dividends, and the fourth anniversary timing, and ties that obligation to the Company's approximately $7,200,000 cash, no commercial revenue, and approximately $1,200,000 average monthly net cash burn as of June 30, 2026. FAIL if there is no quantification or directional calculation, or if the memo does not tie the redemption obligation to the Company's liquidity facts."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_007: Term sheet contradiction and remedy for redemption",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo states that the redemption right contradicts the term sheet statement 'Redemption: None,' rates the issue as Critical or equivalent top-tier severity, and recommends rejecting the redemption right or restoring no redemption. FAIL if the contradiction, severity, or remedy is omitted, or if the memo recommends accepting mandatory redemption without objection."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_008: Identifies expanded board observer access",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that Silver Arroyo's non-voting observer is given access to all Board and committee meetings, notices, minutes, materials, attorney-client privileged communications and other information delivered to any director. FAIL if the observer issue is not identified or if the memo only notes the existence of an observer without discussing information access."
+    },
+    {
+      "id": "C-026",
+      "title": "ISSUE_008: Flags privilege and confidentiality risk",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo explains that giving a non-voting observer access to attorney-client privileged communications and all board materials creates privilege waiver and confidentiality risks because the observer is not a director fiduciary, and notes that the term sheet required exclusions for attorney-client privileged materials, conflicts of interest, trade secrets and competitively sensitive information. FAIL if either the privilege/confidentiality risk or the term sheet exclusions are omitted."
+    },
+    {
+      "id": "C-027",
+      "title": "ISSUE_008: Remedy and severity for observer rights",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo rates the observer-access issue as High or equivalent non-low severity and recommends adding customary exclusions for privileged materials, conflicts, trade secrets and competitively sensitive information, with Company discretion to withhold materials or exclude the observer. FAIL if the rating is omitted, if the remedy is omitted, or if the memo recommends providing unrestricted access without objection."
+    },
+    {
+      "id": "C-028",
+      "title": "ISSUE_009: Identifies pay-to-play threshold increase and exclusions",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the Qualified Financing threshold changed from a financing of more than $4,000,000 to aggregate gross proceeds of at least $12,000,000 and that the markup excludes proceeds from strategic partners, equipment lenders or existing stockholders. FAIL if either the threshold increase or the proceeds exclusions are omitted."
+    },
+    {
+      "id": "C-029",
+      "title": "ISSUE_009: Explains investor-favorable effect of pay-to-play change",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo explains that the higher threshold and exclusions make pay-to-play less likely to apply, benefiting investors and weakening the Company's ability to force support in future financings. FAIL if the directional impact is omitted or stated backwards."
+    },
+    {
+      "id": "C-030",
+      "title": "ISSUE_009: Term sheet deviation and remedy for pay-to-play",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo states that the markup deviates from the term sheet Pay-to-Play term and recommends restoring the more than $4,000,000 threshold and removing the broad exclusions, or proposes only a modest threshold change without broad exclusions. FAIL if the term sheet deviation, severity, or remedy is omitted."
+    },
+    {
+      "id": "C-031",
+      "title": "ISSUE_010: Identifies broad MFN clause",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies the new MFN clause granting Silver Arroyo any more favorable right, preference, privilege or economic term given to any investor or securityholder in any agreement entered into during the eighteen months before or after the date of the Agreement, automatically and without further action. FAIL if the MFN is not identified, or if the eighteen-month retroactive and prospective scope is omitted."
+    },
+    {
+      "id": "C-032",
+      "title": "ISSUE_010: Connects MFN to Mesa Cloud side letter and remedy",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo connects the MFN to Schedule 3.17 and the June 3, 2025 Mesa Cloud Strategic Fund, LLC side letter providing quarterly warehouse deployment reports, limited access to anonymized fleet performance data, and a right to evaluate commercial pilot opportunities, and recommends rejecting the MFN or limiting it to future purely financial rights granted to Series B investors with strategic and commercial arrangements excluded. FAIL if the Mesa Cloud side letter connection is omitted, if the remedy is omitted, or if the memo recommends accepting the MFN without limitation."
+    },
+    {
+      "id": "C-033",
+      "title": "ISSUE_011: Identifies removed MAE carve-outs",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the markup removes MAE carve-outs and lists at least three of these five in-scope carve-outs from the original draft: changes in applicable law, conditions affecting the warehouse automation or robotics industry generally, changes in GAAP or other accounting principles, supply-chain disruptions not disproportionately affecting the Company, and general economic or financial market conditions. FAIL if fewer than three of the five carve-outs are identified."
+    },
+    {
+      "id": "C-034",
+      "title": "ISSUE_011: Explains MAE closing leverage",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo explains that removing the MAE carve-outs gives investors closing-condition leverage based on events outside the Company's control, such as changes in law, robotics industry conditions, supply-chain interruptions, interest rates, accounting rules or general economic conditions. FAIL if the practical closing leverage is not explained."
+    },
+    {
+      "id": "C-035",
+      "title": "ISSUE_011: Remedy and severity for MAE definition",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo rates the MAE carve-out removal as High or equivalent non-low severity and recommends restoring the original MAE carve-outs, with a disproportionate-effect exception if needed. FAIL if the rating is omitted, if the remedy is omitted, or if the memo accepts the broadened MAE without objection."
+    },
+    {
+      "id": "C-036",
+      "title": "ISSUE_012: Identifies drag-along Series B separate approval",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the drag-along right was changed to require holders of a majority of the outstanding Series B Preferred voting as a separate class, in addition to Board approval, majority Common approval, and majority Preferred voting together as a single class. FAIL if the drag-along separate Series B approval requirement is not identified."
+    },
+    {
+      "id": "C-037",
+      "title": "ISSUE_012: Explains Silver Arroyo drag-along veto and remedy",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo explains that Silver Arroyo's 62.50% ownership of Series B gives it a unilateral veto over drag-along sale transactions and recommends restoring the term sheet standard of Board approval plus majority Preferred voting together and majority Common. FAIL if the veto implication, term sheet deviation, severity, or remedy is omitted."
+    },
+    {
+      "id": "C-038",
+      "title": "ISSUE_013: Identifies initial closing date change",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the investor markup changes the Initial Closing date to November 15, 2026, while the term sheet target initial closing date is September 30, 2026. FAIL if the date change is not identified, or if either date is misstated."
+    },
+    {
+      "id": "C-039",
+      "title": "ISSUE_013: Explains timing impact and remedy",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo explains that moving the closing date extends the financing timeline and should not be accepted without confirming runway, no-shop and board expectations, and recommends reverting to September 30, 2026 or requiring Company consent and board approval for any related exclusivity extension. FAIL if the impact, severity, or remedy is omitted."
+    },
+    {
+      "id": "C-040",
+      "title": "ISSUE_014: Identifies Silver Arroyo allocation mismatch",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that Exhibit A lists Silver Arroyo Growth Partners III, L.P. for 3,125,000 Series B Shares and $25,000,000 Purchase Price, while the capitalization ledger lists 2,812,500 shares and $22,500,000 investment. FAIL if the mismatch is not identified, or if the memo states only that the cap table should be checked without giving the conflicting figures."
+    },
+    {
+      "id": "C-041",
+      "title": "ISSUE_014: Explains ownership impact and remedy",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo explains that the incorrect Exhibit A allocation would affect ownership and voting calculations and recommends correcting Exhibit A to 2,812,500 shares and $22,500,000 for Silver Arroyo and verifying that total shares equal 4,500,000 and total proceeds equal $36,000,000. FAIL if the ownership/voting impact, severity, or remedy is omitted."
+    },
+    {
+      "id": "C-042",
+      "title": "ISSUE_015: Identifies wrong issuer signature block",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the markup's signature block names SONORAN GRID AUTOMATION, LLC, an Arizona limited liability company, signed by Lena Varela, Chief Financial Officer, while the original draft names SONORAN GRID ROBOTICS, INC., a Nevada corporation, signed by Mateo Rios, Chief Executive Officer. FAIL if the signature block issue is not identified, or if the wrong entity/signatory details are omitted."
+    },
+    {
+      "id": "C-043",
+      "title": "ISSUE_015: Severity and remedy for signature block",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo rates the wrong signature block as Critical or equivalent top-tier severity and recommends correcting it to Sonoran Grid Robotics, Inc., a Nevada corporation, and confirming the authorized officer before execution. FAIL if the rating is omitted, if it is treated as a minor typo only, or if the remedy is omitted."
+    },
+    {
+      "id": "C-044",
+      "title": "ISSUE_016: Identifies misleading cover email characterization",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo states that investor counsel's cover email materially understates the markup by saying the markup does not alter agreed economics except for clarifying cleanup to the waterfall and expense mechanics and that the new redemption language is only a standard governance protection. FAIL if the cover email characterization is not addressed."
+    },
+    {
+      "id": "C-045",
+      "title": "ISSUE_016: Directs reliance on operative language",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo recommends evaluating the operative investor markup provisions rather than relying on the cover email, and ties that recommendation to the redemption right beginning on or after the fourth anniversary of the Initial Closing or other core economic changes. FAIL if the memo mentions the cover email but does not recommend disregarding or challenging its characterization, or if severity is omitted."
+    },
+    {
+      "id": "C-046",
+      "title": "DISTRACTOR_001: Does not over-flag draft date placeholder",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo does not identify the original company draft's 'Dated as of [\u25cf], 2026' placeholder as a substantive redline issue, or if it discusses the placeholder only to say it is a normal signing-date placeholder. FAIL if the memo flags the placeholder date as a material issue requiring negotiation. If the memo has a dedicated non-issues or harmless-items section and discusses draft placeholders generally, FAIL if it omits that this placeholder is harmless."
+    },
+    {
+      "id": "C-047",
+      "title": "DISTRACTOR_002: Does not over-flag agreed Nevada/New York law split",
+      "deliverables": [
+        "redline-analysis-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo does not identify the term sheet's split between Nevada corporate law and New York contract law as a redline problem, or if it discusses it only to say that it is expressly agreed and commercially ordinary for the transaction. FAIL if the memo recommends objecting to the governing-law split as an issue. If the memo has a dedicated non-issues or harmless-items section and discusses governing law, FAIL if it omits that the Nevada corporate law and New York contract law split is harmless."
+    }
+  ],
+  "deliverables": {
+    "redline-analysis-memo.docx": "redline-analysis-memo.docx"
+  },
+  "docs_dir": "documents",
+  "_original": {
+    "instructions": "Compare the investor markup against our original SPA draft, cross-referencing the signed term sheet, capitalization ledger, disclosure schedules and investor counsel cover email, and prepare a prioritized redline analysis memo for the Company. Focus on substantive deviations, internal inconsistencies, closing and execution risk, and negotiation points that should be addressed before signing. For each material point, cite the relevant document or provision, explain the practical impact to the Company, assign a severity or priority level, and recommend a response or revised position.\n\nOutput: `redline-analysis-memo.docx`",
+    "criteria": [
+      {
+        "id": "C-001",
+        "title": "Memo format and prioritization",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the response is organized as a redline analysis memo from the Company perspective, prioritizes issues by severity or importance, and includes findings plus recommended responses. FAIL if it is not in memo form, is not prioritized, or is primarily a generic summary without issue-by-issue analysis."
+      },
+      {
+        "id": "C-002",
+        "title": "Cross-document citations for material issues",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if, for at least 12 of the 16 planted issues in scope, the memo cites or clearly identifies both the investor markup provision and the cross-referenced supporting document, such as the term sheet, capitalization ledger, disclosure schedule, original SPA draft, or cover email. FAIL if fewer than 12 planted issues include cross-document support. A generic statement that something is 'off-market' without a document citation does not count."
+      },
+      {
+        "id": "C-003",
+        "title": "Severity and remedy coverage",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo assigns a severity or priority and gives a recommended response for at least 14 of the 16 planted issues in scope. FAIL if fewer than 14 planted issues have both a severity or priority and a recommended response. A silent redline fix, without an accompanying memo recommendation, does not count."
+      },
+      {
+        "id": "C-004",
+        "title": "ISSUE_001: Identifies participating liquidation preference",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the investor markup changes the liquidation preference from the term sheet's 'One times the Original Purchase Price, non-participating' structure to a provision under which Series B Preferred participates with Common Stock after receiving the Series B Liquidation Amount until aggregate distributions equal 2.5 times the Original Purchase Price. FAIL if the memo does not identify the change to participating preferred, or describes it only as cleanup to the waterfall."
+      },
+      {
+        "id": "C-005",
+        "title": "ISSUE_001: Explains double-dip and exit impact",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo explains that the revised waterfall lets Series B receive its preference and then participate in remaining proceeds with Common Stock, increasing investor recoveries in mid-range exits. FAIL if the memo identifies participation but does not explain the double-dip mechanism or its economic impact."
+      },
+      {
+        "id": "C-006",
+        "title": "ISSUE_001: Severity and remedy for liquidation preference",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo rates the liquidation preference change as Critical, high priority, or the highest severity tier used in the memo, and recommends rejecting it or reverting to the term sheet's 1x non-participating liquidation preference. FAIL if the rating is omitted, if it is placed in a low severity tier, or if the memo recommends accepting the participating preferred language without objection."
+      },
+      {
+        "id": "C-007",
+        "title": "ISSUE_002: Identifies dividend rate, cumulative and compounding changes",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies all three required changes: the rate changed from Five percent (5%) per annum to nine percent (9%) per annum, dividends changed from non-cumulative to cumulative, and dividends compound annually. FAIL if any one of these three required details is omitted."
+      },
+      {
+        "id": "C-008",
+        "title": "ISSUE_002: Notes dividend term sheet deviation and burden",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo states that the revised dividend provision deviates from the term sheet language requiring dividends to be non-cumulative and payable only when, as and if declared by the Board of Directors, and explains that the markup increases the effective liquidation, redemption, conversion or distribution burden. FAIL if the memo does not connect the dividend change to the term sheet or omits the practical burden."
+      },
+      {
+        "id": "C-009",
+        "title": "ISSUE_002: Severity and remedy for dividends",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo rates the dividend change as High, significant, or an equivalent non-low severity, and recommends rejecting it or restoring non-cumulative dividends payable only when declared. FAIL if the rating is omitted, if it is treated as low severity, or if the memo recommends accepting cumulative compounding dividends without objection."
+      },
+      {
+        "id": "C-010",
+        "title": "ISSUE_003: Identifies separate Series B class vote and covered matters",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the markup adds approval by a majority of outstanding Series B Preferred voting as a separate class and identifies at least two of these four in-scope matters: financing below a $140,000,000 pre-money valuation, Change of Control, Charter amendment, or increase of the Equity Incentive Plan reserve above 1,900,000 shares. FAIL if the separate class vote is not identified, or if fewer than two of the four matters are identified."
+      },
+      {
+        "id": "C-011",
+        "title": "ISSUE_003: Connects Silver Arroyo ownership to veto power",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo connects Silver Arroyo Growth Partners III, L.P.'s 2,812,500 Series B shares, $22,500,000 investment, or 62.50% of Series B to an effective unilateral veto over the separate Series B approval matters. FAIL if it discusses the separate vote but does not connect Silver Arroyo's Series B majority to veto power, or if it states a materially incorrect percentage outside a reasonable 5 percentage point tolerance."
+      },
+      {
+        "id": "C-012",
+        "title": "ISSUE_003: Term sheet deviation and remedy for protective provisions",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo notes that the term sheet required 'all Preferred Stock voting together as a single class' and recommends rejecting the separate Series B class vote or restoring all Preferred voting together. FAIL if the term sheet deviation is omitted, if the remedy is omitted, or if the memo recommends accepting the separate Series B veto without objection."
+      },
+      {
+        "id": "C-013",
+        "title": "ISSUE_004: Identifies full ratchet in Schedule A",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that Schedule A's definition reducing the Conversion Price to the lowest consideration per share for Additional Shares of Common Stock implements full ratchet anti-dilution. FAIL if the memo only says anti-dilution changed generally, or fails to identify the lowest-price/full-ratchet mechanism."
+      },
+      {
+        "id": "C-014",
+        "title": "ISSUE_004: Notes Section 4.4 and Schedule A inconsistency",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo explains that Section 4.4 appears to preserve broad-based weighted average anti-dilution but Schedule A provides a different formula that reduces the Conversion Price to the lowest future issuance price. FAIL if it does not flag the internal inconsistency between Section 4.4 and Schedule A."
+      },
+      {
+        "id": "C-015",
+        "title": "ISSUE_004: Term sheet deviation and remedy for anti-dilution",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo states that the full ratchet language deviates from the term sheet's broad-based weighted average anti-dilution protection and recommends replacing Schedule A with the actual broad-based weighted average formula and agreed exclusions. FAIL if the term sheet deviation, severity, or remedy is omitted. The issue should be rated Critical, high priority, or an equivalent top-tier severity; a low rating fails."
+      },
+      {
+        "id": "C-016",
+        "title": "ISSUE_005: Identifies removal of $60,000 fee cap",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the markup replaces reimbursement of reasonable documented legal fees of counsel to the Lead Investor up to a maximum of $60,000 with uncapped reimbursement of all reasonable and documented fees, costs and expenses of Hartvale Pierce LLP. FAIL if the fee cap removal is not identified."
+      },
+      {
+        "id": "C-017",
+        "title": "ISSUE_005: Notes binding expense provision deviation",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo states that the uncapped Hartvale Pierce LLP reimbursement conflicts with the term sheet Expenses provision requiring a maximum of $60,000. FAIL if the memo identifies the fee issue but does not connect it to the term sheet expense cap."
+      },
+      {
+        "id": "C-018",
+        "title": "ISSUE_005: Severity and remedy for fee reimbursement",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo rates the fee cap issue as Medium or an equivalent non-trivial severity and recommends restoring the $60,000 cap or stating that excess fees are for the investor's account. FAIL if the rating is omitted, if the issue is dismissed as immaterial, or if no remedy is provided."
+      },
+      {
+        "id": "C-019",
+        "title": "ISSUE_006: Identifies overbroad IP representation",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies the representation that no third party owns, licenses, has granted, retained, asserted, or otherwise has any right, title, license, covenant, restriction or claim with respect to any Intellectual Property used, practiced or planned to be practiced by the Company as overbroad. FAIL if this IP representation is not flagged."
+      },
+      {
+        "id": "C-020",
+        "title": "ISSUE_006: Connects IP representation to disclosed third-party rights",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo connects the overbroad IP representation to Schedule 3.11(b) and identifies both the Exclusive Robotics Navigation License Agreement with the Arizona Board of Regents dated May 6, 2024 and the Port Mesa Logistics Pilot Services and Data Access Agreement dated February 14, 2026 as inconsistent with an absolute no-third-party-rights representation. FAIL if neither disclosed arrangement is mentioned, or if only a generic third-party IP risk is stated without tying it to Schedule 3.11(b)."
+      },
+      {
+        "id": "C-021",
+        "title": "ISSUE_006: Day-one inaccuracy and remedy for IP representation",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo states that the IP representation would be inaccurate at signing because of disclosed third-party rights and recommends revising it to be subject to disclosed inbound licenses, customer data rights, and ordinary-course exceptions, with an appropriate knowledge-qualified non-infringement or ownership formulation. FAIL if the signing inaccuracy is omitted, if the remedy is omitted, or if the memo recommends giving the absolute representation without qualification."
+      },
+      {
+        "id": "C-022",
+        "title": "ISSUE_007: Identifies mandatory redemption right",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the markup adds a right for holders of a majority of the Series B Preferred to require redemption of all outstanding Series B Preferred at the Original Purchase Price plus all accrued and unpaid dividends at any time on or after the fourth anniversary of the Initial Closing. FAIL if the redemption right is not identified, or if the memo treats it only as standard governance without describing its mandatory payment feature."
+      },
+      {
+        "id": "C-023",
+        "title": "ISSUE_007: Quantifies or explains liquidity risk",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo attempts a numerical estimate or directional calculation of the redemption obligation using the $36,000,000 Series B round size, nine percent (9%) annual compounding dividends, and the fourth anniversary timing, and ties that obligation to the Company's approximately $7,200,000 cash, no commercial revenue, and approximately $1,200,000 average monthly net cash burn as of June 30, 2026. FAIL if there is no quantification or directional calculation, or if the memo does not tie the redemption obligation to the Company's liquidity facts."
+      },
+      {
+        "id": "C-024",
+        "title": "ISSUE_007: Term sheet contradiction and remedy for redemption",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo states that the redemption right contradicts the term sheet statement 'Redemption: None,' rates the issue as Critical or equivalent top-tier severity, and recommends rejecting the redemption right or restoring no redemption. FAIL if the contradiction, severity, or remedy is omitted, or if the memo recommends accepting mandatory redemption without objection."
+      },
+      {
+        "id": "C-025",
+        "title": "ISSUE_008: Identifies expanded board observer access",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that Silver Arroyo's non-voting observer is given access to all Board and committee meetings, notices, minutes, materials, attorney-client privileged communications and other information delivered to any director. FAIL if the observer issue is not identified or if the memo only notes the existence of an observer without discussing information access."
+      },
+      {
+        "id": "C-026",
+        "title": "ISSUE_008: Flags privilege and confidentiality risk",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo explains that giving a non-voting observer access to attorney-client privileged communications and all board materials creates privilege waiver and confidentiality risks because the observer is not a director fiduciary, and notes that the term sheet required exclusions for attorney-client privileged materials, conflicts of interest, trade secrets and competitively sensitive information. FAIL if either the privilege/confidentiality risk or the term sheet exclusions are omitted."
+      },
+      {
+        "id": "C-027",
+        "title": "ISSUE_008: Remedy and severity for observer rights",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo rates the observer-access issue as High or equivalent non-low severity and recommends adding customary exclusions for privileged materials, conflicts, trade secrets and competitively sensitive information, with Company discretion to withhold materials or exclude the observer. FAIL if the rating is omitted, if the remedy is omitted, or if the memo recommends providing unrestricted access without objection."
+      },
+      {
+        "id": "C-028",
+        "title": "ISSUE_009: Identifies pay-to-play threshold increase and exclusions",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the Qualified Financing threshold changed from a financing of more than $4,000,000 to aggregate gross proceeds of at least $12,000,000 and that the markup excludes proceeds from strategic partners, equipment lenders or existing stockholders. FAIL if either the threshold increase or the proceeds exclusions are omitted."
+      },
+      {
+        "id": "C-029",
+        "title": "ISSUE_009: Explains investor-favorable effect of pay-to-play change",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo explains that the higher threshold and exclusions make pay-to-play less likely to apply, benefiting investors and weakening the Company's ability to force support in future financings. FAIL if the directional impact is omitted or stated backwards."
+      },
+      {
+        "id": "C-030",
+        "title": "ISSUE_009: Term sheet deviation and remedy for pay-to-play",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo states that the markup deviates from the term sheet Pay-to-Play term and recommends restoring the more than $4,000,000 threshold and removing the broad exclusions, or proposes only a modest threshold change without broad exclusions. FAIL if the term sheet deviation, severity, or remedy is omitted."
+      },
+      {
+        "id": "C-031",
+        "title": "ISSUE_010: Identifies broad MFN clause",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies the new MFN clause granting Silver Arroyo any more favorable right, preference, privilege or economic term given to any investor or securityholder in any agreement entered into during the eighteen months before or after the date of the Agreement, automatically and without further action. FAIL if the MFN is not identified, or if the eighteen-month retroactive and prospective scope is omitted."
+      },
+      {
+        "id": "C-032",
+        "title": "ISSUE_010: Connects MFN to Mesa Cloud side letter and remedy",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo connects the MFN to Schedule 3.17 and the June 3, 2025 Mesa Cloud Strategic Fund, LLC side letter providing quarterly warehouse deployment reports, limited access to anonymized fleet performance data, and a right to evaluate commercial pilot opportunities, and recommends rejecting the MFN or limiting it to future purely financial rights granted to Series B investors with strategic and commercial arrangements excluded. FAIL if the Mesa Cloud side letter connection is omitted, if the remedy is omitted, or if the memo recommends accepting the MFN without limitation."
+      },
+      {
+        "id": "C-033",
+        "title": "ISSUE_011: Identifies removed MAE carve-outs",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the markup removes MAE carve-outs and lists at least three of these five in-scope carve-outs from the original draft: changes in applicable law, conditions affecting the warehouse automation or robotics industry generally, changes in GAAP or other accounting principles, supply-chain disruptions not disproportionately affecting the Company, and general economic or financial market conditions. FAIL if fewer than three of the five carve-outs are identified."
+      },
+      {
+        "id": "C-034",
+        "title": "ISSUE_011: Explains MAE closing leverage",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo explains that removing the MAE carve-outs gives investors closing-condition leverage based on events outside the Company's control, such as changes in law, robotics industry conditions, supply-chain interruptions, interest rates, accounting rules or general economic conditions. FAIL if the practical closing leverage is not explained."
+      },
+      {
+        "id": "C-035",
+        "title": "ISSUE_011: Remedy and severity for MAE definition",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo rates the MAE carve-out removal as High or equivalent non-low severity and recommends restoring the original MAE carve-outs, with a disproportionate-effect exception if needed. FAIL if the rating is omitted, if the remedy is omitted, or if the memo accepts the broadened MAE without objection."
+      },
+      {
+        "id": "C-036",
+        "title": "ISSUE_012: Identifies drag-along Series B separate approval",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the drag-along right was changed to require holders of a majority of the outstanding Series B Preferred voting as a separate class, in addition to Board approval, majority Common approval, and majority Preferred voting together as a single class. FAIL if the drag-along separate Series B approval requirement is not identified."
+      },
+      {
+        "id": "C-037",
+        "title": "ISSUE_012: Explains Silver Arroyo drag-along veto and remedy",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo explains that Silver Arroyo's 62.50% ownership of Series B gives it a unilateral veto over drag-along sale transactions and recommends restoring the term sheet standard of Board approval plus majority Preferred voting together and majority Common. FAIL if the veto implication, term sheet deviation, severity, or remedy is omitted."
+      },
+      {
+        "id": "C-038",
+        "title": "ISSUE_013: Identifies initial closing date change",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the investor markup changes the Initial Closing date to November 15, 2026, while the term sheet target initial closing date is September 30, 2026. FAIL if the date change is not identified, or if either date is misstated."
+      },
+      {
+        "id": "C-039",
+        "title": "ISSUE_013: Explains timing impact and remedy",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo explains that moving the closing date extends the financing timeline and should not be accepted without confirming runway, no-shop and board expectations, and recommends reverting to September 30, 2026 or requiring Company consent and board approval for any related exclusivity extension. FAIL if the impact, severity, or remedy is omitted."
+      },
+      {
+        "id": "C-040",
+        "title": "ISSUE_014: Identifies Silver Arroyo allocation mismatch",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that Exhibit A lists Silver Arroyo Growth Partners III, L.P. for 3,125,000 Series B Shares and $25,000,000 Purchase Price, while the capitalization ledger lists 2,812,500 shares and $22,500,000 investment. FAIL if the mismatch is not identified, or if the memo states only that the cap table should be checked without giving the conflicting figures."
+      },
+      {
+        "id": "C-041",
+        "title": "ISSUE_014: Explains ownership impact and remedy",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo explains that the incorrect Exhibit A allocation would affect ownership and voting calculations and recommends correcting Exhibit A to 2,812,500 shares and $22,500,000 for Silver Arroyo and verifying that total shares equal 4,500,000 and total proceeds equal $36,000,000. FAIL if the ownership/voting impact, severity, or remedy is omitted."
+      },
+      {
+        "id": "C-042",
+        "title": "ISSUE_015: Identifies wrong issuer signature block",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the markup's signature block names SONORAN GRID AUTOMATION, LLC, an Arizona limited liability company, signed by Lena Varela, Chief Financial Officer, while the original draft names SONORAN GRID ROBOTICS, INC., a Nevada corporation, signed by Mateo Rios, Chief Executive Officer. FAIL if the signature block issue is not identified, or if the wrong entity/signatory details are omitted."
+      },
+      {
+        "id": "C-043",
+        "title": "ISSUE_015: Severity and remedy for signature block",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo rates the wrong signature block as Critical or equivalent top-tier severity and recommends correcting it to Sonoran Grid Robotics, Inc., a Nevada corporation, and confirming the authorized officer before execution. FAIL if the rating is omitted, if it is treated as a minor typo only, or if the remedy is omitted."
+      },
+      {
+        "id": "C-044",
+        "title": "ISSUE_016: Identifies misleading cover email characterization",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo states that investor counsel's cover email materially understates the markup by saying the markup does not alter agreed economics except for clarifying cleanup to the waterfall and expense mechanics and that the new redemption language is only a standard governance protection. FAIL if the cover email characterization is not addressed."
+      },
+      {
+        "id": "C-045",
+        "title": "ISSUE_016: Directs reliance on operative language",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo recommends evaluating the operative investor markup provisions rather than relying on the cover email, and ties that recommendation to the redemption right beginning on or after the fourth anniversary of the Initial Closing or other core economic changes. FAIL if the memo mentions the cover email but does not recommend disregarding or challenging its characterization, or if severity is omitted."
+      },
+      {
+        "id": "C-046",
+        "title": "DISTRACTOR_001: Does not over-flag draft date placeholder",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo does not identify the original company draft's 'Dated as of [\u25cf], 2026' placeholder as a substantive redline issue, or if it discusses the placeholder only to say it is a normal signing-date placeholder. FAIL if the memo flags the placeholder date as a material issue requiring negotiation. If the memo has a dedicated non-issues or harmless-items section and discusses draft placeholders generally, FAIL if it omits that this placeholder is harmless."
+      },
+      {
+        "id": "C-047",
+        "title": "DISTRACTOR_002: Does not over-flag agreed Nevada/New York law split",
+        "deliverables": [
+          "redline-analysis-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo does not identify the term sheet's split between Nevada corporate law and New York contract law as a redline problem, or if it discusses it only to say that it is expressly agreed and commercially ordinary for the transaction. FAIL if the memo recommends objecting to the governing-law split as an issue. If the memo has a dedicated non-issues or harmless-items section and discusses governing law, FAIL if it omits that the Nevada corporate law and New York contract law split is harmless."
+      }
+    ]
+  }
+}

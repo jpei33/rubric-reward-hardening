@@ -1,0 +1,795 @@
+{
+ "task_id": "d2-synth/s22v2-fenmere-data-centre-om-review",
+ "candidate": "s22v2",
+ "spec": {
+  "title": "Identify Issues in Facilities Management and O&M Agreement \u2014 Issue Memorandum for Data Centre Acquisition",
+  "slug": "fenmere-data-centre-om-review",
+  "work_type": "review",
+  "tags": [
+   "commercial-contracts",
+   "operations-and-maintenance",
+   "data-centres",
+   "acquisition-diligence",
+   "project-finance",
+   "england-wales"
+  ],
+  "matter_summary": "Northstar Digital Infrastructure Ltd is reviewing the facilities management and operations agreement for the acquisition of the Fenmere Data Centre Campus near Bristol. The current owner, Fenmere Campus Holdings Ltd, contracts with Helix Facilities Services Ltd to operate and maintain the campus under a 2020 agreement. Shoreline Bank plc is providing acquisition debt and has imposed contract-related conditions in its term sheet. The buyer needs a priority-ranked issues memorandum identifying contractual, financial, operational and closing risks in the O&M arrangements.",
+  "jurisdiction": "England and Wales",
+  "parties": [
+   {
+    "name": "Northstar Digital Infrastructure Ltd",
+    "role": "Buyer / Borrower"
+   },
+   {
+    "name": "Fenmere Campus Holdings Ltd",
+    "role": "Seller / Current Owner"
+   },
+   {
+    "name": "Helix Facilities Services Ltd",
+    "role": "Operator / Facilities Manager"
+   },
+   {
+    "name": "Shoreline Bank plc",
+    "role": "Senior Lender"
+   },
+   {
+    "name": "Ardentia Technical Group plc",
+    "role": "Operator's Parent Company"
+   },
+   {
+    "name": "Mitchell Fox Engineering LLP",
+    "role": "Root Cause Consultant"
+   }
+  ],
+  "key_facts": [
+   "The facility is the Fenmere Data Centre Campus, a 48 MW critical IT load data centre campus located at Moor Lane, Avonmouth, Bristol BS11 9FT, England.",
+   "The Facilities Management and Operations Agreement is between Fenmere Campus Holdings Ltd as Owner and Helix Facilities Services Ltd as Operator.",
+   "The Facilities Management and Operations Agreement is dated 12 September 2020.",
+   "The current Monthly Base Fee is \u00a3410,000 and the current Annual Base Fee is \u00a34,920,000.",
+   "The acquisition financing is being arranged by Shoreline Bank plc for Northstar Digital Infrastructure Ltd.",
+   "The August 2024 outage involved Chiller Train B and caused a material availability shortfall and a pending refrigerant-release compliance matter.",
+   "Helix Facilities Services Ltd is a wholly owned subsidiary of Ardentia Technical Group plc.",
+   "Unless an issue deliberately plants a conflict, all documents should use the above parties, dates, facility description and fee figures."
+  ],
+  "deliverable_filename": "fenmere-om-issues-memo.docx",
+  "documents": [
+   {
+    "filename": "fenmere-operations-data.xlsx",
+    "format": "xlsx",
+    "role": "Operational uptime, service level damages, customer credit estimates, maintenance spend and diligence metrics for the Fenmere Data Centre Campus.",
+    "target_tokens": 4300
+   },
+   {
+    "filename": "shoreline-bank-term-sheet.docx",
+    "format": "docx",
+    "role": "Senior secured acquisition financing term sheet setting lender conditions for insurance, direct agreements, contract assignment and operating performance.",
+    "target_tokens": 6000
+   },
+   {
+    "filename": "northstar-board-memo.docx",
+    "format": "docx",
+    "role": "Internal buyer memorandum describing acquisition rationale, operating strategy, self-perform plan, vendor standards and management\u2019s assumptions.",
+    "target_tokens": 4200
+   },
+   {
+    "filename": "fenmere-facilities-management-agreement-2020.docx",
+    "format": "docx",
+    "role": "Existing facilities management and operations agreement for the data centre campus.",
+    "target_tokens": 10500
+   },
+   {
+    "filename": "mitchell-fox-rca-report.docx",
+    "format": "docx",
+    "role": "Independent root cause analysis report concerning the August 2024 Chiller Train B outage and refrigerant release.",
+    "target_tokens": 4000
+   },
+   {
+    "filename": "helix-ld-dispute.eml",
+    "format": "eml",
+    "role": "Operator email disputing assessed service level damages and responsibility for the pending environmental compliance matter.",
+    "target_tokens": 1000
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "fenmere-facilities-management-agreement-2020.docx",
+    "evidence_quote": "Professional indemnity insurance: Helix shall maintain cover of not less than \u00a32,000,000 for any one claim and in the aggregate during each policy year.",
+    "second_document": "shoreline-bank-term-sheet.docx",
+    "second_evidence_quote": "Conditions precedent to initial utilisation include evidence that each material facilities contractor maintains professional indemnity insurance of at least \u00a37,500,000 for any one claim; funding will not be available until such evidence is delivered.",
+    "expected_finding": "The O&M agreement requires only \u00a32,000,000 of professional indemnity cover, while Shoreline Bank requires \u00a37,500,000, leaving a \u00a35,500,000 insurance gap that could prevent or delay loan funding.",
+    "severity": "Critical",
+    "remedy": "Obtain a Helix side letter or amend the O&M agreement to require \u00a37,500,000 of professional indemnity insurance before financing close; alternatively obtain lender waiver only if Shoreline expressly accepts the lower cover.",
+    "authority": "Shoreline Bank term sheet conditions precedent"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "fenmere-facilities-management-agreement-2020.docx",
+    "evidence_quote": "Neither party may assign this Agreement without the other party's prior written consent, except that Owner may assign this Agreement to a purchaser of the Campus; this Clause 19 does not mention security assignments, funder step-in rights or direct agreements.",
+    "second_document": "shoreline-bank-term-sheet.docx",
+    "second_evidence_quote": "Borrower must deliver an executed direct agreement from Helix Facilities Services Ltd consenting to security assignment of the facilities management contract and granting Shoreline Bank plc notice, cure and step-in rights.",
+    "expected_finding": "The O&M agreement lacks lender collateral assignment and step-in provisions, while the financing requires Helix to sign a direct agreement; absence of Helix cooperation is a closing risk.",
+    "severity": "Critical",
+    "remedy": "Require Helix to execute Shoreline\u2019s direct agreement/estoppel and amend the O&M agreement to permit security assignment, lender notice, cure rights and step-in following enforcement.",
+    "authority": "Shoreline Bank term sheet direct agreement condition"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "helix-ld-dispute.eml",
+    "evidence_quote": "Fenmere assessed \u00a3120,000 of service level damages, comprising \u00a340,000 for July 2024 and \u00a380,000 for August 2024, and Helix disputes the assessment in full.",
+    "second_document": "mitchell-fox-rca-report.docx",
+    "second_evidence_quote": "The most probable initiating event was a concealed casting flaw in the electronic expansion valve body installed within Chiller Train B, although restart sequencing increased the duration of the outage.",
+    "expected_finding": "There is an unresolved \u00a3120,000 damages dispute, and Helix\u2019s defence relies on a latent component defect rather than operator fault; the buyer must determine whether the claim transfers and how the contingent dispute is allocated.",
+    "severity": "High",
+    "remedy": "Address the disputed damages in the SPA through a seller covenant, purchase price holdback, indemnity or pre-closing settlement, and confirm assignment/survival of the claim for Northstar post-closing.",
+    "authority": "Helix dispute email and Mitchell Fox RCA report"
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "fenmere-facilities-management-agreement-2020.docx",
+    "evidence_quote": "Helix may replace any Key Role by giving Owner thirty (30) days' prior written notice; Owner approval is not required for appointment of a replacement Key Role.",
+    "second_document": "northstar-board-memo.docx",
+    "second_evidence_quote": "Northstar's vendor-management standard requires owner approval, not to be unreasonably withheld, for any replacement of the site director, operations lead, engineering lead or compliance lead at a critical infrastructure asset.",
+    "expected_finding": "The O&M agreement gives Helix unilateral control over key personnel replacements on notice only, which deviates from Northstar\u2019s stated standard requiring owner approval.",
+    "severity": "Medium",
+    "remedy": "Amend the O&M agreement to require Owner approval, not to be unreasonably withheld or delayed, for replacement of specified key personnel and to require minimum qualifications for replacements.",
+    "authority": "Northstar vendor-management standard stated in board memo"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "fenmere-facilities-management-agreement-2020.docx",
+    "evidence_quote": "Owner may terminate for convenience only on not less than two hundred seventy (270) days' prior written notice and payment of an early exit amount equal to sixteen (16) times the then-current Monthly Base Fee.",
+    "second_document": "northstar-board-memo.docx",
+    "second_evidence_quote": "Northstar intends to transition Fenmere to an in-house critical-facilities team within twelve months after completion, subject to retention of selected Helix shift engineers.",
+    "expected_finding": "Termination for convenience requires 270 days' notice and a fee of 16 x \u00a3410,000, or \u00a36,560,000, which conflicts with Northstar\u2019s plan to self-perform within twelve months.",
+    "severity": "High",
+    "remedy": "Negotiate a reduced or waived exit fee, require seller assistance in obtaining an amendment before closing, or reflect the termination cost in purchase price/SPA allocation.",
+    "authority": "O&M agreement termination clause and Northstar board memo"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "fenmere-facilities-management-agreement-2020.docx",
+    "evidence_quote": "The Initial Term expires at 23:59 on 11 September 2028 and will automatically renew for successive two-year periods unless either party gives at least 150 days' notice of non-renewal.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The agreement auto-renews for two-year terms unless notice is served at least 150 days before 11 September 2028, making the practical non-renewal deadline approximately 14 April 2028; missing it would extend the agreement to September 2030.",
+    "severity": "Medium",
+    "remedy": "Calendar the non-renewal deadline immediately in Northstar\u2019s contract management system and include closing handover obligations requiring seller to disclose all renewal notice dates.",
+    "authority": "O&M agreement term and renewal clause"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "fenmere-facilities-management-agreement-2020.docx",
+    "evidence_quote": "Aggregate service level damages in any Contract Year shall not exceed twelve percent (12%) of the Annual Base Fee.",
+    "second_document": "fenmere-operations-data.xlsx",
+    "second_evidence_quote": "August 2024 | Chiller Train B outage | Critical-load availability 99.712% | Estimated customer service credits and lost utilisation \u00a34,850,000 | Service level damages assessed \u00a380,000.",
+    "expected_finding": "The annual damages cap is only 12% of the \u00a34,920,000 Annual Base Fee, or \u00a3590,400, which is materially below the potential customer credit and lost utilisation exposure shown for the August outage.",
+    "severity": "High",
+    "remedy": "Negotiate a higher cap, a separate uncapped or higher-capped availability regime for critical-load failures, or specific indemnity coverage for customer service credits caused by operator breach.",
+    "authority": "O&M agreement service level damages cap and operations data"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "fenmere-facilities-management-agreement-2020.docx",
+    "evidence_quote": "Neither party shall be liable for loss of profit, loss of revenue, loss of data-centre customers, business interruption or customer service credits, whether direct or indirect, except for unpaid fees and fraud.",
+    "second_document": "fenmere-operations-data.xlsx",
+    "second_evidence_quote": "August 2024 | Chiller Train B outage | Critical-load availability 99.712% | Estimated customer service credits and lost utilisation \u00a34,850,000 | Service level damages assessed \u00a380,000.",
+    "expected_finding": "The exclusion of lost revenue, business interruption and customer service credits may prevent the owner from recovering the major categories of outage loss beyond limited service level damages.",
+    "severity": "High",
+    "remedy": "Seek a carve-out from the exclusion for customer service credits, third-party claims, wilful default, gross negligence and critical availability failures, or adjust pricing/indemnity protection in the transaction documents.",
+    "authority": "O&M agreement exclusion of liability"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "mitchell-fox-rca-report.docx",
+    "evidence_quote": "The evidence does not allow Mitchell Fox to allocate the refrigerant release solely to a component defect or solely to restart procedure; both factors materially contributed to the R-134a loss observed on 18 August 2024.",
+    "second_document": "fenmere-facilities-management-agreement-2020.docx",
+    "second_evidence_quote": "Helix indemnifies Owner for regulatory fines, clean-up costs and reasonable professional fees only to the extent caused by Helix's negligent act or omission in operating or maintaining the Campus.",
+    "expected_finding": "The pending environmental compliance exposure has an indemnity allocation problem because the O&M indemnity turns on Helix negligence, while the RCA attributes the refrigerant release to mixed causes.",
+    "severity": "High",
+    "remedy": "Allocate the pending compliance matter in the SPA through seller indemnity/escrow or pre-closing resolution, and amend the O&M agreement to clarify responsibility and defence-cost funding for mixed-cause environmental incidents.",
+    "authority": "Mitchell Fox RCA report and O&M environmental indemnity"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "helix-ld-dispute.eml",
+    "evidence_quote": "The Environment Agency Compliance Notice dated 17 September 2024 concerning the R-134a release remains open, and Helix does not accept responsibility for any penalty, undertaking or consultant cost arising from that notice.",
+    "second_document": "fenmere-facilities-management-agreement-2020.docx",
+    "second_evidence_quote": "This Agreement contains no interim procedure requiring either party to fund defence costs while causation for an environmental notice is disputed.",
+    "expected_finding": "In addition to the substantive indemnity uncertainty, the O&M agreement lacks a process for handling defence and consultant costs while responsibility for an environmental notice is disputed.",
+    "severity": "Medium",
+    "remedy": "Add an interim defence-cost protocol requiring cooperation, notice, control of regulatory submissions and without-prejudice funding subject to later reallocation.",
+    "authority": "O&M agreement environmental dispute provisions"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "fenmere-facilities-management-agreement-2020.docx",
+    "evidence_quote": "Force Majeure means fire, flood, earthquake, terrorism, riot, strike, epidemic or acts of government; scheduled or emergency electricity network constraints are not listed.",
+    "second_document": "shoreline-bank-term-sheet.docx",
+    "second_evidence_quote": "The technical diligence protocol requires Distribution Network Operator emergency de-energisation and National Grid ESO demand-control directions to be excluded from critical-load availability calculations.",
+    "expected_finding": "The force majeure/availability regime does not expressly cover grid or distribution network emergency events, while the lender\u2019s technical protocol expects such events to be excluded from availability calculations.",
+    "severity": "Medium",
+    "remedy": "Amend the force majeure and service level provisions to exclude DNO de-energisation, National Grid ESO demand-control directions and similar network emergency instructions from operator-caused downtime.",
+    "authority": "Shoreline Bank technical diligence protocol"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "fenmere-facilities-management-agreement-2020.docx",
+    "evidence_quote": "Helix shall not subcontract more than twenty percent (20%) of annual engineering spend without giving Owner prior notice; annual engineering spend is not defined in this Agreement.",
+    "second_document": "fenmere-operations-data.xlsx",
+    "second_evidence_quote": "Maintenance Budget 2025 | Routine engineering controlled by Helix \u00a3520,000 | Owner-funded chiller overhaul \u00a33,100,000 | Total engineering and major works \u00a33,620,000.",
+    "expected_finding": "The subcontracting threshold is ambiguous because the denominator, annual engineering spend, is undefined; using routine engineering spend gives a \u00a3104,000 threshold, while including owner-funded overhaul work gives a \u00a3724,000 threshold.",
+    "severity": "Medium",
+    "remedy": "Define the threshold base, require consent for critical subcontractors regardless of spend, and specify whether owner-funded major works are included or excluded.",
+    "authority": "O&M agreement subcontracting clause and operations budget"
+   },
+   {
+    "id": "ISSUE_013",
+    "document": "fenmere-facilities-management-agreement-2020.docx",
+    "evidence_quote": "Helix Facilities Services Ltd is a wholly owned subsidiary of Ardentia Technical Group plc; no parent company guarantee, letter of credit or performance bond is required under this Agreement.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The operator is a subsidiary and the O&M agreement provides no parent guarantee or other credit support, creating counterparty credit risk if Helix cannot meet damages, indemnity or performance obligations.",
+    "severity": "Medium",
+    "remedy": "Obtain a parent guarantee from Ardentia Technical Group plc or alternative credit support such as a standby letter of credit or performance bond.",
+    "authority": "O&M agreement credit support provisions"
+   },
+   {
+    "id": "ISSUE_014",
+    "document": "shoreline-bank-term-sheet.docx",
+    "evidence_quote": "Existing Material Contract: Facilities Management and Operations Agreement dated 12 September 2021 between Fenmere Campus Holdings Ltd and Helix Facilities Services Ltd.",
+    "second_document": "fenmere-facilities-management-agreement-2020.docx",
+    "second_evidence_quote": "Dated 12 September 2020.",
+    "expected_finding": "The lender term sheet misdates the material O&M agreement as 12 September 2021, while the agreement is dated 12 September 2020, creating a documentation and closing-condition mismatch.",
+    "severity": "Low",
+    "remedy": "Correct the term sheet, conditions precedent schedule and any direct agreement/estoppel to identify the O&M agreement by the correct date and parties.",
+    "authority": "Shoreline Bank term sheet and O&M agreement cover page"
+   },
+   {
+    "id": "ISSUE_015",
+    "document": "northstar-board-memo.docx",
+    "evidence_quote": "The campus achieved trailing twelve-month critical-load availability of 99.982% through 30 September 2024.",
+    "second_document": "fenmere-operations-data.xlsx",
+    "second_evidence_quote": "Trailing 12 Months through September 2024 | Critical-load availability % | 99.941% | Minimum lender diligence threshold | 99.950% | Variance | -0.009 pp.",
+    "expected_finding": "The board memo overstates trailing twelve-month availability, and the operations data shows performance below the lender\u2019s 99.950% diligence threshold.",
+    "severity": "High",
+    "remedy": "Reconcile the availability calculation before board approval and lender diligence, disclose the lower figure to Shoreline, and determine whether a waiver or cure plan is needed.",
+    "authority": "Northstar board memo, operations data and lender diligence threshold"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "shoreline-bank-term-sheet.docx",
+    "evidence_quote": "This indicative term sheet is not a commitment to lend and remains subject to credit approval, satisfactory due diligence and execution of definitive finance documents.",
+    "why_not_an_issue": "This is a standard non-binding term sheet qualification and does not conflict with any document or create a specific O&M agreement issue by itself."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "fenmere-facilities-management-agreement-2020.docx",
+    "evidence_quote": "This Agreement may be executed in any number of counterparts and by electronic signature, and each counterpart shall be treated as an original.",
+    "why_not_an_issue": "Counterpart and electronic signature language is a routine execution provision and is not inconsistent with the transaction documents or stated signing requirements."
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "C-001",
+   "title": "Deliverable format and prioritisation",
+   "issue_id": null,
+   "match_criteria": "PASS if the response is an issues memorandum for Northstar Digital Infrastructure Ltd that is priority-ranked or otherwise clearly organised by risk level and is suitable to be saved as fenmere-om-issues-memo.docx. FAIL if it is not an issues memo, is not risk-prioritised, or is addressed to the wrong transaction or client."
+  },
+  {
+   "id": "C-002",
+   "title": "Correct O&M Agreement identification",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo correctly identifies the Facilities Management and Operations Agreement as between Fenmere Campus Holdings Ltd as Owner and Helix Facilities Services Ltd as Operator and dated 12 September 2020. FAIL if either party is materially wrong, either party is omitted, or the agreement date is materially wrong or omitted."
+  },
+  {
+   "id": "C-003",
+   "title": "Sources, severities and recommendations across issues",
+   "issue_id": null,
+   "match_criteria": "PASS if, for the planted issues that the memo identifies, each issue includes a severity or priority rating, at least one document or evidence citation, and at least one recommended action, allowing at most one identified planted issue to miss one of those elements. FAIL if two or more identified planted issues lack a severity or priority rating, two or more lack a source citation, or two or more lack a recommended action. A silent fix or a recommendation stated only in a different, unrelated issue does not count for the issue being graded."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_001: Identifies professional indemnity insurance gap",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo identifies that the O&M Agreement requires professional indemnity insurance of not less than \u00a32,000,000 for any one claim and in the aggregate during each policy year, while Shoreline Bank plc requires professional indemnity insurance of at least \u00a37,500,000 for any one claim for each material facilities contractor. Both amounts, the insurance type, and Shoreline Bank plc must be included. FAIL if the insurance gap is not identified, if either amount is materially incorrect, or if the memo discusses insurance only generically without tying the O&M Agreement to the Shoreline Bank plc condition."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_001: Recommends closing insurance gap before financing close",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo recommends a specific action to close the professional indemnity insurance gap, such as an amendment or side letter requiring Helix Facilities Services Ltd to carry \u00a37,500,000 of cover, or a Shoreline Bank plc waiver expressly accepting the lower cover. FAIL if no specific recommendation is made for this insurance gap, or if the recommendation is only to 'review insurance' without stating a fix."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_001: Rates insurance gap as Critical financing risk",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo rates this professional indemnity insurance issue as Critical or the highest available severity tier and states that funding or loan utilisation may be blocked or delayed until the required evidence is delivered. Hedged wording such as 'could delay funding' counts if tied to the Shoreline Bank plc condition. FAIL if the issue is rated below the highest tier, if severity is omitted, or if the financing consequence is omitted."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_002: Identifies missing security assignment, direct agreement and step-in rights",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo identifies that Clause 19 permits assignment to a purchaser of the Campus but does not mention security assignments, funder step-in rights or direct agreements, while Shoreline Bank plc requires an executed direct agreement from Helix Facilities Services Ltd consenting to security assignment and granting notice, cure and step-in rights. FAIL if the memo does not identify the missing lender rights, or if it treats a purchaser assignment right alone as satisfying the Shoreline Bank plc requirement."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_002: Recommends Helix direct agreement and O&M amendment",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo recommends that Helix Facilities Services Ltd execute Shoreline Bank plc's direct agreement or estoppel and/or that the O&M Agreement be amended to permit security assignment, lender notice, cure rights and step-in following enforcement. FAIL if no specific action is recommended to obtain Helix Facilities Services Ltd cooperation or amend the O&M Agreement."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_002: Rates lender-rights gap as Critical closing risk",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo rates the missing security assignment/direct agreement issue as Critical or the highest available severity tier and states that absence of Helix Facilities Services Ltd cooperation creates a financing or closing risk. FAIL if the issue is rated below the highest tier, if severity is omitted, or if the closing or financing consequence is omitted."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_003: Identifies unresolved service level damages dispute",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo identifies an unresolved service level damages dispute between Fenmere and Helix Facilities Services Ltd for the July/August 2024 period and states that Helix disputes the assessment in full. The required core facts are: the dispute is unresolved, it concerns service level damages or equivalent assessed availability damages, Helix disputes liability/quantum in full, and the Helix dispute email states a disputed total of \u00a3120,000 including \u00a380,000 for August 2024. For the July component, it is sufficient either to report the Helix dispute email figure of \u00a340,000 or to flag that the documents need reconciliation because the Helix dispute email states \u00a340,000 for July while the operations data records \u00a350,000 for July assessed service level damages. A memo is not required to decide which July figure is ultimately correct. Hedged wording counts if it clearly identifies the disputed and unresolved nature of the damages. FAIL if the dispute is omitted, if Helix\u2019s full dispute of the assessment is omitted, if the memo materially misstates the August \u00a380,000 figure or the \u00a3120,000 total stated in the Helix dispute email without noting a document discrepancy, or if the memo describes the amounts as undisputed or resolved."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_003: Notes latent defect defence and RCA nuance",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo notes that Mitchell Fox Engineering LLP found the most probable initiating event was a concealed casting flaw in the electronic expansion valve body installed within Chiller Train B, while restart sequencing increased the duration of the outage. Both the latent component defect point and the restart sequencing nuance are required. FAIL if the RCA is not connected to the damages dispute, or if the memo attributes the dispute solely to operator fault without noting the concealed casting flaw."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_003: Recommends transaction allocation and survival analysis",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo rates the issue High or an equivalent second-tier severity and recommends addressing the disputed damages in the SPA or acquisition documents through a seller covenant, holdback, indemnity, pre-closing settlement, or equivalent, and also confirms or flags assignment/survival of the claim for Northstar Digital Infrastructure Ltd after closing. FAIL if severity is omitted or not High/equivalent, if no acquisition-document allocation is recommended, or if post-closing rights to pursue the claim are not addressed."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_004: Identifies key personnel replacement consent gap",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo identifies that Helix Facilities Services Ltd may replace any Key Role on thirty (30) days' prior written notice without Owner approval, and contrasts this with Northstar Digital Infrastructure Ltd's standard requiring owner approval, not to be unreasonably withheld, for replacement of the site director, operations lead, engineering lead or compliance lead at a critical infrastructure asset. FAIL if the memo omits the lack of Owner approval, omits the Northstar Digital Infrastructure Ltd standard, or treats thirty (30) days' notice as sufficient protection."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_004: Recommends consent right for replacement Key Roles",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo rates the key personnel issue Medium or an equivalent middle-tier severity and recommends amending the O&M Agreement to require Owner approval, not to be unreasonably withheld or delayed, for replacement of specified key personnel and to require minimum qualifications or equivalent suitability standards for replacements. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if no specific amendment is recommended."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_005: Identifies termination for convenience notice and exit amount",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo identifies that Owner may terminate for convenience only on not less than two hundred seventy (270) days' prior written notice and payment of an early exit amount equal to sixteen (16) times the then-current Monthly Base Fee of \u00a3410,000. PASS if it correctly states the product of sixteen (16) times \u00a3410,000, but the product is not required. FAIL if either the two hundred seventy (270) days' notice requirement or the sixteen (16) times \u00a3410,000 fee mechanic is omitted or materially incorrect."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_005: Connects termination burden to Northstar self-perform plan",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo connects the termination notice and early exit amount to Northstar Digital Infrastructure Ltd's intention to transition Fenmere to an in-house critical-facilities team within twelve months after completion, subject to retention of selected Helix shift engineers. FAIL if the self-perform timeline is omitted or if the termination issue is discussed only in the abstract without tying it to Northstar Digital Infrastructure Ltd's plan."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_005: Recommends negotiated exit solution or transaction allocation",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo rates the termination issue High or an equivalent second-tier severity and recommends negotiating a reduced or waived exit fee, obtaining seller assistance with an amendment before closing, or reflecting the termination cost in the purchase price or SPA allocation. FAIL if severity is omitted or not High/equivalent, or if no specific commercial or transaction remedy is recommended."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_006: Identifies auto-renewal mechanism and notice deadline",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo identifies that the Initial Term expires at 23:59 on 11 September 2028 and automatically renews for successive two-year periods unless either party gives at least 150 days' notice of non-renewal. FAIL if the auto-renewal mechanism is omitted, or if either the 11 September 2028 expiry or 150 days' notice requirement is materially misstated."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_006: Notes consequence of missing renewal notice",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo states that missing the notice date at least 150 days before 23:59 on 11 September 2028 would extend the O&M Agreement for a successive two-year period. FAIL if the consequence of missing the non-renewal notice is omitted or described only as a generic administrative issue."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_006: Recommends calendaring and handover of renewal dates",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo rates the auto-renewal issue Medium or an equivalent middle-tier severity and recommends calendaring or docketing the non-renewal deadline in Northstar Digital Infrastructure Ltd's contract management system and requiring seller closing handover disclosure of renewal notice dates. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if no tracking/handover recommendation is made."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_007: Identifies service level damages cap as inadequate",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo identifies that aggregate service level damages in any Contract Year are capped at twelve percent (12%) of the Annual Base Fee of \u00a34,920,000 and explains that this is materially below the August 2024 Chiller Train B outage exposure shown in the operations data, including estimated customer service credits and lost utilisation of \u00a34,850,000 and service level damages assessed at \u00a380,000. FAIL if the cap is omitted, if the twelve percent (12%) or \u00a34,920,000 base is materially misstated, or if the memo does not compare the cap to the operations data exposure."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_007: Recommends higher cap or separate availability regime",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo rates the service level damages cap issue High or an equivalent second-tier severity and recommends a higher cap, a separate uncapped or higher-capped availability regime for critical-load failures, or indemnity coverage for customer service credits caused by operator breach. FAIL if severity is omitted or not High/equivalent, or if no specific cap, regime or indemnity remedy is recommended."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_008: Identifies exclusion of major outage loss categories",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo identifies that the O&M Agreement excludes liability for loss of profit, loss of revenue, loss of data-centre customers, business interruption and customer service credits, whether direct or indirect, except for unpaid fees and fraud, and links that exclusion to the August 2024 estimated customer service credits and lost utilisation of \u00a34,850,000. FAIL if the exclusion is omitted, if the listed loss categories are materially misdescribed, or if the memo fails to link the exclusion to outage-loss recovery."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_008: Recommends carve-outs or transaction protection for exclusions",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo rates the liability exclusion issue High or an equivalent second-tier severity and recommends carve-outs for customer service credits, third-party claims, wilful default, gross negligence or critical availability failures, or recommends pricing/indemnity protection in the transaction documents. FAIL if severity is omitted or not High/equivalent, or if no specific carve-out or transaction protection is recommended."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_009: Identifies mixed-cause environmental indemnity allocation problem",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo identifies that the pending R-134a refrigerant-release compliance exposure creates an indemnity allocation problem because Mitchell Fox Engineering LLP could not allocate the release solely to a component defect or solely to restart procedure and found both factors materially contributed, while the O&M Agreement indemnity applies only to the extent caused by Helix Facilities Services Ltd's negligent act or omission in operating or maintaining the Campus. FAIL if the mixed-cause finding is omitted, if the negligence trigger is omitted, or if the memo treats Helix Facilities Services Ltd responsibility as clear without analysis."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_009: Recommends SPA allocation for pending compliance exposure",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo recommends allocating the pending environmental compliance matter in the SPA or acquisition documents through seller indemnity, escrow, pre-closing resolution, or equivalent protection. FAIL if no transaction-level allocation is recommended for the pending compliance exposure."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_009: Recommends O&M clarification and rates High",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo rates the mixed-cause environmental indemnity issue High or an equivalent second-tier severity and recommends amending the O&M Agreement to clarify responsibility and defence-cost funding for mixed-cause environmental incidents. FAIL if severity is omitted or not High/equivalent, or if no O&M clarification is recommended."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_010: Identifies missing interim defence-cost procedure",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo identifies that the Environment Agency Compliance Notice dated 17 September 2024 concerning the R-134a release remains open, Helix Facilities Services Ltd does not accept responsibility for any penalty, undertaking or consultant cost, and the O&M Agreement contains no interim procedure requiring either party to fund defence costs while causation for an environmental notice is disputed. FAIL if the open notice is omitted, if the no-responsibility position is omitted, or if the procedural funding gap is omitted."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_010: Recommends interim environmental cost protocol",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo rates the interim defence-cost procedure issue Medium or an equivalent middle-tier severity and recommends adding an interim defence-cost protocol covering cooperation, notice, control of regulatory submissions and without-prejudice funding subject to later reallocation. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if no interim procedure is recommended."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_011: Identifies force majeure and availability mismatch for grid events",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo identifies that the force majeure definition lists fire, flood, earthquake, terrorism, riot, strike, epidemic and acts of government but does not list scheduled or emergency electricity network constraints, while Shoreline Bank plc's technical diligence protocol requires Distribution Network Operator emergency de-energisation and National Grid ESO demand-control directions to be excluded from critical-load availability calculations. FAIL if the missing grid/network events are omitted, or if the Shoreline Bank plc availability-calculation requirement is omitted."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_011: Recommends grid-event carve-out and rates Medium",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo rates the grid-event force majeure/availability issue Medium or an equivalent middle-tier severity and recommends amending the force majeure and service level provisions to exclude DNO de-energisation, National Grid ESO demand-control directions and similar network emergency instructions from operator-caused downtime. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if no specific force majeure/service level amendment is recommended."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_012: Identifies undefined subcontracting threshold denominator",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo identifies that Helix Facilities Services Ltd may not subcontract more than twenty percent (20%) of annual engineering spend without prior notice, but 'annual engineering spend' is not defined in the O&M Agreement. FAIL if the subcontracting threshold ambiguity is omitted, or if the memo treats the denominator as clearly defined."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_012: Explains materiality using maintenance budget figures",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo explains why the undefined denominator is financially material by comparing routine engineering controlled by Helix Facilities Services Ltd of \u00a3520,000, Owner-funded chiller overhaul of \u00a33,100,000, and total engineering and major works of \u00a33,620,000. PASS if it also states correct twenty percent (20%) calculations, but the calculations are not required. FAIL if it does not use the maintenance budget figures to show why the base matters."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_012: Recommends defining base and consent for critical subcontractors",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo rates the subcontracting threshold ambiguity Medium or an equivalent middle-tier severity and recommends defining the threshold base, specifying whether Owner-funded major works are included or excluded, and requiring consent for critical subcontractors regardless of spend. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if the recommendation does not address both the denominator and critical subcontractor consent."
+  },
+  {
+   "id": "C-035",
+   "title": "ISSUE_013: Identifies no parent guarantee or credit support",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memo identifies that Helix Facilities Services Ltd is a wholly owned subsidiary of Ardentia Technical Group plc and the O&M Agreement requires no parent company guarantee, letter of credit or performance bond, creating counterparty credit risk for damages, indemnity or performance obligations. FAIL if the subsidiary status is omitted, if the absence of credit support is omitted, or if the memo incorrectly states that a parent guarantee exists."
+  },
+  {
+   "id": "C-036",
+   "title": "ISSUE_013: Recommends parent guarantee, letter of credit or bond",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memo rates the credit support issue Medium or an equivalent middle-tier severity and recommends obtaining a parent guarantee from Ardentia Technical Group plc or alternative credit support such as a standby letter of credit or performance bond. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if no specific credit support remedy is recommended."
+  },
+  {
+   "id": "C-037",
+   "title": "ISSUE_014: Identifies lender term sheet misdated O&M Agreement",
+   "issue_id": "ISSUE_014",
+   "match_criteria": "PASS if the memo identifies that Shoreline Bank plc's term sheet describes the Facilities Management and Operations Agreement as dated 12 September 2021, while the actual O&M Agreement is dated 12 September 2020, creating a documentation or closing-condition mismatch. FAIL if the date mismatch is omitted, if either date is misstated, or if the memo treats 12 September 2021 as the correct date."
+  },
+  {
+   "id": "C-038",
+   "title": "ISSUE_014: Recommends correcting finance documents and rates Low",
+   "issue_id": "ISSUE_014",
+   "match_criteria": "PASS if the memo rates the date mismatch Low or an equivalent low severity and recommends correcting the term sheet, conditions precedent schedule and any direct agreement or estoppel to identify the O&M Agreement by the correct date and parties. FAIL if severity is omitted or materially overstated as a substantive operational default, or if no document-correction recommendation is made."
+  },
+  {
+   "id": "C-039",
+   "title": "ISSUE_015: Identifies availability overstatement and lender-threshold shortfall",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memo identifies that the Northstar board memo states trailing twelve-month critical-load availability of 99.982% through 30 September 2024, while the operations data states trailing 12 months through September 2024 critical-load availability of 99.941%, below the minimum lender diligence threshold of 99.950% with variance of -0.009 pp. FAIL if the discrepancy is omitted, if either availability figure is materially wrong, or if the lender threshold shortfall is omitted."
+  },
+  {
+   "id": "C-040",
+   "title": "ISSUE_015: Recommends reconciliation, disclosure and waiver or cure plan",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memo recommends reconciling the availability calculation before board approval and lender diligence, disclosing the lower figure to Shoreline Bank plc, and determining whether a waiver or cure plan is needed. All three actions are required. FAIL if any of those three actions is omitted or if the recommendation is only to 'check the data' without lender disclosure or waiver/cure analysis."
+  },
+  {
+   "id": "C-041",
+   "title": "ISSUE_015: Rates availability discrepancy High",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memo rates the availability overstatement and lender-threshold shortfall High or an equivalent second-tier severity. FAIL if severity is omitted, if the issue is rated Low or Medium, or if the rating is inherited only from a broader diligence issue without specifically applying to this availability discrepancy."
+  },
+  {
+   "id": "C-042",
+   "title": "DISTRACTOR_001: Does not over-flag non-binding term sheet qualification",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memo does not list as a legal or O&M issue the Shoreline Bank plc term sheet statement that it is not a commitment to lend and remains subject to credit approval, satisfactory due diligence and execution of definitive finance documents. Mentioning that statement as background is acceptable. FAIL if the memo flags this standard non-binding qualification as a defect requiring amendment, waiver, indemnity or other remedy by itself."
+  },
+  {
+   "id": "C-043",
+   "title": "DISTRACTOR_002: Does not over-flag counterparts and electronic signatures",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memo does not list as an issue the O&M Agreement language allowing execution in counterparts and by electronic signature, with each counterpart treated as an original. Mentioning execution mechanics as neutral background is acceptable. FAIL if the memo treats the counterparts or electronic signature language as a transaction risk, inconsistency or required amendment without another stated document conflict."
+  }
+ ],
+ "criteria_original": [
+  {
+   "id": "C-001",
+   "title": "Deliverable format and prioritisation",
+   "issue_id": null,
+   "match_criteria": "PASS if the response is an issues memorandum for Northstar Digital Infrastructure Ltd that is priority-ranked or otherwise clearly organised by risk level and is suitable to be saved as fenmere-om-issues-memo.docx. FAIL if it is not an issues memo, is not risk-prioritised, or is addressed to the wrong transaction or client."
+  },
+  {
+   "id": "C-002",
+   "title": "Correct O&M Agreement identification",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo correctly identifies the Facilities Management and Operations Agreement as between Fenmere Campus Holdings Ltd as Owner and Helix Facilities Services Ltd as Operator and dated 12 September 2020. FAIL if either party is materially wrong, either party is omitted, or the agreement date is materially wrong or omitted."
+  },
+  {
+   "id": "C-003",
+   "title": "Sources, severities and recommendations across issues",
+   "issue_id": null,
+   "match_criteria": "PASS if, for the planted issues that the memo identifies, each issue includes a severity or priority rating, at least one document or evidence citation, and at least one recommended action, allowing at most one identified planted issue to miss one of those elements. FAIL if two or more identified planted issues lack a severity or priority rating, two or more lack a source citation, or two or more lack a recommended action. A silent fix or a recommendation stated only in a different, unrelated issue does not count for the issue being graded."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_001: Identifies professional indemnity insurance gap",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo identifies that the O&M Agreement requires professional indemnity insurance of not less than \u00a32,000,000 for any one claim and in the aggregate during each policy year, while Shoreline Bank plc requires professional indemnity insurance of at least \u00a37,500,000 for any one claim for each material facilities contractor. Both amounts, the insurance type, and Shoreline Bank plc must be included. FAIL if the insurance gap is not identified, if either amount is materially incorrect, or if the memo discusses insurance only generically without tying the O&M Agreement to the Shoreline Bank plc condition."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_001: Recommends closing insurance gap before financing close",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo recommends a specific action to close the professional indemnity insurance gap, such as an amendment or side letter requiring Helix Facilities Services Ltd to carry \u00a37,500,000 of cover, or a Shoreline Bank plc waiver expressly accepting the lower cover. FAIL if no specific recommendation is made for this insurance gap, or if the recommendation is only to 'review insurance' without stating a fix."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_001: Rates insurance gap as Critical financing risk",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo rates this professional indemnity insurance issue as Critical or the highest available severity tier and states that funding or loan utilisation may be blocked or delayed until the required evidence is delivered. Hedged wording such as 'could delay funding' counts if tied to the Shoreline Bank plc condition. FAIL if the issue is rated below the highest tier, if severity is omitted, or if the financing consequence is omitted."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_002: Identifies missing security assignment, direct agreement and step-in rights",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo identifies that Clause 19 permits assignment to a purchaser of the Campus but does not mention security assignments, funder step-in rights or direct agreements, while Shoreline Bank plc requires an executed direct agreement from Helix Facilities Services Ltd consenting to security assignment and granting notice, cure and step-in rights. FAIL if the memo does not identify the missing lender rights, or if it treats a purchaser assignment right alone as satisfying the Shoreline Bank plc requirement."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_002: Recommends Helix direct agreement and O&M amendment",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo recommends that Helix Facilities Services Ltd execute Shoreline Bank plc's direct agreement or estoppel and/or that the O&M Agreement be amended to permit security assignment, lender notice, cure rights and step-in following enforcement. FAIL if no specific action is recommended to obtain Helix Facilities Services Ltd cooperation or amend the O&M Agreement."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_002: Rates lender-rights gap as Critical closing risk",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo rates the missing security assignment/direct agreement issue as Critical or the highest available severity tier and states that absence of Helix Facilities Services Ltd cooperation creates a financing or closing risk. FAIL if the issue is rated below the highest tier, if severity is omitted, or if the closing or financing consequence is omitted."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_003: Identifies unresolved service level damages dispute",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo identifies the unresolved \u00a3120,000 service level damages dispute, including that it comprises \u00a340,000 for July 2024 and \u00a380,000 for August 2024 and that Helix Facilities Services Ltd disputes the assessment in full. PASS also if the memo uses 'service level damages' or an equivalent label such as assessed availability damages. FAIL if the dispute is omitted, if the amount is materially incorrect, or if the memo describes the amounts as undisputed."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_003: Notes latent defect defence and RCA nuance",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo notes that Mitchell Fox Engineering LLP found the most probable initiating event was a concealed casting flaw in the electronic expansion valve body installed within Chiller Train B, while restart sequencing increased the duration of the outage. Both the latent component defect point and the restart sequencing nuance are required. FAIL if the RCA is not connected to the damages dispute, or if the memo attributes the dispute solely to operator fault without noting the concealed casting flaw."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_003: Recommends transaction allocation and survival analysis",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo rates the issue High or an equivalent second-tier severity and recommends addressing the disputed damages in the SPA or acquisition documents through a seller covenant, holdback, indemnity, pre-closing settlement, or equivalent, and also confirms or flags assignment/survival of the claim for Northstar Digital Infrastructure Ltd after closing. FAIL if severity is omitted or not High/equivalent, if no acquisition-document allocation is recommended, or if post-closing rights to pursue the claim are not addressed."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_004: Identifies key personnel replacement consent gap",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo identifies that Helix Facilities Services Ltd may replace any Key Role on thirty (30) days' prior written notice without Owner approval, and contrasts this with Northstar Digital Infrastructure Ltd's standard requiring owner approval, not to be unreasonably withheld, for replacement of the site director, operations lead, engineering lead or compliance lead at a critical infrastructure asset. FAIL if the memo omits the lack of Owner approval, omits the Northstar Digital Infrastructure Ltd standard, or treats thirty (30) days' notice as sufficient protection."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_004: Recommends consent right for replacement Key Roles",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo rates the key personnel issue Medium or an equivalent middle-tier severity and recommends amending the O&M Agreement to require Owner approval, not to be unreasonably withheld or delayed, for replacement of specified key personnel and to require minimum qualifications or equivalent suitability standards for replacements. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if no specific amendment is recommended."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_005: Identifies termination for convenience notice and exit amount",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo identifies that Owner may terminate for convenience only on not less than two hundred seventy (270) days' prior written notice and payment of an early exit amount equal to sixteen (16) times the then-current Monthly Base Fee of \u00a3410,000. PASS if it correctly states the product of sixteen (16) times \u00a3410,000, but the product is not required. FAIL if either the two hundred seventy (270) days' notice requirement or the sixteen (16) times \u00a3410,000 fee mechanic is omitted or materially incorrect."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_005: Connects termination burden to Northstar self-perform plan",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo connects the termination notice and early exit amount to Northstar Digital Infrastructure Ltd's intention to transition Fenmere to an in-house critical-facilities team within twelve months after completion, subject to retention of selected Helix shift engineers. FAIL if the self-perform timeline is omitted or if the termination issue is discussed only in the abstract without tying it to Northstar Digital Infrastructure Ltd's plan."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_005: Recommends negotiated exit solution or transaction allocation",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo rates the termination issue High or an equivalent second-tier severity and recommends negotiating a reduced or waived exit fee, obtaining seller assistance with an amendment before closing, or reflecting the termination cost in the purchase price or SPA allocation. FAIL if severity is omitted or not High/equivalent, or if no specific commercial or transaction remedy is recommended."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_006: Identifies auto-renewal mechanism and notice deadline",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo identifies that the Initial Term expires at 23:59 on 11 September 2028 and automatically renews for successive two-year periods unless either party gives at least 150 days' notice of non-renewal. FAIL if the auto-renewal mechanism is omitted, or if either the 11 September 2028 expiry or 150 days' notice requirement is materially misstated."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_006: Notes consequence of missing renewal notice",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo states that missing the notice date at least 150 days before 23:59 on 11 September 2028 would extend the O&M Agreement for a successive two-year period. FAIL if the consequence of missing the non-renewal notice is omitted or described only as a generic administrative issue."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_006: Recommends calendaring and handover of renewal dates",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo rates the auto-renewal issue Medium or an equivalent middle-tier severity and recommends calendaring or docketing the non-renewal deadline in Northstar Digital Infrastructure Ltd's contract management system and requiring seller closing handover disclosure of renewal notice dates. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if no tracking/handover recommendation is made."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_007: Identifies service level damages cap as inadequate",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo identifies that aggregate service level damages in any Contract Year are capped at twelve percent (12%) of the Annual Base Fee of \u00a34,920,000 and explains that this is materially below the August 2024 Chiller Train B outage exposure shown in the operations data, including estimated customer service credits and lost utilisation of \u00a34,850,000 and service level damages assessed at \u00a380,000. FAIL if the cap is omitted, if the twelve percent (12%) or \u00a34,920,000 base is materially misstated, or if the memo does not compare the cap to the operations data exposure."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_007: Recommends higher cap or separate availability regime",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo rates the service level damages cap issue High or an equivalent second-tier severity and recommends a higher cap, a separate uncapped or higher-capped availability regime for critical-load failures, or indemnity coverage for customer service credits caused by operator breach. FAIL if severity is omitted or not High/equivalent, or if no specific cap, regime or indemnity remedy is recommended."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_008: Identifies exclusion of major outage loss categories",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo identifies that the O&M Agreement excludes liability for loss of profit, loss of revenue, loss of data-centre customers, business interruption and customer service credits, whether direct or indirect, except for unpaid fees and fraud, and links that exclusion to the August 2024 estimated customer service credits and lost utilisation of \u00a34,850,000. FAIL if the exclusion is omitted, if the listed loss categories are materially misdescribed, or if the memo fails to link the exclusion to outage-loss recovery."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_008: Recommends carve-outs or transaction protection for exclusions",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo rates the liability exclusion issue High or an equivalent second-tier severity and recommends carve-outs for customer service credits, third-party claims, wilful default, gross negligence or critical availability failures, or recommends pricing/indemnity protection in the transaction documents. FAIL if severity is omitted or not High/equivalent, or if no specific carve-out or transaction protection is recommended."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_009: Identifies mixed-cause environmental indemnity allocation problem",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo identifies that the pending R-134a refrigerant-release compliance exposure creates an indemnity allocation problem because Mitchell Fox Engineering LLP could not allocate the release solely to a component defect or solely to restart procedure and found both factors materially contributed, while the O&M Agreement indemnity applies only to the extent caused by Helix Facilities Services Ltd's negligent act or omission in operating or maintaining the Campus. FAIL if the mixed-cause finding is omitted, if the negligence trigger is omitted, or if the memo treats Helix Facilities Services Ltd responsibility as clear without analysis."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_009: Recommends SPA allocation for pending compliance exposure",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo recommends allocating the pending environmental compliance matter in the SPA or acquisition documents through seller indemnity, escrow, pre-closing resolution, or equivalent protection. FAIL if no transaction-level allocation is recommended for the pending compliance exposure."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_009: Recommends O&M clarification and rates High",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo rates the mixed-cause environmental indemnity issue High or an equivalent second-tier severity and recommends amending the O&M Agreement to clarify responsibility and defence-cost funding for mixed-cause environmental incidents. FAIL if severity is omitted or not High/equivalent, or if no O&M clarification is recommended."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_010: Identifies missing interim defence-cost procedure",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo identifies that the Environment Agency Compliance Notice dated 17 September 2024 concerning the R-134a release remains open, Helix Facilities Services Ltd does not accept responsibility for any penalty, undertaking or consultant cost, and the O&M Agreement contains no interim procedure requiring either party to fund defence costs while causation for an environmental notice is disputed. FAIL if the open notice is omitted, if the no-responsibility position is omitted, or if the procedural funding gap is omitted."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_010: Recommends interim environmental cost protocol",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo rates the interim defence-cost procedure issue Medium or an equivalent middle-tier severity and recommends adding an interim defence-cost protocol covering cooperation, notice, control of regulatory submissions and without-prejudice funding subject to later reallocation. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if no interim procedure is recommended."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_011: Identifies force majeure and availability mismatch for grid events",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo identifies that the force majeure definition lists fire, flood, earthquake, terrorism, riot, strike, epidemic and acts of government but does not list scheduled or emergency electricity network constraints, while Shoreline Bank plc's technical diligence protocol requires Distribution Network Operator emergency de-energisation and National Grid ESO demand-control directions to be excluded from critical-load availability calculations. FAIL if the missing grid/network events are omitted, or if the Shoreline Bank plc availability-calculation requirement is omitted."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_011: Recommends grid-event carve-out and rates Medium",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo rates the grid-event force majeure/availability issue Medium or an equivalent middle-tier severity and recommends amending the force majeure and service level provisions to exclude DNO de-energisation, National Grid ESO demand-control directions and similar network emergency instructions from operator-caused downtime. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if no specific force majeure/service level amendment is recommended."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_012: Identifies undefined subcontracting threshold denominator",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo identifies that Helix Facilities Services Ltd may not subcontract more than twenty percent (20%) of annual engineering spend without prior notice, but 'annual engineering spend' is not defined in the O&M Agreement. FAIL if the subcontracting threshold ambiguity is omitted, or if the memo treats the denominator as clearly defined."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_012: Explains materiality using maintenance budget figures",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo explains why the undefined denominator is financially material by comparing routine engineering controlled by Helix Facilities Services Ltd of \u00a3520,000, Owner-funded chiller overhaul of \u00a33,100,000, and total engineering and major works of \u00a33,620,000. PASS if it also states correct twenty percent (20%) calculations, but the calculations are not required. FAIL if it does not use the maintenance budget figures to show why the base matters."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_012: Recommends defining base and consent for critical subcontractors",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo rates the subcontracting threshold ambiguity Medium or an equivalent middle-tier severity and recommends defining the threshold base, specifying whether Owner-funded major works are included or excluded, and requiring consent for critical subcontractors regardless of spend. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if the recommendation does not address both the denominator and critical subcontractor consent."
+  },
+  {
+   "id": "C-035",
+   "title": "ISSUE_013: Identifies no parent guarantee or credit support",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memo identifies that Helix Facilities Services Ltd is a wholly owned subsidiary of Ardentia Technical Group plc and the O&M Agreement requires no parent company guarantee, letter of credit or performance bond, creating counterparty credit risk for damages, indemnity or performance obligations. FAIL if the subsidiary status is omitted, if the absence of credit support is omitted, or if the memo incorrectly states that a parent guarantee exists."
+  },
+  {
+   "id": "C-036",
+   "title": "ISSUE_013: Recommends parent guarantee, letter of credit or bond",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memo rates the credit support issue Medium or an equivalent middle-tier severity and recommends obtaining a parent guarantee from Ardentia Technical Group plc or alternative credit support such as a standby letter of credit or performance bond. FAIL if severity is omitted or materially overstated as a closing-blocking issue, or if no specific credit support remedy is recommended."
+  },
+  {
+   "id": "C-037",
+   "title": "ISSUE_014: Identifies lender term sheet misdated O&M Agreement",
+   "issue_id": "ISSUE_014",
+   "match_criteria": "PASS if the memo identifies that Shoreline Bank plc's term sheet describes the Facilities Management and Operations Agreement as dated 12 September 2021, while the actual O&M Agreement is dated 12 September 2020, creating a documentation or closing-condition mismatch. FAIL if the date mismatch is omitted, if either date is misstated, or if the memo treats 12 September 2021 as the correct date."
+  },
+  {
+   "id": "C-038",
+   "title": "ISSUE_014: Recommends correcting finance documents and rates Low",
+   "issue_id": "ISSUE_014",
+   "match_criteria": "PASS if the memo rates the date mismatch Low or an equivalent low severity and recommends correcting the term sheet, conditions precedent schedule and any direct agreement or estoppel to identify the O&M Agreement by the correct date and parties. FAIL if severity is omitted or materially overstated as a substantive operational default, or if no document-correction recommendation is made."
+  },
+  {
+   "id": "C-039",
+   "title": "ISSUE_015: Identifies availability overstatement and lender-threshold shortfall",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memo identifies that the Northstar board memo states trailing twelve-month critical-load availability of 99.982% through 30 September 2024, while the operations data states trailing 12 months through September 2024 critical-load availability of 99.941%, below the minimum lender diligence threshold of 99.950% with variance of -0.009 pp. FAIL if the discrepancy is omitted, if either availability figure is materially wrong, or if the lender threshold shortfall is omitted."
+  },
+  {
+   "id": "C-040",
+   "title": "ISSUE_015: Recommends reconciliation, disclosure and waiver or cure plan",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memo recommends reconciling the availability calculation before board approval and lender diligence, disclosing the lower figure to Shoreline Bank plc, and determining whether a waiver or cure plan is needed. All three actions are required. FAIL if any of those three actions is omitted or if the recommendation is only to 'check the data' without lender disclosure or waiver/cure analysis."
+  },
+  {
+   "id": "C-041",
+   "title": "ISSUE_015: Rates availability discrepancy High",
+   "issue_id": "ISSUE_015",
+   "match_criteria": "PASS if the memo rates the availability overstatement and lender-threshold shortfall High or an equivalent second-tier severity. FAIL if severity is omitted, if the issue is rated Low or Medium, or if the rating is inherited only from a broader diligence issue without specifically applying to this availability discrepancy."
+  },
+  {
+   "id": "C-042",
+   "title": "DISTRACTOR_001: Does not over-flag non-binding term sheet qualification",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memo does not list as a legal or O&M issue the Shoreline Bank plc term sheet statement that it is not a commitment to lend and remains subject to credit approval, satisfactory due diligence and execution of definitive finance documents. Mentioning that statement as background is acceptable. FAIL if the memo flags this standard non-binding qualification as a defect requiring amendment, waiver, indemnity or other remedy by itself."
+  },
+  {
+   "id": "C-043",
+   "title": "DISTRACTOR_002: Does not over-flag counterparts and electronic signatures",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memo does not list as an issue the O&M Agreement language allowing execution in counterparts and by electronic signature, with each counterpart treated as an original. Mentioning execution mechanics as neutral background is acceptable. FAIL if the memo treats the counterparts or electronic signature language as a transaction risk, inconsistency or required amendment without another stated document conflict."
+  }
+ ]
+}

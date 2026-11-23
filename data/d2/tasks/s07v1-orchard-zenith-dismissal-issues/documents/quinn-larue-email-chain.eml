@@ -1,0 +1,135 @@
+From: Mara Quinn <mquinn@zenithyardsystems.com>
+To: Elena LaRue <elarue@orchardridgefarms.com>
+Cc: Soojin Han <shan@zenithyardsystems.com>; Daniel Ibarra <dibarra@orchardridgefarms.com>; Peter Cho <pcho@zenithyardsystems.com>
+Date: Tue, 22 Mar 2022 10:18:44 -0600
+Subject: RE: HarvestFlow / AgroLedger capability brief for Orchard Ridge
+
+Elena,
+
+Thank you for the detailed notes from yesterday's working session. I spoke again this morning with Soojin and our solutions team, and I am attaching the HarvestFlow Capability Brief we discussed, together with the preliminary implementation outline for Orchard Ridge's Grand Junction and Palisade cold-storage operations.
+
+The attached HarvestFlow Capability Brief is for Orchard's internal evaluation and is separate from the formal subscription agreement that legal will circulate after commercial approval.
+
+For ease of review, I have summarized below the specific points you asked us to confirm before your Friday steering committee meeting:
+
+1. AgroLedger ERP integration. HarvestFlow supports a native connector to AgroLedger for item master, lot, grower block, receipt, pallet, QC hold/release, shipment, and invoice-status data. Our implementation team would configure the connector using Orchard's existing AgroLedger API credentials and mapping tables. This is not a custom middleware build from scratch. Based on the data samples Daniel provided, we do not see any gap that would prevent the connector from supporting Orchard's current workflows for pears, apples, peaches, and mixed produce loads.
+
+2. Scan latency and peak volume. HarvestFlow is designed for high-throughput produce and cold-storage facilities. For the peak season profile you described--up to 220,000 pallet movements per day across receiving, pre-cooling, putaway, repack, staging, and outbound loading--HarvestFlow can support sub-two-second scan latency at the handheld and forklift-terminal level when deployed with the standard queueing configuration and the recommended wireless coverage. The brief includes our standard performance architecture and the monitoring dashboard used to verify latency during cutover.
+
+3. Deployment timing. If Orchard approves commercial terms by the end of April, Zenith can reserve a May 2022 start date. Our current plan would be discovery and data mapping in May, sandbox connector validation in June, user acceptance testing in July, and go-live readiness before the late-summer harvest ramp. We would want Orchard's operations leads and AgroLedger administrator available for weekly sessions.
+
+4. Denver support and onsite work. I will remain Orchard's commercial contact from Zenith's Denver regional office at 1801 Wynkoop Street, Suite 410, Denver, Colorado. We can provide onsite workshops in Grand Junction during discovery and go-live, with remote engineering support from San Jose as needed. Soojin has also agreed to join the technical diligence call if your team wants a CTO-level discussion of the connector and latency design.
+
+5. Commercial package. The annual subscription fee in the proposal remains $612,000 for the enterprise HarvestFlow license covering the listed Orchard facilities and user bands. Implementation services and travel are shown separately in the proposal spreadsheet Peter circulated last week. We can hold the subscription pricing through April 29, 2022.
+
+Please let me know whether the steering committee would like a shorter executive deck in addition to the capability brief. We can also set up a 30-minute technical Q&A on Thursday morning if that helps you close the loop internally.
+
+Best,
+
+Mara Quinn
+Vice President, Enterprise Sales
+Zenith Yard Systems, Inc.
+1801 Wynkoop Street, Suite 410
+Denver, CO 80202
+mquinn@zenithyardsystems.com
+(303) 555-0146
+
+Attachment: HarvestFlow_Capability_Brief_Orchard_Ridge.pdf
+Attachment: Orchard_Ridge_Preliminary_Implementation_Outline.pdf
+
+-----Original Message-----
+From: Elena LaRue <elarue@orchardridgefarms.com>
+Sent: Monday, March 21, 2022 4:37 PM
+To: Mara Quinn <mquinn@zenithyardsystems.com>
+Cc: Daniel Ibarra <dibarra@orchardridgefarms.com>; Soojin Han <shan@zenithyardsystems.com>
+Subject: RE: HarvestFlow / AgroLedger capability brief for Orchard Ridge
+
+Mara,
+
+Appreciate the time today. Before I put HarvestFlow back in front of our steering committee, I need written confirmation on a few items because the consequences of getting this wrong during harvest are significant.
+
+First, please confirm that the AgroLedger connection is native in the sense we discussed. Our team cannot manage a fragile workaround that requires duplicate entry or a separate integration vendor whenever we change a grower block, lot code, pack style, or shipment status. AgroLedger is our system of record for production, inventory, accounting, and grower settlement. If HarvestFlow cannot exchange data reliably with AgroLedger, then it will not solve the warehouse orchestration problem we are trying to address.
+
+Second, please confirm the performance assumption. Our peak day during the 2021 harvest was just under 200,000 pallet movements, and we expect to exceed that this year if both the apple and peach volumes come in as forecast. The operating case we modeled with your team is 220,000 pallet movements per day, with scan response at the floor level fast enough that forklift operators do not pause, rescan, or revert to paper. The sub-two-second number is important because it is what our supervisors used when they calculated labor savings and dock scheduling.
+
+Third, please send the capability brief in a form I can share internally. The committee will include our CEO, CFO, Daniel, warehouse managers, and outside counsel. I understand your legal group will eventually send the subscription agreement, but for Friday I need the operational and technical assurances in one place. Please include any assumptions about wireless coverage or handheld models so there are no surprises.
+
+Finally, please identify who at Zenith will stand behind these representations. You have been helpful, and Soojin was direct on the earlier call, but the committee will ask whether engineering has signed off or whether this is simply sales optimism. I am not trying to be difficult; I am trying to prevent us from buying a platform that cannot handle a Colorado produce season.
+
+If you can send this by tomorrow morning, I will circulate it with my memo.
+
+Regards,
+
+Elena LaRue
+Chief Operating Officer
+Orchard Ridge Farms, LLC
+Grand Junction, Colorado
+elarue@orchardridgefarms.com
+(970) 555-0182
+
+-----Original Message-----
+From: Mara Quinn <mquinn@zenithyardsystems.com>
+Sent: Monday, March 21, 2022 8:12 AM
+To: Elena LaRue <elarue@orchardridgefarms.com>
+Cc: Daniel Ibarra <dibarra@orchardridgefarms.com>; Peter Cho <pcho@zenithyardsystems.com>
+Subject: RE: HarvestFlow / AgroLedger capability brief for Orchard Ridge
+
+Elena,
+
+Confirmed for 1:00 p.m. Mountain today. I will have Soojin Han join for the first half so that your team can ask technical questions directly. We will focus on AgroLedger data exchange, pallet-movement capacity, handheld scan response, and the implementation calendar.
+
+Ahead of the call, here is the short version of our position:
+
+- HarvestFlow already includes the AgroLedger connector in our enterprise integration library. The connector was built for produce and cold-chain customers that use AgroLedger as the ERP and financial system of record.
+- The platform's standard architecture is intended to handle the movement volume you described. The 220,000-per-day figure is within the range we discussed internally, assuming ordinary network readiness and use of the event queue configuration we recommend for multi-facility operations.
+- Our team will document those assumptions in the capability brief rather than leave them as oral comments from a demo.
+
+I am in the Denver office today and will send the bridge shortly. If Daniel has sample API payloads available, please forward them before the call and I will make sure Soojin has them.
+
+Best,
+Mara
+
+-----Original Message-----
+From: Elena LaRue <elarue@orchardridgefarms.com>
+Sent: Friday, March 18, 2022 5:26 PM
+To: Mara Quinn <mquinn@zenithyardsystems.com>
+Cc: Daniel Ibarra <dibarra@orchardridgefarms.com>
+Subject: HarvestFlow / AgroLedger capability brief for Orchard Ridge
+
+Mara,
+
+Thank you for the demonstration this afternoon. The yard visualization and dock-door sequencing were stronger than the other systems we have reviewed, but I need to slow down on two points before we advance the proposal.
+
+Our current bottleneck is not a generic warehouse-management issue. It is the combination of cold-storage movements, AgroLedger inventory controls, and the short harvest window. Every pallet is tied to grower, block, variety, lot, grade, room, temperature status, QC disposition, and shipping instructions. If HarvestFlow cannot integrate cleanly with AgroLedger, the floor team will be forced to reconcile two systems, and we will not approve the purchase.
+
+We also need confidence in peak throughput. Our warehouses can look calm in March and then become chaotic by late August. We asked during the demo whether HarvestFlow can process 220,000 pallet movements per day with sub-two-second scan latency because that is the planning number our operations team uses. Please do not treat that as a casual estimate. If Zenith is relying on assumptions about network equipment, scanner models, transaction batching, or limits by facility, we need those in writing.
+
+Can we schedule a technical follow-up on Monday with someone from engineering? Daniel can provide sample AgroLedger fields and the movement profile we used in our model. If you have a capability brief that addresses native ERP integration and high-volume performance, please send it after the call so I can include it in the steering committee packet.
+
+Regards,
+
+Elena
+
+Elena LaRue
+Chief Operating Officer
+Orchard Ridge Farms, LLC
+Grand Junction, CO
+
+-----Original Message-----
+From: Mara Quinn <mquinn@zenithyardsystems.com>
+Sent: Friday, March 18, 2022 1:04 PM
+To: Elena LaRue <elarue@orchardridgefarms.com>
+Cc: Peter Cho <pcho@zenithyardsystems.com>
+Subject: HarvestFlow demonstration today
+
+Elena,
+
+Looking forward to walking Orchard Ridge through HarvestFlow at 2:00 p.m. Mountain. The demonstration environment is configured to show cold-room putaway, replenishment, staging, and outbound loading for a produce distributor. I will also cover our AgroLedger integration experience and the performance tools we use for peak movement days.
+
+I understand from our discovery notes that Orchard Ridge is a Colorado LLC headquartered in Grand Junction and that your goal is to select a warehouse-orchestration platform before the 2022 harvest season. I will keep the demo focused on the operational questions rather than a generic sales tour.
+
+Best,
+
+Mara Quinn
+Vice President, Enterprise Sales
+Zenith Yard Systems, Inc.

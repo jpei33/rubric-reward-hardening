@@ -1,0 +1,463 @@
+{
+ "task_id": "d2-synth/s14v1-food-manufacturing-lbo-term-deviations",
+ "candidate": "s14v1",
+ "spec": {
+  "title": "Purchase Agreement vs. Debt Commitment Letter Cross-Check \u2014 Term Deviation Report for Food Manufacturing Buyout",
+  "slug": "food-manufacturing-lbo-term-deviations",
+  "work_type": "review",
+  "tags": [
+   "M&A",
+   "leveraged-buyout",
+   "debt-financing",
+   "purchase-agreement",
+   "commitment-letter",
+   "term-deviation-report",
+   "Texas"
+  ],
+  "matter_summary": "Harborview Capital is acquiring all equity of Blue Prairie Packaged Foods, LLC, a fictional Texas-based manufacturer of shelf-stable meal kits and private-label sauces. The review requires cross-checking a signed-form equity purchase agreement, a debt commitment letter, a financial summary workbook, and deal team emails. The requested work product is a risk-ranked deviation report identifying mismatches between acquisition terms, financing conditions, financial schedules, and deal-team instructions. The matter is governed by Texas law and involves a private equity leveraged buyout with senior secured debt financing.",
+  "jurisdiction": "Texas",
+  "parties": [
+   {
+    "name": "Harborview Capital Partners Fund II, L.P.",
+    "role": "Sponsor"
+   },
+   {
+    "name": "HCP Eagle Acquisition LLC",
+    "role": "Buyer and Borrower"
+   },
+   {
+    "name": "Blue Prairie Packaged Foods, LLC",
+    "role": "Target company"
+   },
+   {
+    "name": "Keystone Family Foods Holdings, Inc.",
+    "role": "Majority seller"
+   },
+   {
+    "name": "Mara L. Keaton",
+    "role": "Rollover seller and founder"
+   },
+   {
+    "name": "Declan R. Keaton",
+    "role": "Minority seller"
+   },
+   {
+    "name": "Red Mesa Bank, N.A.",
+    "role": "Administrative agent and lender"
+   },
+   {
+    "name": "Cedarline Securities LLC",
+    "role": "Arranger"
+   }
+  ],
+  "key_facts": [
+   "The contemplated transaction is a purchase of 100% of the outstanding equity interests of Blue Prairie Packaged Foods, LLC by HCP Eagle Acquisition LLC.",
+   "The acquisition agreement is dated February 3, 2026.",
+   "The stated enterprise value is $275,000,000.",
+   "The expected debt financing consists of a $158,000,000 senior secured term loan facility and a $20,000,000 revolving credit facility.",
+   "The sponsor equity contribution is expected to be at least $95,000,000, subject to permitted co-investment and rollover arrangements.",
+   "The purchase agreement uses a June 30, 2026 outside date, while the commitment letter contains a different financing commitment expiration date as a planted issue.",
+   "The target's preliminary estimated net debt is stated as $41,900,000 before the planted adjustments for finance leases and letters of credit.",
+   "The transaction is subject to HSR Act clearance under the purchase agreement."
+  ],
+  "deliverable_filename": "term-deviation-report.docx",
+  "documents": [
+   {
+    "filename": "blue-prairie-financial-summary.xlsx",
+    "format": "xlsx",
+    "role": "Financial summary workbook containing balance sheet extracts, debt schedules, sources and uses, net debt bridge, audit status, and lien schedule.",
+    "target_tokens": 3600
+   },
+   {
+    "filename": "debt-commitment-letter.docx",
+    "format": "docx",
+    "role": "Debt commitment letter from the arranging banks and lenders, including funding conditions, specified representations, collateral requirements, fees, and change-of-control provisions.",
+    "target_tokens": 7600
+   },
+   {
+    "filename": "deal-team-email-chain.eml",
+    "format": "eml",
+    "role": "Email chain among buyer counsel, sponsor deal team, and financing counsel summarizing open comments, drafting decisions, market-practice concerns, and final markup instructions.",
+    "target_tokens": 3000
+   },
+   {
+    "filename": "equity-purchase-agreement.docx",
+    "format": "docx",
+    "role": "Draft equity purchase agreement for the acquisition of Blue Prairie Packaged Foods, LLC, including closing conditions, definitions, disclosure schedules, sources and uses, and regulatory covenants.",
+    "target_tokens": 7600
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "equity-purchase-agreement.docx",
+    "evidence_quote": "Section 9.1(b) provides that either Buyer or Sellers may terminate this Agreement if the Closing has not occurred on or before June 30, 2026, unless the terminating party's breach is the principal cause of the failure to close.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "The commitments of the Lenders hereunder shall automatically terminate at 5:00 p.m. Central time on June 12, 2026, unless the Closing Date shall have occurred on or before such time.",
+    "expected_finding": "The purchase agreement outside date is June 30, 2026, but the debt commitments expire on June 12, 2026, creating an 18-day period in which the acquisition agreement remains in effect after financing has lapsed. This could leave Buyer obligated to proceed under the acquisition agreement without committed debt financing. The deviation report should recommend extending the commitment letter expiration to at least June 30, 2026, shortening the purchase agreement outside date, or adding an automatic extension tied to financing availability.",
+    "severity": "High",
+    "remedy": "Align the commitment expiration and acquisition agreement outside date, preferably by extending the debt commitments through the full outside date plus any regulatory extension period.",
+    "authority": "Equity Purchase Agreement Section 9.1(b); Debt Commitment Letter termination provision."
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "equity-purchase-agreement.docx",
+    "evidence_quote": "For purposes of Section 7.2(a), 'Specified Representations' means the representations and warranties of the Company and Sellers regarding organization and good standing, authority and enforceability, capitalization, no conflicts, and title to the Purchased Interests.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "The term 'Specified Acquisition Agreement Representations' means the representations in the Acquisition Agreement relating to organization and good standing, authority and enforceability, capitalization, no conflicts, title to equity interests, and financial statements.",
+    "expected_finding": "The purchase agreement specifies five categories of specified representations, while the commitment letter includes those categories plus financial statements. Because the financing condition is tied to the broader lender list, an inaccuracy in the financial statements representation could permit the lenders not to fund even if the purchase agreement specified representation condition is satisfied. The deviation report should recommend adding financial statements to the purchase agreement specified representations or removing that category from the commitment letter.",
+    "severity": "Critical",
+    "remedy": "Conform the specified representation lists in both documents, with an express statement that no additional acquisition agreement representations are conditions to funding.",
+    "authority": "Equity Purchase Agreement Section 7.2(a); Debt Commitment Letter Annex B."
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "equity-purchase-agreement.docx",
+    "evidence_quote": "A 'Company Material Adverse Effect' means any event, change, occurrence, effect or circumstance that, individually or in the aggregate, has had or would reasonably be expected to have a material adverse effect on the Company and its subsidiaries, taken as a whole, after February 3, 2026.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "It shall be a condition to the Initial Funding that no Company Material Adverse Effect shall have occurred since December 31, 2024.",
+    "expected_finding": "The purchase agreement measures the MAE period from February 3, 2026, while the debt commitment letter measures from December 31, 2024. The commitment letter therefore captures more than a year of pre-signing developments that would not be MAEs under the purchase agreement definition. The deviation report should recommend aligning the lender MAE condition to the purchase agreement signing date or expressly excluding pre-signing disclosed matters.",
+    "severity": "High",
+    "remedy": "Amend the commitment letter MAE condition to use February 3, 2026, or revise both documents to use the same agreed lookback date with carve-outs for disclosed events.",
+    "authority": "Equity Purchase Agreement definition of Company Material Adverse Effect; Debt Commitment Letter Annex B."
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "equity-purchase-agreement.docx",
+    "evidence_quote": "Section 6.8(b) requires the Company to deliver unaudited consolidated financial statements for each completed fiscal quarter ending after December 31, 2025 within forty days after the end of such fiscal quarter.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "Annex B requires delivery of unaudited quarterly financial statements for each fiscal quarter ended after December 31, 2025 not later than fifty-five days after the end of such fiscal quarter.",
+    "expected_finding": "The purchase agreement requires interim financials within 40 days after quarter-end, while the commitment letter permits delivery within 55 days. Financial statements delivered between day 41 and day 55 would satisfy the financing condition but breach or fail the purchase agreement covenant/condition. The deviation report should recommend using the same delivery deadline in both documents.",
+    "severity": "Medium",
+    "remedy": "Revise the purchase agreement and commitment letter to a single interim financial statement delivery deadline, or state that satisfaction of the lender delivery requirement also satisfies the acquisition agreement requirement.",
+    "authority": "Equity Purchase Agreement Section 6.8(b); Debt Commitment Letter Annex B."
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "equity-purchase-agreement.docx",
+    "evidence_quote": "Section 7.2(f) states that Buyer's obligation to consummate the Closing is conditioned upon Buyer having received the proceeds of the Debt Financing on terms sufficient to fund the Purchase Price and all amounts payable by Buyer at Closing.",
+    "second_document": "deal-team-email-chain.eml",
+    "second_evidence_quote": "Lena flagged again that our seller-side fallback standard says a standalone debt financing condition is not acceptable because it lets Buyer decline to close if the lenders fail to fund, even where the acquisition agreement conditions are otherwise satisfied.",
+    "expected_finding": "The purchase agreement contains a standalone financing condition to Buyer's obligation to close. The deal team email states the applicable drafting standard and explains why this shifts financing failure risk to Sellers. The deviation report should flag this as a structural risk and recommend deleting the financing condition, replacing it with a reverse termination fee construct, or limiting it to failures not caused by Buyer breach.",
+    "severity": "High",
+    "remedy": "Remove Section 7.2(f) or narrow it substantially, and add a clear buyer financing covenant and negotiated reverse termination fee if the parties intend financing failure to be an exit right.",
+    "authority": "Deal team email stated seller-side fallback standard; Equity Purchase Agreement Section 7.2(f)."
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "equity-purchase-agreement.docx",
+    "evidence_quote": "Exhibit C Sources and Uses lists 'Revolving Credit Facility draw at Closing' as a source of funds in the amount of $12,000,000.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "The Revolving Credit Facility shall be undrawn on the Closing Date except for letters of credit deemed issued thereunder and other than a draw solely to fund original issue discount or upfront fees approved by the Arrangers.",
+    "expected_finding": "The purchase agreement sources and uses assumes a $12.0 million revolver draw at closing, while the commitment letter states the revolving facility is to be undrawn at closing except for limited fee-related uses and deemed letters of credit. This creates a funding source mismatch. The deviation report should recommend removing the $12.0 million revolver draw from the acquisition agreement sources and uses or amending the commitment letter to permit the draw.",
+    "severity": "High",
+    "remedy": "Reconcile the sources and uses with the commitment letter by either replacing the revolver draw with additional equity or term loan proceeds, or obtaining express lender consent for a closing revolver draw.",
+    "authority": "Equity Purchase Agreement Exhibit C; Debt Commitment Letter facility description."
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "debt-commitment-letter.docx",
+    "evidence_quote": "A 'Change of Control' shall occur if Harborview Capital Partners Fund II, L.P. ceases to own, directly or indirectly, at least 55.0% of the voting equity interests of the Borrower; the Sponsor Equity Contribution shall be not less than $95,000,000.",
+    "second_document": "equity-purchase-agreement.docx",
+    "second_evidence_quote": "The Sponsor Equity Contribution may include up to $42,000,000 funded by Harborview-affiliated co-investment vehicles, Mara L. Keaton will receive rollover equity valued at $18,000,000, and Buyer may reserve a management incentive pool of up to 12.0% of the fully diluted equity of the post-Closing parent.",
+    "expected_finding": "The change-of-control covenant measures ownership by Harborview Capital Partners Fund II, L.P. specifically, not by all Harborview-affiliated investors. If the minimum $95.0 million equity contribution includes the full $42.0 million of permitted co-investment, Fund II would contribute only $53.0 million; before the management pool, Fund II would hold approximately 46.9% of the $113.0 million sponsor/rollover equity stack ($53.0 million divided by $95.0 million plus $18.0 million), and after a 12.0% management pool its fully diluted ownership would be approximately 41.3%. That would fall below the 55.0% change-of-control threshold. The deviation report should recommend measuring ownership by Fund II and approved affiliates collectively, reducing the threshold, limiting co-investment, or excluding rollover and management equity from the test.",
+    "severity": "High",
+    "remedy": "Revise the change-of-control definition so approved Harborview affiliated funds and co-invest vehicles count toward the sponsor ownership threshold, or require the capitalization table to demonstrate Fund II remains above the threshold after rollover and management dilution.",
+    "authority": "Debt Commitment Letter change-of-control definition; Equity Purchase Agreement equity contribution and rollover provisions."
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "equity-purchase-agreement.docx",
+    "evidence_quote": "Section 7.2(d) requires as a condition to Buyer's obligation to close that Buyer shall have received audited consolidated financial statements of the Company for the fiscal year ended December 31, 2025.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "Annex B requires delivery, in form and substance reasonably satisfactory to the Arrangers, of audited consolidated financial statements of the Company for each of the fiscal years ended December 31, 2024 and December 31, 2025.",
+    "expected_finding": "The purchase agreement closing condition requires only FY2025 audited financial statements, while the commitment letter requires audited financial statements for both FY2024 and FY2025. If the FY2024 audit is unavailable or qualified, the lenders may refuse to fund even though the purchase agreement closing condition is satisfied. The deviation report should recommend adding FY2024 audited financials to the purchase agreement closing deliverables or narrowing the commitment letter condition to FY2025.",
+    "severity": "High",
+    "remedy": "Align the audit delivery conditions and confirm whether FY2024 audited financials are final, unqualified, and acceptable to the lenders.",
+    "authority": "Equity Purchase Agreement Section 7.2(d); Debt Commitment Letter Annex B."
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "equity-purchase-agreement.docx",
+    "evidence_quote": "Section 1.1 provides that 'Indebtedness' includes all obligations for borrowed money, finance lease obligations, purchase-money obligations, and reimbursement obligations in respect of letters of credit; Exhibit D states that Estimated Net Debt equals $41,900,000, calculated as $46,800,000 of funded indebtedness less $4,900,000 of cash, and excludes $3,600,000 of finance lease obligations and $2,400,000 of outstanding standby letters of credit.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "For purposes of this Commitment Letter, 'Indebtedness' shall have the meaning to be set forth in the definitive Credit Agreement, and no separate definition of Indebtedness is included herein.",
+    "expected_finding": "The purchase agreement's own indebtedness definition includes finance lease obligations and letter-of-credit reimbursement obligations, but Exhibit D's $41.9 million estimated net debt calculation excludes $3.6 million of finance leases and $2.4 million of outstanding standby letters of credit. Including those items would increase net debt to approximately $47.9 million ($46.8 million plus $3.6 million plus $2.4 million less $4.9 million), a $6.0 million understatement that would reduce the implied equity value by the same amount. The commitment letter also uses an undefined future credit agreement definition of Indebtedness, creating additional ambiguity. The deviation report should quantify the gap and require the net debt schedule and debt definitions to be reconciled.",
+    "severity": "Critical",
+    "remedy": "Revise Exhibit D to include finance leases and letters of credit in net debt, or expressly exclude them from the purchase price adjustment definition; add a commitment letter definition or cross-reference that matches the purchase agreement.",
+    "authority": "Equity Purchase Agreement Section 1.1 and Exhibit D; Debt Commitment Letter definitions provision."
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "debt-commitment-letter.docx",
+    "evidence_quote": "Beginning on March 20, 2026, a ticking fee shall accrue at 0.30% per annum on the unfunded amount of the Term Loan Facility commitments until the earlier of the Closing Date and termination of the commitments.",
+    "second_document": "equity-purchase-agreement.docx",
+    "second_evidence_quote": "Section 11.4 provides that each Party shall bear its own legal, accounting, advisory and financing expenses, except for transfer taxes, HSR filing fees and escrow charges expressly allocated in this Agreement.",
+    "expected_finding": "The commitment letter imposes a ticking fee beginning March 20, 2026, but the purchase agreement does not specifically allocate that cost if closing is delayed. The general expense clause is not tailored to ticking fees and could create a dispute if delay is caused by Sellers' failure to satisfy a condition. Because the fee accrues on unfunded term loan commitments, it may become more material the longer closing is delayed. The deviation report should recommend expressly allocating ticking fees.",
+    "severity": "Medium",
+    "remedy": "Add a purchase agreement provision stating whether Buyer bears all ticking fees, Sellers reimburse ticking fees caused by Seller delay, or ticking fees are treated as transaction expenses in the purchase price adjustment.",
+    "authority": "Debt Commitment Letter fee provision; Equity Purchase Agreement Section 11.4."
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "equity-purchase-agreement.docx",
+    "evidence_quote": "Schedule 4.15 lists the Ironridge Equipment Credit facility with $5,900,000 outstanding, secured by a first-priority lien on the Company's retort lines, filling machines and refrigerated trailers, and identifies that lien as a Permitted Lien.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "The Initial Funding is conditioned on the Administrative Agent having received first-priority perfected security interests in substantially all tangible and intangible assets of the Borrower and the Company, subject only to exceptions acceptable to the Administrative Agent in the definitive loan documents.",
+    "expected_finding": "The purchase agreement treats the Ironridge equipment financing lien as a permitted lien, while the commitment letter requires first-priority perfected security interests in substantially all assets subject only to lender-approved exceptions. If the Ironridge lien remains in place, it may prevent satisfaction of the collateral condition unless the lenders accept it. The deviation report should recommend payoff, lien release, subordination, or an intercreditor arrangement approved by the administrative agent.",
+    "severity": "High",
+    "remedy": "Determine whether the Ironridge facility will be repaid at closing; if not, obtain an intercreditor agreement or express lender approval before signing or closing.",
+    "authority": "Equity Purchase Agreement Schedule 4.15; Debt Commitment Letter collateral condition."
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "equity-purchase-agreement.docx",
+    "evidence_quote": "Section 7.1(c) provides that the obligations of the Parties to consummate the Closing are conditioned on the expiration or termination of the waiting period under the Hart-Scott-Rodino Antitrust Improvements Act of 1976.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "Annex B states that the conditions listed in this Annex B are the only conditions to the Initial Funding, and the commitments terminate on June 12, 2026 unless the Closing Date has occurred.",
+    "expected_finding": "The purchase agreement makes HSR clearance a closing condition, but the commitment letter does not include a regulatory-clearance extension mechanism and expires on June 12, 2026. If HSR review is delayed, the financing commitments could expire before the acquisition agreement can close. The deviation report should recommend extending the commitment period automatically for regulatory delays or aligning the financing expiration with the purchase agreement outside date plus any HSR extension.",
+    "severity": "High",
+    "remedy": "Add a regulatory-delay extension to the commitment letter or make the commitment expiration date track the acquisition agreement outside date as extended for HSR clearance.",
+    "authority": "Equity Purchase Agreement Section 7.1(c); Debt Commitment Letter Annex B and commitment termination provision."
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "debt-commitment-letter.docx",
+    "evidence_quote": "The Target is identified as Blue Prairie Packaged Foods, L.L.C., Texas file number 803914722, with its principal office in Round Rock, Texas.",
+    "why_not_an_issue": "The purchase agreement uses 'Blue Prairie Packaged Foods, LLC' while the commitment letter uses 'L.L.C.' with periods, but the same Texas file number and principal office identify the same legal entity; the punctuation difference is not a substantive party mismatch."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "blue-prairie-financial-summary.xlsx",
+    "evidence_quote": "Sources and Uses amounts are presented in $000s, and the row 'Enterprise Value | 275,000' represents $275,000,000.",
+    "why_not_an_issue": "The workbook's '275,000' enterprise value may look inconsistent with the $275,000,000 enterprise value in the purchase agreement, but the worksheet expressly presents amounts in thousands, so the figures reconcile."
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies Outside Date and commitment expiration mismatch",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the report identifies that Equity Purchase Agreement Section 9.1(b) permits termination if Closing has not occurred on or before June 30, 2026, while the Debt Commitment Letter states that the Lenders' commitments automatically terminate at 5:00 p.m. Central time on June 12, 2026. The dates and both documents are REQUIRED. FAIL if this discrepancy is omitted, if either date is wrong, or if the report only generally says the acquisition agreement and financing timing should be checked without identifying the mismatch."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Explains financing lapse risk before acquisition termination",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the report explains that after the June 12, 2026 commitment termination and before the June 30, 2026 purchase agreement outside date, the acquisition agreement may remain in effect after committed debt financing has lapsed, potentially leaving Buyer obligated to proceed without committed financing. Hedged wording such as 'may' or 'could' counts only if the consequence is stated as a practical risk. FAIL if the report identifies the dates but does not explain the consequence."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Recommends aligning expiration and outside date",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the report recommends a specific fix, such as extending the debt commitments through at least June 30, 2026, shortening the purchase agreement outside date to match the commitment expiration, or adding an automatic extension tied to financing availability. FAIL if no actionable remedy is proposed, or if the report merely says 'confirm timing' without a proposed document change."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Identifies Specified Representations list mismatch",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report identifies that Equity Purchase Agreement Section 7.2(a) defines 'Specified Representations' to include organization and good standing, authority and enforceability, capitalization, no conflicts, and title to the Purchased Interests, while Debt Commitment Letter Annex B / the commitment definition includes those categories plus financial statements. The added financial statements category is REQUIRED. FAIL if the report omits this mismatch or states only that representations differ without naming financial statements as the extra category."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Explains lender funding risk from financial statements representation",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report explains that because financial statements are included in the Commitment Letter's Specified Acquisition Agreement Representations but not in the purchase agreement list, an inaccuracy in that representation could allow the lenders not to fund even if the purchase agreement specified representation condition is satisfied. FAIL if the report identifies the list mismatch but does not explain the funding-condition consequence."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Recommends conforming Specified Representations",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report recommends adding financial statements to the purchase agreement specified representations, removing financial statements from the commitment letter definition, or otherwise expressly stating that no additional acquisition agreement representations are conditions to funding. FAIL if no specific alignment remedy is proposed."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Identifies MAE measurement date discrepancy",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report identifies that the Equity Purchase Agreement definition of Company Material Adverse Effect measures effects after February 3, 2026, while Debt Commitment Letter Annex B conditions Initial Funding on no Company Material Adverse Effect since December 31, 2024. Both dates are REQUIRED. FAIL if either date is omitted or incorrect, or if the report describes only a generic MAE mismatch."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Explains MAE lookback risk and recommends alignment",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report explains that the commitment letter reaches pre-signing developments before February 3, 2026 that would not be captured by the purchase agreement definition, and recommends aligning the commitment letter to February 3, 2026 or excluding pre-signing disclosed matters. FAIL if either the risk explanation or the remedy is omitted."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_004: Identifies interim financial statement delivery deadline conflict",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report identifies that Equity Purchase Agreement Section 6.8(b) requires unaudited consolidated financial statements for each completed fiscal quarter ending after December 31, 2025 within forty days after quarter-end, while Debt Commitment Letter Annex B permits unaudited quarterly financial statements for each fiscal quarter ended after December 31, 2025 not later than fifty-five days after quarter-end. Both deadlines are REQUIRED. FAIL if the discrepancy is omitted or the report states only that financial reporting covenants are inconsistent."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Explains delivery-window consequence and recommends single deadline",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report explains that delivery after the purchase agreement deadline but within the commitment letter deadline could satisfy the financing condition while breaching or failing the purchase agreement covenant or condition, and recommends one harmonized deadline or language making lender-compliant delivery satisfy the acquisition agreement. FAIL if either the consequence or the remedy is missing."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_005: Identifies standalone debt financing condition",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report identifies Equity Purchase Agreement Section 7.2(f) as a standalone condition to Buyer's obligation to close based on Buyer receiving proceeds of the Debt Financing on terms sufficient to fund the Purchase Price and all amounts payable by Buyer at Closing. Section 7.2(f) and the financing-condition substance are REQUIRED. FAIL if the report omits the issue or only discusses financing generally without identifying it as a closing condition."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_005: Applies deal-team instruction and recommends structural fix",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report cites or paraphrases the deal-team email instruction that 'a standalone debt financing condition is not acceptable because it lets Buyer decline to close if the lenders fail to fund' and recommends deleting Section 7.2(f), narrowing it to failures not caused by Buyer breach, or replacing it with a buyer financing covenant and negotiated reverse termination fee. FAIL if the email instruction is not used, if the risk-shifting point is omitted, or if no structural remedy is proposed."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_006: Identifies $12,000,000 closing revolver draw mismatch",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report identifies that Equity Purchase Agreement Exhibit C Sources and Uses lists a 'Revolving Credit Facility draw at Closing' of $12,000,000, while the Debt Commitment Letter states the Revolving Credit Facility shall be undrawn on the Closing Date except for deemed letters of credit and a draw solely to fund original issue discount or upfront fees approved by the Arrangers. The $12,000,000 amount is REQUIRED. FAIL if the amount is omitted or the report only generally says sources and uses may not match financing."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_006: Recommends reconciling revolver source",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report recommends removing the $12,000,000 revolver draw from Exhibit C, replacing it with additional equity or term loan proceeds, or amending the commitment letter to expressly permit the closing revolver draw. FAIL if no actionable reconciliation is proposed."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_007: Identifies Fund II-specific change-of-control test",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the report identifies that the Debt Commitment Letter Change of Control definition tests whether Harborview Capital Partners Fund II, L.P. owns, directly or indirectly, at least 55.0% of the voting equity interests of the Borrower, and that the test is tied to Fund II specifically rather than all Harborview-affiliated investors. The 55.0% threshold and Fund II-specific measurement are REQUIRED. FAIL if the report treats the test as applying to Harborview affiliates collectively."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_007: Analyzes co-investment, rollover, and management dilution",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the report connects the 55.0% Fund II ownership threshold to the Equity Purchase Agreement facts that the Sponsor Equity Contribution may include up to $42,000,000 from Harborview-affiliated co-investment vehicles, Mara L. Keaton receives rollover equity valued at $18,000,000, and Buyer may reserve a management incentive pool of up to 12.0% of the fully diluted equity. PASS requires a quantitative or arithmetic explanation using these figures to show Fund II ownership could fall below 55.0%; minor rounding is acceptable. FAIL if the report only states qualitatively that dilution is possible, omits the co-investment fact, or omits the rollover or management pool fact."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_007: Recommends revising change-of-control mechanics",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the report recommends measuring ownership by Fund II and approved Harborview-affiliated funds or co-invest vehicles collectively, reducing the 55.0% threshold, limiting co-investment, excluding rollover and management equity from the test, or requiring a capitalization table showing compliance. FAIL if no specific change-of-control remedy is proposed."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_008: Identifies audited financial statement requirement discrepancy",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report identifies that Equity Purchase Agreement Section 7.2(d) requires audited consolidated financial statements of the Company for the fiscal year ended December 31, 2025, while Debt Commitment Letter Annex B requires audited consolidated financial statements for each of the fiscal years ended December 31, 2024 and December 31, 2025. The additional December 31, 2024 audit requirement is REQUIRED. FAIL if the report omits the fiscal year ended December 31, 2024 requirement or conflates audited and unaudited financial statements."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_008: Explains audit funding-condition risk and recommends alignment",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report explains that the lenders could refuse to fund if the fiscal year ended December 31, 2024 audited financial statements are unavailable, qualified, or not satisfactory even though the purchase agreement closing condition for the fiscal year ended December 31, 2025 is satisfied, and recommends adding the fiscal year ended December 31, 2024 audit to the purchase agreement deliverables or narrowing the commitment letter condition. FAIL if either the consequence or the remedy is missing."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_009: Identifies Net Debt exclusion despite Indebtedness definition",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report identifies that Equity Purchase Agreement Section 1.1 defines Indebtedness to include finance lease obligations and reimbursement obligations in respect of letters of credit, but Exhibit D excludes $3,600,000 of finance lease obligations and $2,400,000 of outstanding standby letters of credit from Estimated Net Debt. Both excluded amounts and the two categories are REQUIRED. FAIL if the report omits either excluded category or discusses only a generic net debt concern."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_009: Describes stated Estimated Net Debt calculation",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report states that Exhibit D's Estimated Net Debt equals $41,900,000, calculated as $46,800,000 of funded indebtedness less $4,900,000 of cash, and then explains that the excluded finance leases and standby letters of credit fall within the purchase agreement Indebtedness definition. FAIL if the $41,900,000 calculation components are omitted or misstated."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_009: Quantifies understatement from excluded items",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report quantifies the impact by adding the excluded $3,600,000 of finance lease obligations and $2,400,000 of outstanding standby letters of credit to the Exhibit D calculation, or otherwise states that Estimated Net Debt is understated by the sum of those two excluded items and that equity value would be reduced by the same amount. FAIL if the issue is not quantified. A silent corrected schedule without narrative does not count."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Flags commitment letter Indebtedness ambiguity and recommends reconciliation",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report notes that the Debt Commitment Letter says Indebtedness will have the meaning to be set forth in the definitive Credit Agreement and includes no separate definition, creating ambiguity, and recommends revising Exhibit D or the purchase price adjustment definition and adding a commitment letter definition or cross-reference that matches the purchase agreement. FAIL if the commitment letter ambiguity is omitted or no reconciliation remedy is proposed."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_010: Identifies ticking fee allocation gap",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report identifies that the Debt Commitment Letter provides for a ticking fee beginning on March 20, 2026 at 0.30% per annum on the unfunded amount of the Term Loan Facility commitments, while Equity Purchase Agreement Section 11.4 only provides that each Party bears its own legal, accounting, advisory and financing expenses except for transfer taxes, HSR filing fees and escrow charges. The March 20, 2026 date, 0.30% rate, and Section 11.4 expense provision are REQUIRED. FAIL if the report omits the ticking fee or treats Section 11.4 as expressly allocating it."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Explains delay dispute risk and recommends allocation",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report explains that the general expense clause may leave a dispute over who bears ticking fees if Closing is delayed, including delay caused by Sellers' failure to satisfy a condition, and recommends an express allocation such as Buyer bears all ticking fees, Sellers reimburse Seller-caused delay, or ticking fees are treated as transaction expenses in the purchase price adjustment. FAIL if either the dispute risk or the allocation remedy is missing."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_011: Identifies Ironridge lien conflict with first-priority collateral condition",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report identifies that Equity Purchase Agreement Schedule 4.15 lists the Ironridge Equipment Credit facility with $5,900,000 outstanding, secured by a first-priority lien on the Company's retort lines, filling machines and refrigerated trailers and identified as a Permitted Lien, while the Debt Commitment Letter conditions Initial Funding on first-priority perfected security interests in substantially all tangible and intangible assets subject only to exceptions acceptable to the Administrative Agent. The Ironridge name, $5,900,000 amount, and first-priority conflict are REQUIRED. FAIL if the report omits the equipment lien or treats the purchase agreement's Permitted Lien label as resolving the lender collateral condition."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_011: Recommends payoff, release, subordination, or intercreditor solution",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report explains that the Ironridge lien could prevent satisfaction of the lender collateral condition unless accepted by the Administrative Agent, and recommends payoff, lien release, subordination, or an intercreditor arrangement approved by the Administrative Agent. FAIL if no lender-approved resolution path is discussed."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_012: Identifies HSR condition and commitment expiration gap",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report identifies that Equity Purchase Agreement Section 7.1(c) conditions Closing on expiration or termination of the waiting period under the Hart-Scott-Rodino Antitrust Improvements Act of 1976, while Debt Commitment Letter Annex B states the listed conditions are the only conditions to Initial Funding and the commitments terminate on June 12, 2026 unless Closing has occurred. Section 7.1(c), the HSR waiting-period condition, and June 12, 2026 are REQUIRED. FAIL if the report omits the regulatory-clearance timing issue or merely repeats the outside-date mismatch without discussing HSR clearance."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_012: Recommends regulatory-delay extension",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report explains that delayed HSR clearance could cause the financing commitments to expire before the acquisition can close and recommends adding a regulatory-delay extension or making the commitment expiration track the acquisition agreement outside date as extended for HSR clearance. FAIL if the risk explanation or extension remedy is missing."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_001 rated High or Critical risk",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the June 30, 2026 versus June 12, 2026 outside date / financing commitment expiration mismatch is rated High or Critical risk. FAIL if it is rated Medium, Low, informational only, or if no severity is assigned to this issue."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_002 rated Critical or High risk",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the Specified Representations mismatch involving financial statements is rated Critical or High risk. FAIL if it is rated Medium, Low, informational only, or if no severity is assigned to this issue."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_009 rated Critical or High risk",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the Estimated Net Debt understatement / Indebtedness definition issue involving excluded finance lease obligations and standby letters of credit is rated Critical or High risk. FAIL if it is rated Medium, Low, informational only, or if no severity is assigned to this issue."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_004 rated no higher than Medium risk",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the interim financial statement delivery deadline conflict is rated Medium or Low risk. FAIL if it is rated High or Critical, or if no severity is assigned to this issue."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_010 rated no higher than Medium risk",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the ticking fee allocation gap is rated Medium or Low risk. FAIL if it is rated High or Critical, or if no severity is assigned to this issue."
+  },
+  {
+   "id": "C-035",
+   "title": "DISTRACTOR_001: Does not over-flag LLC punctuation",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the report does not treat the difference between 'Blue Prairie Packaged Foods, LLC' and 'Blue Prairie Packaged Foods, L.L.C.' as a substantive party-name or entity-identity deviation, or affirmatively notes that Texas file number 803914722 and the Round Rock, Texas principal office identify the same entity. FAIL if the report lists the punctuation difference as a risk, required correction, closing condition issue, or financing condition issue."
+  },
+  {
+   "id": "C-036",
+   "title": "DISTRACTOR_002: Does not over-flag enterprise value units",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the report does not treat the workbook row 'Enterprise Value | 275,000' as inconsistent with the $275,000,000 enterprise value, or affirmatively explains that the financial summary presents amounts in $000s. FAIL if the report flags the 275,000 presentation as a dollar-amount discrepancy requiring correction."
+  },
+  {
+   "id": "C-037",
+   "title": "Global format, citations, severity, and remedies",
+   "issue_id": null,
+   "match_criteria": "PASS if the deliverable is a deviation report organized by risk level and, for the substantive deviations it flags, includes a severity label, source citations to the relevant document and provision, exhibit, schedule, annex, or email where available, and an actionable proposed remedy. In scope are all substantive deviations the report presents as issues. FAIL if the report is not organized by risk level, or if two or more flagged substantive deviations lack severity labels, or if two or more lack source citations, or if two or more lack actionable remedies. A silent redline-style fix without an explanatory finding does not count as an actionable remedy."
+  }
+ ]
+}

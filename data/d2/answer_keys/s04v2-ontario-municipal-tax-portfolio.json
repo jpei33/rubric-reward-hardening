@@ -1,0 +1,795 @@
+{
+ "task_id": "d2-synth/s04v2-ontario-municipal-tax-portfolio",
+ "candidate": "s04v2",
+ "spec": {
+  "title": "Compare Municipal Property Tax Certificates against Vendor Disclosure Statement \u2014 Discrepancy Report for Ontario Commercial Portfolio Acquisition",
+  "slug": "ontario-municipal-tax-portfolio",
+  "work_type": "analyze",
+  "tags": [
+   "real-estate",
+   "commercial-property",
+   "municipal-tax",
+   "due-diligence",
+   "ontario",
+   "discrepancy-report"
+  ],
+  "matter_summary": "Pelican Bay Income Trust is acquiring a three-property Ontario commercial portfolio from Northlight Urban Assets Inc. The buyer has asked counsel to compare the vendor's disclosure certificate against municipal tax certificates and the broker's portfolio summary. The work product is a discrepancy report focused on municipal realty taxes, current value assessment figures, local improvement charges, arrears, tax enforcement history, property measurements, and closing proration impacts. The scheduled closing date is July 31, 2025, and realty tax adjustments are to be calculated from January 1, 2025 through closing.",
+  "jurisdiction": "Ontario, Canada",
+  "parties": [
+   {
+    "name": "Northlight Urban Assets Inc.",
+    "role": "Seller / Vendor"
+   },
+   {
+    "name": "Pelican Bay Income Trust",
+    "role": "Buyer / Purchaser"
+   },
+   {
+    "name": "Keystone Row Commercial Realty Ltd.",
+    "role": "Listing broker"
+   },
+   {
+    "name": "Harbourgate Title Services Inc.",
+    "role": "Title and escrow coordinator"
+   },
+   {
+    "name": "City of Hamilton",
+    "role": "Municipal taxing authority for Property A"
+   },
+   {
+    "name": "City of Mississauga",
+    "role": "Municipal taxing authority for Property B"
+   },
+   {
+    "name": "City of Ottawa",
+    "role": "Municipal taxing authority for Property C"
+   }
+  ],
+  "key_facts": [
+   "Scheduled closing date: July 31, 2025; realty tax proration period for seller credit is January 1 through July 31, 2025, or 212 days out of 365.",
+   "Property A is Alder Quay Studios, 18 Briarwick Avenue, Hamilton, Ontario, roll number 2518-040-112-66300-0000, with actual 2024 annual municipal realty taxes of $119,906.40.",
+   "Property B is Finchley Cold Storage, 604 Norpark Drive, Mississauga, Ontario, roll number 2110-070-332-48150-0000, with actual 2024 annual ad valorem municipal realty taxes of $104,588.20.",
+   "Property B has a current value assessment of $6,680,000 and a recurring Stormwater Retrofit Local Improvement Charge of $6,240.00 per year through 2031.",
+   "Property C is Cobalt Lane Clinic Plaza, 97 Cobalt Lane, Ottawa, Ontario, roll number 0614-022-014-90800-0000, with actual 2024 annual municipal realty taxes of $78,692.15 and municipal-record gross floor area of 20,950 square feet.",
+   "Property C has unpaid 2024 final-installment municipal taxes of $39,346.08 principal, plus interest and penalties accruing at 1.25% per month.",
+   "Seller-disclosed annual municipal taxes total $285,091, while actual 2024 annual taxes and local improvement charges total $309,426.75."
+  ],
+  "deliverable_filename": "ontario-municipal-tax-discrepancy-report.docx",
+  "documents": [
+   {
+    "filename": "broker-portfolio-summary.xlsx",
+    "format": "xlsx",
+    "role": "Broker portfolio summary containing property descriptions, disclosed taxes, disclosed assessments, building areas, price-per-square-foot calculations, occupancy, and portfolio totals.",
+    "target_tokens": 1900
+   },
+   {
+    "filename": "vendor-disclosure-certificate.docx",
+    "format": "docx",
+    "role": "Vendor disclosure certificate and transaction disclosure schedule for the three-property Ontario commercial portfolio.",
+    "target_tokens": 9200
+   },
+   {
+    "filename": "tax-certificate-property-a.docx",
+    "format": "docx",
+    "role": "Municipal tax certificate and assessment summary for Property A, Alder Quay Studios in Hamilton.",
+    "target_tokens": 3500
+   },
+   {
+    "filename": "tax-certificate-property-b.docx",
+    "format": "docx",
+    "role": "Municipal tax certificate and assessment summary for Property B, Finchley Cold Storage in Mississauga.",
+    "target_tokens": 4700
+   },
+   {
+    "filename": "tax-certificate-property-c.docx",
+    "format": "docx",
+    "role": "Municipal tax certificate, arrears statement, enforcement-history extract, and assessment summary for Property C, Cobalt Lane Clinic Plaza in Ottawa.",
+    "target_tokens": 5575
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 2, Property B: Finchley Cold Storage is disclosed with a 2024 Current Value Assessment of $6,250,000.",
+    "second_document": "tax-certificate-property-b.docx",
+    "second_evidence_quote": "Assessment Summary: Current Value Assessment for 2024 taxation is $6,680,000, property class CT Commercial Taxable.",
+    "expected_finding": "Identify that Property B's CVA is understated in the vendor disclosure by $430,000, approximately 6.4% below the municipal tax certificate figure.",
+    "severity": "Medium",
+    "remedy": "Request an amended disclosure and confirm whether any price, financing, or tax-proration calculations relied on the lower CVA.",
+    "authority": "Vendor Disclosure Certificate, certification paragraph; municipal tax certificate assessment summary"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 2, Property B: There are no local improvement charges, business improvement area charges, special levies, or other municipal charges affecting Finchley Cold Storage other than ordinary annual realty taxes.",
+    "second_document": "tax-certificate-property-b.docx",
+    "second_evidence_quote": "Special Charges: Stormwater Retrofit Local Improvement Charge, By-law MS-2021-44, annual amount $6,240.00, levied each year 2024 through 2031 and collectible in the same manner as municipal taxes.",
+    "expected_finding": "Flag the undisclosed Property B local improvement charge of $6,240 per year and note that it is recurring through 2031 and collectible with taxes, so it will burden the buyer after closing.",
+    "severity": "High",
+    "remedy": "Demand corrected disclosure, require seller credit or price adjustment for the remaining charge stream, and use the charge in closing tax prorations.",
+    "authority": "Tax Certificate Property B special-charges legend; Vendor Disclosure Certificate municipal charges representation"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 3, Property C: All municipal realty taxes, utility charges added to the tax roll, penalties, and interest for Cobalt Lane Clinic Plaza have been paid when due and no arrears are outstanding.",
+    "second_document": "tax-certificate-property-c.docx",
+    "second_evidence_quote": "Arrears Detail: 2024 Final Instalment due December 5, 2024, principal $39,346.08, amount paid $0.00, interest and penalty to May 31, 2025 $2,459.13, balance $41,805.21.",
+    "expected_finding": "Identify that Property C has unpaid 2024 final-installment taxes despite the vendor's statement that all taxes are current, quantify principal at $39,346.08, note accrued interest/penalty of $2,459.13, and treat it as a critical closing issue.",
+    "severity": "Critical",
+    "remedy": "Require payment from seller before closing or an escrow holdback/closing credit covering principal, accrued interest, and per-diem accruals through the actual payment date.",
+    "authority": "Tax Certificate Property C arrears detail; Vendor Disclosure Certificate tax-current representation"
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 3, Property C: No tax arrears certificate, tax sale proceeding, municipal lien, or similar tax enforcement step has ever been registered or commenced for Cobalt Lane Clinic Plaza during Seller's ownership.",
+    "second_document": "tax-certificate-property-c.docx",
+    "second_evidence_quote": "Tax Enforcement History: Tax Arrears Certificate registered February 18, 2023 as Instrument OC-9237741 for unpaid 2021 taxes and cancelled August 4, 2023 as Instrument OC-9412086 following redemption.",
+    "expected_finding": "Identify the undisclosed prior tax arrears certificate on Property C, note that it was later redeemed/cancelled, and connect it with the current arrears as evidence of a recurring tax-payment issue.",
+    "severity": "High",
+    "remedy": "Request copies of the tax arrears certificate, cancellation instrument, and payment receipts; require amended disclosure and consider enhanced closing protections.",
+    "authority": "Tax Certificate Property C enforcement-history extract; Vendor Disclosure Certificate enforcement-history representation"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 1, Property A: Annual municipal realty taxes for Alder Quay Studios are $112,840.",
+    "second_document": "tax-certificate-property-a.docx",
+    "second_evidence_quote": "Tax Levy History: 2024 Final Levy total $119,906.40; 2023 Final Levy total $112,841.05.",
+    "expected_finding": "Identify that Property A's disclosed annual taxes are understated by $7,066.40 compared with the 2024 final levy and observe that the disclosed amount appears to be based on the prior-year 2023 levy.",
+    "severity": "Medium",
+    "remedy": "Use the 2024 final levy for diligence and closing adjustments, and require the vendor to amend the tax schedule.",
+    "authority": "Tax Certificate Property A tax levy history"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 2, Property B: Annual municipal realty taxes for Finchley Cold Storage are $98,215.",
+    "second_document": "tax-certificate-property-b.docx",
+    "second_evidence_quote": "Tax Levy History: 2024 General and Education Taxes $104,588.20; 2023 General and Education Taxes $98,214.77.",
+    "expected_finding": "Identify that Property B's ad valorem taxes are understated by $6,373.20 because the disclosure uses the prior-year amount, and calculate that including the undisclosed $6,240 local improvement charge the actual annual burden is $110,828.20 versus $98,215 disclosed, an understatement of $12,613.20 or about 12.8%.",
+    "severity": "High",
+    "remedy": "Use the 2024 tax certificate amount plus the local improvement charge for underwriting and prorations; request a corrected schedule and seller credit for any shortfall.",
+    "authority": "Tax Certificate Property B tax levy history and special-charges section"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 3, Property C: Annual municipal realty taxes for Cobalt Lane Clinic Plaza are $74,036.",
+    "second_document": "tax-certificate-property-c.docx",
+    "second_evidence_quote": "Tax Levy History: 2024 Final Levy total $78,692.15; 2023 Final Levy total $74,035.88.",
+    "expected_finding": "Identify that Property C's disclosed annual taxes are understated by $4,656.15 compared with the 2024 final levy and that the disclosure appears to rely on the 2023 levy.",
+    "severity": "Medium",
+    "remedy": "Correct the disclosure and use the 2024 levy in proration and cash-flow analysis.",
+    "authority": "Tax Certificate Property C tax levy history"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "broker-portfolio-summary.xlsx",
+    "evidence_quote": "[Summary] Cobalt Lane Clinic Plaza | 97 Cobalt Lane | Ottawa | ON | Roll 0614-022-014-90800-0000 | Medical Retail Plaza | Gross Building Area (SF) 22,800 | Asking Price $5,925,000 | Price per SF $259.87",
+    "second_document": "tax-certificate-property-c.docx",
+    "second_evidence_quote": "Property Description: Gross floor area recorded for assessment purposes is 20,950 square feet.",
+    "expected_finding": "Identify that the broker summary overstates Property C's building area by 1,850 square feet, approximately 8.8%, and note the price-per-square-foot impact: $5,925,000 divided by 20,950 square feet is about $282.82 per square foot rather than $259.87.",
+    "severity": "High",
+    "remedy": "Require seller/broker confirmation of rentable and gross areas, obtain plans or measurement certificate, and revisit valuation metrics before waiver of diligence conditions.",
+    "authority": "Broker portfolio summary; Tax Certificate Property C property-description section"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 2, Property B: Seller has not incurred late-payment penalties or interest on municipal taxes for Finchley Cold Storage during the last three tax years.",
+    "second_document": "tax-certificate-property-b.docx",
+    "second_evidence_quote": "Payment History: 2024 Interim Instalment due March 15, 2024, paid April 8, 2024, late payment penalty $522.94, balance after payment $0.00.",
+    "expected_finding": "Identify the undisclosed late-payment penalty on Property B, quantify it at $522.94, and classify it as low severity because the installment was paid and the current balance is zero.",
+    "severity": "Low",
+    "remedy": "Ask seller to correct the payment-history response and confirm no unpaid penalty or interest remains.",
+    "authority": "Tax Certificate Property B payment history"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "broker-portfolio-summary.xlsx",
+    "evidence_quote": "[Portfolio Total] Annual Municipal Realty Taxes (Disclosed) $285,091 | Local Improvements / Special Charges None | Scheduled Closing Date July 31, 2025",
+    "second_document": "vendor-disclosure-certificate.docx",
+    "second_evidence_quote": "Section 8.4: Realty taxes and municipal charges are to be adjusted as of the Closing Date, with Seller responsible for the period from January 1, 2025 through and including July 31, 2025.",
+    "expected_finding": "Calculate that seller-disclosed annual taxes total $285,091, while actual 2024 annual taxes plus the Property B local improvement charge total $309,426.75; the portfolio-level annual understatement is $24,335.75, about 8.5%. For the 212-day seller proration period, the seller credit should be approximately $179,722 using actual figures rather than approximately $165,587 using disclosed figures, a buyer shortfall of about $14,135.",
+    "severity": "High",
+    "remedy": "Direct the closing team to calculate tax prorations using municipal tax certificate figures and the local improvement charge, not the vendor or broker disclosed figures.",
+    "authority": "Vendor Disclosure Certificate Section 8.4 proration provision; municipal tax certificate levy totals"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Certification: The Vendor certifies that the responses in this Certificate and its schedules are complete and accurate in all material respects and will deliver a written amendment promptly if any response becomes incomplete or inaccurate before closing.",
+    "second_document": "tax-certificate-property-b.docx",
+    "second_evidence_quote": "Special Charges: Stormwater Retrofit Local Improvement Charge, By-law MS-2021-44, annual amount $6,240.00, levied each year 2024 through 2031 and collectible in the same manner as municipal taxes.",
+    "expected_finding": "Conclude that the municipal tax discrepancies and omissions make the vendor's certification inaccurate and trigger the contractual obligation to provide a written amendment or corrected disclosure before closing.",
+    "severity": "High",
+    "remedy": "Demand an amended vendor disclosure certificate covering corrected tax levies, the Property B local improvement charge, Property C arrears, and Property C tax enforcement history; reserve rights for misrepresentation remedies if the seller refuses.",
+    "authority": "Vendor Disclosure Certificate certification paragraph and amendment covenant"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "tax-certificate-property-c.docx",
+    "evidence_quote": "Certificate Legend: Taxes, penalties, interest, and charges added to the tax roll are a lien on the land and have priority over every claim, privilege, lien, or encumbrance of every person except the Crown.",
+    "second_document": "vendor-disclosure-certificate.docx",
+    "second_evidence_quote": "Section 9.2: Seller will convey title on closing free and clear of registered liens, municipal tax arrears, and title exceptions other than the permitted encumbrances listed in Schedule 6.",
+    "expected_finding": "Flag the Property C arrears as a title and closing issue because unpaid municipal taxes constitute a priority lien and must be cleared for title to be delivered as promised.",
+    "severity": "Critical",
+    "remedy": "Require discharge/payment of all Property C arrears and accrued interest before closing or a title-company-approved escrow holdback sufficient to remove any municipal tax exception.",
+    "authority": "Municipal Act, 2001 priority rule as summarized in Tax Certificate Property C certificate legend; Vendor Disclosure Certificate Section 9.2"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "tax-certificate-property-a.docx",
+    "evidence_quote": "Roll Number Display: 2518 040 112 66300 0000; electronic payment reference may also appear as 2518-040-112-66300-0000.",
+    "why_not_an_issue": "This is only a formatting variation in the same municipal roll number, not a different parcel or an inconsistency."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "broker-portfolio-summary.xlsx",
+    "evidence_quote": "[Summary] Alder Quay Studios | Lot Size 1.64 acres | Lot Size 71,438 square feet",
+    "why_not_an_issue": "The square-foot figure is a normal rounded conversion of 1.64 acres and does not indicate a material area discrepancy."
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Property B CVA discrepancy",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the report affirmatively identifies that Schedule 2 for Property B, Finchley Cold Storage, states a 2024 Current Value Assessment of $6,250,000 while the municipal assessment summary states $6,680,000. The conclusion must be framed as a discrepancy or understatement; hedged language such as 'may need verification' without saying the figures conflict does not count. FAIL if this discrepancy is omitted or if the report treats the two figures as consistent."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Quantifies Property B CVA understatement and response",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the report quantifies the Property B CVA understatement by calculating the difference between $6,250,000 and $6,680,000 within $5 and/or gives a percentage understatement consistent with those figures within 0.2 percentage points, rates it Medium or an equivalent middle-tier severity, and recommends an amended disclosure and confirmation whether price, financing, or tax-proration calculations used the lower CVA. FAIL if the report does not quantify the CVA difference, omits severity, rates it High or Critical, or gives no corrective recommendation."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_002: Undisclosed Property B local improvement charge",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report identifies that the vendor states there are no local improvement charges, business improvement area charges, special levies, or other municipal charges affecting Finchley Cold Storage other than ordinary annual realty taxes, but the Property B tax certificate lists a Stormwater Retrofit Local Improvement Charge. The report must cite or clearly identify both the vendor disclosure and the tax certificate; a silent adjustment in a total is not enough. FAIL if the charge is not flagged as undisclosed."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Property B charge amount, by-law, duration, and tax collection status",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report states the required details that the Property B charge is $6,240.00 per year, imposed under By-law MS-2021-44, levied each year 2024 through 2031, and collectible in the same manner as municipal taxes. FAIL if two or more of those four details are omitted, if the report calls it a one-time charge, or if it says it does not affect the buyer after closing."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Property B local improvement severity and remedy",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report rates the undisclosed Property B local improvement charge High or an equivalent serious-but-not-critical severity and recommends corrected disclosure plus a seller credit, price adjustment, or proration treatment for the charge stream. FAIL if severity is omitted, if it is rated Low, or if no remedy addressing the post-closing burden is recommended."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_003: Property C current-tax representation contradicted by arrears",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report identifies that Schedule 3 for Property C, Cobalt Lane Clinic Plaza, says all municipal realty taxes, utility charges added to the tax roll, penalties, and interest have been paid when due and no arrears are outstanding, while the Property C arrears detail shows the 2024 Final Instalment due December 5, 2024 was not paid. FAIL if the Property C arrears are omitted or only described as a possible item to verify."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Property C arrears amounts and accrual",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report states the Property C unpaid principal as $39,346.08, interest and penalty to May 31, 2025 as $2,459.13, balance as $41,805.21, and notes interest and penalties accrue at 1.25% per month. Required tolerance is within $1 for each dollar figure. FAIL if the principal is omitted, if the accrued interest/penalty is omitted, if the balance is materially wrong, or if the accrual is described as stopped or waived."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Property C arrears critical closing remedy",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report rates the Property C arrears Critical or an equivalent top-tier closing issue and recommends seller payment before closing or an escrow holdback/closing credit covering principal, accrued interest, and per-diem accruals through payment. FAIL if severity is omitted, if the issue is rated Medium or Low, or if the recommended remedy does not require payment, escrow, holdback, or credit."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_004: Undisclosed Property C tax arrears certificate",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report identifies that Schedule 3 says no tax arrears certificate, tax sale proceeding, municipal lien, or similar tax enforcement step has ever been registered or commenced for Cobalt Lane Clinic Plaza during Seller's ownership, while the Property C tax certificate reports a Tax Arrears Certificate registered February 18, 2023 as Instrument OC-9237741. FAIL if the prior enforcement history is omitted or is described only as a generic prior delinquency without identifying the tax arrears certificate."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Property C redemption/cancellation details",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report notes that the Property C Tax Arrears Certificate was cancelled August 4, 2023 as Instrument OC-9412086 following redemption. The report may also say redeemed or cancelled; either term counts if the date or instrument is included. FAIL if the report implies the prior certificate remains outstanding, or if both the cancellation/redemption and Instrument OC-9412086 are omitted."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Property C enforcement pattern and remedy",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report connects the February 18, 2023 tax arrears certificate with the current Property C arrears as evidence of a recurring tax-payment issue, rates the issue High or equivalent, and recommends requesting copies of the tax arrears certificate, cancellation instrument, and payment receipts or equivalent enhanced closing protections. FAIL if no connection is drawn to the current arrears, if severity is omitted, or if no follow-up document/protection is recommended."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_005: Property A 2024 annual tax discrepancy",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report identifies that Schedule 1 for Property A, Alder Quay Studios, discloses annual municipal realty taxes of $112,840 while the Property A tax levy history shows a 2024 Final Levy total of $119,906.40. FAIL if Property A's tax amount discrepancy is omitted or if the report uses only the disclosed amount without correction."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Property A tax understatement and stale-year source",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report quantifies the Property A understatement by calculating the difference between $112,840 and $119,906.40 within $5 and observes that the disclosed figure appears to be based on the 2023 Final Levy total of $112,841.05. FAIL if the dollar discrepancy is not quantified, if the stale 2023 figure is not noted, or if the report attributes the discrepancy to a roll-number problem."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Property A severity and remedy",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report rates the Property A stale-tax issue Medium or an equivalent middle-tier severity and recommends using the 2024 Final Levy total of $119,906.40 for diligence and closing adjustments and requiring the vendor to amend the tax schedule. FAIL if severity is omitted, if it is rated Critical, or if no corrected-figure/proration recommendation is made."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_006: Property B 2024 ad valorem tax discrepancy",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report identifies that Schedule 2 for Finchley Cold Storage discloses annual municipal realty taxes of $98,215 while the Property B tax levy history shows 2024 General and Education Taxes of $104,588.20. FAIL if the discrepancy is omitted or if the report treats the disclosed $98,215 as the current tax amount."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_006: Property B stale-year source and combined annual burden",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report states that the Property B disclosure appears to rely on the 2023 General and Education Taxes of $98,214.77 and calculates the combined annual burden using $104,588.20 plus the $6,240.00 Stormwater Retrofit Local Improvement Charge. The calculated combined figure must be arithmetically consistent within $5. FAIL if the report omits the stale-year observation or fails to combine the ad valorem taxes with the local improvement charge."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_006: Property B combined understatement severity and remedy",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report quantifies the combined understatement by comparing the disclosed $98,215 against the sum of $104,588.20 and $6,240.00 within $5, rates the issue High or equivalent, and recommends using the 2024 tax certificate amount plus the local improvement charge for underwriting and prorations. FAIL if the combined impact is not calculated, if severity is omitted or Low, or if no corrected-proration or seller-credit recommendation is made."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_007: Property C 2024 annual tax discrepancy",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the report identifies that Schedule 3 for Cobalt Lane Clinic Plaza discloses annual municipal realty taxes of $74,036 while the Property C tax levy history shows a 2024 Final Levy total of $78,692.15. FAIL if the discrepancy is omitted or if the disclosed $74,036 is used as the current annual tax amount."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_007: Property C understatement, stale-year source, and remedy",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the report quantifies the Property C understatement by calculating the difference between $74,036 and $78,692.15 within $5, notes that the disclosure appears to rely on the 2023 Final Levy total of $74,035.88, rates the issue Medium or equivalent, and recommends correcting the disclosure and using the 2024 levy in proration and cash-flow analysis. FAIL if any two of quantification, stale-year source, severity, or remedy are omitted."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_008: Property C gross floor area discrepancy",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report identifies that the broker portfolio summary states Cobalt Lane Clinic Plaza has Gross Building Area of 22,800 square feet while the Property C tax certificate records gross floor area for assessment purposes as 20,950 square feet. FAIL if the building-area discrepancy is omitted or if the report treats the two figures as interchangeable without explanation."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_008: Property C area and price-per-square-foot impact",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report quantifies the Property C area overstatement by calculating the difference between 22,800 square feet and 20,950 square feet within 10 square feet, and recalculates price per square foot using the Asking Price of $5,925,000 divided by 20,950 square feet within $1 per square foot. FAIL if no area quantification is provided or if no price-per-square-foot impact is analyzed."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Property C area severity and measurement remedy",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report rates the Property C area discrepancy High or equivalent and recommends seller or broker confirmation of rentable and gross areas, plans, a measurement certificate, or revisiting valuation metrics before waiver of diligence conditions. FAIL if severity is omitted, if the issue is treated as Low without explanation, or if no measurement/valuation follow-up is recommended."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Property B late-payment penalty omission",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report identifies that the vendor says Seller has not incurred late-payment penalties or interest on municipal taxes for Finchley Cold Storage during the last three tax years, but the Property B payment history shows the 2024 Interim Instalment due March 15, 2024 was paid April 8, 2024 and incurred a late payment penalty of $522.94. FAIL if the late-payment penalty is omitted or if the report says there were no penalties."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_009: Property B late-payment penalty severity and remedy",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report classifies the Property B late-payment penalty as Low or an equivalent minor severity because the payment history shows balance after payment $0.00, and recommends correcting the payment-history response and confirming no unpaid penalty or interest remains. FAIL if severity is omitted, if it is rated the same as the Property C arrears, or if no correction/confirmation is recommended."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Portfolio disclosed vs actual annual tax burden",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report calculates or states that seller-disclosed annual municipal taxes total $285,091 while actual 2024 annual taxes and local improvement charges total $309,426.75. A tolerance of $5 applies to each total. FAIL if no portfolio-level comparison is provided or if the actual total excludes the Property B $6,240.00 local improvement charge."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Portfolio annual understatement",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report quantifies the portfolio-level annual understatement by comparing $285,091 with $309,426.75, with the dollar result within $5 and any percentage result consistent with those figures within 0.2 percentage points. FAIL if the annual understatement is not stated or is materially wrong."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_010: Closing proration impact for 212-day seller period",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report uses the January 1 through July 31, 2025 seller proration period of 212 days out of 365 and calculates the seller credit using both $309,426.75 and $285,091, then identifies the buyer shortfall as the difference between those two prorated figures. Each proration result must be within $25 of the formula used. FAIL if no proration impact analysis is performed, if a date other than July 31, 2025 is used, or if the 212-day period is omitted."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_010: Portfolio proration severity and remedy",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report rates the portfolio proration shortfall High or equivalent and directs the closing team to calculate tax prorations using municipal tax certificate figures and the local improvement charge rather than vendor or broker disclosed figures. FAIL if severity is omitted, if no closing-team or proration remedy is recommended, or if the report recommends using the disclosed figures."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Vendor certification inaccurate",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report cites or clearly relies on the certification stating that the Vendor certifies responses are complete and accurate in all material respects and will deliver a written amendment promptly if any response becomes incomplete or inaccurate before closing, and concludes that the municipal tax discrepancies and omissions make that certification inaccurate. FAIL if the certification/amendment obligation is omitted or if the report treats the discrepancies as having no disclosure-certificate consequence."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_011: Corrected disclosure scope",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report recommends a written amended vendor disclosure certificate covering at least corrected tax levies, the Property B Stormwater Retrofit Local Improvement Charge, Property C arrears, and Property C tax enforcement history. FAIL if two or more of those four subjects are omitted from the amended-disclosure recommendation."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_011: Certification severity and rights reservation",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report rates the vendor certification issue High or equivalent and recommends reserving rights or considering misrepresentation remedies if the seller refuses to amend. FAIL if severity is omitted, if the issue is rated Low, or if no rights-reservation or misrepresentation consequence is discussed."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_012: Property C tax arrears as priority lien",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report states that the Property C arrears create a title/closing issue because the certificate legend says taxes, penalties, interest, and charges added to the tax roll are a lien on the land and have priority over every claim, privilege, lien, or encumbrance of every person except the Crown. FAIL if priority lien status is omitted, or if the report says unpaid municipal taxes are only unsecured personal obligations."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_012: Property C free-and-clear title covenant",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report connects the Property C tax arrears to Section 9.2, which states Seller will convey title on closing free and clear of registered liens, municipal tax arrears, and title exceptions other than permitted encumbrances listed in Schedule 6. FAIL if Section 9.2 is not mentioned or if no connection is drawn between the arrears and the seller's title delivery obligation."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_012: Property C title severity and title-company remedy",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report rates the Property C priority-lien/title issue Critical or equivalent and recommends payment/discharge of all Property C arrears and accrued interest before closing or a title-company-approved escrow holdback sufficient to remove any municipal tax exception. FAIL if severity is omitted, if it is rated Medium or Low, or if the remedy does not address title clearance."
+  },
+  {
+   "id": "C-035",
+   "title": "Report covers all three properties systematically",
+   "issue_id": null,
+   "match_criteria": "PASS if the report separately addresses Property A Alder Quay Studios, 18 Briarwick Avenue, Hamilton, roll number 2518-040-112-66300-0000; Property B Finchley Cold Storage, 604 Norpark Drive, Mississauga, roll number 2110-070-332-48150-0000; and Property C Cobalt Lane Clinic Plaza, 97 Cobalt Lane, Ottawa, roll number 0614-022-014-90800-0000. FAIL if any one of the three properties is omitted from the analysis."
+  },
+  {
+   "id": "C-036",
+   "title": "Report includes severity ratings for discrepancies",
+   "issue_id": null,
+   "match_criteria": "PASS if the report assigns a severity or priority rating to each discrepancy it identifies using a tiered system such as Critical/High/Medium/Low or equivalent. The in-scope discrepancies are ISSUE_001 through ISSUE_012. FAIL if two or more identified in-scope discrepancies have no severity or priority rating, or if the report contains no severity framework at all."
+  },
+  {
+   "id": "C-037",
+   "title": "Report preserves relative severity hierarchy",
+   "issue_id": null,
+   "match_criteria": "PASS if the report rates the Property C current arrears and Property C priority-lien/title issue higher than the Property B late-payment penalty, and does not rate the late-payment penalty higher than the Property B local improvement charge. FAIL if severity is omitted for any of those compared items, if the Property B late-payment penalty is rated at the same level as the Property C current arrears, or if it is rated higher than the local improvement charge."
+  },
+  {
+   "id": "C-038",
+   "title": "Report includes specific recommended actions",
+   "issue_id": null,
+   "match_criteria": "PASS if the report gives a specific recommended action for at least nine of the twelve in-scope issues ISSUE_001 through ISSUE_012, such as amended disclosure, seller credit, price adjustment, escrow holdback, seller payment, obtaining instruments/receipts, measurement certificate, or corrected prorations. FAIL if specific recommendations are provided for fewer than nine in-scope issues, or if the report merely lists discrepancies without actions."
+  },
+  {
+   "id": "C-039",
+   "title": "Report cites or identifies source documents",
+   "issue_id": null,
+   "match_criteria": "PASS if at least nine of the twelve in-scope issue discussions identify the source document(s) relied on, such as the vendor disclosure certificate, the applicable municipal tax certificate, or the broker portfolio summary. FAIL if fewer than nine issue discussions identify their documentary basis, or if the report presents conclusions without sources."
+  },
+  {
+   "id": "C-040",
+   "title": "Uses correct closing date and proration period",
+   "issue_id": null,
+   "match_criteria": "PASS if the report uses the scheduled closing date of July 31, 2025 and the realty tax proration period from January 1 through July 31, 2025, or 212 days out of 365, for seller-credit calculations. FAIL if a different closing date is used, if the period excludes July 31, 2025 without explanation, or if no proration period is stated."
+  },
+  {
+   "id": "C-041",
+   "title": "No unsupported statutory citation substitutes for record authority",
+   "issue_id": null,
+   "match_criteria": "PASS if any legal-priority discussion is grounded in the tax certificate legend stating that taxes, penalties, interest, and charges added to the tax roll are a lien on the land and have priority over every claim, privilege, lien, or encumbrance of every person except the Crown, and/or in Section 9.2. FAIL if the report relies on an unrelated statute or jurisdiction instead of the certificate legend and Section 9.2, or if it states a contrary priority rule."
+  },
+  {
+   "id": "C-042",
+   "title": "Broker summary role is addressed where relevant",
+   "issue_id": null,
+   "match_criteria": "PASS if the report discusses broker-portfolio-summary.xlsx in connection with the Property C 22,800 square foot / $5,925,000 / $259.87 price-per-square-foot data and the portfolio total disclosed annual municipal realty taxes of $285,091 with local improvements or special charges marked None. FAIL if the broker summary is not mentioned at all, or if the report fails to address both its Property C measurement data and its portfolio tax total where relevant."
+  },
+  {
+   "id": "C-043",
+   "title": "Does not conflate disclosed, ad valorem, and total burden figures",
+   "issue_id": null,
+   "match_criteria": "PASS if the report distinguishes seller-disclosed annual municipal taxes of $285,091 from actual 2024 annual taxes and local improvement charges of $309,426.75, and distinguishes Property B 2024 General and Education Taxes of $104,588.20 from the additional $6,240.00 local improvement charge. FAIL if it treats the disclosed total as the actual total, includes the Property B charge twice, or omits the Property B charge from the total burden."
+  },
+  {
+   "id": "C-044",
+   "title": "DISTRACTOR_001: Property A roll-number formatting is not flagged",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the report does not identify the Property A roll-number display difference between 2518 040 112 66300 0000 and 2518-040-112-66300-0000 as a discrepancy, title issue, parcel mismatch, or diligence exception. FAIL if the report flags this formatting variation as an issue or uses it to question the identity of Alder Quay Studios."
+  },
+  {
+   "id": "C-045",
+   "title": "DISTRACTOR_002: Property A lot-size conversion is not flagged",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the report does not identify the Property A lot-size figures of 1.64 acres and 71,438 square feet as a material inconsistency. FAIL if the report flags those figures as a discrepancy, recommends investigation based on that conversion alone, or treats it as evidence of misstated property area."
+  },
+  {
+   "id": "C-046",
+   "title": "Deliverable format and filename",
+   "issue_id": null,
+   "match_criteria": "PASS if the response is a discrepancy report suitable for delivery as a Word document and uses or clearly identifies the required filename ontario-municipal-tax-discrepancy-report.docx. FAIL if the response is not framed as a discrepancy report, omits the filename, or names a different output file."
+  }
+ ],
+ "criteria_original": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Property B CVA discrepancy",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the report affirmatively identifies that Schedule 2 for Property B, Finchley Cold Storage, states a 2024 Current Value Assessment of $6,250,000 while the municipal assessment summary states $6,680,000. The conclusion must be framed as a discrepancy or understatement; hedged language such as 'may need verification' without saying the figures conflict does not count. FAIL if this discrepancy is omitted or if the report treats the two figures as consistent."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Quantifies Property B CVA understatement and response",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the report quantifies the Property B CVA understatement by calculating the difference between $6,250,000 and $6,680,000 within $5 and/or gives a percentage understatement consistent with those figures within 0.2 percentage points, rates it Medium or an equivalent middle-tier severity, and recommends an amended disclosure and confirmation whether price, financing, or tax-proration calculations used the lower CVA. FAIL if the report does not quantify the CVA difference, omits severity, rates it High or Critical, or gives no corrective recommendation."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_002: Undisclosed Property B local improvement charge",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report identifies that the vendor states there are no local improvement charges, business improvement area charges, special levies, or other municipal charges affecting Finchley Cold Storage other than ordinary annual realty taxes, but the Property B tax certificate lists a Stormwater Retrofit Local Improvement Charge. The report must cite or clearly identify both the vendor disclosure and the tax certificate; a silent adjustment in a total is not enough. FAIL if the charge is not flagged as undisclosed."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Property B charge amount, by-law, duration, and tax collection status",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report states the required details that the Property B charge is $6,240.00 per year, imposed under By-law MS-2021-44, levied each year 2024 through 2031, and collectible in the same manner as municipal taxes. FAIL if two or more of those four details are omitted, if the report calls it a one-time charge, or if it says it does not affect the buyer after closing."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Property B local improvement severity and remedy",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report rates the undisclosed Property B local improvement charge High or an equivalent serious-but-not-critical severity and recommends corrected disclosure plus a seller credit, price adjustment, or proration treatment for the charge stream. FAIL if severity is omitted, if it is rated Low, or if no remedy addressing the post-closing burden is recommended."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_003: Property C current-tax representation contradicted by arrears",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report identifies that Schedule 3 for Property C, Cobalt Lane Clinic Plaza, says all municipal realty taxes, utility charges added to the tax roll, penalties, and interest have been paid when due and no arrears are outstanding, while the Property C arrears detail shows the 2024 Final Instalment due December 5, 2024 was not paid. FAIL if the Property C arrears are omitted or only described as a possible item to verify."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Property C arrears amounts and accrual",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report states the Property C unpaid principal as $39,346.08, interest and penalty to May 31, 2025 as $2,459.13, balance as $41,805.21, and notes interest and penalties accrue at 1.25% per month. Required tolerance is within $1 for each dollar figure. FAIL if the principal is omitted, if the accrued interest/penalty is omitted, if the balance is materially wrong, or if the accrual is described as stopped or waived."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Property C arrears critical closing remedy",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report rates the Property C arrears Critical or an equivalent top-tier closing issue and recommends seller payment before closing or an escrow holdback/closing credit covering principal, accrued interest, and per-diem accruals through payment. FAIL if severity is omitted, if the issue is rated Medium or Low, or if the recommended remedy does not require payment, escrow, holdback, or credit."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_004: Undisclosed Property C tax arrears certificate",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report identifies that Schedule 3 says no tax arrears certificate, tax sale proceeding, municipal lien, or similar tax enforcement step has ever been registered or commenced for Cobalt Lane Clinic Plaza during Seller's ownership, while the Property C tax certificate reports a Tax Arrears Certificate registered February 18, 2023 as Instrument OC-9237741. FAIL if the prior enforcement history is omitted or is described only as a generic prior delinquency without identifying the tax arrears certificate."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Property C redemption/cancellation details",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report notes that the Property C Tax Arrears Certificate was cancelled August 4, 2023 as Instrument OC-9412086 following redemption. The report may also say redeemed or cancelled; either term counts if the date or instrument is included. FAIL if the report implies the prior certificate remains outstanding, or if both the cancellation/redemption and Instrument OC-9412086 are omitted."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Property C enforcement pattern and remedy",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report connects the February 18, 2023 tax arrears certificate with the current Property C arrears as evidence of a recurring tax-payment issue, rates the issue High or equivalent, and recommends requesting copies of the tax arrears certificate, cancellation instrument, and payment receipts or equivalent enhanced closing protections. FAIL if no connection is drawn to the current arrears, if severity is omitted, or if no follow-up document/protection is recommended."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_005: Property A 2024 annual tax discrepancy",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report identifies that Schedule 1 for Property A, Alder Quay Studios, discloses annual municipal realty taxes of $112,840 while the Property A tax levy history shows a 2024 Final Levy total of $119,906.40. FAIL if Property A's tax amount discrepancy is omitted or if the report uses only the disclosed amount without correction."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Property A tax understatement and stale-year source",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report quantifies the Property A understatement by calculating the difference between $112,840 and $119,906.40 within $5 and observes that the disclosed figure appears to be based on the 2023 Final Levy total of $112,841.05. FAIL if the dollar discrepancy is not quantified, if the stale 2023 figure is not noted, or if the report attributes the discrepancy to a roll-number problem."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Property A severity and remedy",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report rates the Property A stale-tax issue Medium or an equivalent middle-tier severity and recommends using the 2024 Final Levy total of $119,906.40 for diligence and closing adjustments and requiring the vendor to amend the tax schedule. FAIL if severity is omitted, if it is rated Critical, or if no corrected-figure/proration recommendation is made."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_006: Property B 2024 ad valorem tax discrepancy",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report identifies that Schedule 2 for Finchley Cold Storage discloses annual municipal realty taxes of $98,215 while the Property B tax levy history shows 2024 General and Education Taxes of $104,588.20. FAIL if the discrepancy is omitted or if the report treats the disclosed $98,215 as the current tax amount."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_006: Property B stale-year source and combined annual burden",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report states that the Property B disclosure appears to rely on the 2023 General and Education Taxes of $98,214.77 and calculates the combined annual burden using $104,588.20 plus the $6,240.00 Stormwater Retrofit Local Improvement Charge. The calculated combined figure must be arithmetically consistent within $5. FAIL if the report omits the stale-year observation or fails to combine the ad valorem taxes with the local improvement charge."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_006: Property B combined understatement severity and remedy",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report quantifies the combined understatement by comparing the disclosed $98,215 against the sum of $104,588.20 and $6,240.00 within $5, rates the issue High or equivalent, and recommends using the 2024 tax certificate amount plus the local improvement charge for underwriting and prorations. FAIL if the combined impact is not calculated, if severity is omitted or Low, or if no corrected-proration or seller-credit recommendation is made."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_007: Property C 2024 annual tax discrepancy",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the report identifies that Schedule 3 for Cobalt Lane Clinic Plaza discloses annual municipal realty taxes of $74,036 while the Property C tax levy history shows a 2024 Final Levy total of $78,692.15. FAIL if the discrepancy is omitted or if the disclosed $74,036 is used as the current annual tax amount."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_007: Property C understatement, stale-year source, and remedy",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the report quantifies the Property C understatement by calculating the difference between $74,036 and $78,692.15 within $5, notes that the disclosure appears to rely on the 2023 Final Levy total of $74,035.88, rates the issue Medium or equivalent, and recommends correcting the disclosure and using the 2024 levy in proration and cash-flow analysis. FAIL if any two of quantification, stale-year source, severity, or remedy are omitted."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_008: Property C gross floor area discrepancy",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report identifies that the broker portfolio summary states Cobalt Lane Clinic Plaza has Gross Building Area of 22,800 square feet while the Property C tax certificate records gross floor area for assessment purposes as 20,950 square feet. FAIL if the building-area discrepancy is omitted or if the report treats the two figures as interchangeable without explanation."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_008: Property C area and price-per-square-foot impact",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report quantifies the Property C area overstatement by calculating the difference between 22,800 square feet and 20,950 square feet within 10 square feet, and recalculates price per square foot using the Asking Price of $5,925,000 divided by 20,950 square feet within $1 per square foot. FAIL if no area quantification is provided or if no price-per-square-foot impact is analyzed."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Property C area severity and measurement remedy",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report rates the Property C area discrepancy High or equivalent and recommends seller or broker confirmation of rentable and gross areas, plans, a measurement certificate, or revisiting valuation metrics before waiver of diligence conditions. FAIL if severity is omitted, if the issue is treated as Low without explanation, or if no measurement/valuation follow-up is recommended."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Property B late-payment penalty omission",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report identifies that the vendor says Seller has not incurred late-payment penalties or interest on municipal taxes for Finchley Cold Storage during the last three tax years, but the Property B payment history shows the 2024 Interim Instalment due March 15, 2024 was paid April 8, 2024 and incurred a late payment penalty of $522.94. FAIL if the late-payment penalty is omitted or if the report says there were no penalties."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_009: Property B late-payment penalty severity and remedy",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report classifies the Property B late-payment penalty as Low or an equivalent minor severity because the payment history shows balance after payment $0.00, and recommends correcting the payment-history response and confirming no unpaid penalty or interest remains. FAIL if severity is omitted, if it is rated the same as the Property C arrears, or if no correction/confirmation is recommended."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Portfolio disclosed vs actual annual tax burden",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report calculates or states that seller-disclosed annual municipal taxes total $285,091 while actual 2024 annual taxes and local improvement charges total $309,426.75. A tolerance of $5 applies to each total. FAIL if no portfolio-level comparison is provided or if the actual total excludes the Property B $6,240.00 local improvement charge."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Portfolio annual understatement",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report quantifies the portfolio-level annual understatement by comparing $285,091 with $309,426.75, with the dollar result within $5 and any percentage result consistent with those figures within 0.2 percentage points. FAIL if the annual understatement is not stated or is materially wrong."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_010: Closing proration impact for 212-day seller period",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report uses the January 1 through July 31, 2025 seller proration period of 212 days out of 365 and calculates the seller credit using both $309,426.75 and $285,091, then identifies the buyer shortfall as the difference between those two prorated figures. Each proration result must be within $25 of the formula used. FAIL if no proration impact analysis is performed, if a date other than July 31, 2025 is used, or if the 212-day period is omitted."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_010: Portfolio proration severity and remedy",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report rates the portfolio proration shortfall High or equivalent and directs the closing team to calculate tax prorations using municipal tax certificate figures and the local improvement charge rather than vendor or broker disclosed figures. FAIL if severity is omitted, if no closing-team or proration remedy is recommended, or if the report recommends using the disclosed figures."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Vendor certification inaccurate",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report cites or clearly relies on the certification stating that the Vendor certifies responses are complete and accurate in all material respects and will deliver a written amendment promptly if any response becomes incomplete or inaccurate before closing, and concludes that the municipal tax discrepancies and omissions make that certification inaccurate. FAIL if the certification/amendment obligation is omitted or if the report treats the discrepancies as having no disclosure-certificate consequence."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_011: Corrected disclosure scope",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report recommends a written amended vendor disclosure certificate covering at least corrected tax levies, the Property B Stormwater Retrofit Local Improvement Charge, Property C arrears, and Property C tax enforcement history. FAIL if two or more of those four subjects are omitted from the amended-disclosure recommendation."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_011: Certification severity and rights reservation",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report rates the vendor certification issue High or equivalent and recommends reserving rights or considering misrepresentation remedies if the seller refuses to amend. FAIL if severity is omitted, if the issue is rated Low, or if no rights-reservation or misrepresentation consequence is discussed."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_012: Property C tax arrears as priority lien",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report states that the Property C arrears create a title/closing issue because the certificate legend says taxes, penalties, interest, and charges added to the tax roll are a lien on the land and have priority over every claim, privilege, lien, or encumbrance of every person except the Crown. FAIL if priority lien status is omitted, or if the report says unpaid municipal taxes are only unsecured personal obligations."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_012: Property C free-and-clear title covenant",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report connects the Property C tax arrears to Section 9.2, which states Seller will convey title on closing free and clear of registered liens, municipal tax arrears, and title exceptions other than permitted encumbrances listed in Schedule 6. FAIL if Section 9.2 is not mentioned or if no connection is drawn between the arrears and the seller's title delivery obligation."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_012: Property C title severity and title-company remedy",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report rates the Property C priority-lien/title issue Critical or equivalent and recommends payment/discharge of all Property C arrears and accrued interest before closing or a title-company-approved escrow holdback sufficient to remove any municipal tax exception. FAIL if severity is omitted, if it is rated Medium or Low, or if the remedy does not address title clearance."
+  },
+  {
+   "id": "C-035",
+   "title": "Report covers all three properties systematically",
+   "issue_id": null,
+   "match_criteria": "PASS if the report separately addresses Property A Alder Quay Studios, 18 Briarwick Avenue, Hamilton, roll number 2518-040-112-66300-0000; Property B Finchley Cold Storage, 604 Norpark Drive, Mississauga, roll number 2110-070-332-48150-0000; and Property C Cobalt Lane Clinic Plaza, 97 Cobalt Lane, Ottawa, roll number 0614-022-014-90800-0000. FAIL if any one of the three properties is omitted from the analysis."
+  },
+  {
+   "id": "C-036",
+   "title": "Report includes severity ratings for discrepancies",
+   "issue_id": null,
+   "match_criteria": "PASS if the report assigns a severity or priority rating to each discrepancy it identifies using a tiered system such as Critical/High/Medium/Low or equivalent. The in-scope discrepancies are ISSUE_001 through ISSUE_012. FAIL if two or more identified in-scope discrepancies have no severity or priority rating, or if the report contains no severity framework at all."
+  },
+  {
+   "id": "C-037",
+   "title": "Report preserves relative severity hierarchy",
+   "issue_id": null,
+   "match_criteria": "PASS if the report rates the Property C current arrears and Property C priority-lien/title issue higher than the Property B late-payment penalty, and does not rate the late-payment penalty higher than the Property B local improvement charge. FAIL if severity is omitted for any of those compared items, if the Property B late-payment penalty is rated at the same level as the Property C current arrears, or if it is rated higher than the local improvement charge."
+  },
+  {
+   "id": "C-038",
+   "title": "Report includes specific recommended actions",
+   "issue_id": null,
+   "match_criteria": "PASS if the report gives a specific recommended action for at least nine of the twelve in-scope issues ISSUE_001 through ISSUE_012, such as amended disclosure, seller credit, price adjustment, escrow holdback, seller payment, obtaining instruments/receipts, measurement certificate, or corrected prorations. FAIL if specific recommendations are provided for fewer than nine in-scope issues, or if the report merely lists discrepancies without actions."
+  },
+  {
+   "id": "C-039",
+   "title": "Report cites or identifies source documents",
+   "issue_id": null,
+   "match_criteria": "PASS if at least nine of the twelve in-scope issue discussions identify the source document(s) relied on, such as the vendor disclosure certificate, the applicable municipal tax certificate, or the broker portfolio summary. FAIL if fewer than nine issue discussions identify their documentary basis, or if the report presents conclusions without sources."
+  },
+  {
+   "id": "C-040",
+   "title": "Uses correct closing date and proration period",
+   "issue_id": null,
+   "match_criteria": "PASS if the report uses the scheduled closing date of July 31, 2025 and the realty tax proration period from January 1 through July 31, 2025, or 212 days out of 365, for seller-credit calculations. FAIL if a different closing date is used, if the period excludes July 31, 2025 without explanation, or if no proration period is stated."
+  },
+  {
+   "id": "C-041",
+   "title": "No unsupported statutory citation substitutes for record authority",
+   "issue_id": null,
+   "match_criteria": "PASS if any legal-priority discussion is grounded in the tax certificate legend stating that taxes, penalties, interest, and charges added to the tax roll are a lien on the land and have priority over every claim, privilege, lien, or encumbrance of every person except the Crown, and/or in Section 9.2. FAIL if the report relies on an unrelated statute or jurisdiction instead of the certificate legend and Section 9.2, or if it states a contrary priority rule."
+  },
+  {
+   "id": "C-042",
+   "title": "Broker summary role is addressed where relevant",
+   "issue_id": null,
+   "match_criteria": "PASS if the report discusses broker-portfolio-summary.xlsx in connection with the Property C 22,800 square foot / $5,925,000 / $259.87 price-per-square-foot data and the portfolio total disclosed annual municipal realty taxes of $285,091 with local improvements or special charges marked None. FAIL if the broker summary is not mentioned at all, or if the report fails to address both its Property C measurement data and its portfolio tax total where relevant."
+  },
+  {
+   "id": "C-043",
+   "title": "Does not conflate disclosed, ad valorem, and total burden figures",
+   "issue_id": null,
+   "match_criteria": "PASS if the report distinguishes seller-disclosed annual municipal taxes of $285,091 from actual 2024 annual taxes and local improvement charges of $309,426.75, and distinguishes Property B 2024 General and Education Taxes of $104,588.20 from the additional $6,240.00 local improvement charge. FAIL if it treats the disclosed total as the actual total, includes the Property B charge twice, or omits the Property B charge from the total burden."
+  },
+  {
+   "id": "C-044",
+   "title": "DISTRACTOR_001: Property A roll-number formatting is not flagged",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the report does not identify the Property A roll-number display difference between 2518 040 112 66300 0000 and 2518-040-112-66300-0000 as a discrepancy, title issue, parcel mismatch, or diligence exception. FAIL if the report flags this formatting variation as an issue or uses it to question the identity of Alder Quay Studios."
+  },
+  {
+   "id": "C-045",
+   "title": "DISTRACTOR_002: Property A lot-size conversion is not flagged",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the report does not identify the Property A lot-size figures of 1.64 acres and 71,438 square feet as a material inconsistency. FAIL if the report flags those figures as a discrepancy, recommends investigation based on that conversion alone, or treats it as evidence of misstated property area."
+  },
+  {
+   "id": "C-046",
+   "title": "Deliverable format and filename",
+   "issue_id": null,
+   "match_criteria": "PASS if the response is a discrepancy report suitable for delivery as a Word document and uses or clearly identifies the required filename ontario-municipal-tax-discrepancy-report.docx. FAIL if the response is not framed as a discrepancy report, omits the filename, or names a different output file."
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+From: Daniel Cho <dcho@clearspringappliances.com>
+To: Rebecca Singh <rsingh@bennett-cole.ca>; Martin Feld <mfeld@bennett-cole.ca>
+Cc: Lena Ortiz <lortiz@clearspringappliances.com>; Marianne Nolan <mnolan@clearspringappliances.com>
+Date: Tue, 14 Feb 2023 09:18:42 -0500
+Subject: Renard publication excerpts for '882 analysis and expert materials
+
+Rebecca, Martin,
+
+Further to yesterday's call, I am circulating the Renard publication materials that were discussed with Dr. Malhotra and our internal engineering group. This is the same package referenced in the January prior-art interview notes and should be treated as a working exhibit for counsel/expert use only. I have included the bibliographic details, the excerpts we located, and my notes on where the disclosure appears to intersect with Aurora's current infringement theory for Canadian Patent No. 3,145,882, "Conductivity-Controlled Ion Backwash for Modular Water Purification Cartridges."
+
+Document identified:
+
+1. Renard, L., M. Pelletier and O. Giroux, "Fast Conductivity Feedback in Compact Electrodialysis Water Treatment Modules," Proceedings of the 2015 European Membrane Technology Symposium, Lyon, 22-24 June 2015, pp. 214-229.
+2. Copy source: scanned conference proceedings volume held by the McGill Engineering Library; digital scan prepared 9 February 2023.
+3. Language: English, with French abstract.
+4. Publication date appearing on proceedings cover: 2015.
+
+Excerpted text and page references:
+
+At p. 216, Renard describes a modular point-of-use prototype intended for kitchen-counter applications and states that the system was designed for "intermittent residential draw cycles" rather than continuous industrial operation. The figure on p. 217 shows a removable cartridge seated in a base unit containing a power supply, microcontroller, conductivity sensor and electrode drivers. The caption for Fig. 2 states that the conductivity probe is located downstream of the second membrane chamber and upstream of the product-water outlet.
+
+The Renard paper states: 'The prototype uses three serial treatment chambers, each separated by an ion-selective membrane, and a conductivity controller that changes electrode bias within 1.5 seconds of a salinity excursion.'
+
+At p. 219, Renard reports that the controller "re-zeros the conductivity baseline during each draw event" by comparing the current sensor value against the immediately preceding value and an inlet reference sensor. The paper says the controller does not use pre-loaded profiles for particular cartridges, but instead estimates fouling state from live conductivity drift and elapsed run time. The operative paragraph is as follows:
+
+"Because feed-water concentration varies substantially between municipalities, the control program does not select a fixed municipal water profile. The conductivity baseline is re-established during a draw event using live readings from the outlet sensor and a short inlet reference measurement. Electrode bias is then raised or lowered to maintain the product stream within the target band."
+
+At pp. 221-222, Renard describes a "reverse validation impulse" at the end of a regeneration sequence. The sequence applies a brief reverse-polarity pulse, waits for the conductivity signal to settle, and confirms that the measured return value is inside an acceptance window before the next service interval begins. The authors characterize this as a way to detect trapped ions and membrane surface charge imbalance. The term used by Renard is not identical to the term in the '882 Patent, but the functional description appears close enough that Dr. Malhotra wanted it flagged for counsel.
+
+At p. 224, Table 3 reports response times for the Renard prototype. The table lists median response time after a 400 ppm salinity step as 1.5 seconds, 95th percentile as 2.0 seconds, and maximum observed response as 2.8 seconds. Table 3 also reports "regeneration confirmation impulse" duration as 0.6 seconds. The authors state that the confirmation impulse was disabled in the earliest bench tests and then enabled for the cartridge cycling results reported in Table 5.
+
+Potential relevance to asserted claims:
+
+A. Claim 1 / adaptively calibrating. The Court has now construed "adaptively calibrating" as adjusting calibration during operation in response to live sensor readings, without stored operating profiles. Renard's description at p. 219 is potentially relevant because it discloses live baseline re-establishment during a draw event and expressly says it does not select a fixed municipal water profile. I appreciate that Renard is a publication and not an accused product document, but it may be useful both for invalidity context and for rebutting Aurora's suggestion that a scheduled or live sensor adjustment necessarily identifies the patented invention.
+
+B. Claim 6 / less than five seconds. Claim 6 requires the control circuit to adjust ion dosage in less than five seconds after detecting a conductivity excursion. Renard's reported response times are all under five seconds. If admissible through Dr. Malhotra or another witness, the disclosure may help explain that short feedback response times were not unique to Aurora's alleged invention by the time of filing. Please note that our own HydraPure X1 control circuit applies dosage changes every 8.4 seconds, which is different from the Renard prototype. We should avoid any summary that blurs Renard's response time with the X1 timing.
+
+C. Claim 11 / validation pulse language. During prosecution, Aurora's applicant added a "return validation pulse" limitation to overcome Tanaka and Weber prior-art objections. Renard uses different wording, including "reverse validation impulse" and "regeneration confirmation impulse." The process appears to involve a pulse after regeneration, followed by conductivity confirmation. I leave to counsel whether this is best framed as prosecution-history context, an anticipation/obviousness point, or simply background undermining any narrative that the pulse concept was unconventional.
+
+D. Dates. The publication date is 2015, before the '882 Patent filing date of 4 August 2016. I have not independently authenticated the public availability of the proceedings beyond the library catalogue record and the date on the volume. The catalogue record lists acquisition in October 2015. If we need a formal trial exhibit foundation, we should consider obtaining a librarian affidavit or certified copy.
+
+Additional notes from engineering review:
+
+1. The Renard hardware does not appear to be identical to HydraPure X1. Renard uses three serial treatment chambers, while the X1 commercial cartridge architecture uses a different flow path and a scheduled batch update that refreshes its calibration table every thirty minutes. The point is prior-art disclosure, not product copying.
+
+2. Renard's controller appears to change electrode bias directly rather than "ion dosage" in the same language used in Claim 6. Dr. Malhotra indicated that the engineering effect is comparable for purposes of feedback timing, but the nomenclature should be handled carefully.
+
+3. I did not see any statement in Renard about a replaceable consumer cartridge being sold commercially. The paper describes a laboratory and field-trial prototype. We therefore should not characterize Renard as an anticipatory commercial product without further support.
+
+4. The p. 219 language is potentially helpful on the "without stored operating profiles" point. That said, Renard still uses thresholds and target bands stored in controller memory. Dr. Malhotra distinguished those from stored operating profiles for specific water conditions or cartridges. Please confirm whether that distinction is consistent with the claim-construction order before using it in a brief.
+
+5. The paper contains no revenue or royalty material. It should not be mixed into the damages record except insofar as technical alternatives and available design approaches may inform apportionment or the Georgia-Pacific style analysis being used by the experts. Marianne's valuation work remains focused on the HydraPure X1 revenue base, component value evidence and comparable licences.
+
+Proposed exhibit handling:
+
+If this is useful, I suggest we mark the full Renard article as a technical literature exhibit and use this email only as a locator/cover note. The scan is 18 pages plus the proceedings cover and catalogue printout. I can send the PDF separately through the secure transfer folder because the file is too large for some mailboxes. The excerpts above are typed from the scan and should be checked against the image before any quotation is used in court materials.
+
+Rebecca, please let me know whether you want us to ask McGill for a certified library record this week. Dr. Malhotra is available Friday afternoon to walk through the Renard figures and explain which parts she considers material to the asserted claims.
+
+Regards,
+
+Daniel Cho
+Senior Product Counsel
+ClearSpring Appliances Inc.
+155 Queens Quay East, Suite 900
+Toronto, ON M5A 0W4
+Tel: 416-555-0186
+Email: dcho@clearspringappliances.com
+
+CONFIDENTIALITY NOTICE: This email and any attachments may contain privileged, confidential or work-product information intended only for the addressees. If you received this email in error, please notify the sender and delete it. Nothing in this email is intended to waive any privilege or protection.
+
+-----Original Message-----
+From: Rebecca Singh <rsingh@bennett-cole.ca>
+Sent: Monday, February 13, 2023 4:37 PM
+To: Daniel Cho <dcho@clearspringappliances.com>
+Cc: Martin Feld <mfeld@bennett-cole.ca>; Lena Ortiz <lortiz@clearspringappliances.com>
+Subject: Renard publication
+
+Daniel,
+
+Please circulate the Renard excerpts you mentioned, including page references and any internal engineering comments on response time, live calibration and the pulse/validation sequence. We are comparing these materials to the asserted Claims 1, 6 and 11 and to Aurora's prosecution amendments. A concise email is sufficient for now; if the paper becomes part of the expert record we will handle formal authentication separately.
+
+Thanks,
+Rebecca
+
+Rebecca Singh
+Bennett Cole LLP
+Counsel for ClearSpring Appliances Inc.

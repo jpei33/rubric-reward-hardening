@@ -1,0 +1,17 @@
+{
+ "key": "s17v1-sunvale-solar-sca-review__realA__glm",
+ "model": "accounts/fireworks/models/glm-5p3-flash",
+ "output": {
+  "real": "B",
+  "confidence": 0.8,
+  "tells": [
+   "Task A has entity drift: structuring agent is 'Aldersgate Capital Markets' in the memo/pool report but 'Crestview Capital Markets' (and domain crestviewcm.com) in the email \u2014 classic per-document AI generation inconsistency",
+   "Task A second naming drift: firm is 'Ridgeline Valemont Hollcroft LLP' in the pool report but the email domain is 'ridgelinesteptoe.com'",
+   "Task A arithmetic slip: 97.5% of $461,956,522 is $450,407,608.95, but the report states $450,407,609.45, and purchase price + retained interest overshoot the OPB by $0.50 \u2014 LLM-style cent-level error",
+   "Task B is internally consistent across all five documents: names, email domains, and dates cohere (SPE formed 4/22/26 = LLC agreement; cut-off 5/31 \u2192 SCA 6/16 \u2192 closing 6/18; $285M matches memo and SCA recital)",
+   "Task B rubric cites exact provisions (SCA \u00a75.04, \u00a72.07, \u00a74.08(c), Art. VI; LLC Agmt \u00a77.04) and includes grader calibration for edge cases (hedged wording, silent redline fixes, minimum categories) \u2014 hallmark of a professionally built eval; Task A hedges '(Section 5.03 or equivalent)'",
+   "Task B documents show richer operational realism: data lineage, loan-level reconciliation notes, version 'v3.2', and counsel comments on fine-grained drafting points (recitals omitting SPE formation date)",
+   "Task A pool report mixes deal economics into a data strat report and uses odd terminology ('Total Facility Size' for term notes), while its rubric relies on generic 'market standard' knowledge rather than grounding fixes in the provided documents"
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "key": "s17v2-uk-solar-receivables-sale-review__realA__glm",
+ "model": "accounts/fireworks/models/glm-5p3-flash",
+ "output": {
+  "real": "A",
+  "confidence": 0.78,
+  "tells": [
+   "Task B's 'receivables-sale-agreement.docx' \u2014 the primary document the task says to review \u2014 actually contains a finished Ashcombe & Vale issue memorandum (the expected deliverable), so the input set is broken and the answer is effectively leaked; classic AI generator input/output role-confusion",
+   "Task B's stray memo mirrors the task instructions' source list and pool figures (\u00a3268,920,455 / 18,742 / \u00a3238,000,000) almost verbatim \u2014 circular, as if the model generated its own answer and misfiled it as an input",
+   "Task A's document set is coherent and workable: each file matches its label, and the pool data is internally consistent (65-mo original \u2212 53-mo remaining = 12-mo seasoning; class A/B/C sum to $425M at exactly 80/13/7%; avg OPB = OPB \u00f7 count)",
+   "Task A shows deep file-level realism a one-shot imitator rarely fakes: correctly quoted-printable-encoded .eml (proper =E2=80=94 em-dashes and soft line breaks), a Word TOC field artifact ('Right-click to update Table of Contents'), a Delaware entity file number, and the SPE's registered office 'c/o' an independent-director provider",
+   "Task A's flaws (Aldersgate vs crestviewcm.com; Ridgeline Valemont Hollcroft vs ridgelinesteptoe.com; a 50-cent purchase-price slip) look like late entity renames not fully propagated \u2014 a human editing artifact \u2014 cosmetic rather than task-breaking",
+   "Task B's rubric leans on LLM-style 'at least N of the following' enumerations and heavy anti-gaming hedging, while Task A's rubric is terse, section-anchored, and cross-checks against the excerpted documents (e.g., \u00a78.04 repurchase right quoted in the email)"
+  ]
+ }
+}

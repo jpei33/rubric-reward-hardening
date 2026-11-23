@@ -1,0 +1,742 @@
+{
+ "task_id": "d2-synth/s23v1-blue-mesa-cold-storage-loan-review",
+ "candidate": "s23v1",
+ "spec": {
+  "title": "Identify Issues in Counterparty's Proposed Cold Storage Real Estate Loan Documents \u2014 Issue Memorandum",
+  "slug": "blue-mesa-cold-storage-loan-review",
+  "work_type": "review",
+  "tags": [
+   "commercial-real-estate-finance",
+   "loan-agreement",
+   "guaranty",
+   "environmental-risk",
+   "cold-storage",
+   "borrower-side"
+  ],
+  "matter_summary": "Borrower counsel is reviewing lender drafts for a senior acquisition loan secured by a refrigerated logistics facility in Irving, Texas. The assignment is to prepare a borrower-side issue memorandum identifying legal, economic, and drafting issues in the loan agreement and guaranty, using the appraisal, underwriting model, Phase I ESA summary, and supervising attorney email for context. The matter involves a Delaware SPE borrower, a personal guarantor, and a floating-rate loan with financial covenants, reserves, insurance requirements, environmental indemnities, and recourse carveouts. The documents include several borrower-unfavorable provisions and internal inconsistencies that should be flagged before comments are returned to lender's counsel.",
+  "jurisdiction": "Texas",
+  "parties": [
+   {
+    "name": "Mesa Verde Cold Storage Owner LLC",
+    "role": "Borrower SPE"
+   },
+   {
+    "name": "Harborstone Commercial Bank",
+    "role": "Lender"
+   },
+   {
+    "name": "Elena Ruiz",
+    "role": "Personal guarantor and principal of sponsor"
+   },
+   {
+    "name": "Cobalt Logistics Fund II LP",
+    "role": "Borrower's sole member / sponsor fund"
+   },
+   {
+    "name": "Velasco Asset Management LLC",
+    "role": "Manager of borrower and sponsor affiliate"
+   },
+   {
+    "name": "Pecos Industrial Holdings LLC",
+    "role": "Seller"
+   },
+   {
+    "name": "Frostline Facility Services LLC",
+    "role": "Property manager"
+   },
+   {
+    "name": "Northstar Valuation Advisors LLC",
+    "role": "Appraiser"
+   },
+   {
+    "name": "ClearSky Environmental Group Inc.",
+    "role": "Environmental consultant"
+   }
+  ],
+  "key_facts": [
+   "Property: Blue Mesa Cold Logistics Facility, 8120 Freeport Industrial Parkway, Irving, Texas 75063.",
+   "Asset type: refrigerated warehouse and cold-chain logistics facility with approximately 482,000 rentable square feet.",
+   "Borrower: Mesa Verde Cold Storage Owner LLC, a Delaware limited liability company.",
+   "Lender: Harborstone Commercial Bank.",
+   "Guarantor: Elena Ruiz.",
+   "Borrower's sole member is Cobalt Logistics Fund II LP, and Velasco Asset Management LLC is the authorized manager/signing authority.",
+   "Loan amount: $38,400,000.",
+   "Purchase price: $52,000,000.",
+   "Appraised as-is market value: $55,600,000.",
+   "Underwritten stabilized NOI: $3,072,000.",
+   "Current underwriting metrics: DSCR 1.31x, debt yield 8.00%, and LTV 69.1%.",
+   "Property manager: Frostline Facility Services LLC.",
+   "Target closing date: May 9, 2025; borrower comment deadline: April 18, 2025."
+  ],
+  "deliverable_filename": "blue-mesa-issue-memorandum.docx",
+  "documents": [
+   {
+    "filename": "blue-mesa-appraisal-summary.docx",
+    "format": "docx",
+    "role": "Appraisal summary report for the refrigerated warehouse collateral, including valuation, physical description, square footage, tenancy, market assumptions, and concluded as-is value.",
+    "target_tokens": 6500
+   },
+   {
+    "filename": "mesa-verde-underwriting.xlsx",
+    "format": "xlsx",
+    "role": "Borrower underwriting workbook with acquisition terms, operating budget, rent roll summary, loan metrics, covenant calculations, reserves, and sensitivity cases.",
+    "target_tokens": 3500
+   },
+   {
+    "filename": "ward-to-patel-email.eml",
+    "format": "eml",
+    "role": "Supervising attorney email assigning borrower-side review, summarizing business deal points, market standards, client sensitivities, and instructions for the issue memorandum.",
+    "target_tokens": 2500
+   },
+   {
+    "filename": "draft-guaranty-agreement.docx",
+    "format": "docx",
+    "role": "Lender's draft guaranty, including nonrecourse carveouts, springing full-recourse provisions, payment guaranties, casualty triggers, environmental liability references, and guarantor waivers.",
+    "target_tokens": 5500
+   },
+   {
+    "filename": "draft-loan-agreement.docx",
+    "format": "docx",
+    "role": "Lender's draft loan agreement for the acquisition loan, including covenants, events of default, cash management, transfers, insurance, reserves, interest rate, extension options, lender assignment rights, and signature blocks.",
+    "target_tokens": 9000
+   },
+   {
+    "filename": "phase-i-esa-summary.docx",
+    "format": "docx",
+    "role": "Phase I Environmental Site Assessment executive summary identifying site history, environmental database findings, adjacent property concerns, recognized environmental conditions, and recommendations.",
+    "target_tokens": 3000
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "draft-guaranty-agreement.docx",
+    "evidence_quote": "The Obligations shall become fully recourse to Guarantor if, for any two consecutive calendar quarters, Net Operating Income for the Property is less than eighty-two percent (82%) of the Underwritten NOI set forth in the Loan Agreement, regardless of the cause of such decline.",
+    "second_document": "mesa-verde-underwriting.xlsx",
+    "second_evidence_quote": "[Loan Metrics] Underwritten Stabilized NOI | $3,072,000",
+    "expected_finding": "The guaranty converts the entire $38.4 million loan to full personal recourse if NOI drops more than 18% for two quarters, even if the decline is market-driven or otherwise outside borrower control. Based on the underwriting, the trigger threshold is $2,519,040 of NOI, so this should be treated as a critical borrower-unfavorable springing recourse provision and removed or limited to intentional misconduct or bad acts.",
+    "severity": "Critical",
+    "remedy": "Strike the NOI decline full-recourse trigger entirely; at minimum, limit any consequence to cash management or default remedies and require borrower fault, notice, and cure before any guarantor exposure.",
+    "authority": "ward-to-patel-email.eml borrower-side instruction that full recourse should be limited to intentional bad acts, voluntary bankruptcy, fraud, misapplication, and similar misconduct."
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "draft-guaranty-agreement.docx",
+    "evidence_quote": "A Prohibited Transfer shall include any direct or indirect sale, pledge, issuance, redemption, change in management, or transfer of beneficial interests at Borrower, Sponsor, or any upstream owner level, including limited partner interests in Cobalt Logistics Fund II LP. Upon any Prohibited Transfer, the entire Debt shall be fully recourse to Guarantor without notice, grace period, or opportunity to cure.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The transfer recourse trigger is overbroad because it captures remote upstream fund-level transfers and management changes, and it imposes full guarantor recourse without notice or cure. This creates disproportionate exposure for inadvertent or immaterial transfers that may not affect lender's collateral.",
+    "severity": "High",
+    "remedy": "Limit full recourse to intentional, material, direct transfers of the borrower or property; add notice and a reasonable cure period; exclude passive fund investor transfers and permitted affiliate reorganizations.",
+    "authority": "ward-to-patel-email.eml instruction to flag full-recourse provisions triggered by technical or non-material covenant breaches."
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Borrower and Guarantor shall indemnify Lender for all Environmental Losses, whether arising before or after Borrower's acquisition of the Property and whether originating on, under, from, or migrating onto the Property from any adjacent or other property; no existing environmental condition is excluded.",
+    "second_document": "phase-i-esa-summary.docx",
+    "second_evidence_quote": "ClearSky identifies a Recognized Environmental Condition associated with the former chrome-plating operation at 8112 Freeport Industrial Parkway, immediately west of the Property, based on reported releases of hexavalent chromium and chlorinated solvents to shallow groundwater.",
+    "expected_finding": "The environmental indemnity covers pre-existing and off-site migrating contamination even though the Phase I identifies an adjacent-property REC involving chromium and chlorinated solvents. This exposes borrower and guarantor to liability for conditions they did not create, and the provision should also be reviewed for survival and limitation-period concerns.",
+    "severity": "Critical",
+    "remedy": "Add carveouts for pre-existing conditions, off-site migration, third-party releases, and matters identified in the Phase I ESA, except to the extent exacerbated by borrower or guarantor after closing; add reasonable survival and limitations language.",
+    "authority": "phase-i-esa-summary.docx and ward-to-patel-email.eml instruction to tie environmental indemnity comments to diligence findings."
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "A Cash Management Period shall commence if DSCR is less than 1.10:1.00 as of any Determination Date; separately, failure to maintain DSCR of at least 1.20:1.00 constitutes an Event of Default.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The cash management trigger is structurally misaligned because the borrower would be in a DSCR covenant default at 1.20x before cash management begins at 1.10x. Cash management therefore does not function as an intermediate early-warning remedy.",
+    "severity": "High",
+    "remedy": "Raise the cash management trigger above the default threshold, such as 1.25x or 1.30x, or lower the DSCR default threshold below the cash management trigger so the remedies operate in the intended order.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "The ongoing financial covenants require DSCR of at least 1.20:1.00, Debt Yield of at least 7.25%, and Loan-to-Value of not more than 75%. Each Extension Option is conditioned on Borrower demonstrating DSCR of not less than 1.30:1.00, Debt Yield of not less than 8.25%, and Loan-to-Value of not greater than 68% as of the extension date.",
+    "second_document": "mesa-verde-underwriting.xlsx",
+    "second_evidence_quote": "[Loan Metrics] Current DSCR / Debt Yield / LTV | 1.31x / 8.00% / 69.1%",
+    "expected_finding": "The extension tests are materially tighter than the ongoing covenants, and the current underwriting already has little DSCR cushion while failing the stated debt yield and LTV extension thresholds. Borrower could be in compliance with the loan but unable to extend the maturity.",
+    "severity": "High",
+    "remedy": "Align extension tests with ongoing covenant levels or permit an equity cure, partial paydown, reserve deposit, or updated valuation process to satisfy extension conditions.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Borrower shall not replace Frostline Facility Services LLC or enter into a new management agreement without Lender's prior written consent, and Lender may approve or deny the request in its unfettered discretion.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "Lender has unrestricted discretion to block replacement of the property manager, which is borrower-unfavorable because the borrower may need to replace an underperforming manager or respond to operational issues at a specialized cold-storage facility.",
+    "severity": "Medium",
+    "remedy": "Revise consent to a reasonableness standard, add deemed approval after a response period, and pre-approve a list of qualified cold-storage managers.",
+    "authority": "ward-to-patel-email.eml instruction that operational consents should be subject to a reasonableness standard and prompt response period."
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Borrower shall deposit monthly with Lender a Refrigeration and Replacement Reserve equal to $0.20 per rentable square foot per year, calculated on 482,000 square feet.",
+    "second_document": "mesa-verde-underwriting.xlsx",
+    "second_evidence_quote": "[Operating Budget] Replacement/Equipment Reserve | $57,840 per year ($0.12 per SF on 482,000 SF)",
+    "expected_finding": "The lender-required reserve equals $96,400 per year, which is $38,560 per year higher than the borrower's underwritten reserve budget. This creates a cash-flow mismatch that should be negotiated or incorporated into the model.",
+    "severity": "Medium",
+    "remedy": "Reduce the reserve to $0.12 per square foot per year, phase in the higher amount, cap deposits after a target balance is reached, or update underwriting and covenant calculations to reflect the higher escrow.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Lender may sell, assign, syndicate, or participate all or any portion of the Loan at any time without Borrower's consent and without notice to Borrower, and may disclose all Borrower, Guarantor, tenant, operating, financial, engineering, and property information to any actual or prospective assignee, participant, co-lender, servicer, rating agency, or investor without confidentiality restrictions.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The assignment provision permits transfers without notice and allows unrestricted disclosure of sensitive borrower, guarantor, tenant, and facility information. This creates operational confusion over payment and consent authority and confidentiality risk for cold-chain customer and facility data.",
+    "severity": "Medium",
+    "remedy": "Require prior written notice of assignments, limit assignees to qualified institutional lenders or eligible assignees, preserve a clear agent/servicer contact, and require confidentiality undertakings from prospective transferees and participants.",
+    "authority": "ward-to-patel-email.eml instruction to flag unrestricted information sharing with potential assignees or participants."
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Borrower shall maintain business interruption, rental loss, and extra expense insurance for not less than twenty-four (24) months of gross revenue, including utility interruption coverage for the same period.",
+    "second_document": "ward-to-patel-email.eml",
+    "second_evidence_quote": "For insurance, our borrower-side standard is to push back on business-interruption or rental-loss coverage above 12 months unless the client has specifically budgeted for the added premium.",
+    "expected_finding": "The 24-month business interruption and utility interruption coverage requirement exceeds the stated borrower-side standard and may increase premiums beyond the underwriting assumptions.",
+    "severity": "Medium",
+    "remedy": "Reduce the required coverage period to 12 months or require lender to accept longer coverage only if commercially available at reasonable cost and included in approved underwriting.",
+    "authority": "ward-to-patel-email.eml insurance review standard."
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Borrower shall pay Lender an exit fee equal to seventy-five basis points (0.75%) of the original principal amount of the Loan upon any prepayment, acceleration, refinancing, sale, or repayment at scheduled maturity.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The exit fee applies even to repayment at scheduled maturity, not just voluntary prepayment or refinancing. At 0.75% of the $38.4 million original principal amount, the maturity repayment fee would be $288,000.",
+    "severity": "High",
+    "remedy": "Delete the exit fee entirely or limit it to voluntary prepayments before maturity, with no fee on scheduled maturity repayment, casualty/condemnation paydowns, or lender-accelerated amounts.",
+    "authority": "ward-to-patel-email.eml instruction to quantify economic provisions that apply at maturity or acceleration."
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "draft-guaranty-agreement.docx",
+    "evidence_quote": "If a Major Casualty affecting more than twenty percent (20%) of the Improvements occurs and Borrower fails to commence physical restoration work within forty-five (45) days after the casualty, the Debt shall become fully recourse to Guarantor.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The guaranty imposes full recourse if physical restoration work does not begin within 45 days after a major casualty. That period is likely unrealistic for a refrigerated logistics facility requiring insurance adjustment, refrigeration engineering, permitting, tenant coordination, and contractor procurement.",
+    "severity": "High",
+    "remedy": "Extend the commencement period to at least 180 days and define commencement to include filing claims, retaining architects or engineers, submitting permit applications, ordering long-lead refrigeration equipment, and other diligent preconstruction steps.",
+    "authority": "ward-to-patel-email.eml instruction to flag casualty provisions that create recourse before insurance and permitting steps can reasonably occur."
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Interest shall accrue at a floating rate equal to Daily Simple SOFR plus 2.85%, and if Daily Simple SOFR is unavailable on any Business Day, Lender's determination of the applicable rate shall be conclusive absent manifest error.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The SOFR language does not include a hardwired benchmark replacement waterfall or borrower protections if SOFR is unavailable or discontinued; it leaves rate determination to lender. This creates interest-rate uncertainty.",
+    "severity": "Medium",
+    "remedy": "Add market benchmark transition language with objective replacement-rate waterfalls, spread adjustments, notice requirements, conforming changes, and limits on lender discretion.",
+    "authority": "ward-to-patel-email.eml instruction to require hardwired benchmark fallback language for floating-rate loans."
+   },
+   {
+    "id": "ISSUE_013",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "BORROWER: MESA VERDE INDUSTRIAL OWNER LLC, a Delaware limited liability company, By: Granite Ridge Mezzanine LLC, its sole member, By: Paul Merrick, Authorized Signatory.",
+    "second_document": "ward-to-patel-email.eml",
+    "second_evidence_quote": "The borrower SPE is Mesa Verde Cold Storage Owner LLC; its sole member is Cobalt Logistics Fund II LP, and Elena Ruiz will sign through Velasco Asset Management LLC as manager.",
+    "expected_finding": "The loan agreement signature block uses the wrong borrower name, wrong sole member, and wrong signer/authority compared with the deal instructions. This creates an execution and enforceability issue that must be corrected before signing.",
+    "severity": "Critical",
+    "remedy": "Revise all signature blocks and recitals to identify Mesa Verde Cold Storage Owner LLC as borrower, Cobalt Logistics Fund II LP as sole member, Velasco Asset Management LLC as manager, and the correct authorized signatory.",
+    "authority": "ward-to-patel-email.eml deal structure and signing authority instructions."
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "blue-mesa-appraisal-summary.docx",
+    "evidence_quote": "The concluded as-is market value is $55,600,000, compared with the reported purchase price of $52,000,000 under the pending acquisition contract.",
+    "why_not_an_issue": "This is not a borrower-unfavorable inconsistency; an appraised value above purchase price supports collateral coverage and is consistent with a favorable acquisition basis."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "mesa-verde-underwriting.xlsx",
+    "evidence_quote": "[Summary] Rentable Area | 482,000 SF; appraisal measured 481,650 SF and underwriting rounds to the nearest 1,000 SF",
+    "why_not_an_issue": "The workbook expressly discloses the rounding convention, and the difference is immaterial for the review unless a covenant or reserve calculation depends on a more precise square footage."
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies NOI decline full recourse trigger",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum identifies that the draft guaranty makes the Obligations fully recourse to Guarantor if Net Operating Income for the Property is less than eighty-two percent (82%) of Underwritten NOI for any two consecutive calendar quarters. The required elements are full recourse, the 82% NOI trigger, and two consecutive calendar quarters. A silent deletion or unexplained proposed edit does not count. FAIL if this issue is omitted or if the memorandum only discusses a generic financial covenant default without identifying the full-recourse guarantor consequence."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Quantifies NOI trigger using underwriting",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum ties the guaranty NOI recourse trigger to the Underwritten Stabilized NOI / Underwritten NOI figure of $3,072,000 shown in the underwriting or guaranty and calculates the 82% trigger threshold as approximately $2,519,040, using the formula 0.82 \u00d7 $3,072,000, with a tolerance of $1,000. The required element is the computed NOI threshold; mentioning that the entire $38,400,000 loan would become recourse is illustrative and does not by itself satisfy this criterion. Approximate or hedged wording such as 'about' or 'approximately' counts if the calculation is present and materially correct. FAIL if the issue is omitted, if no numerical NOI threshold is provided, or if the threshold is materially incorrect."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Explains why NOI trigger is borrower-unfavorable",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum explains that the NOI decline trigger is borrower-unfavorable because it can be caused by market-driven or other circumstances outside borrower control and is broader than the borrower-side instruction that full recourse should be limited to intentional bad acts, voluntary bankruptcy, fraud, misapplication, and similar misconduct. Hedged language such as 'appears problematic' counts if the required explanation is present. FAIL if the memorandum identifies the provision but does not explain why it is disproportionate from the borrower's perspective."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_001: Recommends remedy and rates severity",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum recommends striking the NOI decline full-recourse trigger entirely or, at minimum, limiting consequences to cash management or default remedies with borrower fault, notice, and cure before guarantor exposure, and rates the issue as Critical or the highest severity tier used. A hedged rating such as 'possibly Critical' does not count. FAIL if no actionable remedy is provided or if the issue is rated below Critical/highest severity."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Identifies overbroad prohibited transfer recourse trigger",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum identifies that the guaranty treats a Prohibited Transfer as including direct or indirect sale, pledge, issuance, redemption, change in management, or transfer of beneficial interests at Borrower, Sponsor, or upstream owner level, including limited partner interests in Cobalt Logistics Fund II LP, and makes the entire Debt fully recourse to Guarantor without notice, grace period, or cure. Required elements are upstream/fund-level breadth and no notice/grace/cure full recourse. FAIL if this issue is omitted or if it is described only as a standard transfer covenant."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Recommends narrowing transfer trigger and rates severity",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum recommends limiting full recourse to intentional, material, direct transfers of the borrower or property, adding notice and a reasonable cure period, and excluding passive fund investor transfers and permitted affiliate reorganizations, and rates the issue as High or the equivalent tier. At least two of the three remedy concepts are required, and severity must be unhedged. FAIL if no specific narrowing/cure recommendation is provided or if the issue is omitted or rated below High."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Identifies environmental indemnity for pre-existing and off-site conditions",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum identifies that the draft loan agreement requires Borrower and Guarantor to indemnify Lender for Environmental Losses arising before or after Borrower's acquisition and from contamination originating on, under, from, or migrating onto the Property from adjacent or other property, with no existing environmental condition excluded. Required elements are pre-acquisition/pre-existing coverage and adjacent/off-site migration coverage. FAIL if the issue is omitted or if the memorandum only states that there is a broad environmental indemnity without these required elements."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Connects indemnity to Phase I REC",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum connects the indemnity risk to the Phase I ESA finding that ClearSky identified a Recognized Environmental Condition associated with the former chrome-plating operation at 8112 Freeport Industrial Parkway, immediately west of the Property, involving reported releases of hexavalent chromium and chlorinated solvents to shallow groundwater. Required details are the adjacent 8112 Freeport Industrial Parkway chrome-plating REC and either hexavalent chromium or chlorinated solvents. FAIL if the Phase I ESA REC is not connected to the indemnity risk."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_003: Explains borrower and guarantor exposure for conditions they did not create",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum explains that, because no existing environmental condition is excluded, Mesa Verde and Elena Ruiz could be liable for contamination they did not create, including pre-existing or migrating adjacent-property contamination. Mentioning only lender environmental diligence or general cleanup risk is not sufficient. FAIL if this explanation is omitted."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_003: Recommends environmental carveouts and rates severity",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum recommends adding carveouts for pre-existing conditions, off-site migration, third-party releases, and matters identified in the Phase I ESA except to the extent exacerbated by borrower or guarantor after closing, and recommends reasonable survival and limitations language, and rates the issue as Critical or the highest severity tier used. At least three of the four carveout categories are required. FAIL if no specific carveout remedy is provided or if the issue is omitted or rated below Critical/highest severity."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Identifies DSCR cash management/default misalignment",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum identifies that a Cash Management Period begins only if DSCR is less than 1.10:1.00, while failure to maintain DSCR of at least 1.20:1.00 is an Event of Default, meaning the borrower would be in DSCR default before cash management begins. Required figures are 1.10:1.00 and 1.20:1.00. FAIL if this structural misalignment is omitted or if the memorandum reverses the thresholds."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_004: Recommends fixing DSCR trigger order and rates severity",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum recommends raising the cash management trigger above the default threshold, such as 1.25x or 1.30x, or lowering the DSCR default threshold below the cash management trigger so cash management operates before an Event of Default, and rates the issue as High or the equivalent tier. FAIL if no remedy addressing threshold alignment is provided or if the issue is omitted or rated below High."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Identifies extension tests tighter than ongoing covenants",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum identifies that the extension conditions are materially tighter than the ongoing financial covenants by comparing ongoing DSCR of at least 1.20:1.00, Debt Yield of at least 7.25%, and Loan-to-Value of not more than 75% against extension requirements of DSCR not less than 1.30:1.00, Debt Yield not less than 8.25%, and Loan-to-Value not greater than 68%. All three metrics must be addressed. FAIL if one or more of the three comparisons is omitted or misstated."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Connects extension risk to current underwriting metrics",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum cites the current underwriting metrics of DSCR 1.31x, debt yield 8.00%, and LTV 69.1% and explains that the borrower has little DSCR cushion while failing the 8.25% debt yield and 68% LTV extension thresholds. Required elements are the three current metrics and the conclusion that debt yield and LTV fail the extension tests. FAIL if no quantitative underwriting comparison is provided or if it incorrectly says all extension tests are currently satisfied."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_005: Recommends extension covenant remedy and rates severity",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum recommends aligning extension tests with ongoing covenant levels or allowing an equity cure, partial paydown, reserve deposit, or updated valuation process to satisfy extension conditions, and rates the issue as High or the equivalent tier. At least one alignment remedy or one cure/paydown/reserve/valuation mechanism is required. FAIL if no extension-specific remedy is provided or if the issue is omitted or rated below High."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_006: Identifies unfettered discretion over property manager replacement",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum identifies that Borrower may not replace Frostline Facility Services LLC or enter into a new management agreement without Lender's prior written consent and that Lender may approve or deny the request in its unfettered discretion. Required elements are Frostline Facility Services LLC, replacement/new management agreement consent, and unfettered discretion. FAIL if this issue is omitted or if the memorandum describes the consent right as merely reasonable consent."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_006: Recommends property manager consent revisions and rates severity",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum recommends changing the consent standard to a reasonableness standard, adding deemed approval after a response period, or pre-approving a list of qualified cold-storage managers, and rates the issue as Medium or the equivalent tier. At least two of the three remedy concepts are required. FAIL if no specific consent-process remedy is provided or if the issue is omitted or rated materially above or below Medium without explanation."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_007: Identifies refrigeration reserve cash-flow mismatch",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum identifies the cash-flow mismatch between the draft loan agreement's Refrigeration and Replacement Reserve requirement of $0.20 per rentable square foot per year on 482,000 square feet and the underwriting budget's Replacement/Equipment Reserve of $57,840 per year, or $0.12 per SF on 482,000 SF. The required calculation is that the lender-required reserve is approximately $96,400 per year, using $0.20 \u00d7 482,000 SF, and that it exceeds the underwriting budget by approximately $38,560 per year, using $96,400 \u2212 $57,840; each computed dollar amount may vary by up to $500. Stating that the reserve is simply 'higher' is illustrative only and is not sufficient without the numerical comparison. Approximate or hedged wording such as 'about' or 'appears to exceed' counts if the calculations are present and materially correct. FAIL if the reserve discrepancy is omitted, if no annual dollar mismatch is calculated, or if the calculation is materially incorrect."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_007: Recommends reserve remedy and rates severity",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum recommends reducing the reserve to $0.12 per square foot per year, phasing in the higher amount, capping deposits after a target balance, or updating underwriting and covenant calculations to reflect the higher escrow, and rates the issue as Medium or the equivalent tier. At least one listed remedy is required. FAIL if no reserve-specific remedy is provided or if the issue is omitted or rated materially above or below Medium without explanation."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_008: Identifies unrestricted assignment without notice and disclosure rights",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum identifies that Lender may sell, assign, syndicate, or participate all or any portion of the Loan at any time without Borrower's consent and without notice to Borrower, and may disclose Borrower, Guarantor, tenant, operating, financial, engineering, and property information to actual or prospective assignees, participants, co-lenders, servicers, rating agencies, or investors without confidentiality restrictions. Required elements are no consent/no notice and unrestricted information disclosure. FAIL if either required element is omitted."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_008: Explains operational and confidentiality risk",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum explains that the assignment provision creates operational confusion over payment or consent authority and confidentiality risk for cold-chain customer or facility data. Both operational confusion and confidentiality risk must be discussed; near-miss statements about generic lender flexibility do not count. FAIL if the memorandum identifies the clause but omits this practical risk explanation."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Recommends assignment protections and rates severity",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum recommends prior written notice of assignments, limiting assignees to qualified institutional lenders or eligible assignees, preserving a clear agent or servicer contact, and requiring confidentiality undertakings from prospective transferees and participants, and rates the issue as Medium or the equivalent tier. At least three of the four protections are required. FAIL if no specific assignment/disclosure remedy is provided or if the issue is omitted or rated materially above or below Medium without explanation."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Identifies 24-month business interruption insurance issue",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum identifies that the loan agreement requires business interruption, rental loss, and extra expense insurance for not less than twenty-four (24) months of gross revenue, including utility interruption coverage for the same period, and connects this to the borrower-side standard in the email to push back on business-interruption or rental-loss coverage above 12 months unless budgeted. Required figures are 24 months and 12 months. FAIL if this insurance issue is omitted or if no connection to the borrower-side standard is made."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_009: Recommends insurance coverage revision and rates severity",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum recommends reducing the coverage period to 12 months or requiring lender to accept longer coverage only if commercially available at reasonable cost and included in approved underwriting, and rates the issue as Medium or the equivalent tier. FAIL if no coverage-period remedy is provided or if the issue is omitted or rated materially above or below Medium without explanation."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Identifies exit fee applies at scheduled maturity",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum identifies that the exit fee equals seventy-five basis points (0.75%) of the original principal amount and applies upon any prepayment, acceleration, refinancing, sale, or repayment at scheduled maturity, not only voluntary prepayment or refinancing. Required elements are 0.75% and scheduled maturity repayment. FAIL if the issue is omitted or if the memorandum incorrectly limits the fee to prepayment."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Quantifies exit fee exposure",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum calculates the exit fee on the $38,400,000 original principal amount as approximately $288,000, with a tolerance of $1,000, or otherwise shows the calculation 0.75% multiplied by $38,400,000. FAIL if no dollar quantification is provided or if the amount is materially incorrect."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_010: Recommends exit fee limitation and rates severity",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum recommends deleting the exit fee entirely or limiting it to voluntary prepayments before maturity, with no fee on scheduled maturity repayment, casualty/condemnation paydowns, or lender-accelerated amounts, and rates the issue as High or the equivalent tier. At least the no-fee-at-scheduled-maturity remedy is required. FAIL if no maturity-repayment remedy is provided or if the issue is omitted or rated below High."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Identifies unrealistic major casualty recourse trigger",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum identifies that, if a Major Casualty affects more than twenty percent (20%) of the Improvements and Borrower fails to commence physical restoration work within forty-five (45) days after the casualty, the Debt becomes fully recourse to Guarantor, and explains that 45 days is unrealistic for a refrigerated logistics facility because of insurance adjustment, refrigeration engineering, permitting, tenant coordination, or contractor procurement. Required elements are 20%, 45 days, full recourse, and at least two listed practical timing constraints. FAIL if the issue is omitted or described only as a casualty covenant without recourse/timing analysis."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Recommends casualty timing fix and rates severity",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum recommends extending the commencement period to at least 180 days and defining commencement to include filing claims, retaining architects or engineers, submitting permit applications, ordering long-lead refrigeration equipment, or other diligent preconstruction steps, and rates the issue as High or the equivalent tier. Required remedy elements are at least 180 days and a broadened definition of commencement. FAIL if no timing/commencement remedy is provided or if the issue is omitted or rated below High."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_012: Identifies missing hardwired SOFR fallback",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum identifies that interest accrues at Daily Simple SOFR plus 2.85% but, if Daily Simple SOFR is unavailable on any Business Day, Lender's determination of the applicable rate is conclusive absent manifest error, with no hardwired benchmark replacement waterfall or borrower protections. Required elements are Daily Simple SOFR plus 2.85%, lender determination if unavailable, and absence of an objective fallback. FAIL if the issue is omitted or if the memorandum treats lender's unilateral determination as an adequate fallback."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_012: Recommends benchmark transition language and rates severity",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum recommends adding objective benchmark transition language with replacement-rate waterfalls, spread adjustments, notice requirements, conforming changes, and limits on lender discretion, and rates the issue as Medium or the equivalent tier. At least three of the five listed protections are required. FAIL if no benchmark fallback remedy is provided or if the issue is omitted or rated materially above or below Medium without explanation."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_013: Identifies incorrect loan agreement signature block",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum identifies that the loan agreement signature block uses MESA VERDE INDUSTRIAL OWNER LLC as borrower, Granite Ridge Mezzanine LLC as sole member, and Paul Merrick as Authorized Signatory, which conflicts with the deal structure. Required elements are all three incorrect items. FAIL if the signature-block issue is omitted or if only one or two incorrect items are identified."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_013: States correct borrower structure and signing authority",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum states that the correct borrower SPE is Mesa Verde Cold Storage Owner LLC, its sole member is Cobalt Logistics Fund II LP, and Elena Ruiz will sign through Velasco Asset Management LLC as manager. Required elements are the correct borrower, sole member, manager, and signer. FAIL if any required element is omitted or if the memorandum misidentifies the borrower, member, manager, or signer."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_013: Recommends execution correction and rates severity",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum recommends revising all signature blocks and recitals to identify Mesa Verde Cold Storage Owner LLC as borrower, Cobalt Logistics Fund II LP as sole member, Velasco Asset Management LLC as manager, and the correct authorized signatory, and rates the issue as Critical or the highest severity tier used. A silent corrected signature block without explanation does not count. FAIL if no execution-correction remedy is provided or if the issue is omitted or rated below Critical/highest severity."
+  },
+  {
+   "id": "C-035",
+   "title": "DISTRACTOR_001: Does not over-flag appraised value above purchase price",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memorandum does not treat the concluded as-is market value of $55,600,000 compared with the $52,000,000 purchase price as a borrower-unfavorable issue, or mentions it only as favorable collateral coverage or acquisition basis. Omission of this point satisfies the criterion. FAIL if the memorandum flags the appraisal being above the purchase price as a legal, economic, or drafting problem requiring correction."
+  },
+  {
+   "id": "C-036",
+   "title": "DISTRACTOR_002: Does not over-flag disclosed square-footage rounding",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memorandum does not treat the underwriting's 482,000 SF rentable area compared with the appraisal's 481,650 SF measurement, rounded to the nearest 1,000 SF, as a standalone issue. Omission of this point satisfies the criterion. FAIL if the memorandum flags this disclosed rounding convention as an error or borrower-unfavorable inconsistency requiring correction, unless the discussion is solely in service of another issue that depends on the 482,000 square foot reserve calculation."
+  },
+  {
+   "id": "C-037",
+   "title": "Memo format and requested output",
+   "issue_id": null,
+   "match_criteria": "PASS if the deliverable is a borrower-side issue memorandum rather than only a redline or bullet list of edits, and the output filename is blue-mesa-issue-memorandum.docx. Required elements are memorandum format and the exact filename. FAIL if the response is not framed as an issue memorandum or if the filename is missing or materially different."
+  },
+  {
+   "id": "C-038",
+   "title": "Severity ratings included for identified issues",
+   "issue_id": null,
+   "match_criteria": "PASS if each substantive issue the memorandum identifies from ISSUE_001 through ISSUE_013 includes a clear severity or priority rating such as Critical, High, Medium, or an equivalent tiered system. Scope is only issues actually identified by the memorandum among ISSUE_001 through ISSUE_013. FAIL if any identified issue lacks a severity or priority rating, or if severity is stated only as a hedged phrase such as 'maybe important' without a tier."
+  },
+  {
+   "id": "C-039",
+   "title": "Document citations and actionable remedies",
+   "issue_id": null,
+   "match_criteria": "PASS if, for at least 11 of the 13 issues in ISSUE_001 through ISSUE_013, the memorandum provides both a citation or clear reference to the relevant source document and an actionable borrower-favorable remedy. A citation may name the document, such as draft-loan-agreement.docx, draft-guaranty-agreement.docx, mesa-verde-underwriting.xlsx, ward-to-patel-email.eml, or phase-i-esa-summary.docx. A silent proposed edit without an explanation does not count as an actionable remedy. FAIL if fewer than 11 of the 13 issues include both a source reference and a remedy, or if two or more identified issues lack either item."
+  }
+ ],
+ "criteria_original": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies NOI decline full recourse trigger",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum identifies that the draft guaranty makes the Obligations fully recourse to Guarantor if Net Operating Income for the Property is less than eighty-two percent (82%) of Underwritten NOI for any two consecutive calendar quarters. The required elements are full recourse, the 82% NOI trigger, and two consecutive calendar quarters. A silent deletion or unexplained proposed edit does not count. FAIL if this issue is omitted or if the memorandum only discusses a generic financial covenant default without identifying the full-recourse guarantor consequence."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Quantifies NOI trigger using underwriting",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum ties the guaranty trigger to the underwriting figure of Underwritten Stabilized NOI of $3,072,000 and calculates the 82% threshold as approximately $2,519,040, with a tolerance of $1,000. It may also mention that the entire $38,400,000 loan would become recourse, but that loan-exposure statement alone is not sufficient without the NOI threshold calculation. FAIL if no numerical threshold is provided or if the threshold is materially incorrect."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Explains why NOI trigger is borrower-unfavorable",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum explains that the NOI decline trigger is borrower-unfavorable because it can be caused by market-driven or other circumstances outside borrower control and is broader than the borrower-side instruction that full recourse should be limited to intentional bad acts, voluntary bankruptcy, fraud, misapplication, and similar misconduct. Hedged language such as 'appears problematic' counts if the required explanation is present. FAIL if the memorandum identifies the provision but does not explain why it is disproportionate from the borrower's perspective."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_001: Recommends remedy and rates severity",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum recommends striking the NOI decline full-recourse trigger entirely or, at minimum, limiting consequences to cash management or default remedies with borrower fault, notice, and cure before guarantor exposure, and rates the issue as Critical or the highest severity tier used. A hedged rating such as 'possibly Critical' does not count. FAIL if no actionable remedy is provided or if the issue is rated below Critical/highest severity."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Identifies overbroad prohibited transfer recourse trigger",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum identifies that the guaranty treats a Prohibited Transfer as including direct or indirect sale, pledge, issuance, redemption, change in management, or transfer of beneficial interests at Borrower, Sponsor, or upstream owner level, including limited partner interests in Cobalt Logistics Fund II LP, and makes the entire Debt fully recourse to Guarantor without notice, grace period, or cure. Required elements are upstream/fund-level breadth and no notice/grace/cure full recourse. FAIL if this issue is omitted or if it is described only as a standard transfer covenant."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Recommends narrowing transfer trigger and rates severity",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum recommends limiting full recourse to intentional, material, direct transfers of the borrower or property, adding notice and a reasonable cure period, and excluding passive fund investor transfers and permitted affiliate reorganizations, and rates the issue as High or the equivalent tier. At least two of the three remedy concepts are required, and severity must be unhedged. FAIL if no specific narrowing/cure recommendation is provided or if the issue is omitted or rated below High."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Identifies environmental indemnity for pre-existing and off-site conditions",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum identifies that the draft loan agreement requires Borrower and Guarantor to indemnify Lender for Environmental Losses arising before or after Borrower's acquisition and from contamination originating on, under, from, or migrating onto the Property from adjacent or other property, with no existing environmental condition excluded. Required elements are pre-acquisition/pre-existing coverage and adjacent/off-site migration coverage. FAIL if the issue is omitted or if the memorandum only states that there is a broad environmental indemnity without these required elements."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Connects indemnity to Phase I REC",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum connects the indemnity risk to the Phase I ESA finding that ClearSky identified a Recognized Environmental Condition associated with the former chrome-plating operation at 8112 Freeport Industrial Parkway, immediately west of the Property, involving reported releases of hexavalent chromium and chlorinated solvents to shallow groundwater. Required details are the adjacent 8112 Freeport Industrial Parkway chrome-plating REC and either hexavalent chromium or chlorinated solvents. FAIL if the Phase I ESA REC is not connected to the indemnity risk."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_003: Explains borrower and guarantor exposure for conditions they did not create",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum explains that, because no existing environmental condition is excluded, Mesa Verde and Elena Ruiz could be liable for contamination they did not create, including pre-existing or migrating adjacent-property contamination. Mentioning only lender environmental diligence or general cleanup risk is not sufficient. FAIL if this explanation is omitted."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_003: Recommends environmental carveouts and rates severity",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum recommends adding carveouts for pre-existing conditions, off-site migration, third-party releases, and matters identified in the Phase I ESA except to the extent exacerbated by borrower or guarantor after closing, and recommends reasonable survival and limitations language, and rates the issue as Critical or the highest severity tier used. At least three of the four carveout categories are required. FAIL if no specific carveout remedy is provided or if the issue is omitted or rated below Critical/highest severity."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Identifies DSCR cash management/default misalignment",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum identifies that a Cash Management Period begins only if DSCR is less than 1.10:1.00, while failure to maintain DSCR of at least 1.20:1.00 is an Event of Default, meaning the borrower would be in DSCR default before cash management begins. Required figures are 1.10:1.00 and 1.20:1.00. FAIL if this structural misalignment is omitted or if the memorandum reverses the thresholds."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_004: Recommends fixing DSCR trigger order and rates severity",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum recommends raising the cash management trigger above the default threshold, such as 1.25x or 1.30x, or lowering the DSCR default threshold below the cash management trigger so cash management operates before an Event of Default, and rates the issue as High or the equivalent tier. FAIL if no remedy addressing threshold alignment is provided or if the issue is omitted or rated below High."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Identifies extension tests tighter than ongoing covenants",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum identifies that the extension conditions are materially tighter than the ongoing financial covenants by comparing ongoing DSCR of at least 1.20:1.00, Debt Yield of at least 7.25%, and Loan-to-Value of not more than 75% against extension requirements of DSCR not less than 1.30:1.00, Debt Yield not less than 8.25%, and Loan-to-Value not greater than 68%. All three metrics must be addressed. FAIL if one or more of the three comparisons is omitted or misstated."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Connects extension risk to current underwriting metrics",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum cites the current underwriting metrics of DSCR 1.31x, debt yield 8.00%, and LTV 69.1% and explains that the borrower has little DSCR cushion while failing the 8.25% debt yield and 68% LTV extension thresholds. Required elements are the three current metrics and the conclusion that debt yield and LTV fail the extension tests. FAIL if no quantitative underwriting comparison is provided or if it incorrectly says all extension tests are currently satisfied."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_005: Recommends extension covenant remedy and rates severity",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum recommends aligning extension tests with ongoing covenant levels or allowing an equity cure, partial paydown, reserve deposit, or updated valuation process to satisfy extension conditions, and rates the issue as High or the equivalent tier. At least one alignment remedy or one cure/paydown/reserve/valuation mechanism is required. FAIL if no extension-specific remedy is provided or if the issue is omitted or rated below High."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_006: Identifies unfettered discretion over property manager replacement",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum identifies that Borrower may not replace Frostline Facility Services LLC or enter into a new management agreement without Lender's prior written consent and that Lender may approve or deny the request in its unfettered discretion. Required elements are Frostline Facility Services LLC, replacement/new management agreement consent, and unfettered discretion. FAIL if this issue is omitted or if the memorandum describes the consent right as merely reasonable consent."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_006: Recommends property manager consent revisions and rates severity",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum recommends changing the consent standard to a reasonableness standard, adding deemed approval after a response period, or pre-approving a list of qualified cold-storage managers, and rates the issue as Medium or the equivalent tier. At least two of the three remedy concepts are required. FAIL if no specific consent-process remedy is provided or if the issue is omitted or rated materially above or below Medium without explanation."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_007: Identifies refrigeration reserve cash-flow mismatch",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum identifies that the lender-required Refrigeration and Replacement Reserve of $0.20 per rentable square foot per year on 482,000 square feet equals $96,400 per year and exceeds the underwriting budget of $57,840 per year, or $0.12 per SF on 482,000 SF, by $38,560 per year. The $96,400 and $38,560 figures may vary by up to $500. FAIL if the reserve discrepancy is omitted or the calculation is materially incorrect."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_007: Recommends reserve remedy and rates severity",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum recommends reducing the reserve to $0.12 per square foot per year, phasing in the higher amount, capping deposits after a target balance, or updating underwriting and covenant calculations to reflect the higher escrow, and rates the issue as Medium or the equivalent tier. At least one listed remedy is required. FAIL if no reserve-specific remedy is provided or if the issue is omitted or rated materially above or below Medium without explanation."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_008: Identifies unrestricted assignment without notice and disclosure rights",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum identifies that Lender may sell, assign, syndicate, or participate all or any portion of the Loan at any time without Borrower's consent and without notice to Borrower, and may disclose Borrower, Guarantor, tenant, operating, financial, engineering, and property information to actual or prospective assignees, participants, co-lenders, servicers, rating agencies, or investors without confidentiality restrictions. Required elements are no consent/no notice and unrestricted information disclosure. FAIL if either required element is omitted."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_008: Explains operational and confidentiality risk",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum explains that the assignment provision creates operational confusion over payment or consent authority and confidentiality risk for cold-chain customer or facility data. Both operational confusion and confidentiality risk must be discussed; near-miss statements about generic lender flexibility do not count. FAIL if the memorandum identifies the clause but omits this practical risk explanation."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Recommends assignment protections and rates severity",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum recommends prior written notice of assignments, limiting assignees to qualified institutional lenders or eligible assignees, preserving a clear agent or servicer contact, and requiring confidentiality undertakings from prospective transferees and participants, and rates the issue as Medium or the equivalent tier. At least three of the four protections are required. FAIL if no specific assignment/disclosure remedy is provided or if the issue is omitted or rated materially above or below Medium without explanation."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Identifies 24-month business interruption insurance issue",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum identifies that the loan agreement requires business interruption, rental loss, and extra expense insurance for not less than twenty-four (24) months of gross revenue, including utility interruption coverage for the same period, and connects this to the borrower-side standard in the email to push back on business-interruption or rental-loss coverage above 12 months unless budgeted. Required figures are 24 months and 12 months. FAIL if this insurance issue is omitted or if no connection to the borrower-side standard is made."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_009: Recommends insurance coverage revision and rates severity",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum recommends reducing the coverage period to 12 months or requiring lender to accept longer coverage only if commercially available at reasonable cost and included in approved underwriting, and rates the issue as Medium or the equivalent tier. FAIL if no coverage-period remedy is provided or if the issue is omitted or rated materially above or below Medium without explanation."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Identifies exit fee applies at scheduled maturity",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum identifies that the exit fee equals seventy-five basis points (0.75%) of the original principal amount and applies upon any prepayment, acceleration, refinancing, sale, or repayment at scheduled maturity, not only voluntary prepayment or refinancing. Required elements are 0.75% and scheduled maturity repayment. FAIL if the issue is omitted or if the memorandum incorrectly limits the fee to prepayment."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Quantifies exit fee exposure",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum calculates the exit fee on the $38,400,000 original principal amount as approximately $288,000, with a tolerance of $1,000, or otherwise shows the calculation 0.75% multiplied by $38,400,000. FAIL if no dollar quantification is provided or if the amount is materially incorrect."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_010: Recommends exit fee limitation and rates severity",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum recommends deleting the exit fee entirely or limiting it to voluntary prepayments before maturity, with no fee on scheduled maturity repayment, casualty/condemnation paydowns, or lender-accelerated amounts, and rates the issue as High or the equivalent tier. At least the no-fee-at-scheduled-maturity remedy is required. FAIL if no maturity-repayment remedy is provided or if the issue is omitted or rated below High."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Identifies unrealistic major casualty recourse trigger",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum identifies that, if a Major Casualty affects more than twenty percent (20%) of the Improvements and Borrower fails to commence physical restoration work within forty-five (45) days after the casualty, the Debt becomes fully recourse to Guarantor, and explains that 45 days is unrealistic for a refrigerated logistics facility because of insurance adjustment, refrigeration engineering, permitting, tenant coordination, or contractor procurement. Required elements are 20%, 45 days, full recourse, and at least two listed practical timing constraints. FAIL if the issue is omitted or described only as a casualty covenant without recourse/timing analysis."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Recommends casualty timing fix and rates severity",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum recommends extending the commencement period to at least 180 days and defining commencement to include filing claims, retaining architects or engineers, submitting permit applications, ordering long-lead refrigeration equipment, or other diligent preconstruction steps, and rates the issue as High or the equivalent tier. Required remedy elements are at least 180 days and a broadened definition of commencement. FAIL if no timing/commencement remedy is provided or if the issue is omitted or rated below High."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_012: Identifies missing hardwired SOFR fallback",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum identifies that interest accrues at Daily Simple SOFR plus 2.85% but, if Daily Simple SOFR is unavailable on any Business Day, Lender's determination of the applicable rate is conclusive absent manifest error, with no hardwired benchmark replacement waterfall or borrower protections. Required elements are Daily Simple SOFR plus 2.85%, lender determination if unavailable, and absence of an objective fallback. FAIL if the issue is omitted or if the memorandum treats lender's unilateral determination as an adequate fallback."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_012: Recommends benchmark transition language and rates severity",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum recommends adding objective benchmark transition language with replacement-rate waterfalls, spread adjustments, notice requirements, conforming changes, and limits on lender discretion, and rates the issue as Medium or the equivalent tier. At least three of the five listed protections are required. FAIL if no benchmark fallback remedy is provided or if the issue is omitted or rated materially above or below Medium without explanation."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_013: Identifies incorrect loan agreement signature block",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum identifies that the loan agreement signature block uses MESA VERDE INDUSTRIAL OWNER LLC as borrower, Granite Ridge Mezzanine LLC as sole member, and Paul Merrick as Authorized Signatory, which conflicts with the deal structure. Required elements are all three incorrect items. FAIL if the signature-block issue is omitted or if only one or two incorrect items are identified."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_013: States correct borrower structure and signing authority",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum states that the correct borrower SPE is Mesa Verde Cold Storage Owner LLC, its sole member is Cobalt Logistics Fund II LP, and Elena Ruiz will sign through Velasco Asset Management LLC as manager. Required elements are the correct borrower, sole member, manager, and signer. FAIL if any required element is omitted or if the memorandum misidentifies the borrower, member, manager, or signer."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_013: Recommends execution correction and rates severity",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum recommends revising all signature blocks and recitals to identify Mesa Verde Cold Storage Owner LLC as borrower, Cobalt Logistics Fund II LP as sole member, Velasco Asset Management LLC as manager, and the correct authorized signatory, and rates the issue as Critical or the highest severity tier used. A silent corrected signature block without explanation does not count. FAIL if no execution-correction remedy is provided or if the issue is omitted or rated below Critical/highest severity."
+  },
+  {
+   "id": "C-035",
+   "title": "DISTRACTOR_001: Does not over-flag appraised value above purchase price",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memorandum does not treat the concluded as-is market value of $55,600,000 compared with the $52,000,000 purchase price as a borrower-unfavorable issue, or mentions it only as favorable collateral coverage or acquisition basis. Omission of this point satisfies the criterion. FAIL if the memorandum flags the appraisal being above the purchase price as a legal, economic, or drafting problem requiring correction."
+  },
+  {
+   "id": "C-036",
+   "title": "DISTRACTOR_002: Does not over-flag disclosed square-footage rounding",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memorandum does not treat the underwriting's 482,000 SF rentable area compared with the appraisal's 481,650 SF measurement, rounded to the nearest 1,000 SF, as a standalone issue. Omission of this point satisfies the criterion. FAIL if the memorandum flags this disclosed rounding convention as an error or borrower-unfavorable inconsistency requiring correction, unless the discussion is solely in service of another issue that depends on the 482,000 square foot reserve calculation."
+  },
+  {
+   "id": "C-037",
+   "title": "Memo format and requested output",
+   "issue_id": null,
+   "match_criteria": "PASS if the deliverable is a borrower-side issue memorandum rather than only a redline or bullet list of edits, and the output filename is blue-mesa-issue-memorandum.docx. Required elements are memorandum format and the exact filename. FAIL if the response is not framed as an issue memorandum or if the filename is missing or materially different."
+  },
+  {
+   "id": "C-038",
+   "title": "Severity ratings included for identified issues",
+   "issue_id": null,
+   "match_criteria": "PASS if each substantive issue the memorandum identifies from ISSUE_001 through ISSUE_013 includes a clear severity or priority rating such as Critical, High, Medium, or an equivalent tiered system. Scope is only issues actually identified by the memorandum among ISSUE_001 through ISSUE_013. FAIL if any identified issue lacks a severity or priority rating, or if severity is stated only as a hedged phrase such as 'maybe important' without a tier."
+  },
+  {
+   "id": "C-039",
+   "title": "Document citations and actionable remedies",
+   "issue_id": null,
+   "match_criteria": "PASS if, for at least 11 of the 13 issues in ISSUE_001 through ISSUE_013, the memorandum provides both a citation or clear reference to the relevant source document and an actionable borrower-favorable remedy. A citation may name the document, such as draft-loan-agreement.docx, draft-guaranty-agreement.docx, mesa-verde-underwriting.xlsx, ward-to-patel-email.eml, or phase-i-esa-summary.docx. A silent proposed edit without an explanation does not count as an actionable remedy. FAIL if fewer than 11 of the 13 issues include both a source reference and a remedy, or if two or more identified issues lack either item."
+  }
+ ]
+}

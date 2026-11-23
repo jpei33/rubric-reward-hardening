@@ -1,0 +1,16 @@
+{
+ "key": "s16v1-oncology-infusion-director-review__realB__glm",
+ "model": "accounts/fireworks/models/glm-5p3-flash",
+ "output": {
+  "real": "B",
+  "confidence": 0.73,
+  "tells": [
+   "Task A has classic LLM cast-drift: outside-counsel email goes to 'Marissa Reeves' and 'Priya N. Desai' @harborviewrhn.org, while the internal email features 'Daniel Reeves' and 'Priya Nandakumar' @harborview.org \u2014 same roles, different names and domains; human authors maintaining a fact pattern would not drift on the central cast",
+   "Task A timeline is locally anchored but globally incoherent: an FMV opinion dated May 20, 2024 for a deal whose Sept 1, 2025 effective date was already contemplated in June 2024 emails (opinion commissioned ~16 months before a date already fixed), with negotiation emails 13+ months older than the 'current' pro forma (6/2025) and roster (7/2025)",
+   "Task A .eml files are plain composed text with no MIME/Content-Type structure (fake exports), while Task B emails show authentic quoted-printable artifacts (=E2=80=94 dashes, soft line breaks, Message-ID) consistent with real mailbox exports",
+   "Task B is internally airtight: consistent cast (Torrence/Krasner/Pollock/Anand), single domain, matching EIN across charter/roster/opinion, and a tight interlocking timeline (opinion 3/15/24 \u2192 pro forma 2/5/25 \u2192 emails 2/12 and 3/3/25 \u2192 7/1/25 effective) that makes the stale-opinion issue work naturally",
+   "Task B shows expert adversarial design: the GC email dismisses the FMV overage ('not an insurmountable issue... frame the stipend') and relies on 'boilerplate Stark/AKS disclaimers,' planting the Section 7.3 contradiction the rubric tests \u2014 the agent must push back on the client's own counsel; Task A's internal email instead pre-solves the key math and pre-labels the 'highest-risk' term, handing the analysis to the agent",
+   "Task B uses deliberate professional fictionalization (555 phones, placeholder NPI, 'Right-click to update Table of Contents' Word field artifact) typical of human-built benchmarks; its few glitches (duplicated MIME header block) are surface-level pipeline noise, whereas Task A's flaws are content-level contradictions"
+  ]
+ }
+}

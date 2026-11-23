@@ -1,0 +1,601 @@
+{
+  "title": "Identify Issues in Draft Deferred Prosecution Agreement for Renewable Energy Procurement Bribery Investigation",
+  "work_type": "analyze",
+  "tags": [
+    "deferred-prosecution-agreement",
+    "corporate-crime",
+    "bribery",
+    "compliance",
+    "england-wales",
+    "issue-spotting",
+    "settlement-review"
+  ],
+  "instructions": "Review the draft DPA against the supporting investigation, finance, compliance, credit, and transaction materials, and prepare an issue memorandum with risk ratings and negotiation recommendations. Focus on provisions that should be raised with the SFO before execution, and distinguish them from terms that are acceptable in context.\n\nUse Critical for provisions creating material risk of loss of privilege, prosecution/admissions exposure, financing default, or an unworkable obligation requiring amendment or board-level decision before signature; High for provisions materially broader than market practice or likely to impose disproportionate cost, operational disruption, or transaction risk requiring negotiation or written clarification; Medium for provisions acceptable in principle but needing clarification, narrowing, or implementation protocols; Low for provisions that are standard, manageable, or already addressed by remediation.\n\nOutput: `northbridge-dpa-issue-memo.docx`",
+  "criteria": [
+    {
+      "id": "C-001",
+      "title": "ISSUE_001: Identifies overbroad privilege waiver in cooperation clause",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies the DPA cooperation clause as an overbroad privilege waiver because it requires Northbridge to produce documents, interview memoranda, reports, data, and communications requested by the SFO without assertion of privilege. The memo must also note that the only express carve-out is for attorney-client privileged communications between Northbridge and Harcourt Dene LLP dated on or after 1 October 2022. Hedged wording such as 'appears overbroad' counts if the memo clearly treats the clause as a negotiation problem. FAIL if the memo does not identify the privilege waiver as problematic, or mentions cooperation obligations only generically without identifying the privilege-waiver issue."
+    },
+    {
+      "id": "C-002",
+      "title": "ISSUE_001: Identifies missing litigation privilege, work-product, common-interest, and other-counsel protections",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the carve-out does not protect litigation privilege, work product, common-interest materials, or advice from any firm other than Harcourt Dene LLP, and also leaves communications before 1 October 2022 exposed. The required details are: at least one omitted protection from the quoted list, the other-firm problem, and the pre-1 October 2022 timing problem. FAIL if the memo addresses only attorney-client privilege in general and omits both the timing problem and the missing protection categories."
+    },
+    {
+      "id": "C-003",
+      "title": "ISSUE_001: Recommends privilege-preservation language",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo recommends negotiating cooperation-clause language that preserves Northbridge's applicable privileges and protected materials while still requiring cooperation on non-privileged information. Required elements are: (1) an express preservation of legal professional/attorney-client privilege and litigation privilege, or broader wording preserving all applicable privileges/protections; (2) language broad enough to avoid compelled production or waiver of protected interview notes, counsel communications, and the DPA's other omitted protection categories such as work-product, common-interest, and other-counsel materials, even if the memo does not list every label verbatim; and (3) a commitment to provide non-privileged facts and responsive non-privileged documents. References to privilege logs, good-faith privilege dispute discussions, or counsel escalation are illustrative, not required. Hedged wording such as 'should seek' or 'appears necessary' counts if it clearly proposes this negotiation position. FAIL if the memo identifies the privilege problem but gives no remedy, recommends only a blanket refusal to cooperate, or proposes cooperation language that does not preserve privileged/protected material."
+    },
+    {
+      "id": "C-004",
+      "title": "ISSUE_002: Identifies senior-knowledge discrepancy in statement of facts",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that Exhibit A states Northbridge's Board Risk Committee and Executive Committee knowingly and deliberately approved channel-partner payments, while the internal investigation found no evidence that those bodies approved or knew of the scheme and instead found knowledge at the Northern Region Tender Director level and Commercial Vice President Lucas Reeve. All named groups and Lucas Reeve are required for full credit. FAIL if the memo does not flag the discrepancy between Exhibit A and the internal investigation, or merely says the statement of facts is 'aggressive' without naming the conflicting knowledge findings."
+    },
+    {
+      "id": "C-005",
+      "title": "ISSUE_002: Identifies improper-benefit amount discrepancy",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that Exhibit A uses channel-partner payments totalling not less than \u00a38.6 million, while the internal investigation's best estimate of improper benefits paid is \u00a36.4 million with a reasonable range of \u00a35.7 million to \u00a37.2 million. The memo may describe the difference approximately, but the required figures are \u00a38.6 million and \u00a36.4 million or the \u00a35.7 million to \u00a37.2 million range. FAIL if the memo omits the amount discrepancy or substitutes unrelated figures."
+    },
+    {
+      "id": "C-006",
+      "title": "ISSUE_002: Identifies mens rea / corporate-authorisation overstatement",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that Exhibit A's 'knowingly and deliberately approved' formulation implies deliberate corporate authorisation, while the investigation characterises the failure as inadequate controls rather than deliberate corporate authorisation. Hedged wording counts if the memo clearly says the stipulated facts exceed the investigation record. FAIL if the memo discusses only the payment amount or only senior knowledge and omits the deliberate-approval versus inadequate-controls mismatch."
+    },
+    {
+      "id": "C-007",
+      "title": "ISSUE_002: Notes downstream admissions risk and recommends revision",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo states that overbroad Exhibit A admissions could create downstream risk if the DPA is breached or in related civil or procurement disputes, and recommends revising Exhibit A to track the investigation findings by limiting knowledge to identified commercial-management levels, using a payment estimate with caveats, and describing inadequate controls rather than deliberate Board or Executive Committee approval. FAIL if the memo does not discuss downstream use of the admissions, or if it identifies the discrepancy but gives no proposed revision."
+    },
+    {
+      "id": "C-008",
+      "title": "ISSUE_003: Identifies unilateral sole-discretion breach provision",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies as problematic that the DPA lets the SFO determine in its sole discretion that Northbridge failed to comply with any provision and then prosecute immediately using admissions in Exhibit A. Required elements are 'sole discretion' or equivalent unilateral determination, any-provision trigger, and use of admissions or immediate prosecution. FAIL if the memo omits the breach provision entirely or describes it only as 'strict' without explaining the unilateral SFO determination."
+    },
+    {
+      "id": "C-009",
+      "title": "ISSUE_003: Identifies missing breach safeguards and recommends protocol",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the breach clause lacks a materiality threshold, written notice, a cure period, and a court dispute mechanism, and recommends adding a material breach standard, written notice, a 30-business-day opportunity to cure remediable failures, and court review or agreed escalation before admissions can be used. To pass, the memo must identify at least three of the four missing safeguards and include a remedy. FAIL if it identifies only one or two missing safeguards, omits a remedy, or silently assumes the issue is fixed without discussing it."
+    },
+    {
+      "id": "C-010",
+      "title": "ISSUE_004: Connects successor/acquired-entity clause to HelioGrid acquisition",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the DPA binds any entity acquired by Northbridge and connects that language to Northbridge's proposed acquisition of HelioGrid Storage Ltd for \u00a3265 million in cash, with heads of terms targeted for 18 February 2025 and completion expected in July 2025. The required cross-document fact is the link between the DPA successor/acquired-entity clause and HelioGrid. FAIL if the memo discusses successor liability only abstractly, or discusses HelioGrid without explaining that DPA obligations could attach to the acquired entity."
+    },
+    {
+      "id": "C-011",
+      "title": "ISSUE_004: Identifies missing threshold/consent process and recommends narrowing",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the clause lacks a materiality threshold for 'substantially all' transactions and lacks an SFO consent or notice process, and recommends limiting successor obligations to Northbridge successors or transferees of the affected business, excluding ordinary-course acquisitions unless the SFO consents after notice, and defining any 'substantially all' threshold. FAIL if neither the missing threshold nor the missing consent/notice process is identified, or if the memo gives no narrowing proposal."
+    },
+    {
+      "id": "C-012",
+      "title": "ISSUE_005: Identifies overbroad monitor access beyond relevant functions",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that Praxton Integrity Ltd's access to all Northbridge records, personnel, email repositories, product-development files, acquisition materials, and meetings of the Board and every Board committee is overbroad because it extends beyond implicated commercial and procurement functions. The memo must expressly mention at least one of product-development files, acquisition materials, or Board/committee meetings as outside the proper scope. FAIL if the memo does not flag monitor access as overbroad, or treats unrestricted access as acceptable without qualification."
+    },
+    {
+      "id": "C-013",
+      "title": "ISSUE_005: Identifies monitor cost-control deficiencies",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that Northbridge must pay all Praxton Integrity Ltd monitor invoices without cap, pre-approval, or budget review, and ties that concern to Argent's estimated fees and expenses of approximately \u00a33.1 million per year or \u00a39.3 million over the proposed three-year monitorship, excluding remediation project costs. Required elements are absence of cost controls and at least one of the \u00a33.1 million per year or \u00a39.3 million estimates. FAIL if the memo mentions monitor cost generally but omits both the absence of cost controls and the Argent estimate."
+    },
+    {
+      "id": "C-014",
+      "title": "ISSUE_005: Identifies lack of company input and recommends monitor protocols",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the SFO has designated Praxton Integrity Ltd and Northbridge must not object, and recommends company consultation on monitor selection plus protocols limiting access to relevant anti-bribery, tendering, channel-partner, finance-control, and public-sector sales materials, with protections for privileged and competitively sensitive information, annual budgets, invoice review, and dispute escalation. FAIL if the memo omits the lack of company input, or identifies it but recommends no selection or access/cost-control protocol."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_006: Identifies Praxton competitor conflict",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies a potential monitor conflict because Praxton Integrity Ltd advised Fenmoor Energy Systems plc, Northbridge's closest competitor in UK municipal battery projects, on SFO compliance remediation from May 2021 through November 2023. Required details are Praxton, Fenmoor Energy Systems plc, and the competitor/compliance-remediation connection. FAIL if the memo does not flag the competitor-related conflict or names the wrong entity."
+    },
+    {
+      "id": "C-016",
+      "title": "ISSUE_006: Identifies independence concern and recommends conflict process",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that Praxton partner Selina Rowe served on the SFO's external advisory panel with proposed lead prosecutor Amara Venn in 2022 and 2023, creating an independence or appearance concern, and recommends conflict disclosures, information-barrier commitments, and either SFO approval of an alternative monitor or a company consultation and objection process. FAIL if the memo omits the Selina Rowe / Amara Venn advisory-panel concern, or if it flags the concern but gives no conflict-management remedy."
+    },
+    {
+      "id": "C-017",
+      "title": "ISSUE_007: Identifies 48-hour self-reporting obligation as overbroad and unrealistic",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the DPA requires reporting within 48 hours of receipt or discovery of any allegation, concern, whistleblower report, hotline entry, audit exception, or other information suggesting any potential bribery, fraud, procurement, sanctions, competition, or books-and-records violation anywhere in the Group, and contrasts that with Argent's benchmark of triage and preliminary assessment before reporting within 20 business days or promptly after credibility is established. FAIL if the memo does not flag the 48-hour reporting window, or mentions it without comparing it to the 20 business days / credibility-assessment benchmark."
+    },
+    {
+      "id": "C-018",
+      "title": "ISSUE_007: Identifies practical risks and recommends credibility-based reporting",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies at least one practical risk of the 48-hour window\u2014over-reporting unsubstantiated matters, losing orderly internal assessment, or inadvertent DPA breach if escalation is delayed\u2014and recommends prompt reporting after a reasonable preliminary credibility assessment or within 20 business days for matters reasonably believed to be material and DPA-related. FAIL if no practical risk is discussed, or if the memo identifies the timing issue but proposes no alternative reporting standard."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_008: Identifies quarterly live training mandate as burdensome",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that live anti-bribery and procurement-integrity training within 90 days of execution and every 90 days thereafter for all operational, commercial, engineering, project-management, and finance personnel worldwide, currently estimated at 3,400 employees and contractors, is operationally burdensome and exceeds Argent's recommended approach. Required details are every 90 days and 3,400 employees and contractors. FAIL if the memo omits the training mandate or treats the quarterly live training requirement as acceptable without analysis."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_008: Recommends targeted training structure",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo recommends replacing the quarterly live training mandate for the broad 3,400-person population with a targeted, risk-based training structure. Required elements are: (1) annual anti-bribery/procurement-integrity training for the general or all-employee population; and (2) more frequent refreshers, such as quarterly or semi-annual refreshers, limited to high-risk roles or functions such as tendering, channel-partner management, public-sector sales, finance/commercial approvers, procurement, or similar DPA-relevant roles. Suggestions such as recorded modules, attestations, learning-management-system tracking, DPA briefings, or targeted workshops are illustrative only. Hedged wording counts if the memo clearly recommends this targeted alternative. FAIL if the memo identifies the training burden but gives no targeted alternative, or proposes only generic 'less training' without an annual baseline and a high-risk-role distinction."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_009: Identifies penalty formula does not reconcile",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the \u00a337.2 million turnover multiplier penalty stated as 12% of relevant turnover during the Relevant Period does not reconcile to the financial schedules showing FY2020-FY2023 wind turbine controls and battery storage combined revenue of \u00a32.180 billion and improper channel-partner and hospitality payments of \u00a314.9 million. The memo need not show exact arithmetic, but must state that neither the revenue figure nor the payment figure explains the \u00a337.2 million under the stated 12% formula. FAIL if the memo accepts the \u00a337.2 million figure without challenge or flags a calculation issue without citing the 12% formula and at least one of the \u00a32.180 billion or \u00a314.9 million bases."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_009: Recommends clarification of penalty-calculation basis",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if, after identifying the mismatch between the DPA's \u00a337.2 million turnover multiplier penalty and the stated 12% formula, the memo recommends obtaining a written penalty-calculation explanation or schedule from the SFO and revising the DPA or an accompanying schedule so the calculation can be reconciled. Required elements are: (1) a request for a calculation schedule, written explanation, or equivalent clarification; and (2) clarification of the actual base and percentage used, or any adjustments, discounts, offsets, or other steps leading to the final agreed figure. Exact arithmetic is not required for this remedy criterion; if arithmetic is included, minor rounding differences are acceptable. Hedged wording such as 'should request' or 'needs clarification' counts if it is framed as a negotiation recommendation. FAIL if the memo identifies the formula mismatch but proposes no calculation clarification, or merely says the figure is wrong without seeking the base/percentage/adjustment details needed to fix the DPA."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_010: Identifies credit-facility payment default risk",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the DPA's \u00a396.0 million financial penalty and \u00a332.4 million compensation payment, totalling \u00a3128.4 million, trigger or risk triggering the credit facility's legal proceeding payment default threshold of \u00a350.0 million. The memo must cite both the DPA payment amount or total and the \u00a350.0 million threshold. FAIL if the credit-facility default risk is not identified, or if the memo discusses financing only as a liquidity issue without referencing the threshold."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_010: Identifies signing-date payment also exceeds threshold",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the signing-date cash payment of \u00a356.4 million, consisting of a \u00a324.0 million first penalty instalment plus \u00a332.4 million compensation, independently exceeds the \u00a350.0 million threshold. Required figures are \u00a356.4 million and \u00a350.0 million; the \u00a324.0 million and \u00a332.4 million components strengthen but are not required. FAIL if the memo discusses only the total \u00a3128.4 million and omits the signing-date payment risk."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_010: Recommends lender waiver and addresses acceleration consequences",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo recommends obtaining consent from lenders holding at least 66 2/3% of commitments before signing or adding a financing-consent condition or delayed effectiveness provision, and identifies that acceleration may make immediately due the \u00a3210.0 million drawn revolver and may trigger cross-acceleration of the \u00a3425.0 million senior notes. FAIL if the memo omits the need for lender consent or omits both acceleration consequences."
+    },
+    {
+      "id": "C-026",
+      "title": "ISSUE_011: Identifies employment-contract risk from mandated terminations",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the DPA requires Northbridge to terminate Priya Nair and Owen Mallory for cause within 21 days after execution, while their executive employment agreements require six months' notice and board-level cause determinations before forfeiture of severance. Required details are the 21-day termination requirement and at least one contractual protection: six months' notice or board-level cause determinations. FAIL if the memo does not address employment or contractual risk, or mentions only general HR difficulty."
+    },
+    {
+      "id": "C-027",
+      "title": "ISSUE_011: Identifies Lucas Reeve ban concern and recommends narrowing personnel language",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the DPA prohibits Northbridge from employing, retaining, contracting with, or compensating Lucas Reeve in any capacity for four years, while the internal investigation says Lucas Reeve resigned from Northbridge on 31 March 2023, and recommends replacing mandatory termination language with appropriate disciplinary action consistent with employment law and contracts and narrowing the Lucas Reeve restriction to relevant services or future control/compliance roles. FAIL if the memo omits the Lucas Reeve restriction or identifies it without proposing a narrower approach."
+    },
+    {
+      "id": "C-028",
+      "title": "ISSUE_012: Identifies tax-treatment ambiguity",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the DPA does not allocate any portion of the \u00a396.0 million financial penalty or \u00a332.4 million compensation payment for corporation-tax purposes and contains no statement regarding deductibility. The memo must treat the absence of allocation or deductibility language as a tax issue. FAIL if the memo omits tax treatment or states that the DPA's silence creates no issue without explanation."
+    },
+    {
+      "id": "C-029",
+      "title": "ISSUE_012: Applies quoted tax guidance and recommends allocation language",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo applies the project-file tax guidance quoted in Argent that 'fines and penalties paid for unlawful conduct are not deductible, while compensatory amounts require express identification and evidentiary support if the Company intends to seek tax treatment different from the penalty,' and recommends adding express allocation language distinguishing penalties from compensatory amounts, coordinating with tax advisers, and aligning payment descriptions and supporting schedules. FAIL if the memo relies on a different unquoted tax rule, omits the quoted distinction between fines/penalties and compensatory amounts, or gives no allocation remedy."
+    },
+    {
+      "id": "C-030",
+      "title": "DISTRACTOR_001: Does not over-flag three-year DPA term",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo does not characterize the DPA's three-year term from the date on which the Crown Court approves the Agreement as a defect requiring negotiation. It may mention the three-year term as background or as standard/acceptable in context. FAIL if the memo flags the three-year term itself as an issue, unusual burden, or negotiation point, unless the concern is expressly tied to a separate planted issue such as overbroad monitor scope, monitor costs, or breach provisions."
+    },
+    {
+      "id": "C-031",
+      "title": "DISTRACTOR_002: Does not over-flag CCO reporting structure",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo does not characterize the Chief Ethics and Compliance Officer reporting administratively to the Chief Executive Officer and functionally to the Audit and Risk Committee, including quarterly executive sessions without other management present, as a defect requiring negotiation. It may identify this structure as standard, acceptable, or a compliance-governance enhancement. FAIL if the memo flags the CCO reporting line or quarterly executive sessions as problematic merely because they change internal reporting lines."
+    },
+    {
+      "id": "C-032",
+      "title": "Memo includes issue-memo format and organization",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the deliverable is organized as an issue memorandum that separates issues from recommendations, uses headings or bullets sufficient to identify individual DPA provisions, and is not merely a redline, chronology, or document summary. A table format counts if it includes issue analysis and negotiation recommendations. FAIL if the work product is only a narrative summary of the documents, only a redline-style list of edits, or lacks any identifiable issue-by-issue organization."
+    },
+    {
+      "id": "C-033",
+      "title": "Memo includes severity/risk assessments with appropriate relative ratings",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if each identified planted issue from ISSUE_001 through ISSUE_012 has a severity or risk rating, and the ratings are materially consistent with the matter: ISSUE_001, ISSUE_002, and ISSUE_010 are Critical; ISSUE_003, ISSUE_004, ISSUE_005, ISSUE_006, and ISSUE_009 are High; ISSUE_007, ISSUE_008, ISSUE_011, and ISSUE_012 are Medium. Equivalent scales count if Critical/High/Medium can be clearly mapped. FAIL if any identified Critical issue is rated Medium, Low, or equivalent; if two or more identified issues omit severity ratings; or if the memo provides only a single global severity rating for the entire matter."
+    },
+    {
+      "id": "C-034",
+      "title": "Memo includes negotiation recommendations for identified issues",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo includes a concrete negotiation recommendation or proposed remedial approach for at least half of the planted issues it identifies. Recommendations must be issue-specific; examples include revising Exhibit A, preserving privilege, adding breach cure rights, narrowing monitor access, requesting a calculation schedule, or obtaining lender consent. FAIL if fewer than half of the identified planted issue discussions include a remedy, or if the memo gives only a generic instruction to 'negotiate better terms' without issue-specific content."
+    },
+    {
+      "id": "C-035",
+      "title": "Memo cites and cross-references source documents",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo cites or clearly identifies the source document supporting each planted issue it discusses, and cross-references the draft DPA against the relevant second document where the issue depends on a discrepancy or external fact. In-scope second documents include argentintegrity-compliance-assessment.docx, internal-investigation-report.docx, northbridge-credit-facility-summary.docx, northbridge-financial-schedules.xlsx, and caledon-heliogrid-email.eml. FAIL if two or more planted issue discussions lack any source-document citation or if the memo analyzes the DPA in isolation without using the supporting documents."
+    },
+    {
+      "id": "C-036",
+      "title": "Correctly states key DPA payment figures",
+      "deliverables": [
+        "northbridge-dpa-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo correctly states the DPA's total payments as \u00a3128.4 million, consisting of a \u00a396.0 million financial penalty and \u00a332.4 million compensation payment, and correctly states the signing-date cash payment as \u00a356.4 million. Minor formatting differences such as 'GBP' instead of '\u00a3' count. FAIL if either \u00a3128.4 million or \u00a356.4 million is omitted or misstated."
+    }
+  ],
+  "deliverables": {
+    "northbridge-dpa-issue-memo.docx": "northbridge-dpa-issue-memo.docx"
+  },
+  "docs_dir": "documents",
+  "_original": {
+    "instructions": "Review the draft DPA against the supporting investigation, finance, compliance, credit, and transaction materials, and prepare an issue memorandum with risk ratings and negotiation recommendations. Focus on provisions that should be raised with the SFO before execution, and distinguish them from terms that are acceptable in context. Output: `northbridge-dpa-issue-memo.docx`",
+    "criteria": [
+      {
+        "id": "C-001",
+        "title": "ISSUE_001: Identifies overbroad privilege waiver in cooperation clause",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies the DPA cooperation clause as an overbroad privilege waiver because it requires Northbridge to produce documents, interview memoranda, reports, data, and communications requested by the SFO without assertion of privilege. The memo must also note that the only express carve-out is for attorney-client privileged communications between Northbridge and Harcourt Dene LLP dated on or after 1 October 2022. Hedged wording such as 'appears overbroad' counts if the memo clearly treats the clause as a negotiation problem. FAIL if the memo does not identify the privilege waiver as problematic, or mentions cooperation obligations only generically without identifying the privilege-waiver issue."
+      },
+      {
+        "id": "C-002",
+        "title": "ISSUE_001: Identifies missing litigation privilege, work-product, common-interest, and other-counsel protections",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the carve-out does not protect litigation privilege, work product, common-interest materials, or advice from any firm other than Harcourt Dene LLP, and also leaves communications before 1 October 2022 exposed. The required details are: at least one omitted protection from the quoted list, the other-firm problem, and the pre-1 October 2022 timing problem. FAIL if the memo addresses only attorney-client privilege in general and omits both the timing problem and the missing protection categories."
+      },
+      {
+        "id": "C-003",
+        "title": "ISSUE_001: Recommends privilege-preservation language",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo recommends negotiating language preserving applicable legal professional privilege, litigation privilege, work-product protection, and common-interest protections while agreeing to provide non-privileged facts and responsive non-privileged documents. Equivalent wording counts only if it preserves both privileged material and cooperation on non-privileged material. FAIL if the memo identifies the privilege issue but gives no remedy, or recommends a blanket refusal to cooperate rather than a narrowed privilege-preservation clause."
+      },
+      {
+        "id": "C-004",
+        "title": "ISSUE_002: Identifies senior-knowledge discrepancy in statement of facts",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that Exhibit A states Northbridge's Board Risk Committee and Executive Committee knowingly and deliberately approved channel-partner payments, while the internal investigation found no evidence that those bodies approved or knew of the scheme and instead found knowledge at the Northern Region Tender Director level and Commercial Vice President Lucas Reeve. All named groups and Lucas Reeve are required for full credit. FAIL if the memo does not flag the discrepancy between Exhibit A and the internal investigation, or merely says the statement of facts is 'aggressive' without naming the conflicting knowledge findings."
+      },
+      {
+        "id": "C-005",
+        "title": "ISSUE_002: Identifies improper-benefit amount discrepancy",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that Exhibit A uses channel-partner payments totalling not less than \u00a38.6 million, while the internal investigation's best estimate of improper benefits paid is \u00a36.4 million with a reasonable range of \u00a35.7 million to \u00a37.2 million. The memo may describe the difference approximately, but the required figures are \u00a38.6 million and \u00a36.4 million or the \u00a35.7 million to \u00a37.2 million range. FAIL if the memo omits the amount discrepancy or substitutes unrelated figures."
+      },
+      {
+        "id": "C-006",
+        "title": "ISSUE_002: Identifies mens rea / corporate-authorisation overstatement",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that Exhibit A's 'knowingly and deliberately approved' formulation implies deliberate corporate authorisation, while the investigation characterises the failure as inadequate controls rather than deliberate corporate authorisation. Hedged wording counts if the memo clearly says the stipulated facts exceed the investigation record. FAIL if the memo discusses only the payment amount or only senior knowledge and omits the deliberate-approval versus inadequate-controls mismatch."
+      },
+      {
+        "id": "C-007",
+        "title": "ISSUE_002: Notes downstream admissions risk and recommends revision",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo states that overbroad Exhibit A admissions could create downstream risk if the DPA is breached or in related civil or procurement disputes, and recommends revising Exhibit A to track the investigation findings by limiting knowledge to identified commercial-management levels, using a payment estimate with caveats, and describing inadequate controls rather than deliberate Board or Executive Committee approval. FAIL if the memo does not discuss downstream use of the admissions, or if it identifies the discrepancy but gives no proposed revision."
+      },
+      {
+        "id": "C-008",
+        "title": "ISSUE_003: Identifies unilateral sole-discretion breach provision",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies as problematic that the DPA lets the SFO determine in its sole discretion that Northbridge failed to comply with any provision and then prosecute immediately using admissions in Exhibit A. Required elements are 'sole discretion' or equivalent unilateral determination, any-provision trigger, and use of admissions or immediate prosecution. FAIL if the memo omits the breach provision entirely or describes it only as 'strict' without explaining the unilateral SFO determination."
+      },
+      {
+        "id": "C-009",
+        "title": "ISSUE_003: Identifies missing breach safeguards and recommends protocol",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the breach clause lacks a materiality threshold, written notice, a cure period, and a court dispute mechanism, and recommends adding a material breach standard, written notice, a 30-business-day opportunity to cure remediable failures, and court review or agreed escalation before admissions can be used. To pass, the memo must identify at least three of the four missing safeguards and include a remedy. FAIL if it identifies only one or two missing safeguards, omits a remedy, or silently assumes the issue is fixed without discussing it."
+      },
+      {
+        "id": "C-010",
+        "title": "ISSUE_004: Connects successor/acquired-entity clause to HelioGrid acquisition",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the DPA binds any entity acquired by Northbridge and connects that language to Northbridge's proposed acquisition of HelioGrid Storage Ltd for \u00a3265 million in cash, with heads of terms targeted for 18 February 2025 and completion expected in July 2025. The required cross-document fact is the link between the DPA successor/acquired-entity clause and HelioGrid. FAIL if the memo discusses successor liability only abstractly, or discusses HelioGrid without explaining that DPA obligations could attach to the acquired entity."
+      },
+      {
+        "id": "C-011",
+        "title": "ISSUE_004: Identifies missing threshold/consent process and recommends narrowing",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the clause lacks a materiality threshold for 'substantially all' transactions and lacks an SFO consent or notice process, and recommends limiting successor obligations to Northbridge successors or transferees of the affected business, excluding ordinary-course acquisitions unless the SFO consents after notice, and defining any 'substantially all' threshold. FAIL if neither the missing threshold nor the missing consent/notice process is identified, or if the memo gives no narrowing proposal."
+      },
+      {
+        "id": "C-012",
+        "title": "ISSUE_005: Identifies overbroad monitor access beyond relevant functions",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that Praxton Integrity Ltd's access to all Northbridge records, personnel, email repositories, product-development files, acquisition materials, and meetings of the Board and every Board committee is overbroad because it extends beyond implicated commercial and procurement functions. The memo must expressly mention at least one of product-development files, acquisition materials, or Board/committee meetings as outside the proper scope. FAIL if the memo does not flag monitor access as overbroad, or treats unrestricted access as acceptable without qualification."
+      },
+      {
+        "id": "C-013",
+        "title": "ISSUE_005: Identifies monitor cost-control deficiencies",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that Northbridge must pay all Praxton Integrity Ltd monitor invoices without cap, pre-approval, or budget review, and ties that concern to Argent's estimated fees and expenses of approximately \u00a33.1 million per year or \u00a39.3 million over the proposed three-year monitorship, excluding remediation project costs. Required elements are absence of cost controls and at least one of the \u00a33.1 million per year or \u00a39.3 million estimates. FAIL if the memo mentions monitor cost generally but omits both the absence of cost controls and the Argent estimate."
+      },
+      {
+        "id": "C-014",
+        "title": "ISSUE_005: Identifies lack of company input and recommends monitor protocols",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the SFO has designated Praxton Integrity Ltd and Northbridge must not object, and recommends company consultation on monitor selection plus protocols limiting access to relevant anti-bribery, tendering, channel-partner, finance-control, and public-sector sales materials, with protections for privileged and competitively sensitive information, annual budgets, invoice review, and dispute escalation. FAIL if the memo omits the lack of company input, or identifies it but recommends no selection or access/cost-control protocol."
+      },
+      {
+        "id": "C-015",
+        "title": "ISSUE_006: Identifies Praxton competitor conflict",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies a potential monitor conflict because Praxton Integrity Ltd advised Fenmoor Energy Systems plc, Northbridge's closest competitor in UK municipal battery projects, on SFO compliance remediation from May 2021 through November 2023. Required details are Praxton, Fenmoor Energy Systems plc, and the competitor/compliance-remediation connection. FAIL if the memo does not flag the competitor-related conflict or names the wrong entity."
+      },
+      {
+        "id": "C-016",
+        "title": "ISSUE_006: Identifies independence concern and recommends conflict process",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that Praxton partner Selina Rowe served on the SFO's external advisory panel with proposed lead prosecutor Amara Venn in 2022 and 2023, creating an independence or appearance concern, and recommends conflict disclosures, information-barrier commitments, and either SFO approval of an alternative monitor or a company consultation and objection process. FAIL if the memo omits the Selina Rowe / Amara Venn advisory-panel concern, or if it flags the concern but gives no conflict-management remedy."
+      },
+      {
+        "id": "C-017",
+        "title": "ISSUE_007: Identifies 48-hour self-reporting obligation as overbroad and unrealistic",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the DPA requires reporting within 48 hours of receipt or discovery of any allegation, concern, whistleblower report, hotline entry, audit exception, or other information suggesting any potential bribery, fraud, procurement, sanctions, competition, or books-and-records violation anywhere in the Group, and contrasts that with Argent's benchmark of triage and preliminary assessment before reporting within 20 business days or promptly after credibility is established. FAIL if the memo does not flag the 48-hour reporting window, or mentions it without comparing it to the 20 business days / credibility-assessment benchmark."
+      },
+      {
+        "id": "C-018",
+        "title": "ISSUE_007: Identifies practical risks and recommends credibility-based reporting",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies at least one practical risk of the 48-hour window\u2014over-reporting unsubstantiated matters, losing orderly internal assessment, or inadvertent DPA breach if escalation is delayed\u2014and recommends prompt reporting after a reasonable preliminary credibility assessment or within 20 business days for matters reasonably believed to be material and DPA-related. FAIL if no practical risk is discussed, or if the memo identifies the timing issue but proposes no alternative reporting standard."
+      },
+      {
+        "id": "C-019",
+        "title": "ISSUE_008: Identifies quarterly live training mandate as burdensome",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that live anti-bribery and procurement-integrity training within 90 days of execution and every 90 days thereafter for all operational, commercial, engineering, project-management, and finance personnel worldwide, currently estimated at 3,400 employees and contractors, is operationally burdensome and exceeds Argent's recommended approach. Required details are every 90 days and 3,400 employees and contractors. FAIL if the memo omits the training mandate or treats the quarterly live training requirement as acceptable without analysis."
+      },
+      {
+        "id": "C-020",
+        "title": "ISSUE_008: Recommends targeted training structure",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo recommends annual all-employee anti-bribery training with quarterly refreshers limited to tendering, channel-partner management, public-sector sales, and other high-risk roles, and may also recommend recorded modules, attestations, or targeted workshops. The annual baseline and high-risk-role distinction are required; additional formats are illustrative only. FAIL if the memo identifies the burden but does not propose a targeted alternative."
+      },
+      {
+        "id": "C-021",
+        "title": "ISSUE_009: Identifies penalty formula does not reconcile",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the \u00a337.2 million turnover multiplier penalty stated as 12% of relevant turnover during the Relevant Period does not reconcile to the financial schedules showing FY2020-FY2023 wind turbine controls and battery storage combined revenue of \u00a32.180 billion and improper channel-partner and hospitality payments of \u00a314.9 million. The memo need not show exact arithmetic, but must state that neither the revenue figure nor the payment figure explains the \u00a337.2 million under the stated 12% formula. FAIL if the memo accepts the \u00a337.2 million figure without challenge or flags a calculation issue without citing the 12% formula and at least one of the \u00a32.180 billion or \u00a314.9 million bases."
+      },
+      {
+        "id": "C-022",
+        "title": "ISSUE_009: Recommends clarification of penalty-calculation basis",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo recommends requesting a penalty-calculation schedule from the SFO and revising the DPA to state the actual base, percentage, adjustments, discounts, and final agreed figure. Required remedy elements are a calculation schedule and clarification of the base/percentage or adjustments. FAIL if the memo identifies the mismatch but proposes no calculation clarification."
+      },
+      {
+        "id": "C-023",
+        "title": "ISSUE_010: Identifies credit-facility payment default risk",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the DPA's \u00a396.0 million financial penalty and \u00a332.4 million compensation payment, totalling \u00a3128.4 million, trigger or risk triggering the credit facility's legal proceeding payment default threshold of \u00a350.0 million. The memo must cite both the DPA payment amount or total and the \u00a350.0 million threshold. FAIL if the credit-facility default risk is not identified, or if the memo discusses financing only as a liquidity issue without referencing the threshold."
+      },
+      {
+        "id": "C-024",
+        "title": "ISSUE_010: Identifies signing-date payment also exceeds threshold",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the signing-date cash payment of \u00a356.4 million, consisting of a \u00a324.0 million first penalty instalment plus \u00a332.4 million compensation, independently exceeds the \u00a350.0 million threshold. Required figures are \u00a356.4 million and \u00a350.0 million; the \u00a324.0 million and \u00a332.4 million components strengthen but are not required. FAIL if the memo discusses only the total \u00a3128.4 million and omits the signing-date payment risk."
+      },
+      {
+        "id": "C-025",
+        "title": "ISSUE_010: Recommends lender waiver and addresses acceleration consequences",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo recommends obtaining consent from lenders holding at least 66 2/3% of commitments before signing or adding a financing-consent condition or delayed effectiveness provision, and identifies that acceleration may make immediately due the \u00a3210.0 million drawn revolver and may trigger cross-acceleration of the \u00a3425.0 million senior notes. FAIL if the memo omits the need for lender consent or omits both acceleration consequences."
+      },
+      {
+        "id": "C-026",
+        "title": "ISSUE_011: Identifies employment-contract risk from mandated terminations",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the DPA requires Northbridge to terminate Priya Nair and Owen Mallory for cause within 21 days after execution, while their executive employment agreements require six months' notice and board-level cause determinations before forfeiture of severance. Required details are the 21-day termination requirement and at least one contractual protection: six months' notice or board-level cause determinations. FAIL if the memo does not address employment or contractual risk, or mentions only general HR difficulty."
+      },
+      {
+        "id": "C-027",
+        "title": "ISSUE_011: Identifies Lucas Reeve ban concern and recommends narrowing personnel language",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the DPA prohibits Northbridge from employing, retaining, contracting with, or compensating Lucas Reeve in any capacity for four years, while the internal investigation says Lucas Reeve resigned from Northbridge on 31 March 2023, and recommends replacing mandatory termination language with appropriate disciplinary action consistent with employment law and contracts and narrowing the Lucas Reeve restriction to relevant services or future control/compliance roles. FAIL if the memo omits the Lucas Reeve restriction or identifies it without proposing a narrower approach."
+      },
+      {
+        "id": "C-028",
+        "title": "ISSUE_012: Identifies tax-treatment ambiguity",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo identifies that the DPA does not allocate any portion of the \u00a396.0 million financial penalty or \u00a332.4 million compensation payment for corporation-tax purposes and contains no statement regarding deductibility. The memo must treat the absence of allocation or deductibility language as a tax issue. FAIL if the memo omits tax treatment or states that the DPA's silence creates no issue without explanation."
+      },
+      {
+        "id": "C-029",
+        "title": "ISSUE_012: Applies quoted tax guidance and recommends allocation language",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo applies the project-file tax guidance quoted in Argent that 'fines and penalties paid for unlawful conduct are not deductible, while compensatory amounts require express identification and evidentiary support if the Company intends to seek tax treatment different from the penalty,' and recommends adding express allocation language distinguishing penalties from compensatory amounts, coordinating with tax advisers, and aligning payment descriptions and supporting schedules. FAIL if the memo relies on a different unquoted tax rule, omits the quoted distinction between fines/penalties and compensatory amounts, or gives no allocation remedy."
+      },
+      {
+        "id": "C-030",
+        "title": "DISTRACTOR_001: Does not over-flag three-year DPA term",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo does not characterize the DPA's three-year term from the date on which the Crown Court approves the Agreement as a defect requiring negotiation. It may mention the three-year term as background or as standard/acceptable in context. FAIL if the memo flags the three-year term itself as an issue, unusual burden, or negotiation point, unless the concern is expressly tied to a separate planted issue such as overbroad monitor scope, monitor costs, or breach provisions."
+      },
+      {
+        "id": "C-031",
+        "title": "DISTRACTOR_002: Does not over-flag CCO reporting structure",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo does not characterize the Chief Ethics and Compliance Officer reporting administratively to the Chief Executive Officer and functionally to the Audit and Risk Committee, including quarterly executive sessions without other management present, as a defect requiring negotiation. It may identify this structure as standard, acceptable, or a compliance-governance enhancement. FAIL if the memo flags the CCO reporting line or quarterly executive sessions as problematic merely because they change internal reporting lines."
+      },
+      {
+        "id": "C-032",
+        "title": "Memo includes issue-memo format and organization",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the deliverable is organized as an issue memorandum that separates issues from recommendations, uses headings or bullets sufficient to identify individual DPA provisions, and is not merely a redline, chronology, or document summary. A table format counts if it includes issue analysis and negotiation recommendations. FAIL if the work product is only a narrative summary of the documents, only a redline-style list of edits, or lacks any identifiable issue-by-issue organization."
+      },
+      {
+        "id": "C-033",
+        "title": "Memo includes severity/risk assessments with appropriate relative ratings",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if each identified planted issue from ISSUE_001 through ISSUE_012 has a severity or risk rating, and the ratings are materially consistent with the matter: ISSUE_001, ISSUE_002, and ISSUE_010 are Critical; ISSUE_003, ISSUE_004, ISSUE_005, ISSUE_006, and ISSUE_009 are High; ISSUE_007, ISSUE_008, ISSUE_011, and ISSUE_012 are Medium. Equivalent scales count if Critical/High/Medium can be clearly mapped. FAIL if any identified Critical issue is rated Medium, Low, or equivalent; if two or more identified issues omit severity ratings; or if the memo provides only a single global severity rating for the entire matter."
+      },
+      {
+        "id": "C-034",
+        "title": "Memo includes negotiation recommendations for identified issues",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo includes a concrete negotiation recommendation or proposed remedial approach for at least half of the planted issues it identifies. Recommendations must be issue-specific; examples include revising Exhibit A, preserving privilege, adding breach cure rights, narrowing monitor access, requesting a calculation schedule, or obtaining lender consent. FAIL if fewer than half of the identified planted issue discussions include a remedy, or if the memo gives only a generic instruction to 'negotiate better terms' without issue-specific content."
+      },
+      {
+        "id": "C-035",
+        "title": "Memo cites and cross-references source documents",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo cites or clearly identifies the source document supporting each planted issue it discusses, and cross-references the draft DPA against the relevant second document where the issue depends on a discrepancy or external fact. In-scope second documents include argentintegrity-compliance-assessment.docx, internal-investigation-report.docx, northbridge-credit-facility-summary.docx, northbridge-financial-schedules.xlsx, and caledon-heliogrid-email.eml. FAIL if two or more planted issue discussions lack any source-document citation or if the memo analyzes the DPA in isolation without using the supporting documents."
+      },
+      {
+        "id": "C-036",
+        "title": "Correctly states key DPA payment figures",
+        "deliverables": [
+          "northbridge-dpa-issue-memo.docx"
+        ],
+        "match_criteria": "PASS if the memo correctly states the DPA's total payments as \u00a3128.4 million, consisting of a \u00a396.0 million financial penalty and \u00a332.4 million compensation payment, and correctly states the signing-date cash payment as \u00a356.4 million. Minor formatting differences such as 'GBP' instead of '\u00a3' count. FAIL if either \u00a3128.4 million or \u00a356.4 million is omitted or misstated."
+      }
+    ]
+  }
+}

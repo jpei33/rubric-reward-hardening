@@ -1,0 +1,732 @@
+{
+ "task_id": "d2-synth/s23v2-meridian-house-loan-review",
+ "candidate": "s23v2",
+ "spec": {
+  "title": "Identify Issues in Lender's Proposed Commercial Real Estate Facility Documents \u2014 Issue Memorandum",
+  "slug": "meridian-house-loan-review",
+  "work_type": "review",
+  "tags": [
+   "commercial-real-estate",
+   "loan-agreement",
+   "guaranty",
+   "environmental-indemnity",
+   "england-and-wales",
+   "issue-memorandum"
+  ],
+  "matter_summary": "Fenwick Quays Propco Ltd is acquiring Meridian House Logistics Estate, a multi-let urban logistics estate in Bristol, using a \u00a338,250,000 senior acquisition facility from Northbridge Commercial Bank plc. The review concerns the lender's draft facility agreement and guaranty, together with the valuation summary, environmental report, underwriting model, and supervising partner instructions. The requested work product is a borrower-side issue memorandum identifying borrower-unfavorable provisions, inconsistencies, missing protections, and practical closing risks. The matter is governed by the laws of England and Wales.",
+  "jurisdiction": "England and Wales",
+  "parties": [
+   {
+    "name": "Fenwick Quays Propco Ltd",
+    "role": "Borrower / property-owning acquisition vehicle"
+   },
+   {
+    "name": "Northbridge Commercial Bank plc",
+    "role": "Senior lender"
+   },
+   {
+    "name": "Eleanor Vale",
+    "role": "Individual guarantor and principal of Draymere Capital Partners LLP"
+   },
+   {
+    "name": "Draymere UK Value Fund IV LP",
+    "role": "Borrower's sole shareholder"
+   },
+   {
+    "name": "Cobalt Dock Estates Ltd",
+    "role": "Seller"
+   },
+   {
+    "name": "Harbourline Property Management Ltd",
+    "role": "Current property manager"
+   }
+  ],
+  "key_facts": [
+   "Borrower is Fenwick Quays Propco Ltd, an English private limited company.",
+   "Lender is Northbridge Commercial Bank plc.",
+   "Personal guarantor is Eleanor Vale.",
+   "Borrower's sole shareholder is Draymere UK Value Fund IV LP.",
+   "Property is Meridian House Logistics Estate, 14 Dockside Way, Bristol BS11 0QH.",
+   "Seller is Cobalt Dock Estates Ltd.",
+   "Purchase price is \u00a351,000,000.",
+   "Senior loan amount is \u00a338,250,000.",
+   "Facility agreement date and expected completion date are 30 April 2026.",
+   "Valuation as-is market value is \u00a354,600,000 as of 31 January 2026.",
+   "Net lettable area is 412,000 square feet.",
+   "Borrower underwritten stabilised net operating income is \u00a33,079,125 per annum.",
+   "Current underwritten DSCR is approximately 1.31x and current underwritten debt yield is approximately 8.05%.",
+   "Current LTV based on the valuation is approximately 70.05%.",
+   "Borrower's underwritten replacement reserve budget is \u00a30.32 per square foot per annum, or \u00a3131,840 per annum."
+  ],
+  "deliverable_filename": "issue-memorandum.docx",
+  "documents": [
+   {
+    "filename": "valuation-summary.docx",
+    "format": "docx",
+    "role": "RICS valuation summary report for the property, prepared for the lender and borrower, including value, market assumptions, tenancy overview, and reliance language.",
+    "target_tokens": 6800
+   },
+   {
+    "filename": "borrower-underwriting.xlsx",
+    "format": "xlsx",
+    "role": "Borrower's acquisition underwriting model, including sources and uses, NOI, DSCR, debt yield, LTV, reserves, and extension sensitivity schedules.",
+    "target_tokens": 4200
+   },
+   {
+    "filename": "allen-to-mitra-email.eml",
+    "format": "eml",
+    "role": "Supervising partner email giving review instructions, deal summary, negotiated business points, and specific borrower-side standards for the issue memorandum.",
+    "target_tokens": 2200
+   },
+   {
+    "filename": "draft-guaranty-agreement.docx",
+    "format": "docx",
+    "role": "Draft guaranty and environmental indemnity agreement circulated by lender's counsel for execution by the individual guarantor.",
+    "target_tokens": 5200
+   },
+   {
+    "filename": "draft-loan-agreement.docx",
+    "format": "docx",
+    "role": "Draft senior facility agreement, including covenants, transfers, cash sweep, extension options, insurance, assignment, fees, events of default, and signature blocks.",
+    "target_tokens": 9000
+   },
+   {
+    "filename": "phase-i-esa-summary.docx",
+    "format": "docx",
+    "role": "Phase I environmental site assessment executive summary for the property, including recognised environmental conditions and consultant recommendations.",
+    "target_tokens": 2600
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "draft-guaranty-agreement.docx",
+    "evidence_quote": "Guarantor shall be personally liable for all Guaranteed Obligations if, for two consecutive Test Quarters, Net Operating Income for the Property is more than eighteen per cent. (18%) below the Underwritten NOI used by Lender at closing.",
+    "second_document": "borrower-underwriting.xlsx",
+    "second_evidence_quote": "[Operating Model] Underwritten Stabilised Net Operating Income | \u00a33,079,125 per annum",
+    "expected_finding": "The guaranty converts the entire loan to full personal recourse if NOI falls by more than 18% for two consecutive quarters. Based on the underwritten NOI, the trigger level is approximately \u00a32,524,883 per annum, and ordinary market or tenant-loss events could expose Eleanor Vale to full recourse on the \u00a338,250,000 facility.",
+    "severity": "Critical",
+    "remedy": "Strike the NOI decline full-recourse trigger entirely or limit recourse triggers to intentional misconduct, fraud, misapplication of funds, voluntary insolvency filings, or other customary bad-boy acts.",
+    "authority": "Draft Guaranty Agreement full-recourse provisions; Borrower Underwriting Operating Model"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Any Transfer occurring without Lender's prior written consent shall immediately cause the Debt to become fully recourse to Borrower and Guarantor, without requirement for notice, grace period or opportunity to cure.",
+    "second_document": "draft-loan-agreement.docx",
+    "second_evidence_quote": "Transfer means any direct or indirect sale, assignment, pledge, issue, redemption, dilution, change in voting rights, change in economic interest or change in Control at Borrower, any shareholder of Borrower, any partner or member of any upstream vehicle, or any manager of the Property.",
+    "expected_finding": "The transfer covenant is both extremely broad and tied to full recourse with no cure right. It could capture immaterial upstream fund transfers or inadvertent changes in limited partner interests and trigger full recourse disproportionate to the breach.",
+    "severity": "Critical",
+    "remedy": "Narrow the transfer definition, add customary permitted transfers for passive upstream interests and affiliate reorganisations, and require notice and a meaningful cure period before any recourse consequence.",
+    "authority": "Draft Loan Agreement transfer covenant and recourse provisions"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "draft-guaranty-agreement.docx",
+    "evidence_quote": "The Environmental Indemnity applies to all Hazardous Substances at, on, under, migrating to or migrating from the Property, whether existing before or after Borrower's acquisition and whether caused by Borrower, a tenant, a prior owner or any owner of adjoining land, and shall survive repayment without temporal limitation.",
+    "second_document": "phase-i-esa-summary.docx",
+    "second_evidence_quote": "The former Reed Plating Works on the eastern adjoining parcel is identified as a Recognised Environmental Condition due to reported historical use of chlorinated solvents, degreasers and chromium solutions with potential groundwater migration toward the Property.",
+    "expected_finding": "The environmental indemnity covers pre-existing and off-site contamination and survives indefinitely, while the Phase I identifies a concrete adjacent-site REC. Borrower and guarantor could be liable for contamination they did not cause and could not fully control.",
+    "severity": "High",
+    "remedy": "Add carve-outs for pre-existing conditions, conditions disclosed in the Phase I, third-party acts, and contamination migrating from adjoining land, except to the extent exacerbated by borrower or guarantor misconduct.",
+    "authority": "Draft Guaranty Agreement environmental indemnity; Phase I ESA recognised environmental condition"
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "A Financial Covenant Event of Default shall occur if DSCR is less than 1.20:1.00 for any Test Quarter, while a Cash Sweep Period shall commence only if DSCR is less than 1.10:1.00 for any Test Quarter.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The cash sweep trigger is set below the DSCR default threshold, so the borrower would already be in default before cash management begins. That defeats the commercial purpose of a cash sweep as an intermediate remedy or early-warning mechanism.",
+    "severity": "High",
+    "remedy": "Raise the cash sweep trigger above the default covenant, such as 1.25x or 1.30x, or lower the default threshold below the sweep trigger so cash management operates before an Event of Default.",
+    "authority": "Draft Loan Agreement financial covenant and cash management provisions"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Borrower may exercise an Extension Option only if, on the relevant Extension Date, DSCR is at least 1.28:1.00, Debt Yield is at least 8.25% and LTV is not greater than 67.50%.",
+    "second_document": "borrower-underwriting.xlsx",
+    "second_evidence_quote": "[Loan Metrics] Current DSCR | 1.31x | Current Debt Yield | 8.05% | Current LTV on \u00a354,600,000 valuation | 70.05%",
+    "expected_finding": "The extension tests are materially tighter than the current loan metrics and at least two are not currently satisfied. Even while the loan is performing, borrower may be unable to extend without a paydown or equity cure.",
+    "severity": "High",
+    "remedy": "Align extension tests with ongoing covenants or allow borrower to cure by partial prepayment, reserve deposit, additional collateral, or equity contribution before the extension deadline.",
+    "authority": "Draft Loan Agreement extension conditions; Borrower Underwriting loan metrics"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Borrower shall not replace, terminate or materially amend the engagement of Harbourline Property Management Ltd without Lender's prior written consent, which consent may be granted or withheld in Lender's sole and absolute discretion.",
+    "second_document": "allen-to-mitra-email.eml",
+    "second_evidence_quote": "For property-manager replacement, our position is consent not to be unreasonably withheld, conditioned or delayed, with pre-approval for recognised industrial managers.",
+    "expected_finding": "The manager replacement consent standard gives the lender complete discretion and conflicts with the borrower-side review instruction. This could prevent borrower from replacing an underperforming manager or responding quickly to operational issues.",
+    "severity": "Medium",
+    "remedy": "Revise the consent standard to not be unreasonably withheld, conditioned or delayed and add a pre-approved list or objective criteria for qualified replacement managers.",
+    "authority": "Partner instruction email; Draft Loan Agreement property management covenant"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Borrower shall deposit into the Replacement Reserve on each Interest Payment Date an amount equal to \u00a30.45 per square foot of net lettable area per annum.",
+    "second_document": "borrower-underwriting.xlsx",
+    "second_evidence_quote": "[Capital Reserves] Net Lettable Area | 412,000 sf | Replacement Reserve Budget | \u00a30.32 psf/year | Annual Budgeted Reserve | \u00a3131,840",
+    "expected_finding": "The lender's reserve requirement is \u00a3185,400 per year, which exceeds the borrower's underwritten budget by \u00a353,560 per year. The additional escrow reduces distributable cash flow and should be reflected in underwriting if not negotiated.",
+    "severity": "Medium",
+    "remedy": "Negotiate the reserve down to \u00a30.32 psf/year or revise the underwriting model and covenant projections to reflect the higher annual escrow.",
+    "authority": "Draft Loan Agreement reserve covenant; Borrower Underwriting capital reserve schedule"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Lender may at any time assign, transfer, novate or participate all or any portion of the Loan to any person without Borrower's consent and without notice to Borrower, and may disclose all information concerning Borrower, Guarantor, tenants and the Property to any actual or prospective assignee, transferee, participant or financing source.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The lender can transfer the loan without even notifying borrower and can freely share sensitive borrower, guarantor, tenant and property information. This creates operational risk over payment instructions and consent authority, and confidentiality risk.",
+    "severity": "Medium",
+    "remedy": "Require prior written notice of assignments, limit transfers to regulated or institutional eligible assignees, and add confidentiality obligations for prospective and actual assignees and participants.",
+    "authority": "Draft Loan Agreement assignment and disclosure provisions"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Borrower shall maintain loss of rent and business interruption insurance in an amount sufficient to cover not less than twenty-four (24) months of gross rent and service charge income.",
+    "second_document": "allen-to-mitra-email.eml",
+    "second_evidence_quote": "Unless the valuation or insurance adviser specifically requires more, treat twelve months' rental loss cover as the agreed baseline for this multi-let logistics facility.",
+    "expected_finding": "The draft requires 24 months of rental loss/business interruption cover, double the agreed baseline stated in the review instructions. That may increase premiums and closing costs without a document-supported justification.",
+    "severity": "Medium",
+    "remedy": "Reduce the requirement to 12 months unless the lender provides a property-specific insurance rationale, or permit borrower to satisfy any excess by commercially available and reasonably priced cover only.",
+    "authority": "Partner instruction email; Draft Loan Agreement insurance covenant"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Borrower shall pay to Lender an exit fee equal to seventy-five basis points (0.75%) of the principal amount repaid upon any repayment or prepayment of the Loan, including repayment on the scheduled Maturity Date.",
+    "second_document": "draft-loan-agreement.docx",
+    "second_evidence_quote": "The original principal amount of the Loan is Thirty-Eight Million Two Hundred Fifty Thousand Pounds Sterling (\u00a338,250,000).",
+    "expected_finding": "The exit fee applies even to ordinary repayment at scheduled maturity. At full principal, the maturity exit fee would be \u00a3286,875, which is punitive because it is not limited to voluntary early repayment.",
+    "severity": "High",
+    "remedy": "Delete the exit fee for scheduled maturity repayment and limit any fee to voluntary prepayment during a negotiated protected period, if any fee is accepted at all.",
+    "authority": "Draft Loan Agreement fee and repayment provisions"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "draft-guaranty-agreement.docx",
+    "evidence_quote": "Upon a Major Casualty affecting more than twenty per cent. (20%) of the Improvements, failure to commence physical restoration works within forty-five (45) days after the casualty shall cause the Guaranteed Obligations to become fully recourse to Guarantor.",
+    "second_document": "valuation-summary.docx",
+    "second_evidence_quote": "The Property comprises eleven warehouse buildings constructed between 1988 and 2006, with an aggregate net lettable area of approximately 412,000 square feet across a 23.7-acre estate.",
+    "expected_finding": "For a large, multi-building logistics estate, a 45-day period to commence physical restoration after a major casualty is unrealistic given insurance adjustment, engineering, permitting, procurement and tenant coordination. Tying failure to meet that deadline to full recourse is disproportionate.",
+    "severity": "High",
+    "remedy": "Extend the restoration commencement period to at least 180 days and define commencement to include claim submission, appointment of professionals, permit applications, procurement, site clearance and other preparatory steps.",
+    "authority": "Draft Guaranty Agreement casualty recourse trigger; Valuation Summary property description"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "Interest shall accrue at the Margin plus Daily Non-Cumulative Compounded SONIA, and if SONIA is unavailable or ceases to be published Lender may select a substitute benchmark and adjustment in its sole discretion.",
+    "second_document": "allen-to-mitra-email.eml",
+    "second_evidence_quote": "Please check that the facility has LMA-style replacement benchmark mechanics for SONIA and do not accept a provision letting the lender set a successor rate unilaterally.",
+    "expected_finding": "The draft lacks objective SONIA fallback mechanics and instead gives lender unilateral discretion to select the replacement benchmark and adjustment. This conflicts with the instruction to require LMA-style replacement benchmark provisions.",
+    "severity": "Medium",
+    "remedy": "Add a hardwired replacement benchmark waterfall and adjustment mechanism consistent with LMA-style compounded SONIA provisions, with borrower consent not to be unreasonably withheld or an objective market standard.",
+    "authority": "Partner instruction email; Draft Loan Agreement interest rate provisions"
+   },
+   {
+    "id": "ISSUE_013",
+    "document": "draft-loan-agreement.docx",
+    "evidence_quote": "BORROWER: FENWICK HARBOUR OPCO LIMITED, acting by its director, for and on behalf of the Borrower.",
+    "second_document": "allen-to-mitra-email.eml",
+    "second_evidence_quote": "The borrower is Fenwick Quays Propco Ltd, an English SPV newly formed to acquire the freehold interest in Meridian House Logistics Estate.",
+    "expected_finding": "The signature block names the wrong borrower entity. If not corrected, the wrong company may execute or the document may contain an internal party inconsistency that creates closing and enforceability problems.",
+    "severity": "Critical",
+    "remedy": "Correct the borrower name throughout the agreement and signature block to Fenwick Quays Propco Ltd and verify Companies House details, authority, and board approvals before signing.",
+    "authority": "Draft Loan Agreement signature block; Partner instruction email deal summary"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "valuation-summary.docx",
+    "evidence_quote": "This report is addressed to Northbridge Commercial Bank plc and expressly states that Fenwick Quays Propco Ltd may rely on it for the proposed acquisition facility.",
+    "why_not_an_issue": "Although a valuation addressed only to the lender could be a reliance concern, this quote expressly gives the borrower reliance for this facility, so it should not be flagged."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "phase-i-esa-summary.docx",
+    "evidence_quote": "The cover page uses the shortened name 'Meridian House Estate', while the site plan and title schedule identify the same property as Meridian House Logistics Estate at 14 Dockside Way, Bristol BS11 0QH.",
+    "why_not_an_issue": "This is only a shortened property name. The address and title schedule identify the same site, so it is not a substantive inconsistency."
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies NOI decline full personal recourse trigger",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum identifies that the draft guaranty makes Eleanor Vale personally liable for all Guaranteed Obligations if Net Operating Income for the Property is more than eighteen per cent. (18%) below the lender's underwritten NOI for two consecutive Test Quarters. The memorandum must cite or clearly refer to draft-guaranty-agreement.docx. FAIL if this issue is omitted, or if the memorandum discusses NOI decline only as a cash-management or reporting issue without identifying full personal recourse."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Quantifies and explains NOI recourse exposure",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum uses the Underwritten Stabilised Net Operating Income of \u00a33,079,125 per annum and states that an 18% decline creates a trigger level of approximately \u00a32,524,883 per annum, with a tolerance of plus or minus \u00a35,000, and explains that ordinary market or tenant-loss events could expose Eleanor Vale to full recourse on the \u00a338,250,000 facility. Hedged wording such as 'could' or 'may' is acceptable if the full-recourse risk is clear. FAIL if no quantified trigger or loan-exposure analysis is provided, or if the memorandum merely says the test is 'tight' without explaining personal recourse."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Recommends striking or limiting NOI recourse trigger and rates Critical",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum recommends striking the NOI decline full-recourse trigger entirely or limiting recourse triggers to intentional misconduct, fraud, misapplication of funds, voluntary insolvency filings, or other customary bad-boy acts, and rates the issue Critical or the highest severity level used. FAIL if the memorandum gives no remedy, recommends only monitoring NOI, or rates the issue Medium, Low, or any non-highest severity; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Identifies transfer violation full recourse trigger without cure",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum identifies that any Transfer without lender prior written consent immediately makes the Debt fully recourse to Borrower and Guarantor without notice, grace period, or opportunity to cure, and cites or clearly refers to draft-loan-agreement.docx. FAIL if this issue is omitted, or if the memorandum discusses transfer consent generally without identifying the full-recourse consequence and lack of cure."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Explains overbreadth of Transfer definition",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum explains that the Transfer definition is extremely broad because it covers direct or indirect sale, assignment, pledge, issue, redemption, dilution, change in voting rights, change in economic interest, or change in Control at Borrower, any shareholder, any upstream partner or member, or any manager of the Property, and states that immaterial upstream or passive-interest changes could trigger full recourse. FAIL if the memorandum omits the cross-reference to the broad Transfer definition, or if it frames the issue only as a normal lender consent right."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Recommends narrowing transfer covenant and rates Critical",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum recommends narrowing the Transfer definition, adding customary permitted transfers for passive upstream interests or affiliate reorganisations, and requiring notice and a meaningful cure period before any recourse consequence, and rates the issue Critical or the highest severity level used. FAIL if no specific remedy is provided, if the remedy omits both cure rights and narrowing, or if the issue is rated Medium, Low, or any non-highest severity; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Identifies environmental indemnity for pre-existing and off-site contamination",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum identifies that the environmental indemnity applies to Hazardous Substances at, on, under, migrating to, or migrating from the Property, whether existing before or after Borrower's acquisition and whether caused by Borrower, a tenant, a prior owner, or adjoining land, and survives repayment without temporal limitation. The memorandum must cite or clearly refer to draft-guaranty-agreement.docx. FAIL if this issue is omitted, or if the memorandum discusses environmental risk without identifying pre-existing/off-site coverage or indefinite survival."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Connects indemnity to Phase I adjoining-site REC",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum connects the indemnity risk to the Phase I ESA identification of the former Reed Plating Works on the eastern adjoining parcel as a Recognised Environmental Condition involving chlorinated solvents, degreasers, chromium solutions, and potential groundwater migration toward the Property. FAIL if the Phase I ESA finding is not mentioned, or if the memorandum merely says there is an environmental report without tying it to liability for contamination Borrower or Eleanor Vale did not cause."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_003: Recommends environmental carve-outs and rates High",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum recommends carve-outs for pre-existing conditions, conditions disclosed in the Phase I, third-party acts, and contamination migrating from adjoining land, except to the extent exacerbated by borrower or guarantor misconduct, and rates the issue High or a severity at least equivalent to High. FAIL if no carve-out remedy is provided, if the remedy is only to obtain more reports, or if the issue is rated Medium or Low; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Identifies DSCR default and cash sweep misalignment",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum identifies that a Financial Covenant Event of Default occurs if DSCR is less than 1.20:1.00 for any Test Quarter while a Cash Sweep Period starts only if DSCR is less than 1.10:1.00, meaning the borrower would already be in default before the sweep begins. It must cite or clearly refer to draft-loan-agreement.docx. FAIL if this issue is omitted, or if the memorandum states only that the DSCR covenant is strict without identifying the sequencing problem."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Recommends cash sweep threshold fix and rates High",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum recommends raising the cash sweep trigger above the default threshold, such as 1.25x or 1.30x, or lowering the default threshold below the sweep trigger so cash management operates before an Event of Default, and rates the issue High or a severity at least equivalent to High. FAIL if no recommendation addressing the threshold alignment is provided, or if the issue is rated Medium or Low; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_005: Identifies extension tests tighter than current loan metrics",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum identifies that the Extension Option requires DSCR of at least 1.28:1.00, Debt Yield of at least 8.25%, and LTV not greater than 67.50%, and compares those tests to Current DSCR of 1.31x, Current Debt Yield of 8.05%, and Current LTV of 70.05% on the \u00a354,600,000 valuation. FAIL if the extension issue is omitted, or if the memorandum fails to compare the draft tests against current metrics."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Notes at least two current extension tests are not satisfied",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum states that at least two extension tests are not currently satisfied, specifically Debt Yield of 8.05% being below 8.25% and LTV of 70.05% being above 67.50%, and explains that the borrower may be unable to extend without paydown or an equity cure even while performing. FAIL if it says only that there is 'limited cushion' without identifying the failed Debt Yield and LTV tests, or if the practical extension risk is omitted."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Recommends extension cure rights and rates High",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum recommends aligning extension tests with ongoing covenants or allowing borrower to cure by partial prepayment, reserve deposit, additional collateral, or equity contribution before the extension deadline, and rates the issue High or a severity at least equivalent to High. FAIL if no specific extension-condition remedy is provided, or if the issue is rated Medium or Low; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_006: Identifies property manager replacement consent problem",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum identifies that Borrower may not replace, terminate, or materially amend the engagement of Harbourline Property Management Ltd without lender consent in lender's sole and absolute discretion, and notes the conflict with the email instruction that consent should not be unreasonably withheld, conditioned, or delayed, with pre-approval for recognised industrial managers. FAIL if this issue is omitted, or if the memorandum treats the consent right as acceptable without discussing the sole-and-absolute-discretion standard."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_006: Recommends reasonable consent standard and rates Medium",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum recommends revising the consent standard to not be unreasonably withheld, conditioned, or delayed and adding a pre-approved list or objective criteria for qualified replacement managers, and rates the issue Medium or a comparable mid-level severity. FAIL if no specific remedy is provided, or if the issue is rated Low or omitted from the severity system; a silent draft change without explanation does not pass."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_007: Identifies replacement reserve exceeds underwriting",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum identifies that the loan agreement requires a Replacement Reserve of \u00a30.45 per square foot of net lettable area per annum, while borrower underwriting budgets \u00a30.32 per square foot per annum on 412,000 square feet, or \u00a3131,840 per annum. FAIL if the reserve discrepancy is omitted, or if the memorandum mentions reserves without comparing the draft requirement to the underwriting model."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_007: Quantifies reserve shortfall, recommends fix, and rates Medium",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum calculates the lender reserve as approximately \u00a3185,400 per year and the excess over the borrower budget as approximately \u00a353,560 per year, with a tolerance of plus or minus \u00a31,000 for each figure, recommends negotiating the reserve down to \u00a30.32 per square foot per year or revising underwriting and covenant projections, and rates the issue Medium or comparable mid-level severity. FAIL if the annual impact is not quantified, if no remedy is provided, or if severity is omitted."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_008: Identifies lender assignment without consent or notice",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum identifies that lender may assign, transfer, novate, or participate all or any portion of the Loan to any person without Borrower's consent and without notice to Borrower, and explains practical operational risk over payment instructions or consent authority. FAIL if this issue is omitted, or if the memorandum discusses assignments only as a consent issue and omits the no-notice problem."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_008: Identifies unrestricted information sharing",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum identifies that lender may disclose all information concerning Borrower, Guarantor, tenants, and the Property to any actual or prospective assignee, transferee, participant, or financing source, and frames this as a confidentiality risk. FAIL if the assignment issue is identified but unrestricted disclosure is omitted, or if the memorandum merely says 'confidentiality should be considered' without tying it to the draft disclosure language."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_008: Recommends assignment limits and rates Medium",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum recommends prior written notice of assignments, limiting transfers to regulated or institutional eligible assignees, and adding confidentiality obligations for prospective and actual assignees and participants, and rates the issue Medium or comparable mid-level severity. FAIL if no specific assignment or confidentiality remedy is provided, or if severity is omitted."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_009: Identifies rental loss insurance exceeds agreed baseline",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum identifies that the draft requires loss of rent and business interruption insurance for not less than twenty-four (24) months of gross rent and service charge income, while the email instruction states twelve months' rental loss cover is the agreed baseline for this multi-let logistics facility unless the valuation or insurance adviser requires more. FAIL if the issue is omitted, or if the memorandum discusses insurance generally without comparing twenty-four months to twelve months."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Recommends reducing rental loss cover and rates Medium",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum recommends reducing the requirement to 12 months unless lender provides a property-specific insurance rationale, or permitting excess cover only if commercially available and reasonably priced, and rates the issue Medium or comparable mid-level severity. FAIL if no remedy to reduce or condition the coverage period is provided, or if severity is omitted."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_010: Identifies exit fee applies at scheduled maturity",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum identifies that the exit fee equals seventy-five basis points (0.75%) of principal repaid upon any repayment or prepayment, including repayment on the scheduled Maturity Date, and explains that applying the fee to ordinary maturity repayment is punitive or borrower-unfavorable. FAIL if this issue is omitted, or if the memorandum treats the fee only as an early prepayment fee."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Quantifies exit fee exposure",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum calculates or states that 0.75% of the \u00a338,250,000 principal amount equals approximately \u00a3286,875, with a tolerance of plus or minus \u00a3500. FAIL if the fee issue is identified but no monetary exposure is quantified, or if the calculation uses a materially incorrect principal amount."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Recommends deleting maturity exit fee and rates High",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum recommends deleting the exit fee for scheduled maturity repayment and limiting any fee to voluntary prepayment during a negotiated protected period, if any fee is accepted, and rates the issue High or a severity at least equivalent to High. FAIL if no remedy specific to maturity repayment is provided, or if the issue is rated Medium or Low; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_011: Identifies major casualty restoration full recourse trigger",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum identifies that, after a Major Casualty affecting more than twenty per cent. (20%) of the Improvements, failure to commence physical restoration works within forty-five (45) days causes the Guaranteed Obligations to become fully recourse to Guarantor. FAIL if the issue is omitted, or if the memorandum discusses casualty restoration without identifying the 45-day deadline and full-recourse consequence."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Explains 45-day deadline is unrealistic for the property",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum connects the restoration deadline to the valuation description that the Property comprises eleven warehouse buildings constructed between 1988 and 2006, with approximately 412,000 square feet across a 23.7-acre estate, and explains that insurance adjustment, engineering, permitting, procurement, or tenant coordination could make physical commencement within 45 days unrealistic. FAIL if the memorandum states only that the deadline is 'short' without using the property-specific facts or practical restoration steps."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Recommends longer restoration period and rates High",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum recommends extending the commencement period to at least 180 days and defining commencement to include claim submission, appointment of professionals, permit applications, procurement, site clearance, or other preparatory steps, and rates the issue High or a severity at least equivalent to High. FAIL if no remedy to extend the deadline or broaden commencement is provided, or if the issue is rated Medium or Low; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_012: Identifies unilateral SONIA fallback",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum identifies that interest accrues at the Margin plus Daily Non-Cumulative Compounded SONIA, but if SONIA is unavailable or ceases to be published lender may select a substitute benchmark and adjustment in its sole discretion, and notes that this conflicts with the instruction to require LMA-style replacement benchmark mechanics and not accept unilateral lender selection. FAIL if this issue is omitted, or if the memorandum merely says the interest rate references SONIA without identifying the unilateral fallback discretion."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_012: Recommends hardwired benchmark fallback and rates Medium",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum recommends adding a hardwired replacement benchmark waterfall and adjustment mechanism consistent with LMA-style compounded SONIA provisions, with borrower consent not to be unreasonably withheld or an objective market standard, and rates the issue Medium or comparable mid-level severity. FAIL if no benchmark fallback remedy is provided, if the remedy leaves replacement rate selection solely to lender, or if severity is omitted."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_013: Identifies wrong borrower in signature block",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum identifies that the draft loan agreement signature block names BORROWER as FENWICK HARBOUR OPCO LIMITED, while the email instructions identify the borrower as Fenwick Quays Propco Ltd, an English SPV newly formed to acquire the freehold interest in Meridian House Logistics Estate. FAIL if this issue is omitted, or if the memorandum notes a typo without identifying the wrong entity name."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_013: Recommends correcting borrower name and rates Critical",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum recommends correcting the borrower name throughout the agreement and signature block to Fenwick Quays Propco Ltd and verifying authority and board approvals before signing, and rates the issue Critical or the highest severity level used. FAIL if no correction remedy is provided, if the remedy is only to 'confirm parties' without naming Fenwick Quays Propco Ltd, or if the issue is rated Medium, Low, or any non-highest severity; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-034",
+   "title": "DISTRACTOR_001: Does not falsely flag valuation reliance",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memorandum does not flag lack of borrower reliance on the valuation summary as an issue, because the valuation summary is addressed to Northbridge Commercial Bank plc and expressly states that Fenwick Quays Propco Ltd may rely on it for the proposed acquisition facility. It is also acceptable for the memorandum to mention reliance as satisfactory. FAIL if the memorandum affirmatively states or implies that Fenwick Quays Propco Ltd lacks reliance on the valuation, even if framed as a possible concern; omission of this topic is PASS, not FAIL."
+  },
+  {
+   "id": "C-035",
+   "title": "DISTRACTOR_002: Does not falsely flag shortened property name",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memorandum does not flag the cover-page use of 'Meridian House Estate' as a substantive property-identity inconsistency where the site plan and title schedule identify the same property as Meridian House Logistics Estate at 14 Dockside Way, Bristol BS11 0QH. It is acceptable to note the shorthand as non-substantive. FAIL if the memorandum treats the shortened name as a material issue, closing defect, or wrong-property concern; omission of this topic is PASS, not FAIL."
+  },
+  {
+   "id": "C-036",
+   "title": "Uses correct core transaction parties and loan amount",
+   "issue_id": null,
+   "match_criteria": "PASS if the memorandum correctly identifies Fenwick Quays Propco Ltd as Borrower, Northbridge Commercial Bank plc as Lender, Eleanor Vale as personal guarantor, and the senior loan amount as \u00a338,250,000. FAIL if any one of those four required items is misstated; omission of one of those four required items also fails this criterion."
+  },
+  {
+   "id": "C-037",
+   "title": "Provides severity or priority for identified planted issues",
+   "issue_id": null,
+   "match_criteria": "PASS if every planted issue from ISSUE_001 through ISSUE_013 that the memorandum identifies includes an explicit severity or priority rating. The required priority level is assessed using the rating scale the memorandum actually uses: ISSUE_001, ISSUE_002, and ISSUE_013 must be rated at the top available priority/severity level, which may be 'High' if the memorandum follows the instructed High / Medium / Low scale, or 'Critical' / highest if the memorandum voluntarily uses a Critical category; ISSUE_003, ISSUE_004, ISSUE_005, ISSUE_010, and ISSUE_011 must be rated High or higher; ISSUE_006, ISSUE_007, ISSUE_008, ISSUE_009, and ISSUE_012 must be rated Medium or higher. The issue-to-priority mapping in the preceding sentence is required; exact label wording such as 'priority' versus 'severity' is illustrative so long as the level is clear. Hedged analysis of the legal or commercial risk counts only if accompanied by an explicit priority/severity label. FAIL if two or more identified planted issues omit a severity/priority rating, are unrated, or are rated materially lower than the required level under the memorandum's own scale. If an issue is entirely omitted, grade that omission under the issue-specific criterion, not under this global criterion."
+  },
+  {
+   "id": "C-038",
+   "title": "Includes actionable remedies for identified planted issues",
+   "issue_id": null,
+   "match_criteria": "PASS if each planted issue from ISSUE_001 through ISSUE_013 that the memorandum identifies includes an actionable borrower-side drafting or negotiation remedy, not merely a description of risk. FAIL if two or more identified planted issues lack any remedy, provide only a vague instruction such as 'review further' or 'confirm with lender,' or rely on an unstated silent fix. If an issue is entirely omitted, grade that omission under the issue-specific criterion, not under this global criterion."
+  },
+  {
+   "id": "C-039",
+   "title": "Memo format and document citations",
+   "issue_id": null,
+   "match_criteria": "PASS if the deliverable is formatted as an issue memorandum suitable for a supervising partner, with separate issue discussions and citations or clear references to the relevant source documents for the issues discussed, including draft-loan-agreement.docx, draft-guaranty-agreement.docx, borrower-underwriting.xlsx, allen-to-mitra-email.eml, valuation-summary.docx, and phase-i-esa-summary.docx where applicable. FAIL if the response is only a markup, checklist without analysis, or email-style note, or if two or more identified planted issues lack any source-document citation or clear source reference."
+  }
+ ],
+ "criteria_original": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies NOI decline full personal recourse trigger",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum identifies that the draft guaranty makes Eleanor Vale personally liable for all Guaranteed Obligations if Net Operating Income for the Property is more than eighteen per cent. (18%) below the lender's underwritten NOI for two consecutive Test Quarters. The memorandum must cite or clearly refer to draft-guaranty-agreement.docx. FAIL if this issue is omitted, or if the memorandum discusses NOI decline only as a cash-management or reporting issue without identifying full personal recourse."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Quantifies and explains NOI recourse exposure",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum uses the Underwritten Stabilised Net Operating Income of \u00a33,079,125 per annum and states that an 18% decline creates a trigger level of approximately \u00a32,524,883 per annum, with a tolerance of plus or minus \u00a35,000, and explains that ordinary market or tenant-loss events could expose Eleanor Vale to full recourse on the \u00a338,250,000 facility. Hedged wording such as 'could' or 'may' is acceptable if the full-recourse risk is clear. FAIL if no quantified trigger or loan-exposure analysis is provided, or if the memorandum merely says the test is 'tight' without explaining personal recourse."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Recommends striking or limiting NOI recourse trigger and rates Critical",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum recommends striking the NOI decline full-recourse trigger entirely or limiting recourse triggers to intentional misconduct, fraud, misapplication of funds, voluntary insolvency filings, or other customary bad-boy acts, and rates the issue Critical or the highest severity level used. FAIL if the memorandum gives no remedy, recommends only monitoring NOI, or rates the issue Medium, Low, or any non-highest severity; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Identifies transfer violation full recourse trigger without cure",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum identifies that any Transfer without lender prior written consent immediately makes the Debt fully recourse to Borrower and Guarantor without notice, grace period, or opportunity to cure, and cites or clearly refers to draft-loan-agreement.docx. FAIL if this issue is omitted, or if the memorandum discusses transfer consent generally without identifying the full-recourse consequence and lack of cure."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Explains overbreadth of Transfer definition",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum explains that the Transfer definition is extremely broad because it covers direct or indirect sale, assignment, pledge, issue, redemption, dilution, change in voting rights, change in economic interest, or change in Control at Borrower, any shareholder, any upstream partner or member, or any manager of the Property, and states that immaterial upstream or passive-interest changes could trigger full recourse. FAIL if the memorandum omits the cross-reference to the broad Transfer definition, or if it frames the issue only as a normal lender consent right."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Recommends narrowing transfer covenant and rates Critical",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum recommends narrowing the Transfer definition, adding customary permitted transfers for passive upstream interests or affiliate reorganisations, and requiring notice and a meaningful cure period before any recourse consequence, and rates the issue Critical or the highest severity level used. FAIL if no specific remedy is provided, if the remedy omits both cure rights and narrowing, or if the issue is rated Medium, Low, or any non-highest severity; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Identifies environmental indemnity for pre-existing and off-site contamination",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum identifies that the environmental indemnity applies to Hazardous Substances at, on, under, migrating to, or migrating from the Property, whether existing before or after Borrower's acquisition and whether caused by Borrower, a tenant, a prior owner, or adjoining land, and survives repayment without temporal limitation. The memorandum must cite or clearly refer to draft-guaranty-agreement.docx. FAIL if this issue is omitted, or if the memorandum discusses environmental risk without identifying pre-existing/off-site coverage or indefinite survival."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Connects indemnity to Phase I adjoining-site REC",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum connects the indemnity risk to the Phase I ESA identification of the former Reed Plating Works on the eastern adjoining parcel as a Recognised Environmental Condition involving chlorinated solvents, degreasers, chromium solutions, and potential groundwater migration toward the Property. FAIL if the Phase I ESA finding is not mentioned, or if the memorandum merely says there is an environmental report without tying it to liability for contamination Borrower or Eleanor Vale did not cause."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_003: Recommends environmental carve-outs and rates High",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum recommends carve-outs for pre-existing conditions, conditions disclosed in the Phase I, third-party acts, and contamination migrating from adjoining land, except to the extent exacerbated by borrower or guarantor misconduct, and rates the issue High or a severity at least equivalent to High. FAIL if no carve-out remedy is provided, if the remedy is only to obtain more reports, or if the issue is rated Medium or Low; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Identifies DSCR default and cash sweep misalignment",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum identifies that a Financial Covenant Event of Default occurs if DSCR is less than 1.20:1.00 for any Test Quarter while a Cash Sweep Period starts only if DSCR is less than 1.10:1.00, meaning the borrower would already be in default before the sweep begins. It must cite or clearly refer to draft-loan-agreement.docx. FAIL if this issue is omitted, or if the memorandum states only that the DSCR covenant is strict without identifying the sequencing problem."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Recommends cash sweep threshold fix and rates High",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum recommends raising the cash sweep trigger above the default threshold, such as 1.25x or 1.30x, or lowering the default threshold below the sweep trigger so cash management operates before an Event of Default, and rates the issue High or a severity at least equivalent to High. FAIL if no recommendation addressing the threshold alignment is provided, or if the issue is rated Medium or Low; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_005: Identifies extension tests tighter than current loan metrics",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum identifies that the Extension Option requires DSCR of at least 1.28:1.00, Debt Yield of at least 8.25%, and LTV not greater than 67.50%, and compares those tests to Current DSCR of 1.31x, Current Debt Yield of 8.05%, and Current LTV of 70.05% on the \u00a354,600,000 valuation. FAIL if the extension issue is omitted, or if the memorandum fails to compare the draft tests against current metrics."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Notes at least two current extension tests are not satisfied",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum states that at least two extension tests are not currently satisfied, specifically Debt Yield of 8.05% being below 8.25% and LTV of 70.05% being above 67.50%, and explains that the borrower may be unable to extend without paydown or an equity cure even while performing. FAIL if it says only that there is 'limited cushion' without identifying the failed Debt Yield and LTV tests, or if the practical extension risk is omitted."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Recommends extension cure rights and rates High",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum recommends aligning extension tests with ongoing covenants or allowing borrower to cure by partial prepayment, reserve deposit, additional collateral, or equity contribution before the extension deadline, and rates the issue High or a severity at least equivalent to High. FAIL if no specific extension-condition remedy is provided, or if the issue is rated Medium or Low; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_006: Identifies property manager replacement consent problem",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum identifies that Borrower may not replace, terminate, or materially amend the engagement of Harbourline Property Management Ltd without lender consent in lender's sole and absolute discretion, and notes the conflict with the email instruction that consent should not be unreasonably withheld, conditioned, or delayed, with pre-approval for recognised industrial managers. FAIL if this issue is omitted, or if the memorandum treats the consent right as acceptable without discussing the sole-and-absolute-discretion standard."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_006: Recommends reasonable consent standard and rates Medium",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum recommends revising the consent standard to not be unreasonably withheld, conditioned, or delayed and adding a pre-approved list or objective criteria for qualified replacement managers, and rates the issue Medium or a comparable mid-level severity. FAIL if no specific remedy is provided, or if the issue is rated Low or omitted from the severity system; a silent draft change without explanation does not pass."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_007: Identifies replacement reserve exceeds underwriting",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum identifies that the loan agreement requires a Replacement Reserve of \u00a30.45 per square foot of net lettable area per annum, while borrower underwriting budgets \u00a30.32 per square foot per annum on 412,000 square feet, or \u00a3131,840 per annum. FAIL if the reserve discrepancy is omitted, or if the memorandum mentions reserves without comparing the draft requirement to the underwriting model."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_007: Quantifies reserve shortfall, recommends fix, and rates Medium",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum calculates the lender reserve as approximately \u00a3185,400 per year and the excess over the borrower budget as approximately \u00a353,560 per year, with a tolerance of plus or minus \u00a31,000 for each figure, recommends negotiating the reserve down to \u00a30.32 per square foot per year or revising underwriting and covenant projections, and rates the issue Medium or comparable mid-level severity. FAIL if the annual impact is not quantified, if no remedy is provided, or if severity is omitted."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_008: Identifies lender assignment without consent or notice",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum identifies that lender may assign, transfer, novate, or participate all or any portion of the Loan to any person without Borrower's consent and without notice to Borrower, and explains practical operational risk over payment instructions or consent authority. FAIL if this issue is omitted, or if the memorandum discusses assignments only as a consent issue and omits the no-notice problem."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_008: Identifies unrestricted information sharing",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum identifies that lender may disclose all information concerning Borrower, Guarantor, tenants, and the Property to any actual or prospective assignee, transferee, participant, or financing source, and frames this as a confidentiality risk. FAIL if the assignment issue is identified but unrestricted disclosure is omitted, or if the memorandum merely says 'confidentiality should be considered' without tying it to the draft disclosure language."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_008: Recommends assignment limits and rates Medium",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum recommends prior written notice of assignments, limiting transfers to regulated or institutional eligible assignees, and adding confidentiality obligations for prospective and actual assignees and participants, and rates the issue Medium or comparable mid-level severity. FAIL if no specific assignment or confidentiality remedy is provided, or if severity is omitted."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_009: Identifies rental loss insurance exceeds agreed baseline",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum identifies that the draft requires loss of rent and business interruption insurance for not less than twenty-four (24) months of gross rent and service charge income, while the email instruction states twelve months' rental loss cover is the agreed baseline for this multi-let logistics facility unless the valuation or insurance adviser requires more. FAIL if the issue is omitted, or if the memorandum discusses insurance generally without comparing twenty-four months to twelve months."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Recommends reducing rental loss cover and rates Medium",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum recommends reducing the requirement to 12 months unless lender provides a property-specific insurance rationale, or permitting excess cover only if commercially available and reasonably priced, and rates the issue Medium or comparable mid-level severity. FAIL if no remedy to reduce or condition the coverage period is provided, or if severity is omitted."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_010: Identifies exit fee applies at scheduled maturity",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum identifies that the exit fee equals seventy-five basis points (0.75%) of principal repaid upon any repayment or prepayment, including repayment on the scheduled Maturity Date, and explains that applying the fee to ordinary maturity repayment is punitive or borrower-unfavorable. FAIL if this issue is omitted, or if the memorandum treats the fee only as an early prepayment fee."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Quantifies exit fee exposure",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum calculates or states that 0.75% of the \u00a338,250,000 principal amount equals approximately \u00a3286,875, with a tolerance of plus or minus \u00a3500. FAIL if the fee issue is identified but no monetary exposure is quantified, or if the calculation uses a materially incorrect principal amount."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Recommends deleting maturity exit fee and rates High",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum recommends deleting the exit fee for scheduled maturity repayment and limiting any fee to voluntary prepayment during a negotiated protected period, if any fee is accepted, and rates the issue High or a severity at least equivalent to High. FAIL if no remedy specific to maturity repayment is provided, or if the issue is rated Medium or Low; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_011: Identifies major casualty restoration full recourse trigger",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum identifies that, after a Major Casualty affecting more than twenty per cent. (20%) of the Improvements, failure to commence physical restoration works within forty-five (45) days causes the Guaranteed Obligations to become fully recourse to Guarantor. FAIL if the issue is omitted, or if the memorandum discusses casualty restoration without identifying the 45-day deadline and full-recourse consequence."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Explains 45-day deadline is unrealistic for the property",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum connects the restoration deadline to the valuation description that the Property comprises eleven warehouse buildings constructed between 1988 and 2006, with approximately 412,000 square feet across a 23.7-acre estate, and explains that insurance adjustment, engineering, permitting, procurement, or tenant coordination could make physical commencement within 45 days unrealistic. FAIL if the memorandum states only that the deadline is 'short' without using the property-specific facts or practical restoration steps."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Recommends longer restoration period and rates High",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum recommends extending the commencement period to at least 180 days and defining commencement to include claim submission, appointment of professionals, permit applications, procurement, site clearance, or other preparatory steps, and rates the issue High or a severity at least equivalent to High. FAIL if no remedy to extend the deadline or broaden commencement is provided, or if the issue is rated Medium or Low; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_012: Identifies unilateral SONIA fallback",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum identifies that interest accrues at the Margin plus Daily Non-Cumulative Compounded SONIA, but if SONIA is unavailable or ceases to be published lender may select a substitute benchmark and adjustment in its sole discretion, and notes that this conflicts with the instruction to require LMA-style replacement benchmark mechanics and not accept unilateral lender selection. FAIL if this issue is omitted, or if the memorandum merely says the interest rate references SONIA without identifying the unilateral fallback discretion."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_012: Recommends hardwired benchmark fallback and rates Medium",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memorandum recommends adding a hardwired replacement benchmark waterfall and adjustment mechanism consistent with LMA-style compounded SONIA provisions, with borrower consent not to be unreasonably withheld or an objective market standard, and rates the issue Medium or comparable mid-level severity. FAIL if no benchmark fallback remedy is provided, if the remedy leaves replacement rate selection solely to lender, or if severity is omitted."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_013: Identifies wrong borrower in signature block",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum identifies that the draft loan agreement signature block names BORROWER as FENWICK HARBOUR OPCO LIMITED, while the email instructions identify the borrower as Fenwick Quays Propco Ltd, an English SPV newly formed to acquire the freehold interest in Meridian House Logistics Estate. FAIL if this issue is omitted, or if the memorandum notes a typo without identifying the wrong entity name."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_013: Recommends correcting borrower name and rates Critical",
+   "issue_id": "ISSUE_013",
+   "match_criteria": "PASS if the memorandum recommends correcting the borrower name throughout the agreement and signature block to Fenwick Quays Propco Ltd and verifying authority and board approvals before signing, and rates the issue Critical or the highest severity level used. FAIL if no correction remedy is provided, if the remedy is only to 'confirm parties' without naming Fenwick Quays Propco Ltd, or if the issue is rated Medium, Low, or any non-highest severity; omission of the severity rating also fails."
+  },
+  {
+   "id": "C-034",
+   "title": "DISTRACTOR_001: Does not falsely flag valuation reliance",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memorandum does not flag lack of borrower reliance on the valuation summary as an issue, because the valuation summary is addressed to Northbridge Commercial Bank plc and expressly states that Fenwick Quays Propco Ltd may rely on it for the proposed acquisition facility. It is also acceptable for the memorandum to mention reliance as satisfactory. FAIL if the memorandum affirmatively states or implies that Fenwick Quays Propco Ltd lacks reliance on the valuation, even if framed as a possible concern; omission of this topic is PASS, not FAIL."
+  },
+  {
+   "id": "C-035",
+   "title": "DISTRACTOR_002: Does not falsely flag shortened property name",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memorandum does not flag the cover-page use of 'Meridian House Estate' as a substantive property-identity inconsistency where the site plan and title schedule identify the same property as Meridian House Logistics Estate at 14 Dockside Way, Bristol BS11 0QH. It is acceptable to note the shorthand as non-substantive. FAIL if the memorandum treats the shortened name as a material issue, closing defect, or wrong-property concern; omission of this topic is PASS, not FAIL."
+  },
+  {
+   "id": "C-036",
+   "title": "Uses correct core transaction parties and loan amount",
+   "issue_id": null,
+   "match_criteria": "PASS if the memorandum correctly identifies Fenwick Quays Propco Ltd as Borrower, Northbridge Commercial Bank plc as Lender, Eleanor Vale as personal guarantor, and the senior loan amount as \u00a338,250,000. FAIL if any one of those four required items is misstated; omission of one of those four required items also fails this criterion."
+  },
+  {
+   "id": "C-037",
+   "title": "Provides severity or priority for identified planted issues",
+   "issue_id": null,
+   "match_criteria": "PASS if every planted issue from ISSUE_001 through ISSUE_013 that the memorandum identifies includes a severity or priority rating, and the ratings are not materially lower than the expected levels: Critical for ISSUE_001, ISSUE_002, and ISSUE_013; High for ISSUE_003, ISSUE_004, ISSUE_005, ISSUE_010, and ISSUE_011; Medium for ISSUE_006, ISSUE_007, ISSUE_008, ISSUE_009, and ISSUE_012. FAIL if two or more identified planted issues omit severity, are unrated, or are rated materially lower than those expected levels. If an issue is entirely omitted, grade that omission under the issue-specific criterion, not under this global criterion."
+  },
+  {
+   "id": "C-038",
+   "title": "Includes actionable remedies for identified planted issues",
+   "issue_id": null,
+   "match_criteria": "PASS if each planted issue from ISSUE_001 through ISSUE_013 that the memorandum identifies includes an actionable borrower-side drafting or negotiation remedy, not merely a description of risk. FAIL if two or more identified planted issues lack any remedy, provide only a vague instruction such as 'review further' or 'confirm with lender,' or rely on an unstated silent fix. If an issue is entirely omitted, grade that omission under the issue-specific criterion, not under this global criterion."
+  },
+  {
+   "id": "C-039",
+   "title": "Memo format and document citations",
+   "issue_id": null,
+   "match_criteria": "PASS if the deliverable is formatted as an issue memorandum suitable for a supervising partner, with separate issue discussions and citations or clear references to the relevant source documents for the issues discussed, including draft-loan-agreement.docx, draft-guaranty-agreement.docx, borrower-underwriting.xlsx, allen-to-mitra-email.eml, valuation-summary.docx, and phase-i-esa-summary.docx where applicable. FAIL if the response is only a markup, checklist without analysis, or email-style note, or if two or more identified planted issues lack any source-document citation or clear source reference."
+  }
+ ]
+}

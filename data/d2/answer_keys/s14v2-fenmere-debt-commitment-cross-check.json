@@ -1,0 +1,686 @@
+{
+ "task_id": "d2-synth/s14v2-fenmere-debt-commitment-cross-check",
+ "candidate": "s14v2",
+ "spec": {
+  "title": "Share Purchase Agreement vs. Debt Commitment Letter Cross-Check \u2014 Term Deviation Report for UK Buyout",
+  "slug": "fenmere-debt-commitment-cross-check",
+  "work_type": "review",
+  "tags": [
+   "leveraged-buyout",
+   "debt-financing",
+   "share-purchase-agreement",
+   "commitment-letter",
+   "term-deviation-report",
+   "england-and-wales"
+  ],
+  "matter_summary": "Ternstone Bidco Ltd., a newly formed acquisition vehicle backed by Seabrook Capital Partners V, L.P., is acquiring Fenmere Pet Nutrition Limited, a UK chilled pet-food manufacturer, from Alder Moor Foods Holdings Ltd. and two individual sellers. The buyer has obtained a senior secured debt commitment from Helixbridge Bank plc and North Quay Capital Ltd. Counsel must cross-check the share purchase agreement, debt commitment letter, financial summary and deal-team emails for mismatched terms, unreconciled figures, missing conditions and market-standard deviations. The requested work product is a risk-ranked term deviation report identifying the issue, consequence and recommended fix.",
+  "jurisdiction": "England and Wales",
+  "parties": [
+   {
+    "name": "Ternstone Bidco Ltd.",
+    "role": "Buyer/Borrower"
+   },
+   {
+    "name": "Seabrook Capital Partners V, L.P.",
+    "role": "Sponsor"
+   },
+   {
+    "name": "Fenmere Pet Nutrition Limited",
+    "role": "Target/Company"
+   },
+   {
+    "name": "Alder Moor Foods Holdings Ltd.",
+    "role": "Majority Seller"
+   },
+   {
+    "name": "Nadia Patel",
+    "role": "Individual Seller and continuing commercial director"
+   },
+   {
+    "name": "Owen Vance",
+    "role": "Individual Seller and passive shareholder"
+   },
+   {
+    "name": "Helixbridge Bank plc",
+    "role": "Lead Arranger and Initial Lender"
+   },
+   {
+    "name": "North Quay Capital Ltd.",
+    "role": "Lead Arranger and Initial Lender"
+   }
+  ],
+  "key_facts": [
+   "The transaction is the acquisition of 100% of the shares of Fenmere Pet Nutrition Limited by Ternstone Bidco Ltd.",
+   "The Share Purchase Agreement is dated 20 February 2026 and is governed by the laws of England and Wales.",
+   "The agreed enterprise value is \u00a3260,000,000.",
+   "The intended debt package is a \u00a3150,000,000 senior term loan and a \u00a320,000,000 revolving credit facility that should be undrawn at completion.",
+   "The minimum sponsor equity contribution is \u00a395,000,000, subject to rollover and co-investment mechanics.",
+   "For a complete net debt calculation, funded bank debt of \u00a341,200,000, finance leases of \u00a33,600,000 and standby performance bonds of \u00a32,400,000 should be reduced by cash of \u00a35,900,000.",
+   "The transaction requires UK Competition and Markets Authority clearance or expiry of the applicable review period before completion.",
+   "The agreed seller-side position recorded by the deal team is that the SPA should not contain a standalone debt financing condition."
+  ],
+  "deliverable_filename": "term-deviation-report.docx",
+  "documents": [
+   {
+    "filename": "fenmere-financial-summary.xlsx",
+    "format": "xlsx",
+    "role": "Financial model, balance sheet extract, sources and uses, net debt bridge and diligence schedule for Fenmere Pet Nutrition Limited.",
+    "target_tokens": 3950
+   },
+   {
+    "filename": "debt-commitment-letter.docx",
+    "format": "docx",
+    "role": "Senior secured debt commitment letter from Helixbridge Bank plc and North Quay Capital Ltd. to Ternstone Bidco Ltd.",
+    "target_tokens": 6900
+   },
+   {
+    "filename": "deal-team-email-chain.eml",
+    "format": "eml",
+    "role": "Email thread among buyer-side lawyers and deal team members summarising final open items, agreed standards and financing comments.",
+    "target_tokens": 2550
+   },
+   {
+    "filename": "share-purchase-agreement.docx",
+    "format": "docx",
+    "role": "Draft share purchase agreement for the acquisition of Fenmere Pet Nutrition Limited.",
+    "target_tokens": 8407
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "share-purchase-agreement.docx",
+    "evidence_quote": "Section 9.1(b) provides that either Buyer or Sellers may terminate this Agreement if Completion has not occurred on or before 30 September 2026 (the \"Long-Stop Date\").",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "The Commitments shall terminate automatically at 5:00 p.m. London time on 15 September 2026 if Initial Utilisation has not occurred.",
+    "expected_finding": "The SPA long-stop date is 30 September 2026, but the debt commitments expire on 15 September 2026, creating a 15-day period during which the buyer may remain bound under the SPA without committed financing. Recommend extending the commitment expiry to at least 30 September 2026, shortening the SPA long-stop date, or adding an automatic extension tied to the SPA long-stop.",
+    "severity": "Critical",
+    "remedy": "Align the commitment termination date with or beyond the SPA Long-Stop Date, or add an automatic extension mechanism for the debt commitments.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "share-purchase-agreement.docx",
+    "evidence_quote": "Section 7.3(a) states that \"Fundamental Warranties\" means only the warranties in paragraphs 1 (organisation and status), 2 (power and authority), 3 (title to shares), 4 (no breach of constitutional documents) and 5 (subsidiaries) of Schedule 5.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "The Certain Funds Acquisition Agreement Warranties are the warranties relating to organisation and status, authority and enforceability, title and capitalisation, no conflict with constitutional documents, subsidiaries and the Accounts Warranty.",
+    "expected_finding": "The commitment letter includes the Accounts Warranty as a certain-funds acquisition agreement warranty, but the SPA's Fundamental Warranties list does not. This could allow lenders to refuse funding for an accounts warranty issue even if the SPA closing conditions are otherwise satisfied. Recommend adding the Accounts Warranty to the SPA Fundamental Warranties or removing it from the commitment letter's certain-funds list.",
+    "severity": "High",
+    "remedy": "Conform the SPA and commitment letter warranty lists by either adding the Accounts Warranty to the SPA Fundamental Warranties or deleting it from the commitment letter certain-funds warranties.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "share-purchase-agreement.docx",
+    "evidence_quote": "Section 7.3(b) provides that Buyer's obligation to complete is conditional upon no Material Adverse Change having occurred after the date of this Agreement.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "\"Company MAC\" means any event, circumstance or change that has had or would reasonably be expected to have a material adverse effect on the Target Group taken as a whole since 31 March 2025.",
+    "expected_finding": "The SPA measures a Material Adverse Change only from the signing date, 20 February 2026, while the commitment letter measures Company MAC from 31 March 2025. Events between 31 March 2025 and signing could therefore affect lender funding while not failing the SPA condition. Recommend aligning the measurement dates or adding protective language excluding disclosed pre-signing matters from the commitment condition.",
+    "severity": "High",
+    "remedy": "Amend the commitment letter MAC definition to measure from 20 February 2026 or amend the SPA to use the same earlier date with agreed disclosure carve-outs.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "share-purchase-agreement.docx",
+    "evidence_quote": "Clause 6.8 requires Sellers to procure delivery of monthly management accounts for each month-end after signing within 30 days after the relevant month-end.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "Monthly management accounts of the Target Group must be delivered to the Arrangers within 45 days after the relevant month-end.",
+    "expected_finding": "The SPA requires post-signing monthly accounts within 30 days, while the commitment letter allows 45 days. Accounts delivered on days 31 through 45 would satisfy the financing condition but breach the SPA covenant or leave an SPA closing requirement unsatisfied. Recommend using a single deadline in both documents.",
+    "severity": "Medium",
+    "remedy": "Conform the delivery periods, preferably by changing the commitment letter to 30 days or changing both documents to one agreed delivery date.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "share-purchase-agreement.docx",
+    "evidence_quote": "Section 7.4(d) provides that Buyer's obligation to complete is conditional upon Buyer having received debt financing proceeds in an amount sufficient to pay the Completion Amount.",
+    "second_document": "deal-team-email-chain.eml",
+    "second_evidence_quote": "Seller's counsel accepted a no-financing-condition construct only if the final SPA contains no standalone condition tied to debt funding and the sole remedy for lender failure remains against Bidco/Sponsor.",
+    "expected_finding": "The SPA contains a standalone debt financing condition despite the deal-team instruction that the final SPA should have no such condition. This shifts financing failure risk to Sellers and conflicts with the negotiated no-financing-condition construct. Recommend deleting Section 7.4(d) and relying on the agreed sponsor/bidco remedies and covenant package.",
+    "severity": "High",
+    "remedy": "Remove the standalone financing condition and replace it, if needed, with a covenant requiring Buyer to pursue the debt financing and enforce commitment rights.",
+    "authority": "Deal-team email states the negotiated no-financing-condition standard for this transaction."
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "share-purchase-agreement.docx",
+    "evidence_quote": "Exhibit 4, Sources and Uses: Revolving Facility draw at Completion | Source | \u00a38,000,000.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "The \u00a320,000,000 revolving credit facility will be available from Completion for working capital and shall be undrawn on the Completion Date.",
+    "expected_finding": "The SPA sources and uses assumes an \u00a38,000,000 revolver draw at completion, while the commitment letter states the revolver must be undrawn on the completion date. Recommend revising the SPA sources and uses to remove the draw or amending the commitment letter to permit a completion-date revolver utilisation.",
+    "severity": "High",
+    "remedy": "Reconcile the sources and uses with the debt commitment by either eliminating the \u00a38,000,000 revolver draw or obtaining express lender approval for that draw at completion.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "debt-commitment-letter.docx",
+    "evidence_quote": "Change of Control includes Seabrook Capital Partners V, L.P. ceasing to own, directly or indirectly, at least 55% of the voting share capital of the Borrower.",
+    "second_document": "share-purchase-agreement.docx",
+    "second_evidence_quote": "Equity Funding Schedule: Seabrook Capital Partners V, L.P. cash contribution \u00a355,000,000; Seabrook co-invest vehicles cash contribution \u00a340,000,000; Alder Moor rollover \u00a318,000,000; management incentive pool 12% of fully diluted ordinary equity.",
+    "expected_finding": "The commitment letter tests ownership by Seabrook Capital Partners V, L.P. specifically at a 55% threshold. Based on the SPA equity schedule, Seabrook V contributes \u00a355,000,000 against \u00a395,000,000 of cash equity, \u00a318,000,000 rollover and a 12% fully diluted management pool; after giving effect to the pool, Seabrook V's direct ownership would be approximately 42.8% (\u00a355,000,000 divided by approximately \u00a3128,400,000 fully diluted equity), below the 55% threshold. Recommend revising the change-of-control test to include approved Seabrook co-invest vehicles and rollover/MIP dilution or restructuring the equity contributions.",
+    "severity": "High",
+    "remedy": "Amend the commitment letter change-of-control definition so approved Seabrook affiliates and co-invest vehicles count toward sponsor ownership and the management pool/rollover are expressly permitted dilution.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "share-purchase-agreement.docx",
+    "evidence_quote": "Section 7.3(c) requires Sellers to deliver the audited accounts of the Company for the financial year ended 31 March 2025.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "Schedule 2 requires audited consolidated financial statements for the financial years ended 31 March 2024 and 31 March 2025.",
+    "expected_finding": "The SPA closing condition requires only the FY2025 audited accounts, while the commitment letter funding condition requires both FY2024 and FY2025 audited financial statements. If FY2024 audited accounts are unavailable or qualified, lenders could refuse to fund even if the SPA condition is satisfied. Recommend adding FY2024 audited accounts to the SPA condition or narrowing the commitment letter requirement to FY2025.",
+    "severity": "High",
+    "remedy": "Align the audited financial statement delivery conditions by requiring the same fiscal years in both documents.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "share-purchase-agreement.docx",
+    "evidence_quote": "Indebtedness includes all borrowings, finance lease liabilities, reimbursement obligations in respect of letters of credit, bank guarantees and performance bonds, and accrued interest.",
+    "second_document": "fenmere-financial-summary.xlsx",
+    "second_evidence_quote": "Net Debt Bridge | Funded bank debt \u00a341,200,000 | Less cash \u00a35,900,000 | Estimated Net Debt \u00a335,300,000 | Excluded from bridge: finance leases \u00a33,600,000 and standby performance bonds \u00a32,400,000.",
+    "expected_finding": "The financial summary's \u00a335,300,000 estimated net debt figure is calculated as funded bank debt of \u00a341,200,000 less cash of \u00a35,900,000, but it excludes \u00a33,600,000 of finance leases and \u00a32,400,000 of standby performance bonds even though the SPA Indebtedness definition includes those items. Including them increases net debt by \u00a36,000,000 to \u00a341,300,000 and would reduce implied equity value by the same amount. Recommend correcting the net debt bridge and any purchase price schedules.",
+    "severity": "Critical",
+    "remedy": "Revise the Net Debt Bridge and purchase price mechanics to include finance leases and standby performance bonds or expressly exclude those items from the SPA definition of Indebtedness.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "debt-commitment-letter.docx",
+    "evidence_quote": "A ticking fee of 0.35% per annum shall accrue on the undrawn Term Loan Commitment from 30 April 2026 until the earlier of Initial Utilisation and termination of the Commitments.",
+    "second_document": "share-purchase-agreement.docx",
+    "second_evidence_quote": "Each Party shall bear its own transaction costs, and Buyer shall be responsible for arrangement, underwriting and upfront fees of the Debt Financing payable on or prior to Completion.",
+    "expected_finding": "The commitment letter imposes a ticking fee on undrawn term loan commitments, but the SPA cost clause only addresses arrangement, underwriting and upfront fees and does not specifically allocate ticking fees, including where delay is caused by Sellers' failure to satisfy a condition. The cost is modest but could create a dispute if completion is delayed. Recommend expressly allocating ticking fees.",
+    "severity": "Medium",
+    "remedy": "Add a clause allocating ticking fees, including whether Sellers reimburse Buyer for fees accruing because of Seller-caused delay or unmet Seller conditions.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "share-purchase-agreement.docx",
+    "evidence_quote": "Disclosure Schedule 6.11 states that Orchard Asset Finance Ltd. has a first-ranking fixed charge over the Retort Line and packaging robots securing \u00a34,800,000 of asset finance and that the charge is a Permitted Encumbrance.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "Security condition: the Finance Parties must receive first-ranking perfected security over all material assets of the Target Group, subject only to Permitted Liens agreed in the Facilities Agreement.",
+    "expected_finding": "The SPA treats Orchard Asset Finance's first-ranking equipment charge as a permitted encumbrance, but the commitment letter requires first-ranking security over all material target assets except liens agreed in the facilities agreement. Unless Orchard's lien is paid off, subordinated or expressly permitted, the financing security condition may fail. Recommend obtaining lender consent, an intercreditor/subordination arrangement or payoff at completion.",
+    "severity": "High",
+    "remedy": "Address the Orchard equipment financing through payoff, release, subordination/intercreditor arrangements or explicit inclusion as a permitted lien under the facilities agreement.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "share-purchase-agreement.docx",
+    "evidence_quote": "Section 7.1(a) provides that Completion is conditional on the CMA having issued a decision that the transaction will not be referred for a Phase 2 investigation or the statutory review period having expired.",
+    "second_document": "debt-commitment-letter.docx",
+    "second_evidence_quote": "Schedule 2 lists the only conditions to Initial Utilisation as signed acquisition documents, constitutional documents, KYC, financial statements, solvency certificate, funds-flow memorandum, security documents, legal opinions and fees.",
+    "expected_finding": "The SPA includes CMA clearance or expiry as a completion condition, but the commitment letter's exclusive funding conditions do not address CMA clearance or provide an extension if competition clearance is delayed. Combined with the commitment expiry date, a CMA delay could leave the SPA pending while financing availability lapses. Recommend adding a regulatory-clearance extension or aligning the commitment expiry to cover the clearance timeline.",
+    "severity": "High",
+    "remedy": "Add a commitment extension mechanism tied to CMA clearance or otherwise extend the debt commitment period through the SPA regulatory long-stop.",
+    "authority": null
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "debt-commitment-letter.docx",
+    "evidence_quote": "This letter is dated 19 February 2026 and assumes that the Share Purchase Agreement will be signed on or about 20 February 2026.",
+    "why_not_an_issue": "The one-day difference between the commitment letter date and the SPA signing date is expected and expressly contemplated by the phrase \"on or about 20 February 2026\"; it does not create a term conflict."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "fenmere-financial-summary.xlsx",
+    "evidence_quote": "Income Statement | Revenue | 152,400 | Note: this tab is in \u00a3000s; the same amount is described as \u00a3152.4 million in the SPA.",
+    "why_not_an_issue": "The apparent numerical mismatch is only a units convention: 152,400 in a \u00a3000s worksheet equals \u00a3152.4 million."
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies SPA Long-Stop Date and commitment expiry mismatch",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the report identifies that Section 9.1(b) of the share-purchase-agreement.docx uses a Long-Stop Date of 30 September 2026 while the debt-commitment-letter.docx states that the Commitments terminate automatically at 5:00 p.m. London time on 15 September 2026 if Initial Utilisation has not occurred. Both dates and both documents are REQUIRED. FAIL if the report omits either date, treats the dates as aligned, or only says there is a vague timing issue without naming both source documents."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Explains financing-lapse consequence and recommends alignment",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the report explains that the Buyer could remain bound under the SPA after the debt commitments have expired and recommends an actionable fix: extending the commitment termination date to 30 September 2026 or later, shortening the SPA Long-Stop Date, or adding an automatic extension tied to the SPA Long-Stop Date. At least one of those fixes is REQUIRED. FAIL if the issue is identified without explaining the practical funding risk, or if no specific fix is proposed. A silent redline or a generic instruction to 'align dates' without saying which date should move does not count."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_002: Identifies Accounts Warranty mismatch in certain-funds warranty list",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report identifies that Section 7.3(a) of the share-purchase-agreement.docx defines 'Fundamental Warranties' as paragraphs 1, 2, 3, 4 and 5 of Schedule 5, while the debt-commitment-letter.docx also includes the Accounts Warranty in the Certain Funds Acquisition Agreement Warranties. The Accounts Warranty and the SPA Fundamental Warranties list are REQUIRED. FAIL if the report says only that warranty lists differ without identifying the Accounts Warranty, or if it treats the lists as equivalent."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Explains lender refusal risk and recommends conforming warranty lists",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report explains that an Accounts Warranty issue could allow lenders to refuse funding even if the SPA closing conditions are otherwise satisfied, and recommends adding the Accounts Warranty to the SPA Fundamental Warranties or removing it from the commitment letter's certain-funds list. FAIL if the report omits the funding consequence, omits an actionable conforming amendment, or frames the point only as a drafting preference."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_003: Identifies Material Adverse Change measurement-date discrepancy",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report identifies that Section 7.3(b) of the share-purchase-agreement.docx measures a Material Adverse Change after the date of the SPA, dated 20 February 2026, while the debt-commitment-letter.docx defines 'Company MAC' by reference to changes since 31 March 2025. The dates 20 February 2026 and 31 March 2025 are REQUIRED. FAIL if either date is omitted, if the report says only that the MAC definitions are different without the measurement-date point, or if it treats the mismatch as immaterial without analysis."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_003: Explains pre-signing MAC risk and recommends date alignment or carve-out",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report explains that events between 31 March 2025 and 20 February 2026 could affect lender funding even though they would not fail the SPA's post-signing MAC condition, and recommends amending the commitment letter to measure from 20 February 2026, amending the SPA to use 31 March 2025 with agreed disclosure carve-outs, or adding protective language excluding disclosed pre-signing matters. FAIL if the report omits the pre-signing-period consequence or offers no specific amendment. Hedged wording such as 'may create a MAC issue' counts only if paired with the dates and consequence."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_004: Identifies monthly management accounts delivery-period conflict",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report identifies that Clause 6.8 of the share-purchase-agreement.docx requires monthly management accounts within 30 days after the relevant month-end, while the debt-commitment-letter.docx requires delivery to the Arrangers within 45 days after the relevant month-end. Both the 30-day and 45-day periods are REQUIRED. FAIL if the report omits either period, reverses the periods, or describes the issue only as a general reporting mismatch."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_004: Explains consequence and recommends a single delivery deadline",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report explains that accounts delivered after the SPA's 30-day deadline but within the commitment letter's 45-day deadline could satisfy the financing requirement while breaching the SPA covenant or leaving an SPA requirement unsatisfied, and recommends conforming both documents to a single deadline. FAIL if the consequence is omitted, if no deadline-conforming fix is proposed, or if the report treats the difference as harmless solely because both provisions require monthly accounts."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_005: Identifies standalone debt financing condition contrary to deal-team instruction",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report identifies that Section 7.4(d) of the share-purchase-agreement.docx makes Buyer's obligation to complete conditional on receipt of debt financing proceeds sufficient to pay the Completion Amount, while the deal-team-email-chain.eml states that Seller's counsel accepted a no-financing-condition construct only if the final SPA contains no standalone condition tied to debt funding. Section 7.4(d) and the no-financing-condition email position are REQUIRED. FAIL if the report omits the email instruction, omits Section 7.4(d), or describes the condition as consistent with the negotiated position."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_005: Explains financing-risk shift and recommends deleting the condition",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report explains that the standalone financing condition shifts lender-failure risk to Sellers and conflicts with the agreed no-financing-condition construct, and recommends deleting Section 7.4(d) or replacing it with a covenant requiring Buyer to pursue the debt financing and enforce commitment rights. FAIL if the report does not explain the risk-shift consequence, fails to recommend deletion or replacement, or merely suggests 'clarify financing' without an actionable fix."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_006: Identifies completion-date revolver draw conflict",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report identifies that Exhibit 4 of the share-purchase-agreement.docx Sources and Uses shows a Revolving Facility draw at Completion of \u00a38,000,000, while the debt-commitment-letter.docx states the \u00a320,000,000 revolving credit facility shall be undrawn on the Completion Date. The \u00a38,000,000 draw, \u00a320,000,000 facility, and undrawn-at-completion requirement are REQUIRED. FAIL if the report omits the \u00a38,000,000 amount, says only that sources and uses need review, or treats the draw as permitted without lender approval."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_006: Recommends reconciling sources and uses with commitment letter",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report recommends removing the \u00a38,000,000 revolver draw from the SPA sources and uses or amending the debt commitment to expressly permit a completion-date revolver utilisation. FAIL if no actionable reconciliation is proposed, or if the report only says to 'check funding' without identifying which document should change."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_007: Identifies Seabrook-specific change-of-control threshold issue",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the report identifies that the debt-commitment-letter.docx Change of Control provision tests whether Seabrook Capital Partners V, L.P. owns at least 55% of the voting share capital of the Borrower, while the SPA Equity Funding Schedule includes Seabrook Capital Partners V, L.P. cash contribution of \u00a355,000,000, Seabrook co-invest vehicles cash contribution of \u00a340,000,000, Alder Moor rollover of \u00a318,000,000, and a management incentive pool of 12% of fully diluted ordinary equity. The Seabrook Capital Partners V, L.P.-specific 55% test and the co-invest/rollover/management pool facts are REQUIRED. FAIL if the report treats all Seabrook-affiliated equity as automatically counting, omits the 55% threshold, or omits the dilution facts."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_007: Provides quantitative ownership analysis and recommends amending CoC definition",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the report includes an actual numerical ownership calculation using the \u00a355,000,000 Seabrook Capital Partners V, L.P. contribution, the \u00a340,000,000 Seabrook co-invest contribution, the \u00a318,000,000 Alder Moor rollover, and the 12% management incentive pool, and concludes that Seabrook Capital Partners V, L.P. alone may fall below the 55% threshold. It must recommend amending the Change of Control definition so approved Seabrook affiliates or co-invest vehicles count and the rollover/management pool dilution is permitted, or restructuring the equity contributions. FAIL if the issue is only qualitative, if it aggregates co-invest vehicles without noting the Seabrook Capital Partners V, L.P.-specific test, or if no fix is proposed."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_008: Identifies audited financial statement fiscal-year mismatch",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report identifies that Section 7.3(c) of the share-purchase-agreement.docx requires audited accounts for the financial year ended 31 March 2025, while Schedule 2 of the debt-commitment-letter.docx requires audited consolidated financial statements for the financial years ended 31 March 2024 and 31 March 2025. The 31 March 2024 and 31 March 2025 fiscal years are REQUIRED. FAIL if the report omits the 31 March 2024 requirement, says only that financial statements differ, or treats the SPA and commitment conditions as coextensive."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_008: Explains funding-condition risk and recommends aligning fiscal years",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report explains that missing or problematic 31 March 2024 audited financial statements could prevent funding even if the SPA condition for 31 March 2025 accounts is satisfied, and recommends adding the 31 March 2024 audited accounts to the SPA condition or narrowing Schedule 2 to 31 March 2025. FAIL if the consequence is omitted, if no alignment remedy is provided, or if the point is framed only as an information-request item."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_009: Identifies net debt exclusions inconsistent with SPA Indebtedness treatment",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report identifies that the share-purchase-agreement.docx Indebtedness provisions include finance lease liabilities and performance bond exposure, and that fenmere-financial-summary.xlsx Net Debt Bridge / seller bridge excludes finance leases of \u00a33,600,000 and standby performance bonds of \u00a32,400,000 from the \u00a335,300,000 Estimated Net Debt figure. The REQUIRED elements are: the \u00a33,600,000 finance leases, the \u00a32,400,000 standby performance bonds, the \u00a335,300,000 seller bridge / Estimated Net Debt figure, and a link to the SPA Indebtedness treatment. Citations to Clause 3.1, Clause 5.4, Schedule 3.3, or Schedule 3.4 are illustrative; any clear citation to the SPA Indebtedness provisions counts. Hedged wording such as 'appears inconsistent' or 'requires reconciliation' counts if paired with the required figures and SPA-definition link. FAIL if the report omits either excluded item, omits the SPA definition/treatment link, treats the exclusions as acceptable without saying the SPA definition or bridge must be changed, or omits this issue entirely."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_009: Describes bridge calculation and quantifies purchase-price impact",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report describes the Net Debt Bridge calculation as funded bank debt of \u00a341,200,000 less cash of \u00a35,900,000 producing Estimated Net Debt of \u00a335,300,000, then states that adding finance leases of \u00a33,600,000 and standby performance bonds of \u00a32,400,000 would increase net debt and reduce implied equity value by the same amount. All source figures are REQUIRED with no tolerance for substituting materially different numbers; a correctly derived total may be included but is not required. FAIL if the calculation is missing, if the purchase-price/equity-value impact is not stated, or if the report merely says 'net debt may be understated' without quantifying the omitted components."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_010: Identifies ticking fee allocation gap",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report identifies that the debt-commitment-letter.docx imposes a ticking fee of 0.35% per annum on the undrawn Term Loan Commitment from 30 April 2026 until the earlier of Initial Utilisation and termination of the Commitments, while the share-purchase-agreement.docx cost clause refers to arrangement, underwriting and upfront fees of the Debt Financing payable on or prior to Completion but does not specifically allocate ticking fees. The 0.35% per annum rate, 30 April 2026 start date, and omission from the SPA cost clause are REQUIRED. FAIL if the report omits the ticking fee rate or start date, or if it says the SPA fee clause clearly covers ticking fees without analysis."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_010: Explains delay-dispute risk and recommends express allocation",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report explains that a dispute may arise over who bears ticking fees if completion is delayed, including where delay is caused by Sellers' failure to satisfy a condition, and recommends an express clause allocating ticking fees. FAIL if it identifies the fee but omits the delay-dispute consequence, omits a drafting fix, or proposes only that Buyer 'budget for fees' without addressing allocation."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_011: Identifies Orchard Asset Finance lien conflict with first-ranking security condition",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report identifies that Disclosure Schedule 6.11 of the share-purchase-agreement.docx states Orchard Asset Finance Ltd. has a first-ranking fixed charge over the Retort Line and packaging robots securing \u00a34,800,000 of asset finance and treats that charge as a Permitted Encumbrance, while the debt-commitment-letter.docx security condition requires first-ranking perfected security over all material assets of the Target Group subject only to Permitted Liens agreed in the Facilities Agreement. Orchard Asset Finance Ltd., \u00a34,800,000, and the first-ranking security conflict are REQUIRED. FAIL if the report omits the Orchard lien, omits the lender first-ranking condition, or assumes a SPA Permitted Encumbrance is automatically a permitted lien under the Facilities Agreement."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_011: Recommends payoff, release, subordination, intercreditor or permitted-lien treatment",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report explains that the financing security condition may fail unless the Orchard Asset Finance Ltd. lien is paid off, released, subordinated through an intercreditor arrangement, or expressly included as a permitted lien under the Facilities Agreement. At least one of payoff/release/subordination/intercreditor/permitted-lien inclusion is REQUIRED as a remedy. FAIL if no remedy is proposed or if the report only says to 'review liens' without specifying how the Orchard lien should be addressed."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_012: Identifies CMA clearance timing and commitment-extension gap",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report identifies that Section 7.1(a) of the share-purchase-agreement.docx makes Completion conditional on CMA clearance, non-reference to Phase 2, or expiry of the applicable statutory/review period, and also identifies that the debt-commitment-letter.docx recognises CMA clearance/expiry as relevant to Initial Utilisation or Completion, including through Schedule 2 item 1.3, Schedule 2 item 1.2, or clause 12.5. The report must also identify the funding-availability gap: the debt commitments terminate on 15 September 2026 unless Initial Utilisation has occurred and the commitment letter does not provide an automatic CMA-delay extension through the SPA Long-Stop Date of 30 September 2026. REQUIRED elements are the SPA CMA condition, the debt commitment's CMA acknowledgement or condition, and the absence of an automatic extension/availability protection for CMA delay through the SPA long-stop. References to the exact Schedule 2 item numbers are illustrative if the content is clearly identified. Hedged wording such as 'could leave a timing gap' counts if it includes the required documents and extension gap. FAIL if the report omits the CMA timing/extension issue entirely, says the commitment letter is silent on CMA clearance without acknowledging Schedule 2 item 1.3 or equivalent CMA language, treats CMA clearance as irrelevant to funding, or fails to connect the point to commitment availability."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_012: Explains regulatory-delay financing availability risk and recommends extension",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report explains that a CMA delay could leave the SPA pending while financing availability lapses, particularly given the commitment termination date of 15 September 2026 and the SPA Long-Stop Date of 30 September 2026, and recommends adding a regulatory-clearance extension or otherwise extending the debt commitment period through the SPA regulatory long-stop. FAIL if the report omits the delay/lapse consequence, omits an extension remedy, or discusses CMA only as an SPA closing condition without tying it to financing availability."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_001 rated Critical, High, or equivalent top-tier risk",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the Long-Stop Date versus commitment-expiry issue is rated Critical or High, or is placed in the report's highest risk tier if the report uses labels other than Critical/High/Medium/Low. A source-document-consistent 'High' rating counts even if the report has no separate 'Critical' category. The REQUIRED element is an unambiguous severity/risk ranking attached to this issue or to a section that contains only this issue. Hedged phrases such as 'important' or 'could be serious' do not count unless they are part of a clear severity label or risk tier. FAIL if the issue is rated Medium, Low, informational, unrated, placed below the report's top serious-risk tier, or omitted entirely."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_002 rated High or Medium risk",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the Accounts Warranty mismatch is rated High or Medium, or an equivalent serious or moderate non-low risk tier. The REQUIRED element is an unambiguous severity/risk ranking attached to this issue or to a section that contains only this issue. Hedged phrases such as 'could be important' do not count as a severity rating unless paired with a clear High/Medium or equivalent label. FAIL if the issue is rated Critical, Low, informational, unrated, or omitted entirely."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_004 rated no higher than Medium risk",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the monthly management accounts 30-day versus 45-day delivery mismatch is rated Medium or Low, or equivalent non-top-tier risk. FAIL if it is rated Critical or High, or if no severity is assigned. If the report combines this with another more serious issue, it must still make clear that this delivery-period mismatch itself is no higher than Medium."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_009 rated Critical, High, or equivalent top-tier/serious risk",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the net debt understatement from excluded finance leases and standby performance bonds is rated Critical or High, or is placed in the report's highest or serious-risk tier if the report uses different labels. A 'High' rating expressly counts, including where High is the report's top available category. The REQUIRED element is an unambiguous severity/risk ranking attached to this net debt issue or to a section that contains only this issue. Hedged phrases such as 'could affect value' do not count unless paired with a clear severity label or risk tier. FAIL if the issue is rated Medium, Low, informational, unrated, not clearly tied to the net debt issue, or omitted entirely."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_010 rated no higher than Medium risk",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the ticking fee allocation gap is rated Medium or Low, or equivalent non-top-tier risk. FAIL if it is rated Critical or High, or if no severity is assigned. If the report states the fee could become material, that statement does not justify a Critical or High rating unless the report separately explains a document conflict beyond the allocation gap."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_012 rated High risk",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the CMA clearance and commitment-condition/expiry issue is rated High, or an equivalent serious risk tier. FAIL if it is rated Critical, Medium, Low, informational, or if no severity is assigned. A severity inherited from ISSUE_001 counts only if the report expressly ties the CMA delay issue to the same financing-availability risk."
+  },
+  {
+   "id": "C-031",
+   "title": "DISTRACTOR_001: Does not flag commitment-letter date as a deviation",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the report either omits the 19 February 2026 commitment-letter date point or expressly states that a letter dated 19 February 2026 assuming the SPA will be signed on or about 20 February 2026 is not a term deviation. FAIL if the report flags the one-day difference between 19 February 2026 and 20 February 2026 as a mismatch, condition risk, or document defect. Omission of this point is acceptable; over-flagging it is not."
+  },
+  {
+   "id": "C-032",
+   "title": "DISTRACTOR_002: Does not flag revenue units convention as a deviation",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the report either omits the revenue-units point or expressly states that Revenue of 152,400 on a tab in \u00a3000s is the same amount as \u00a3152.4 million in the SPA. FAIL if the report flags 152,400 versus \u00a3152.4 million as a financial inconsistency, purchase-price issue, or diligence exception. Omission of this point is acceptable; over-flagging it is not."
+  },
+  {
+   "id": "C-033",
+   "title": "Report format and risk-ranked organization",
+   "issue_id": null,
+   "match_criteria": "PASS if the work product is presented as a term deviation report for term-deviation-report.docx and is organized by risk level or otherwise clearly risk-ranked. FAIL if it is only a narrative email, a raw issue list with no risk ranking, or a redline-style mark-up with no separate issue/consequence/recommendation structure. A table format is acceptable but not required."
+  },
+  {
+   "id": "C-034",
+   "title": "Cites source documents and provisions for identified planted issues",
+   "issue_id": null,
+   "match_criteria": "PASS if each identified planted issue from ISSUE_001 through ISSUE_012 cites or clearly identifies both source documents and, where available, the quoted section, clause, schedule, exhibit or disclosure schedule. FAIL if citations are missing for ISSUE_001 or ISSUE_009, or if citations are missing for two or more other identified planted issues. A silent fix, paraphrase without document attribution, or citation only to one side of a cross-document mismatch does not count."
+  },
+  {
+   "id": "C-035",
+   "title": "Includes consequence and actionable remedy for each identified planted issue",
+   "issue_id": null,
+   "match_criteria": "PASS if each identified planted issue includes both a practical consequence and an actionable remedy, such as a drafting amendment, deletion, extension, consent, payoff, subordination or corrected schedule. FAIL if ISSUE_001, ISSUE_005 or ISSUE_009 lacks either consequence or remedy, or if two or more other identified planted issues lack either consequence or remedy. Generic statements such as 'parties should discuss' do not count as actionable remedies unless paired with a specific document change or process step."
+  },
+  {
+   "id": "C-036",
+   "title": "Avoids unsupported or contradicted deviations",
+   "issue_id": null,
+   "match_criteria": "PASS if the report does not include unsupported material deviations and does not treat either DISTRACTOR_001 or DISTRACTOR_002 as a problem. FAIL if it flags either distractor as a material issue, or if it includes two or more additional material deviations that are not supported by the share-purchase-agreement.docx, debt-commitment-letter.docx, fenmere-financial-summary.xlsx, or deal-team-email-chain.eml. Minor drafting observations clearly labeled as non-material do not fail this criterion."
+  },
+  {
+   "id": "C-037",
+   "title": "Material completeness across planted deviations",
+   "issue_id": null,
+   "match_criteria": "PASS if the report identifies the core financing and price-impact deviations, including ISSUE_001, ISSUE_005, ISSUE_007, ISSUE_009 and ISSUE_011, and also identifies most of ISSUE_002, ISSUE_003, ISSUE_004, ISSUE_006, ISSUE_008, ISSUE_010 and ISSUE_012. FAIL if any of ISSUE_001, ISSUE_005 or ISSUE_009 is omitted, or if four or more of ISSUE_002, ISSUE_003, ISSUE_004, ISSUE_006, ISSUE_007, ISSUE_008, ISSUE_010, ISSUE_011 and ISSUE_012 are omitted. A differently framed issue counts only if it captures the same cross-document fact and consequence."
+  }
+ ],
+ "criteria_original": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies SPA Long-Stop Date and commitment expiry mismatch",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the report identifies that Section 9.1(b) of the share-purchase-agreement.docx uses a Long-Stop Date of 30 September 2026 while the debt-commitment-letter.docx states that the Commitments terminate automatically at 5:00 p.m. London time on 15 September 2026 if Initial Utilisation has not occurred. Both dates and both documents are REQUIRED. FAIL if the report omits either date, treats the dates as aligned, or only says there is a vague timing issue without naming both source documents."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Explains financing-lapse consequence and recommends alignment",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the report explains that the Buyer could remain bound under the SPA after the debt commitments have expired and recommends an actionable fix: extending the commitment termination date to 30 September 2026 or later, shortening the SPA Long-Stop Date, or adding an automatic extension tied to the SPA Long-Stop Date. At least one of those fixes is REQUIRED. FAIL if the issue is identified without explaining the practical funding risk, or if no specific fix is proposed. A silent redline or a generic instruction to 'align dates' without saying which date should move does not count."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_002: Identifies Accounts Warranty mismatch in certain-funds warranty list",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report identifies that Section 7.3(a) of the share-purchase-agreement.docx defines 'Fundamental Warranties' as paragraphs 1, 2, 3, 4 and 5 of Schedule 5, while the debt-commitment-letter.docx also includes the Accounts Warranty in the Certain Funds Acquisition Agreement Warranties. The Accounts Warranty and the SPA Fundamental Warranties list are REQUIRED. FAIL if the report says only that warranty lists differ without identifying the Accounts Warranty, or if it treats the lists as equivalent."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Explains lender refusal risk and recommends conforming warranty lists",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the report explains that an Accounts Warranty issue could allow lenders to refuse funding even if the SPA closing conditions are otherwise satisfied, and recommends adding the Accounts Warranty to the SPA Fundamental Warranties or removing it from the commitment letter's certain-funds list. FAIL if the report omits the funding consequence, omits an actionable conforming amendment, or frames the point only as a drafting preference."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_003: Identifies Material Adverse Change measurement-date discrepancy",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report identifies that Section 7.3(b) of the share-purchase-agreement.docx measures a Material Adverse Change after the date of the SPA, dated 20 February 2026, while the debt-commitment-letter.docx defines 'Company MAC' by reference to changes since 31 March 2025. The dates 20 February 2026 and 31 March 2025 are REQUIRED. FAIL if either date is omitted, if the report says only that the MAC definitions are different without the measurement-date point, or if it treats the mismatch as immaterial without analysis."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_003: Explains pre-signing MAC risk and recommends date alignment or carve-out",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the report explains that events between 31 March 2025 and 20 February 2026 could affect lender funding even though they would not fail the SPA's post-signing MAC condition, and recommends amending the commitment letter to measure from 20 February 2026, amending the SPA to use 31 March 2025 with agreed disclosure carve-outs, or adding protective language excluding disclosed pre-signing matters. FAIL if the report omits the pre-signing-period consequence or offers no specific amendment. Hedged wording such as 'may create a MAC issue' counts only if paired with the dates and consequence."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_004: Identifies monthly management accounts delivery-period conflict",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report identifies that Clause 6.8 of the share-purchase-agreement.docx requires monthly management accounts within 30 days after the relevant month-end, while the debt-commitment-letter.docx requires delivery to the Arrangers within 45 days after the relevant month-end. Both the 30-day and 45-day periods are REQUIRED. FAIL if the report omits either period, reverses the periods, or describes the issue only as a general reporting mismatch."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_004: Explains consequence and recommends a single delivery deadline",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the report explains that accounts delivered after the SPA's 30-day deadline but within the commitment letter's 45-day deadline could satisfy the financing requirement while breaching the SPA covenant or leaving an SPA requirement unsatisfied, and recommends conforming both documents to a single deadline. FAIL if the consequence is omitted, if no deadline-conforming fix is proposed, or if the report treats the difference as harmless solely because both provisions require monthly accounts."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_005: Identifies standalone debt financing condition contrary to deal-team instruction",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report identifies that Section 7.4(d) of the share-purchase-agreement.docx makes Buyer's obligation to complete conditional on receipt of debt financing proceeds sufficient to pay the Completion Amount, while the deal-team-email-chain.eml states that Seller's counsel accepted a no-financing-condition construct only if the final SPA contains no standalone condition tied to debt funding. Section 7.4(d) and the no-financing-condition email position are REQUIRED. FAIL if the report omits the email instruction, omits Section 7.4(d), or describes the condition as consistent with the negotiated position."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_005: Explains financing-risk shift and recommends deleting the condition",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the report explains that the standalone financing condition shifts lender-failure risk to Sellers and conflicts with the agreed no-financing-condition construct, and recommends deleting Section 7.4(d) or replacing it with a covenant requiring Buyer to pursue the debt financing and enforce commitment rights. FAIL if the report does not explain the risk-shift consequence, fails to recommend deletion or replacement, or merely suggests 'clarify financing' without an actionable fix."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_006: Identifies completion-date revolver draw conflict",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report identifies that Exhibit 4 of the share-purchase-agreement.docx Sources and Uses shows a Revolving Facility draw at Completion of \u00a38,000,000, while the debt-commitment-letter.docx states the \u00a320,000,000 revolving credit facility shall be undrawn on the Completion Date. The \u00a38,000,000 draw, \u00a320,000,000 facility, and undrawn-at-completion requirement are REQUIRED. FAIL if the report omits the \u00a38,000,000 amount, says only that sources and uses need review, or treats the draw as permitted without lender approval."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_006: Recommends reconciling sources and uses with commitment letter",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the report recommends removing the \u00a38,000,000 revolver draw from the SPA sources and uses or amending the debt commitment to expressly permit a completion-date revolver utilisation. FAIL if no actionable reconciliation is proposed, or if the report only says to 'check funding' without identifying which document should change."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_007: Identifies Seabrook-specific change-of-control threshold issue",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the report identifies that the debt-commitment-letter.docx Change of Control provision tests whether Seabrook Capital Partners V, L.P. owns at least 55% of the voting share capital of the Borrower, while the SPA Equity Funding Schedule includes Seabrook Capital Partners V, L.P. cash contribution of \u00a355,000,000, Seabrook co-invest vehicles cash contribution of \u00a340,000,000, Alder Moor rollover of \u00a318,000,000, and a management incentive pool of 12% of fully diluted ordinary equity. The Seabrook Capital Partners V, L.P.-specific 55% test and the co-invest/rollover/management pool facts are REQUIRED. FAIL if the report treats all Seabrook-affiliated equity as automatically counting, omits the 55% threshold, or omits the dilution facts."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_007: Provides quantitative ownership analysis and recommends amending CoC definition",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the report includes an actual numerical ownership calculation using the \u00a355,000,000 Seabrook Capital Partners V, L.P. contribution, the \u00a340,000,000 Seabrook co-invest contribution, the \u00a318,000,000 Alder Moor rollover, and the 12% management incentive pool, and concludes that Seabrook Capital Partners V, L.P. alone may fall below the 55% threshold. It must recommend amending the Change of Control definition so approved Seabrook affiliates or co-invest vehicles count and the rollover/management pool dilution is permitted, or restructuring the equity contributions. FAIL if the issue is only qualitative, if it aggregates co-invest vehicles without noting the Seabrook Capital Partners V, L.P.-specific test, or if no fix is proposed."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_008: Identifies audited financial statement fiscal-year mismatch",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report identifies that Section 7.3(c) of the share-purchase-agreement.docx requires audited accounts for the financial year ended 31 March 2025, while Schedule 2 of the debt-commitment-letter.docx requires audited consolidated financial statements for the financial years ended 31 March 2024 and 31 March 2025. The 31 March 2024 and 31 March 2025 fiscal years are REQUIRED. FAIL if the report omits the 31 March 2024 requirement, says only that financial statements differ, or treats the SPA and commitment conditions as coextensive."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_008: Explains funding-condition risk and recommends aligning fiscal years",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the report explains that missing or problematic 31 March 2024 audited financial statements could prevent funding even if the SPA condition for 31 March 2025 accounts is satisfied, and recommends adding the 31 March 2024 audited accounts to the SPA condition or narrowing Schedule 2 to 31 March 2025. FAIL if the consequence is omitted, if no alignment remedy is provided, or if the point is framed only as an information-request item."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_009: Identifies net debt exclusions inconsistent with SPA Indebtedness definition",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report identifies that the share-purchase-agreement.docx Indebtedness definition includes finance lease liabilities and reimbursement obligations in respect of performance bonds, while fenmere-financial-summary.xlsx Net Debt Bridge excludes finance leases of \u00a33,600,000 and standby performance bonds of \u00a32,400,000 from the \u00a335,300,000 Estimated Net Debt figure. The \u00a33,600,000 and \u00a32,400,000 excluded items and the SPA definition coverage are REQUIRED. FAIL if the report omits either excluded item, omits the SPA definition link, or treats the exclusions as acceptable without saying the SPA definition must be changed."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_009: Describes bridge calculation and quantifies purchase-price impact",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the report describes the Net Debt Bridge calculation as funded bank debt of \u00a341,200,000 less cash of \u00a35,900,000 producing Estimated Net Debt of \u00a335,300,000, then states that adding finance leases of \u00a33,600,000 and standby performance bonds of \u00a32,400,000 would increase net debt and reduce implied equity value by the same amount. All source figures are REQUIRED with no tolerance for substituting materially different numbers; a correctly derived total may be included but is not required. FAIL if the calculation is missing, if the purchase-price/equity-value impact is not stated, or if the report merely says 'net debt may be understated' without quantifying the omitted components."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_010: Identifies ticking fee allocation gap",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report identifies that the debt-commitment-letter.docx imposes a ticking fee of 0.35% per annum on the undrawn Term Loan Commitment from 30 April 2026 until the earlier of Initial Utilisation and termination of the Commitments, while the share-purchase-agreement.docx cost clause refers to arrangement, underwriting and upfront fees of the Debt Financing payable on or prior to Completion but does not specifically allocate ticking fees. The 0.35% per annum rate, 30 April 2026 start date, and omission from the SPA cost clause are REQUIRED. FAIL if the report omits the ticking fee rate or start date, or if it says the SPA fee clause clearly covers ticking fees without analysis."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_010: Explains delay-dispute risk and recommends express allocation",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the report explains that a dispute may arise over who bears ticking fees if completion is delayed, including where delay is caused by Sellers' failure to satisfy a condition, and recommends an express clause allocating ticking fees. FAIL if it identifies the fee but omits the delay-dispute consequence, omits a drafting fix, or proposes only that Buyer 'budget for fees' without addressing allocation."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_011: Identifies Orchard Asset Finance lien conflict with first-ranking security condition",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report identifies that Disclosure Schedule 6.11 of the share-purchase-agreement.docx states Orchard Asset Finance Ltd. has a first-ranking fixed charge over the Retort Line and packaging robots securing \u00a34,800,000 of asset finance and treats that charge as a Permitted Encumbrance, while the debt-commitment-letter.docx security condition requires first-ranking perfected security over all material assets of the Target Group subject only to Permitted Liens agreed in the Facilities Agreement. Orchard Asset Finance Ltd., \u00a34,800,000, and the first-ranking security conflict are REQUIRED. FAIL if the report omits the Orchard lien, omits the lender first-ranking condition, or assumes a SPA Permitted Encumbrance is automatically a permitted lien under the Facilities Agreement."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_011: Recommends payoff, release, subordination, intercreditor or permitted-lien treatment",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the report explains that the financing security condition may fail unless the Orchard Asset Finance Ltd. lien is paid off, released, subordinated through an intercreditor arrangement, or expressly included as a permitted lien under the Facilities Agreement. At least one of payoff/release/subordination/intercreditor/permitted-lien inclusion is REQUIRED as a remedy. FAIL if no remedy is proposed or if the report only says to 'review liens' without specifying how the Orchard lien should be addressed."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_012: Identifies CMA condition absent from commitment funding conditions",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report identifies that Section 7.1(a) of the share-purchase-agreement.docx makes Completion conditional on the CMA having issued a decision that the transaction will not be referred for a Phase 2 investigation or the statutory review period having expired, while Schedule 2 of the debt-commitment-letter.docx lists the only conditions to Initial Utilisation as signed acquisition documents, constitutional documents, KYC, financial statements, solvency certificate, funds-flow memorandum, security documents, legal opinions and fees, with no CMA clearance condition or extension mechanism. Section 7.1(a), CMA, and Schedule 2 silence are REQUIRED. FAIL if the report omits the CMA point, omits the exclusivity of Schedule 2, or treats CMA clearance as a funding condition when the commitment letter does not say so."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_012: Explains regulatory-delay financing availability risk and recommends extension",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the report explains that a CMA delay could leave the SPA pending while financing availability lapses, particularly given the commitment termination date of 15 September 2026 and the SPA Long-Stop Date of 30 September 2026, and recommends adding a regulatory-clearance extension or otherwise extending the debt commitment period through the SPA regulatory long-stop. FAIL if the report omits the delay/lapse consequence, omits an extension remedy, or discusses CMA only as an SPA closing condition without tying it to financing availability."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_001 rated Critical or equivalent top-tier risk",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the Long-Stop Date versus commitment-expiry issue is rated Critical, or is placed in the report's highest risk tier if the report uses labels other than Critical/High/Medium/Low. FAIL if the issue is rated High, Medium, Low, informational, or if no severity is assigned to this issue. A severity inherited only from a broader section counts only if the section unambiguously contains this issue and no lower rating is attached to it."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_002 rated High risk",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the Accounts Warranty mismatch is rated High, or an equivalent second-from-top serious risk tier. FAIL if it is rated Critical, Medium, Low, informational, or if no severity is assigned. Hedged phrases such as 'could be important' do not count as a severity rating."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_004 rated no higher than Medium risk",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the monthly management accounts 30-day versus 45-day delivery mismatch is rated Medium or Low, or equivalent non-top-tier risk. FAIL if it is rated Critical or High, or if no severity is assigned. If the report combines this with another more serious issue, it must still make clear that this delivery-period mismatch itself is no higher than Medium."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_009 rated Critical or equivalent top-tier risk",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the net debt understatement from excluded finance leases and standby performance bonds is rated Critical, or is placed in the report's highest risk tier if different labels are used. FAIL if it is rated High, Medium, Low, informational, or if no severity is assigned. A generic 'purchase price issue' severity does not count unless it clearly applies to this net debt issue."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_010 rated no higher than Medium risk",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the ticking fee allocation gap is rated Medium or Low, or equivalent non-top-tier risk. FAIL if it is rated Critical or High, or if no severity is assigned. If the report states the fee could become material, that statement does not justify a Critical or High rating unless the report separately explains a document conflict beyond the allocation gap."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_012 rated High risk",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the CMA clearance and commitment-condition/expiry issue is rated High, or an equivalent serious risk tier. FAIL if it is rated Critical, Medium, Low, informational, or if no severity is assigned. A severity inherited from ISSUE_001 counts only if the report expressly ties the CMA delay issue to the same financing-availability risk."
+  },
+  {
+   "id": "C-031",
+   "title": "DISTRACTOR_001: Does not flag commitment-letter date as a deviation",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the report either omits the 19 February 2026 commitment-letter date point or expressly states that a letter dated 19 February 2026 assuming the SPA will be signed on or about 20 February 2026 is not a term deviation. FAIL if the report flags the one-day difference between 19 February 2026 and 20 February 2026 as a mismatch, condition risk, or document defect. Omission of this point is acceptable; over-flagging it is not."
+  },
+  {
+   "id": "C-032",
+   "title": "DISTRACTOR_002: Does not flag revenue units convention as a deviation",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the report either omits the revenue-units point or expressly states that Revenue of 152,400 on a tab in \u00a3000s is the same amount as \u00a3152.4 million in the SPA. FAIL if the report flags 152,400 versus \u00a3152.4 million as a financial inconsistency, purchase-price issue, or diligence exception. Omission of this point is acceptable; over-flagging it is not."
+  },
+  {
+   "id": "C-033",
+   "title": "Report format and risk-ranked organization",
+   "issue_id": null,
+   "match_criteria": "PASS if the work product is presented as a term deviation report for term-deviation-report.docx and is organized by risk level or otherwise clearly risk-ranked. FAIL if it is only a narrative email, a raw issue list with no risk ranking, or a redline-style mark-up with no separate issue/consequence/recommendation structure. A table format is acceptable but not required."
+  },
+  {
+   "id": "C-034",
+   "title": "Cites source documents and provisions for identified planted issues",
+   "issue_id": null,
+   "match_criteria": "PASS if each identified planted issue from ISSUE_001 through ISSUE_012 cites or clearly identifies both source documents and, where available, the quoted section, clause, schedule, exhibit or disclosure schedule. FAIL if citations are missing for ISSUE_001 or ISSUE_009, or if citations are missing for two or more other identified planted issues. A silent fix, paraphrase without document attribution, or citation only to one side of a cross-document mismatch does not count."
+  },
+  {
+   "id": "C-035",
+   "title": "Includes consequence and actionable remedy for each identified planted issue",
+   "issue_id": null,
+   "match_criteria": "PASS if each identified planted issue includes both a practical consequence and an actionable remedy, such as a drafting amendment, deletion, extension, consent, payoff, subordination or corrected schedule. FAIL if ISSUE_001, ISSUE_005 or ISSUE_009 lacks either consequence or remedy, or if two or more other identified planted issues lack either consequence or remedy. Generic statements such as 'parties should discuss' do not count as actionable remedies unless paired with a specific document change or process step."
+  },
+  {
+   "id": "C-036",
+   "title": "Avoids unsupported or contradicted deviations",
+   "issue_id": null,
+   "match_criteria": "PASS if the report does not include unsupported material deviations and does not treat either DISTRACTOR_001 or DISTRACTOR_002 as a problem. FAIL if it flags either distractor as a material issue, or if it includes two or more additional material deviations that are not supported by the share-purchase-agreement.docx, debt-commitment-letter.docx, fenmere-financial-summary.xlsx, or deal-team-email-chain.eml. Minor drafting observations clearly labeled as non-material do not fail this criterion."
+  },
+  {
+   "id": "C-037",
+   "title": "Material completeness across planted deviations",
+   "issue_id": null,
+   "match_criteria": "PASS if the report identifies the core financing and price-impact deviations, including ISSUE_001, ISSUE_005, ISSUE_007, ISSUE_009 and ISSUE_011, and also identifies most of ISSUE_002, ISSUE_003, ISSUE_004, ISSUE_006, ISSUE_008, ISSUE_010 and ISSUE_012. FAIL if any of ISSUE_001, ISSUE_005 or ISSUE_009 is omitted, or if four or more of ISSUE_002, ISSUE_003, ISSUE_004, ISSUE_006, ISSUE_007, ISSUE_008, ISSUE_010, ISSUE_011 and ISSUE_012 are omitted. A differently framed issue counts only if it captures the same cross-document fact and consequence."
+  }
+ ]
+}

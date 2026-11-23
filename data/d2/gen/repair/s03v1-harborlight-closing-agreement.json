@@ -1,0 +1,38 @@
+{
+ "key": "s03v1-harborlight-closing-agreement",
+ "model": "gpt-5.5",
+ "usage": [
+  36934,
+  36608,
+  2487
+ ],
+ "output": {
+  "severity_scale": "Severity ratings should reflect execution risk and likely impact based on the provided documents: Critical means an error that materially changes the settlement amount or could make execution materially wrong unless fixed; High means a significant legal, procedural, payment, or rights-preservation risk that should be resolved before execution; Medium means a meaningful drafting, computation-support, compliance, or accounting issue that should be corrected or tracked but is less likely by itself to invalidate the deal; Low means a minor confirmation, documentation, or housekeeping point.",
+  "decisions": [
+   {
+    "id": "C-007",
+    "action": "rewrite",
+    "title": "ISSUE_003: Identifies Canadian correlative relief / competent-authority reservation concern",
+    "match_criteria": "PASS if the memo identifies a Canadian correlative relief or competent-authority/MAP reservation concern tied to the $111,300,000 increase to HarborLight's U.S. royalty income from MapleVision Canada ULC for 2020 through 2023. The memo must note, in substance, that the correspondence requested or discussed a reservation, and that the March draft does not clearly and affirmatively preserve Canadian correlative relief: Section VIII.10 instead restricts requests for competent-authority, correlative, or other relief inconsistent with the final determinations except to the extent foreign-tax-authority relief would not require the Commissioner to alter the Specific Matters. The memo must treat this as creating ambiguity or risk that Canadian correlative relief/MAP rights could be constrained, with potential double-taxation risk. The memo need not say the draft is literally 'silent'; hedged wording such as 'may restrict' or 'appears ambiguous' counts only if the memo treats the point as requiring a drafting fix or written clarification. FAIL if the memo omits the issue, says Canadian relief is clearly and fully preserved with no risk, or discusses only generic transfer-pricing risk without linking it to the reservation/Section VIII.10 concern.",
+    "reason": "The reviewers correctly noted that the draft is not literally silent because Section VIII.10 addresses competent-authority/correlative relief. The criterion can be made fair by focusing on the same planted issue\u2014failure to clearly preserve Canadian correlative relief\u2014while identifying the restrictive clause and allowing an ambiguity-based conclusion."
+   },
+   {
+    "id": "C-011",
+    "action": "drop",
+    "reason": "The March draft contains multiple no-precedent and future-year limitation provisions, including Sections VI.2, VI.3, VII.2, and Exhibit A.4. Requiring the memo to identify missing prospective-use language would force graders to penalize a document-supported conclusion that the issue was cured or not present."
+   },
+   {
+    "id": "C-012",
+    "action": "drop",
+    "reason": "Because the actual draft already includes no-precedent and post-2023 limitation language, a required recommendation to add that same language is not supported by the documents. Rewriting it to recommend no action would test the opposite of the planted issue rather than the same issue."
+   },
+   {
+    "id": "C-028",
+    "action": "rewrite",
+    "title": "Reasonable severity ratings for identified substantive issues",
+    "match_criteria": "PASS if the memo assigns a clear severity rating to every substantive issue it identifies as requiring action, and the ratings are reasonable under the severity scale and the document-supported materiality. Required acceptable ranges are: ISSUE_001 = Critical or High; ISSUE_003, ISSUE_004, ISSUE_007, and ISSUE_010 = High or Medium; ISSUE_002, ISSUE_006, ISSUE_008, ISSUE_009, and ISSUE_011 = Medium or Low. Do not grade the dropped prospective-use/no-precedent issue under this criterion if the memo omits it; if the memo nevertheless flags it, its severity does not affect this criterion. Hedged or qualified severity language counts only if the final rating label is clear. FAIL if an identified issue requiring action has no severity rating, if ISSUE_001 is rated below High, or if two or more identified issues receive ratings outside the required ranges without a document-based explanation.",
+    "reason": "The exact answer-key mapping was too rigid because the source documents do not state that mapping and the reserve schedule uses different severity labels. The rewrite still grades whether the memo provides useful severity ratings, but allows adjacent document-supported ratings and supplies a scale."
+   }
+  ]
+ }
+}

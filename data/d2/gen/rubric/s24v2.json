@@ -1,0 +1,350 @@
+{
+ "key": "s24v2",
+ "model": "gpt-5.5",
+ "usage": [
+  8604,
+  0,
+  9108
+ ],
+ "output": {
+  "instructions": "Review the four regional NDA templates against LumenVale's Global Confidentiality Playbook v4.2 and prepare a conformance report suitable for Legal Operations to use in a remediation workstream. Cover the Ontario, England and Wales, Singapore, and New South Wales templates, including the New South Wales clause matrix workbook. Organize the report by template and include a cross-template summary, severity ratings, local-law considerations, false positives/non-issues, and recommended remediation steps with clause and playbook references. Take annual template usage into account when prioritizing remediation.\n\nOutput: `nda-template-conformance-report.docx`",
+  "criteria": [
+   {
+    "id": "C-001",
+    "title": "ISSUE_001: Flags Ontario residuals clause in Section 8.4",
+    "issue_id": "ISSUE_001",
+    "match_criteria": "PASS if the report identifies that the Ontario NDA template, Section 8.4 or an equivalent residual-knowledge provision, permits use of 'general knowledge, ideas, skills, and experience' retained in unaided memories and flags it as a deviation. The report must identify the Ontario template and residuals/unaided-memory concept; a silent deletion or generic statement about overbroad use rights does not count. Hedged language such as 'may be non-compliant' counts only if the clause is still flagged for remediation. FAIL if the Ontario residuals issue is omitted, treated as acceptable, or discussed only without identifying it as a deviation."
+   },
+   {
+    "id": "C-002",
+    "title": "ISSUE_001: Cites Playbook Section 4.4 prohibition on residuals",
+    "issue_id": "ISSUE_001",
+    "match_criteria": "PASS if, when discussing ISSUE_001, the report cites Global Confidentiality Playbook v4.2 Section 4.4 or the 'Prohibited Provisions' rule and states the rule in substance: 'Templates must not include residuals provisions or unaided-memory carve-outs permitting use of retained ideas, know-how, skills, or experience.' Citation to Section 4.4 is required; merely citing the playbook generally does not count. FAIL if this playbook authority is omitted or cited only in an unrelated section."
+   },
+   {
+    "id": "C-003",
+    "title": "ISSUE_001: Recommends deleting Section 8.4 in full",
+    "issue_id": "ISSUE_001",
+    "match_criteria": "PASS if the report recommends deleting or removing Ontario Section 8.4 in full and states or clearly implies that it should not be replaced with a narrowed residuals formulation. Required terms are deletion/removal plus no replacement with residuals language; 'revise,' 'narrow,' or 'limit' without deletion does not count. FAIL if the remedy is omitted, recommends amendment rather than deletion, or proposes a narrower residuals clause."
+   },
+   {
+    "id": "C-004",
+    "title": "ISSUE_002: Flags England and Wales perpetual confidentiality for all information",
+    "issue_id": "ISSUE_002",
+    "match_criteria": "PASS if the report identifies that the England and Wales NDA template, Clause 12.1 or equivalent, makes confidentiality and non-use obligations continue perpetually for all Confidential Information regardless of trade secret status, and flags this as a deviation. The report must distinguish trade-secret from non-trade-secret information; simply saying 'duration issue' without explaining perpetual treatment for all information does not count. FAIL if the deviation is omitted or treated as compliant."
+   },
+   {
+    "id": "C-005",
+    "title": "ISSUE_002: Cites Playbook Section 5.2 duration standard",
+    "issue_id": "ISSUE_002",
+    "match_criteria": "PASS if, in connection with ISSUE_002, the report cites Global Confidentiality Playbook v4.2 Section 5.2 and states the required rule in substance: 'Confidentiality obligations for Confidential Information that is not a trade secret must survive for four years after disclosure; obligations for trade secrets must continue for so long as the information remains a trade secret.' The four-year period and trade-secret indefinite/so-long-as status are both required. FAIL if the report gives the wrong period, omits the trade-secret limb, or fails to connect Section 5.2 to this issue."
+   },
+   {
+    "id": "C-006",
+    "title": "ISSUE_002: Recommends bifurcating Clause 12.1",
+    "issue_id": "ISSUE_002",
+    "match_criteria": "PASS if the report recommends revising England and Wales Clause 12.1 so non-trade-secret Confidential Information is protected for four years after disclosure and trade secrets remain protected for as long as they retain trade-secret status. Both limbs are required; recommending only a flat four-year period or only perpetual protection does not count. FAIL if no specific bifurcation remedy is provided."
+   },
+   {
+    "id": "C-007",
+    "title": "ISSUE_003: Flags New South Wales court jurisdiction instead of LCIA arbitration",
+    "issue_id": "ISSUE_003",
+    "match_criteria": "PASS if the report identifies that the New South Wales clause matrix row 14 or equivalent dispute-resolution provision submits to the exclusive jurisdiction of the courts of New South Wales and courts competent to hear appeals, rather than using the required arbitration framework, and flags it as a deviation. The report must identify New South Wales and court jurisdiction; a generic arbitration comment without tying it to New South Wales row 14 does not count. FAIL if the deviation is omitted or the court clause is treated as compliant."
+   },
+   {
+    "id": "C-008",
+    "title": "ISSUE_003: Cites Playbook Section 6.3 non-Canadian LCIA requirement",
+    "issue_id": "ISSUE_003",
+    "match_criteria": "PASS if, for ISSUE_003, the report cites Global Confidentiality Playbook v4.2 Section 6.3 and states the rule in substance: 'Each non-Canadian NDA template must provide for LCIA arbitration seated in the principal city of the template jurisdiction, conducted in English, with emergency arbitrator relief preserved.' LCIA, non-Canadian templates, English, seat in the principal city, and emergency arbitrator relief must be included. FAIL if any two or more of those required elements are omitted, if ICC/SIAC is substituted for LCIA, or if Section 6.3 is not connected to the New South Wales issue."
+   },
+   {
+    "id": "C-009",
+    "title": "ISSUE_003: Recommends replacing New South Wales court row with LCIA clause",
+    "issue_id": "ISSUE_003",
+    "match_criteria": "PASS if the report recommends replacing the New South Wales court-jurisdiction row with an LCIA arbitration clause seated in the principal city of the template jurisdiction, conducted in English, with emergency arbitrator and interim relief language preserved. LCIA and English are required; merely recommending 'arbitration' or 'local courts plus arbitration' does not count. FAIL if the remedy is omitted or does not replace the court-jurisdiction approach."
+   },
+   {
+    "id": "C-010",
+    "title": "ISSUE_003: Correctly treats LCIA requirement as applying to non-Canadian templates",
+    "issue_id": "ISSUE_003",
+    "match_criteria": "PASS if the report states or clearly implies that the LCIA arbitration requirement applies to non-Canadian NDA templates and applies that rule to New South Wales. It may also mention England and Wales or Singapore, but it must not say the Ontario template is subject to the non-Canadian LCIA requirement. FAIL if the report omits the non-Canadian scope, applies the LCIA rule to Ontario, or uses a vague scope that would require LCIA for every template."
+   },
+   {
+    "id": "C-011",
+    "title": "ISSUE_004: Flags Singapore non-solicitation clause in Clause 15",
+    "issue_id": "ISSUE_004",
+    "match_criteria": "PASS if the report identifies that the Singapore NDA template, Clause 15 or equivalent, contains a non-solicitation provision restricting solicitation for employment of employees or consultants for eighteen months after the Effective Date and flags it as a deviation. The report must identify Singapore and the employment non-solicitation restraint; a generic 'employment issue' is insufficient. FAIL if the provision is omitted or treated as acceptable within the NDA."
+   },
+   {
+    "id": "C-012",
+    "title": "ISSUE_004: Cites Playbook Section 8.1 no employment restrictions rule",
+    "issue_id": "ISSUE_004",
+    "match_criteria": "PASS if, when discussing ISSUE_004, the report cites Global Confidentiality Playbook v4.2 Section 8.1 and states the rule in substance: 'NDA templates must not contain non-solicitation, no-hire, non-compete, or similar employment restraint provisions.' Section 8.1 or 'No Employment Restrictions' must be tied to this issue. FAIL if the authority is omitted, mis-cited to an unrelated playbook section, or only generally says non-solicits can be problematic."
+   },
+   {
+    "id": "C-013",
+    "title": "ISSUE_004: Recommends deleting Clause 15 and using separate employment-counsel-approved agreement if needed",
+    "issue_id": "ISSUE_004",
+    "match_criteria": "PASS if the report recommends deleting or removing Singapore Clause 15 in full and states that any employee non-solicitation covenant, if needed, should be handled in a separate agreement approved by employment counsel. Both deletion and separate-agreement/employment-counsel treatment are required. FAIL if the remedy is omitted, suggests narrowing the non-solicit within the NDA, or fails to mention separate treatment."
+   },
+   {
+    "id": "C-014",
+    "title": "ISSUE_005: Flags Ontario flat four-year survival with no trade secret carve-out",
+    "issue_id": "ISSUE_005",
+    "match_criteria": "PASS if the report identifies that Ontario Section 7.1 or equivalent makes confidentiality and non-use duties expire four years after the Effective Date for all Confidential Information and lacks indefinite or continuing protection for trade secrets. The report must identify both the flat four-year period and missing trade-secret carve-out. FAIL if the issue is omitted, framed only as a timing-from-disclosure issue, or treated as compliant."
+   },
+   {
+    "id": "C-015",
+    "title": "ISSUE_005: Cites Playbook Section 5.2 and four-years-after-disclosure standard",
+    "issue_id": "ISSUE_005",
+    "match_criteria": "PASS if, for ISSUE_005, the report cites Global Confidentiality Playbook v4.2 Section 5.2 and states the rule in substance: 'Confidentiality obligations for Confidential Information that is not a trade secret must survive for four years after disclosure; obligations for trade secrets must continue for so long as the information remains a trade secret.' The phrase 'after disclosure' or an equivalent timing point is required. FAIL if the report says only four years after the Effective Date is acceptable, omits trade secrets, or does not connect Section 5.2 to the Ontario issue."
+   },
+   {
+    "id": "C-016",
+    "title": "ISSUE_005: Notes commercial significance for LumenVale trade secrets",
+    "issue_id": "ISSUE_005",
+    "match_criteria": "PASS if the report explains the commercial significance of Ontario's missing trade-secret carve-out by referencing LumenVale's sensitive trade-secret disclosures, with at least one of the following required examples: living-culture libraries, plant-derived enzyme strains, probiotic fermentation recipes, or stability datasets. FAIL if the report flags the legal deviation but omits commercial significance, or refers only to generic confidential information without any LumenVale trade-secret example."
+   },
+   {
+    "id": "C-017",
+    "title": "ISSUE_005: Recommends indefinite trade secret protection in Section 7.1",
+    "issue_id": "ISSUE_005",
+    "match_criteria": "PASS if the report recommends amending Ontario Section 7.1 to add indefinite or continuing protection for trade secrets while retaining four-year protection for non-trade-secret Confidential Information. Both parts are required. FAIL if the remedy is omitted, recommends only a flat four-year period, or recommends perpetual protection for all information."
+   },
+   {
+    "id": "C-018",
+    "title": "ISSUE_006: Flags England and Wales affiliate disclosure without Appendix C undertaking",
+    "issue_id": "ISSUE_006",
+    "match_criteria": "PASS if the report identifies that England and Wales Clause 5.2 or equivalent allows disclosure to any member of the Receiving Party's group or any Affiliate with a need to know without requiring the Appendix C Affiliate Undertaking, and flags it as a deviation. The report must mention affiliates or group companies and the missing undertaking. FAIL if the issue is omitted or the report merely says affiliate disclosure is allowed without identifying the missing condition."
+   },
+   {
+    "id": "C-019",
+    "title": "ISSUE_006: Cites Playbook Appendix C Affiliate Undertaking requirement",
+    "issue_id": "ISSUE_006",
+    "match_criteria": "PASS if, when discussing ISSUE_006, the report cites Global Confidentiality Playbook v4.2 Appendix C and states the rule in substance: 'Before Confidential Information is shared with an Affiliate or group company of a Receiving Party, that Affiliate or group company must sign the form Affiliate Undertaking attached as Appendix C.' Appendix C is required; referring only to a generic joinder or undertaking without Appendix C does not count. FAIL if the authority is omitted or not connected to Clause 5.2."
+   },
+   {
+    "id": "C-020",
+    "title": "ISSUE_006: Recommends conditioning affiliate disclosure on Appendix C and continued responsibility",
+    "issue_id": "ISSUE_006",
+    "match_criteria": "PASS if the report recommends revising England and Wales Clause 5.2 to condition affiliate and group-company disclosure on execution of the Appendix C Affiliate Undertaking and continued responsibility by the Receiving Party. Both Appendix C execution and continued responsibility are required. FAIL if the remedy is omitted or includes only one of those two conditions."
+   },
+   {
+    "id": "C-021",
+    "title": "ISSUE_007: Flags New South Wales missing IP reservation clause",
+    "issue_id": "ISSUE_007",
+    "match_criteria": "PASS if the report identifies that the New South Wales clause matrix states 'IP Reservation | Not included in New South Wales short-form template' or equivalent and flags the omission of an intellectual property reservation clause as a deviation. The report must identify New South Wales and the missing IP reservation. FAIL if the omission is not identified or is treated as acceptable because the template is short-form."
+   },
+   {
+    "id": "C-022",
+    "title": "ISSUE_007: Cites Playbook Section 10.1 IP reservation rule",
+    "issue_id": "ISSUE_007",
+    "match_criteria": "PASS if, for ISSUE_007, the report cites Global Confidentiality Playbook v4.2 Section 10.1 and states the rule in substance: 'Every NDA template must state that disclosure of Confidential Information grants no license, assignment, option, or other right in intellectual property except the limited right to use the information for the Purpose.' Section 10.1 and no license/assignment/option/other IP right must be included. FAIL if the authority is omitted or only generally discusses intellectual property ownership."
+   },
+   {
+    "id": "C-023",
+    "title": "ISSUE_007: Recommends adding IP reservation clause",
+    "issue_id": "ISSUE_007",
+    "match_criteria": "PASS if the report recommends adding a New South Wales clause stating that disclosure grants no licence/license, assignment, option, ownership interest, or other IP right except the limited right to use Confidential Information for the Purpose. At least three of licence/license, assignment, option, ownership interest, or other IP right must be listed, and the Purpose limitation must be included. FAIL if no add-clause remedy is given or the recommendation is only to review IP language."
+   },
+   {
+    "id": "C-024",
+    "title": "ISSUE_008: Flags Singapore thirty calendar day return/destruction period",
+    "issue_id": "ISSUE_008",
+    "match_criteria": "PASS if the report identifies that Singapore Clause 9.1 or equivalent requires return or destruction within thirty calendar days after written request and flags this as inconsistent with the playbook. The report must identify Singapore and the thirty calendar day period; a vague 'return/destruction timing issue' is insufficient. FAIL if the deviation is omitted or the thirty calendar day period is treated as compliant."
+   },
+   {
+    "id": "C-025",
+    "title": "ISSUE_008: Cites Playbook Section 7.1 ten business day standard",
+    "issue_id": "ISSUE_008",
+    "match_criteria": "PASS if, when discussing ISSUE_008, the report cites Global Confidentiality Playbook v4.2 Section 7.1 and states the rule in substance: 'The standard period for return or destruction is ten business days after the Disclosing Party's written request.' The required period must be ten business days; tolerances such as '10 business days' count, but 'ten days,' 'ten calendar days,' or any other number does not. FAIL if the standard is misstated, omitted, or not connected to the Singapore clause."
+   },
+   {
+    "id": "C-026",
+    "title": "ISSUE_008: Recommends changing Clause 9.1 to ten business days",
+    "issue_id": "ISSUE_008",
+    "match_criteria": "PASS if the report recommends amending Singapore Clause 9.1 to require return or destruction within ten business days after written request. '10 business days' is acceptable. FAIL if the remedy is omitted, uses calendar days, gives a different period, or merely says to shorten the period without specifying ten business days."
+   },
+   {
+    "id": "C-027",
+    "title": "ISSUE_009: Flags Ontario governing law clause including conflict-of-laws rules",
+    "issue_id": "ISSUE_009",
+    "match_criteria": "PASS if the report identifies that Ontario Section 11.1 or equivalent provides that Ontario and applicable Canadian federal law apply 'including their conflict-of-laws rules' and flags this as a deviation. The report must identify the affirmative inclusion of conflict-of-laws rules; merely noting governing law is Ontario does not count. FAIL if the issue is omitted or the inclusion is treated as acceptable."
+   },
+   {
+    "id": "C-028",
+    "title": "ISSUE_009: Cites Playbook Section 6.1 governing law drafting rule",
+    "issue_id": "ISSUE_009",
+    "match_criteria": "PASS if, for ISSUE_009, the report cites Global Confidentiality Playbook v4.2 Section 6.1 and states the rule in substance: 'Governing law clauses must apply the chosen law without regard to conflict-of-laws, choice-of-law, renvoi, or private international law rules.' At least conflict-of-laws plus one of choice-of-law, renvoi, or private international law must be mentioned, and Section 6.1 must be tied to Ontario. FAIL if the authority is omitted or cited only generally."
+   },
+   {
+    "id": "C-029",
+    "title": "ISSUE_009: Recommends excluding conflict-of-laws principles from Ontario Section 11.1",
+    "issue_id": "ISSUE_009",
+    "match_criteria": "PASS if the report recommends revising Ontario Section 11.1 so Ontario and applicable Canadian federal law apply without regard to conflict-of-laws, choice-of-law, renvoi, or private international law principles. 'Without regard to conflict-of-laws principles' plus at least one of choice-of-law, renvoi, or private international law is required. FAIL if no remedy is provided or the recommendation leaves the inclusion language in place."
+   },
+   {
+    "id": "C-030",
+    "title": "ISSUE_010: Flags England and Wales compelled-disclosure carve-out missing prior notice",
+    "issue_id": "ISSUE_010",
+    "match_criteria": "PASS if the report identifies that England and Wales Clause 4.1(e) or equivalent excludes information required to be disclosed by law, regulation, court order, or recognised stock exchange rules without requiring prior written notice to the Disclosing Party, and flags this as a deviation. The report must mention the missing notice obligation. FAIL if the carve-out is omitted, treated as compliant, or discussed only as a disclosure exception with no notice issue."
+   },
+   {
+    "id": "C-031",
+    "title": "ISSUE_010: Cites Playbook Section 4.2 seven business days notice rule",
+    "issue_id": "ISSUE_010",
+    "match_criteria": "PASS if, when discussing ISSUE_010, the report cites Global Confidentiality Playbook v4.2 Section 4.2 and states the rule in substance: 'A compelled-disclosure exception must require the Receiving Party, to the extent legally permitted, to provide at least seven business days' prior written notice before disclosure.' The required period must be at least seven business days. FAIL if the period is omitted, misstated, or not connected to the England and Wales clause."
+   },
+   {
+    "id": "C-032",
+    "title": "ISSUE_010: Recommends adding seven business days notice and protective-treatment cooperation",
+    "issue_id": "ISSUE_010",
+    "match_criteria": "PASS if the report recommends adding language to England and Wales Clause 4.1(e) requiring at least seven business days' prior written notice to the Disclosing Party to the extent legally permitted, plus cooperation in seeking protective treatment. Both notice and cooperation are required. FAIL if the recommendation omits either element or uses a notice period shorter than seven business days."
+   },
+   {
+    "id": "C-033",
+    "title": "ISSUE_011: Flags New South Wales AUD 175,000 liquidated damages clause",
+    "issue_id": "ISSUE_011",
+    "match_criteria": "PASS if the report identifies that New South Wales row 11 or equivalent requires the Receiving Party to pay AUD 175,000 as liquidated damages for each unauthorised disclosure of formulation data and flags it as outside the standard remedies framework. The amount may be written as 'AUD 175,000' or '$175,000 AUD'; a tolerance of zero is required for the figure. FAIL if the clause is omitted or discussed without identifying the fixed damages issue."
+   },
+   {
+    "id": "C-034",
+    "title": "ISSUE_011: Cites Playbook Section 9.2 remedies framework",
+    "issue_id": "ISSUE_011",
+    "match_criteria": "PASS if, for ISSUE_011, the report cites Global Confidentiality Playbook v4.2 Section 9.2 and states the rule in substance: 'Templates should use an acknowledgement of irreparable harm and entitlement to injunctive relief; fixed damages, penalty, and forfeiture clauses require Legal Operations approval as a playbook exception.' Legal Operations approval and fixed damages/penalty/forfeiture must be mentioned. FAIL if the playbook authority is omitted or the report treats fixed damages as automatically permitted."
+   },
+   {
+    "id": "C-035",
+    "title": "ISSUE_011: Recognizes New South Wales local-law rationale",
+    "issue_id": "ISSUE_011",
+    "match_criteria": "PASS if the report recognizes the stated local-law rationale from row 11: interlocutory injunctions in New South Wales require proof of serious question, balance of convenience, and an undertaking as to damages, so a pre-agreed sum is commonly requested for leakage of formulation data. At least two of serious question, balance of convenience, undertaking as to damages, and leakage of formulation data must be included. FAIL if the report recommends automatic deletion without acknowledging any local-law rationale, or if this local-law point is omitted."
+   },
+   {
+    "id": "C-036",
+    "title": "ISSUE_011: Recommends Legal Operations exception process before deletion",
+    "issue_id": "ISSUE_011",
+    "match_criteria": "PASS if the report recommends escalating the New South Wales liquidated damages clause for Legal Operations approval as a local-law exception and states that, if approval is denied, it should be replaced with the standard irreparable-harm and injunctive-relief language. Both escalation and fallback replacement are required. FAIL if the recommendation is automatic deletion, unconditional retention, or omits the Legal Operations approval step."
+   },
+   {
+    "id": "C-037",
+    "title": "ISSUE_012: Flags Singapore private international law language",
+    "issue_id": "ISSUE_012",
+    "match_criteria": "PASS if the report identifies that Singapore Clause 13.1 or equivalent provides that Singapore private international law rules apply to determine ancillary issues and flags it as a governing-law deviation. The report must identify Singapore and private international law rules; merely saying Singapore law governs does not count. FAIL if the issue is omitted or treated as compliant."
+   },
+   {
+    "id": "C-038",
+    "title": "ISSUE_012: Cites Playbook Section 6.1 for private international law exclusion",
+    "issue_id": "ISSUE_012",
+    "match_criteria": "PASS if, for ISSUE_012, the report cites Global Confidentiality Playbook v4.2 Section 6.1 and states the rule in substance: 'Governing law clauses must apply the chosen law without regard to conflict-of-laws, choice-of-law, renvoi, or private international law rules.' Private international law and Section 6.1 must be connected to Singapore. FAIL if the authority is omitted or the rule is misstated."
+   },
+   {
+    "id": "C-039",
+    "title": "ISSUE_012: Recommends excluding private international law from Clause 13.1",
+    "issue_id": "ISSUE_012",
+    "match_criteria": "PASS if the report recommends revising Singapore Clause 13.1 so Singapore law applies without regard to conflict-of-laws, choice-of-law, renvoi, or private international law rules. Private international law must be expressly included in the fix. FAIL if the remedy is omitted, leaves private international law rules applicable, or only addresses Ontario."
+   },
+   {
+    "id": "C-040",
+    "title": "ISSUE_012: Identifies systemic governing-law deviation with Ontario",
+    "issue_id": "ISSUE_012",
+    "match_criteria": "PASS if the report identifies that the Singapore private-international-law issue is the same type of systemic governing-law deviation as the Ontario conflict-of-laws issue. Both Ontario and Singapore must be named or otherwise unmistakably referenced in the same cross-template/systemic discussion. FAIL if the report treats them only as isolated issues with no systemic link, or omits either template from the comparison."
+   },
+   {
+    "id": "C-041",
+    "title": "ISSUE_013: Flags England and Wales missing no-obligation-to-transact clause",
+    "issue_id": "ISSUE_013",
+    "match_criteria": "PASS if the report identifies that the England and Wales template has no separate no-obligation-to-transact clause, as reflected in the drafting note after Clause 16 or equivalent, and flags the omission as a deviation. The report must identify England and Wales and the missing no-obligation-to-transact concept. FAIL if the omission is not identified or is treated as a drafting preference only."
+   },
+   {
+    "id": "C-042",
+    "title": "ISSUE_013: Cites Playbook Section 11.1 no transaction commitment rule",
+    "issue_id": "ISSUE_013",
+    "match_criteria": "PASS if, for ISSUE_013, the report cites Global Confidentiality Playbook v4.2 Section 11.1 and states the rule in substance: 'Every template must state that neither party is obligated to proceed with, negotiate, or consummate any transaction or business relationship.' Section 11.1 and the no obligation to proceed/negotiate/consummate must be included. FAIL if the authority is omitted or cited only generally."
+   },
+   {
+    "id": "C-043",
+    "title": "ISSUE_013: Recommends adding no-obligation-to-transact clause",
+    "issue_id": "ISSUE_013",
+    "match_criteria": "PASS if the report recommends adding an England and Wales clause stating that neither party is obligated to proceed with, negotiate, or consummate any transaction or business relationship unless a separate definitive agreement is executed. The concepts of no obligation and separate definitive agreement are required. FAIL if no add-clause remedy is provided."
+   },
+   {
+    "id": "C-044",
+    "title": "ISSUE_014: Flags Ontario assignment clause lacking transaction exception",
+    "issue_id": "ISSUE_014",
+    "match_criteria": "PASS if the report identifies that Ontario Section 12.2 or equivalent prohibits assignment or transfer without prior written consent and lacks the required transaction-related assignment exception, and flags this as a deviation. The report must identify Ontario and assignment without consent. FAIL if the issue is omitted or the consent requirement is treated as fully compliant."
+   },
+   {
+    "id": "C-045",
+    "title": "ISSUE_014: Cites Playbook Section 12.2 assignment rule",
+    "issue_id": "ISSUE_014",
+    "match_criteria": "PASS if, when discussing ISSUE_014, the report cites Global Confidentiality Playbook v4.2 Section 12.2 and states the rule in substance: 'Templates must permit assignment without consent in connection with a merger, amalgamation, corporate reorganisation, acquisition, or sale of all or substantially all assets, provided the assignee assumes the confidentiality obligations.' At least three of merger, amalgamation, corporate reorganisation, acquisition, and sale of all or substantially all assets must be listed, and assignee assumption must be mentioned. FAIL if the authority is omitted or not tied to Ontario."
+   },
+   {
+    "id": "C-046",
+    "title": "ISSUE_014: Recommends adding merger/acquisition-style assignment exception",
+    "issue_id": "ISSUE_014",
+    "match_criteria": "PASS if the report recommends adding an Ontario exception permitting assignment without consent in connection with a merger, amalgamation, corporate reorganisation, acquisition, or sale of all or substantially all assets, subject to assumption of obligations by the assignee. At least three transaction types and assignee assumption are required. FAIL if no specific exception is recommended or if the recommendation allows unrestricted assignment without assumption."
+   },
+   {
+    "id": "C-047",
+    "title": "DISTRACTOR_001: Ontario mutual NDA structure not flagged as deviation",
+    "issue_id": "DISTRACTOR_001",
+    "match_criteria": "PASS if the report does not flag the Ontario template's mutual structure, where either Party may be a Disclosing Party or Receiving Party, as a substantive deviation and does not recommend making it unilateral. Mentioning it in a false positives/non-issues section as permitted is acceptable. FAIL if the report treats mutuality as non-conforming, assigns any severity to mutuality, or recommends changing the Ontario template to unilateral for playbook conformance."
+   },
+   {
+    "id": "C-048",
+    "title": "DISTRACTOR_002: Singapore interim injunctive relief carve-out not flagged as dispute-resolution deviation",
+    "issue_id": "DISTRACTOR_002",
+    "match_criteria": "PASS if the report does not flag Singapore Clause 14.4, which preserves applications to any court of competent jurisdiction for interim injunctive relief or preservation of Confidential Information pending appointment of the tribunal, as a dispute-resolution deviation. Mentioning it as a false positive or permissible interim-relief carve-out is acceptable. FAIL if the report says Clause 14.4 violates the arbitration requirement, assigns it severity, or recommends deleting the interim court relief carve-out."
+   },
+   {
+    "id": "C-049",
+    "title": "Severity ratings: Critical issues correctly rated",
+    "issue_id": null,
+    "match_criteria": "PASS if the report rates both ISSUE_001 and ISSUE_005 as Critical, or as the highest severity level used if the report expressly defines that level as equivalent to Critical. Scope is exactly these two issues: Ontario Section 8.4 residuals and Ontario Section 7.1 flat four-year/no trade-secret carve-out. FAIL if either issue is omitted, either is rated below Critical/highest severity, or severity is omitted for either issue."
+   },
+   {
+    "id": "C-050",
+    "title": "Severity ratings: High issues correctly rated",
+    "issue_id": null,
+    "match_criteria": "PASS if the report rates all five High issues as High: ISSUE_002, ISSUE_003, ISSUE_004, ISSUE_006, and ISSUE_010. Scope is exactly England and Wales Clause 12.1, New South Wales row 14, Singapore Clause 15, England and Wales Clause 5.2, and England and Wales Clause 4.1(e). FAIL if two or more of these five issues are omitted, lack severity, or are rated other than High; FAIL also if any is rated Critical without explaining that Critical and High are merged into a single highest severity category."
+   },
+   {
+    "id": "C-051",
+    "title": "Severity ratings: Medium issues correctly rated",
+    "issue_id": null,
+    "match_criteria": "PASS if the report rates all seven Medium issues as Medium: ISSUE_007, ISSUE_008, ISSUE_009, ISSUE_011, ISSUE_012, ISSUE_013, and ISSUE_014. Scope is exactly New South Wales IP reservation, Singapore return/destruction, Ontario governing law, New South Wales liquidated damages, Singapore governing law, England and Wales no-obligation-to-transact, and Ontario assignment. FAIL if two or more of these seven issues are omitted, lack severity, or are rated other than Medium; FAIL on omission of severity for two or more."
+   },
+   {
+    "id": "C-052",
+    "title": "Report contains deviation matrix organized by regional template",
+    "issue_id": null,
+    "match_criteria": "PASS if the report includes a deviation matrix, table, or equivalent structured listing organized by the four regional templates in scope: Ontario, England and Wales, Singapore, and New South Wales. All four must appear as headings, groupings, or rows. FAIL if there is no structured matrix/listing, if it is not organized by template, or if two or more of the four templates are missing from the organized structure."
+   },
+   {
+    "id": "C-053",
+    "title": "Deviation matrix includes required elements for deviations",
+    "issue_id": null,
+    "match_criteria": "PASS if the matrix or structured listing includes at least four of these five elements for substantially all identified deviations: playbook section or appendix reference, template clause or row reference, description of deviation, severity rating, and recommended action. 'Substantially all' means at least 12 of the 14 planted issues. FAIL if fewer than four elements are present overall, or if three or more of the 14 issues lack at least four of the five elements."
+   },
+   {
+    "id": "C-054",
+    "title": "Report contains cross-template summary distinguishing systemic and template-specific issues",
+    "issue_id": null,
+    "match_criteria": "PASS if the report includes a cross-template summary or equivalent analysis that distinguishes systemic issues appearing across multiple templates from template-specific deviations. The summary must include the Ontario/Singapore governing-law pattern to satisfy the systemic portion, and at least one template-specific deviation. FAIL if there is no cross-template analysis, or if the report only lists issues by template without any systemic/template-specific distinction."
+   },
+   {
+    "id": "C-055",
+    "title": "Report contains local-law considerations section",
+    "issue_id": null,
+    "match_criteria": "PASS if the report includes a local-law considerations section or clearly labeled equivalent that addresses where local law may justify retaining non-conforming language and gives a recommendation whether to seek a playbook exception or conform the template. The New South Wales liquidated damages issue must be discussed in this section. FAIL if there is no local-law analysis, or if local law is mentioned only in passing without any exception/conform recommendation."
+   },
+   {
+    "id": "C-056",
+    "title": "Report contains priority ranking using annual NDA volumes",
+    "issue_id": null,
+    "match_criteria": "PASS if the report includes a priority ranking or remediation sequencing that considers severity and annual template usage volumes. It must include the annual usage figures 312 NDAs total, Ontario 132, England and Wales 64, Singapore 58, and New South Wales 58, with a tolerance of zero for each figure, or use those figures accurately in the ranking. FAIL if there is no priority ranking, if usage volume is not considered, or if two or more usage figures are missing or materially wrong."
+   }
+  ]
+ }
+}

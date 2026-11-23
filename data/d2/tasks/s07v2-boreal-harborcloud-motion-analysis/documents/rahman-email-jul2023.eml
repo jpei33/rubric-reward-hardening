@@ -1,0 +1,81 @@
+From: Nadia Rahman <nadia.rahman@harborcloud.io>
+To: Marek MacIver <marek.maciver@borealgrocers.ca>
+Cc: Olivia Tan <olivia.tan@harborcloud.io>; Daniel Cho <daniel.cho@harborcloud.io>; Priya Nair <priya.nair@borealgrocers.ca>; Anika Desai <anika.desai@borealgrocers.ca>
+Date: Mon, 10 Jul 2023 18:42:17 -0400
+Subject: CoreDemand SAP Retail connector and throughput remediation plan
+
+Marek,
+
+Thank you for the time this afternoon with Priya, Anika, Olivia and our field engineering team. I appreciate that Boreal has been patient while we have worked through the production issues since the August 29, 2022 launch, and I understand the operational impact when store replenishment teams cannot rely on CoreDemand output for daily ordering and pharmacy-adjacent expiry planning.
+
+I am writing to confirm the technical status and the remediation path we discussed. This is not intended to replace the weekly project tracker, but I want there to be a clear product-owner summary of what HarborCloud accepts is within our responsibility and what we are doing next.
+
+1. SAP Retail connector
+
+The connector deployed for Boreal is not behaving as a native SAP Retail integration in the manner contemplated during solution design. The main defect is in the mapping layer between SAP Retail article/site records and CoreDemand's SKU-location demand objects. The present connector requires a staging transform for certain listing-condition, assortment and unit-of-measure fields, and that transform is causing rejected records and delayed synchronization in Boreal's environment.
+
+We do not dispute that Boreal first raised the recurring connector failure in September 2022 and that it has continued to appear in incident tickets since then. The interim manual reload process used by the Toronto field engineering team reduced the number of failed batches, but it has not resolved the root cause. I also acknowledge that the workaround is not sustainable for Boreal at the current banner and store count because it requires daily exception review by Boreal's IT and replenishment teams.
+
+Our plan is to move Boreal from the existing connector path to the revised SAP Retail ingestion service now in internal QA. Daniel's team will provide a technical note by July 17 describing the new field mappings, expected prerequisites, and cutover steps. Subject to Boreal providing access to the refreshed non-production SAP Retail dataset, we are targeting a controlled UAT deployment during the week of August 14, with production cutover no earlier than the week of September 11. Those dates assume we do not identify data-governance constraints on Boreal's side during UAT.
+
+2. Throughput and dashboard refresh
+
+Boreal's December 12, 2022 escalation identified two separate performance problems: (a) CoreDemand was not processing high-volume SKU-location updates fast enough during promotion and seasonal-range changes; and (b) dashboards were not refreshing at the response time discussed in pre-contract materials when the system was under those loads.
+
+Our current queueing architecture has scale limitations that prevent CoreDemand from sustaining the 60,000 SKU-location updates per hour described in the sales materials, and the November remediation build is intended to close that gap.
+
+Until that build is available, the practical ceiling in Boreal's production environment is materially lower during peak windows. The exact number varies with record mix, promotion density and exception volume, but we have observed backlog formation before the level Boreal planned around for full-chain event loads. The same bottleneck contributes to dashboard latency because the dashboard service waits on completion of the forecast update jobs before presenting the refreshed values.
+
+The short-term mitigation is to split event loads into smaller scheduled batches and to avoid running full promotional recalculations during the morning replenishment window. I appreciate that this is an operational compromise rather than the contracted end state. We will support Boreal's team in setting a revised job calendar this week so that the business users have more predictable data availability while the product fix is being completed.
+
+3. Expiry algorithm
+
+On expiry-sensitive categories, including pharmacy-adjacent and fresh items, the issue is not simply configuration. Our model is over-weighting historical sales velocity and under-weighting remaining shelf-life where store-level expiry observations are sparse. That is why Boreal has seen recommendations that look plausible on aggregate demand but do not properly account for near-dated inventory risk at certain locations.
+
+The data science team has already added Boreal's sample cases to the regression pack for the next model update. We will provide a written explanation of the model adjustment and the acceptance tests before asking Boreal to sign off on any category expansion.
+
+4. Commercial handling while remediation is pending
+
+Olivia has kept me informed that Boreal has continued to pay the monthly subscription fees while documenting defects and asking for remediation. Product and engineering cannot make legal conclusions about the Master Subscription Agreement, and I am not asking you to waive or release anything by continuing with the technical plan. From our side, the objective is to get CoreDemand to the functional state Boreal expected when it selected the platform.
+
+I also understand your concern that issue ownership has felt fragmented. Effective immediately, Daniel Cho will remain the technical lead for Boreal day-to-day, but escalation on the SAP Retail connector, throughput remediation and expiry-algorithm workstream will sit with me as chief product officer. Please direct any product-scope dispute to me directly, with Olivia copied for account coordination.
+
+5. Next steps
+
+Unless you object, we will proceed as follows:
+
+- July 12: joint review of the revised batching calendar for CoreDemand jobs;
+- July 17: HarborCloud technical note on SAP Retail ingestion service and Boreal prerequisites;
+- July 21: delivery of updated defect matrix with owners, severity, target release and acceptance criteria;
+- week of August 14: UAT deployment of revised SAP Retail ingestion service, assuming dataset access is available;
+- September product release: expiry-model adjustment available for Boreal validation; and
+- November remediation build: queueing and worker-pool changes directed at high-volume SKU-location throughput and dashboard latency.
+
+Please confirm whether this accurately captures today's discussion from Boreal's perspective. If Boreal wants a formal executive steering committee session, I can make myself available this Friday morning or Monday afternoon.
+
+Regards,
+
+Nadia Rahman
+Chief Product Officer
+HarborCloud Analytics Pte. Ltd.
+222 Bay Street, Suite 1810
+Toronto, ON M5K 1H6
+nadia.rahman@harborcloud.io
+
+-----Original Message-----
+From: Marek MacIver <marek.maciver@borealgrocers.ca>
+Sent: Monday, July 10, 2023 9:08 AM
+To: Nadia Rahman <nadia.rahman@harborcloud.io>; Olivia Tan <olivia.tan@harborcloud.io>
+Cc: Priya Nair <priya.nair@borealgrocers.ca>; Anika Desai <anika.desai@borealgrocers.ca>
+Subject: Re: CoreDemand escalation - product ownership required
+
+Nadia,
+
+We need a direct answer on today's call. Boreal bought CoreDemand on the basis that it would integrate with SAP Retail and handle our SKU-location volume. The connector failures have been open since September, and the December throughput and expiry issues have not been closed. Please come prepared to state whether these are configuration matters or product limitations, and who at HarborCloud owns the fix.
+
+Marek
+
+Marek MacIver
+Chief Information Officer
+Boreal Grocers Ltd.
+Mississauga, Ontario

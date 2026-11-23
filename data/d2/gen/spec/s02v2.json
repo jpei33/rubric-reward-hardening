@@ -1,0 +1,235 @@
+{
+ "key": "s02v2",
+ "model": "gpt-5.5",
+ "usage": [
+  5876,
+  0,
+  6281
+ ],
+ "output": {
+  "title": "Arbitration Clause vs. Institutional Rules Compliance Audit \u2014 Deviation Report",
+  "slug": "harbourlight-borealis-arbitration-deviation",
+  "work_type": "analyze",
+  "tags": [
+   "arbitration",
+   "dispute-resolution",
+   "institutional-rules",
+   "clause-audit",
+   "england-and-wales",
+   "renewable-energy"
+  ],
+  "matter_summary": "Harbourlight Renewables plc has asked counsel to review the arbitration clause in its platform integration agreement with Borealis Grid Analytics Pte Ltd before commencing arbitration. The dispute concerns an energy-storage optimisation system deployed for offshore wind assets, with Harbourlight asserting claims for system failures and Borealis asserting unpaid milestone invoices. The work product is a deviation report comparing the clause against the Northbridge Dispute Resolution Centre Arbitration Rules and the legal assumptions stated in the matter materials. The report should identify conflicts, gaps, inconsistent figures or dates, and strategic risks from Harbourlight's perspective, with severity ratings and recommended remedies.",
+  "jurisdiction": "England and Wales; London is the arbitral seat, with Ontario law stated as the governing law of the contract",
+  "parties": [
+   {
+    "name": "Harbourlight Renewables plc",
+    "role": "Client; prospective claimant; purchaser of energy-storage optimisation platform"
+   },
+   {
+    "name": "Borealis Grid Analytics Pte Ltd",
+    "role": "Prospective respondent; platform developer and integration services provider"
+   },
+   {
+    "name": "Northbridge Dispute Resolution Centre",
+    "role": "Arbitral institution named in the dispute resolution clause"
+   },
+   {
+    "name": "Fenwick Haldane LLP",
+    "role": "Counsel for Harbourlight"
+   },
+   {
+    "name": "Ravelin Law Chambers",
+    "role": "Counsel for Borealis"
+   }
+  ],
+  "key_facts": [
+   "The relevant contract is the Platform Integration and Support Agreement dated 10 February 2024.",
+   "Harbourlight Renewables plc is the prospective claimant and Borealis Grid Analytics Pte Ltd is the prospective respondent.",
+   "The arbitration clause names the Northbridge Dispute Resolution Centre and refers to rules in force on the Execution Date.",
+   "The Execution Date is 10 February 2024, when the NDRC 2021 Arbitration Rules were in force.",
+   "The current NDRC rules edition is the 2025 Edition, effective 1 May 2025, but the clause points to the 2021 Edition.",
+   "The arbitral seat stated in the clause is London, England.",
+   "The contract governing law stated in the excerpt is Ontario law.",
+   "Harbourlight's claimed damages are GBP 8,750,000, including GBP 2,400,000 for lost export revenue and curtailment losses.",
+   "Borealis has asserted unpaid invoices and service credits totaling GBP 950,000.",
+   "The total amount in controversy is GBP 9,700,000.",
+   "The NDRC 2021 Rules use GBP 4,000,000 as the threshold above which three arbitrators are the default absent party agreement or institutional direction.",
+   "Harbourlight may need urgent interim relief to preserve telemetry records and model-training logs before routine deletion."
+  ],
+  "deliverable_filename": "harbourlight-borealis-deviation-report.docx",
+  "documents": [
+   {
+    "filename": "harbourlight-case-workbook.xlsx",
+    "format": "xlsx",
+    "role": "Case summary workbook containing damages schedules, chronology, urgent-relief facts, and counsel's legal assumptions for the clause audit",
+    "target_tokens": 3300
+   },
+   {
+    "filename": "ravelin-counsel-email.eml",
+    "format": "eml",
+    "role": "Email from Borealis's counsel stating positions on appointment timing, language, confidentiality, and claimed counterclaims",
+    "target_tokens": 1766
+   },
+   {
+    "filename": "platform-agreement-dispute-resolution-excerpt.docx",
+    "format": "docx",
+    "role": "Excerpt of the Platform Integration and Support Agreement containing governing law, dispute resolution, damages, confidentiality, costs, evidence, and signature provisions",
+    "target_tokens": 3600
+   },
+   {
+    "filename": "ndrc-arbitration-rules-2021.docx",
+    "format": "docx",
+    "role": "Institutional arbitration rules and administrative note on editions, tribunal constitution, procedure, interim relief, costs, confidentiality, remedies, and awards",
+    "target_tokens": 10000
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 18.2(a): Any dispute shall be finally resolved by arbitration administered by the Northbridge Dispute Resolution Centre under the NDRC Arbitration Rules in force on the Execution Date of this Agreement.",
+    "second_document": "ndrc-arbitration-rules-2021.docx",
+    "second_evidence_quote": "Administrative Note on Editions: The 2025 Edition of the NDRC Arbitration Rules took effect on 1 May 2025 and supersedes the 2021 Edition for arbitrations commenced on or after that date unless the parties have expressly agreed to apply an earlier edition.",
+    "expected_finding": "The clause freezes the applicable rules to the edition in force on 10 February 2024, which is the 2021 Edition, rather than the 2025 Edition in force when Harbourlight is expected to file. The report should flag the temporal anchoring and the risk that administration under a superseded edition may create procedural friction or require clarification with NDRC.",
+    "severity": "Medium",
+    "remedy": "State in the request for arbitration that Harbourlight relies on the 2021 Edition because the clause expressly fixes the rules as of the Execution Date, and consider asking Borealis to stipulate to either the 2021 Edition or the current 2025 Edition before filing.",
+    "authority": "NDRC 2021 Rules, Administrative Note on Editions"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 18.2(b): The tribunal shall consist of one arbitrator appointed jointly by the parties.",
+    "second_document": "harbourlight-case-workbook.xlsx",
+    "second_evidence_quote": "Dispute Value | Harbourlight damages claim GBP 8,750,000 | Borealis asserted invoices and service credits GBP 950,000 | Total amount in controversy GBP 9,700,000",
+    "expected_finding": "The clause mandates a sole arbitrator even though the total amount in controversy is GBP 9,700,000, above the NDRC default threshold for a three-member tribunal. Party agreement on a sole arbitrator may be allowed, but the report should flag the high-value technical nature of the dispute and the possibility that Borealis or NDRC may press for a three-member tribunal or challenge the suitability of a sole arbitrator.",
+    "severity": "High",
+    "remedy": "Ask NDRC in pre-filing correspondence whether it will honour the sole-arbitrator agreement for a GBP 9.7 million technical dispute, and prepare a fallback position proposing either a specialised sole arbitrator or a three-member tribunal without waiving Harbourlight's clause position.",
+    "authority": "NDRC 2021 Rules, Article 7.2"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 18.2(c): If the parties have not agreed on the sole arbitrator within ten Business Days after service of the notice of arbitration, either party may request immediate appointment by the NDRC Registrar.",
+    "second_document": "ravelin-counsel-email.eml",
+    "second_evidence_quote": "Borealis will not accept Harbourlight's proposed ten-Business-Day appointment timetable and will rely on the twenty-eight-day appointment period stated in the NDRC Rules before any institutional appointment is requested.",
+    "expected_finding": "There is a timing conflict between the contractual ten-business-day appointment trigger and the NDRC Rules' twenty-eight-day period for party agreement before institutional appointment. Borealis has already taken the position that it will rely on the longer rules period, creating a practical gap over when NDRC's appointment power can be invoked.",
+    "severity": "High",
+    "remedy": "Address the conflict in the request for arbitration and ask NDRC to confirm whether it will accept an appointment request after the contractual ten-business-day period or require expiry of the Rules' twenty-eight-day period.",
+    "authority": "NDRC 2021 Rules, Article 8.1"
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 18.2(f): The languages of the arbitration shall be English and Mandarin Chinese.",
+    "second_document": "ravelin-counsel-email.eml",
+    "second_evidence_quote": "Because the platform architecture documents and the Singapore engineering team's internal records are in Mandarin, Borealis expects Mandarin Chinese to be used as the primary language for technical submissions and witness evidence.",
+    "expected_finding": "The clause identifies two arbitration languages but does not designate a primary or controlling language or the language of the award. Borealis's stated expectation that Mandarin will be primary creates a foreseeable dispute over procedure, translations, hearing conduct, and award language.",
+    "severity": "High",
+    "remedy": "Seek an early procedural order making English the controlling language for pleadings, procedural correspondence, hearings, and the award, while permitting Mandarin exhibits or witness evidence with certified translations as directed by the tribunal.",
+    "authority": "NDRC 2021 Rules, Article 13.3"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 18.2(g): The final award shall be issued no later than seventy-five calendar days after the appointment of the arbitrator.",
+    "second_document": "ndrc-arbitration-rules-2021.docx",
+    "second_evidence_quote": "Article 25.4: The tribunal shall use best efforts to submit the draft final award to the Centre within 150 days after the later of the final evidentiary hearing or the last authorised substantive submission.",
+    "expected_finding": "The clause imposes a seventy-five-day award deadline measured from arbitrator appointment, while the Rules contain a 150-day best-efforts target measured from the last hearing or final authorised submission. The difference is both duration and trigger date, making the clause unusually compressed for a GBP 9.7 million cross-border technical dispute.",
+    "severity": "High",
+    "remedy": "Ask Borealis to agree that the contractual award deadline is aspirational or subject to tribunal extension, and alert NDRC that Harbourlight does not want an unrealistic deadline to deter qualified arbitrators or create later set-aside arguments.",
+    "authority": "NDRC 2021 Rules, Article 25.4"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 16.4: Neither party shall recover indirect damages, consequential damages, lost profits, lost export revenue, curtailment losses, or exemplary damages in any arbitration arising out of this Agreement.",
+    "second_document": "harbourlight-case-workbook.xlsx",
+    "second_evidence_quote": "Damages Schedule | Lost export revenue and curtailment losses from delayed battery dispatch | GBP 2,400,000 | Categorised by Harbourlight finance team as consequential loss",
+    "expected_finding": "The damages exclusion may bar or impair a significant portion of Harbourlight's own claim, specifically GBP 2.4 million in lost export revenue and curtailment losses classified as consequential loss. The report should also distinguish any rule-based power to award such losses from the parties' contractual limitation of liability.",
+    "severity": "Critical",
+    "remedy": "Separate direct remediation costs from excluded categories in the damages presentation, evaluate whether Ontario law permits any argument that the losses are direct rather than consequential, and consider whether to plead alternative restitutionary or debt-based theories not captured by the exclusion.",
+    "authority": "NDRC 2021 Rules, Article 35.1"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 18.2(j): The existence of the arbitration, all submissions, all evidence, all hearing materials, and the award shall be kept confidential indefinitely and shall not be disclosed to any person for any purpose.",
+    "second_document": "ndrc-arbitration-rules-2021.docx",
+    "second_evidence_quote": "Article 21.2: Confidentiality obligations under these Rules continue for six years after the final award and do not prevent disclosure required by law, required by a securities exchange, made to enforce or challenge an award, made in related legal proceedings, or made with the written consent of all parties.",
+    "expected_finding": "The clause imposes indefinite confidentiality with no carve-outs, while the Rules provide a six-year period and express exceptions for legal compulsion, exchange requirements, enforcement, challenges, related proceedings, and consent. The no-disclosure wording may create practical impossibilities for Harbourlight if it must report to regulators, notify lenders, or enforce an award.",
+    "severity": "High",
+    "remedy": "Seek a confidentiality protocol incorporating the Rules' exceptions and expressly permitting disclosures to auditors, lenders, insurers, regulators, exchanges, counsel, experts, witnesses, and courts for enforcement or challenge.",
+    "authority": "NDRC 2021 Rules, Article 21.2"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 18.2(k): Each party shall bear its own legal fees, expert fees, and internal costs regardless of the outcome of the arbitration.",
+    "second_document": "ndrc-arbitration-rules-2021.docx",
+    "second_evidence_quote": "Article 27.5: The tribunal shall give effect to any party agreement on cost allocation unless the tribunal determines that the agreed allocation would be manifestly unfair in the circumstances of the case.",
+    "expected_finding": "The clause's each-side-bears-own-costs provision is not necessarily absolute under the Rules because the tribunal retains residual discretion to depart from agreed allocation if it would be manifestly unfair. Harbourlight should not assume the clause entirely forecloses or guarantees cost shifting.",
+    "severity": "Medium",
+    "remedy": "Preserve a request for costs in the prayer for relief while acknowledging the contractual allocation, and develop facts showing why rigid application would be manifestly unfair if Borealis obstructs document production or emergency relief.",
+    "authority": "NDRC 2021 Rules, Article 27.5"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 18.2(l): The parties irrevocably waive any right to appeal, review, challenge, resist recognition of, or seek set-aside of any award on any ground whatsoever.",
+    "second_document": "harbourlight-case-workbook.xlsx",
+    "second_evidence_quote": "Legal Assumptions | For this audit, assume that under the Arbitration Act 1996 as applicable at the London seat, parties may exclude an appeal on a question of law but may not exclude challenges for substantive jurisdiction or serious irregularity.",
+    "expected_finding": "The blanket waiver is broader than the legal assumptions for the London seat permit. It may be ineffective to the extent it purports to waive non-excludable challenges for jurisdiction or serious irregularity, even if an appeal on a question of law can be excluded.",
+    "severity": "High",
+    "remedy": "Treat the waiver as enforceable only to the extent permitted by the Arbitration Act 1996, and avoid relying on it to block non-waivable jurisdictional or serious-irregularity objections.",
+    "authority": "Case workbook legal assumptions; Arbitration Act 1996 assumptions for London seat"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 18.2(h): The arbitration shall proceed on documentary submissions only, with no witness examination, no oral testimony, and no expert evidence unless both parties agree in writing after the tribunal is appointed.",
+    "second_document": "ndrc-arbitration-rules-2021.docx",
+    "second_evidence_quote": "Article 19.1: Subject to mandatory law and any valid party agreement, the tribunal may conduct the arbitration as it considers appropriate, including by receiving witness statements, oral testimony, expert reports, site inspections, demonstrations, and document production.",
+    "expected_finding": "The clause sharply restricts evidence to documents and bars witness and expert evidence absent later written agreement, while the Rules give the tribunal broad evidence-taking discretion subject to valid party agreement. The report should analyse whether the documentary-only wording is a binding procedural agreement or an attempted limitation that may impede fair presentation of complex technical issues.",
+    "severity": "High",
+    "remedy": "Assess whether Harbourlight can obtain Borealis's post-appointment consent to expert evidence, and if not, ask the tribunal to interpret the restriction narrowly or permit necessary expert and witness material to ensure a fair process.",
+    "authority": "NDRC 2021 Rules, Article 19.1"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 18.2: This Section does not mention emergency arbitration, interim measures, court-ordered preservation relief, or any opt-out from emergency procedures.",
+    "second_document": "harbourlight-case-workbook.xlsx",
+    "second_evidence_quote": "Urgent Relief Facts | Borealis telemetry archives for the Moray Firth battery cluster are scheduled for automatic deletion on 15 March 2026 unless a legal hold is imposed.",
+    "expected_finding": "The clause is silent on emergency arbitration and does not opt out, so the NDRC emergency arbitrator procedure remains potentially available under the Rules. This is strategically important because Harbourlight may need urgent preservation of telemetry archives before routine deletion.",
+    "severity": "High",
+    "remedy": "Prepare an emergency arbitrator application and a parallel court-relief analysis, requesting immediate legal hold and preservation orders for telemetry archives, model-training logs, and incident-response records.",
+    "authority": "NDRC 2021 Rules, Articles 16 and 17.6"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 17.1: This Agreement and any non-contractual obligations arising out of or relating to it are governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.",
+    "second_document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "second_evidence_quote": "Section 18.2(e): The juridical seat of arbitration shall be London, England.",
+    "expected_finding": "The contract uses Ontario substantive law while London is the arbitral seat. The report should distinguish merits law from curial law and flag complications for award challenges, procedural powers, appeal waiver analysis, and the treatment of contractual damages limitations.",
+    "severity": "Medium",
+    "remedy": "In the deviation report and draft notice, separate issues governed by Ontario law from procedural and supervisory issues governed by the law of the London seat, and ensure any remedy request is framed consistently with both regimes.",
+    "authority": "Platform Agreement Sections 17.1 and 18.2(e)"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "platform-agreement-dispute-resolution-excerpt.docx",
+    "evidence_quote": "Section 18.2(i): The tribunal may hold procedural conferences or case-management meetings by video link, and doing so shall not change London as the juridical seat.",
+    "why_not_an_issue": "This is not a deviation because remote procedural meetings are compatible with a London seat; the clause expressly preserves the juridical seat."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "ndrc-arbitration-rules-2021.docx",
+    "evidence_quote": "Article 2.4: A reference in an arbitration agreement to 'NDRC', 'Northbridge', or the 'Northbridge Dispute Resolution Centre' shall be treated as a reference to this Centre unless the context clearly indicates another institution.",
+    "why_not_an_issue": "The agreement's use of the full institutional name and the abbreviation NDRC is not a naming defect because the Rules expressly treat those references as equivalent."
+   }
+  ]
+ }
+}

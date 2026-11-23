@@ -1,0 +1,735 @@
+{
+ "task_id": "d2-synth/s15v1-red-mesa-officer-certificate-cp-review",
+ "candidate": "s15v1",
+ "spec": {
+  "title": "Identify Issues in Officer's Certificate for Conditions Precedent to Initial Funding",
+  "slug": "red-mesa-officer-certificate-cp-review",
+  "work_type": "review",
+  "tags": [
+   "finance",
+   "credit-agreement",
+   "conditions-precedent",
+   "officer-certificate",
+   "secured-lending",
+   "due-diligence"
+  ],
+  "matter_summary": "Review the officer's certificate package for the initial funding of a senior secured term loan facility for Red Mesa Battery Components, Inc., a fictional battery-components manufacturer. The work product is a detailed issues memo comparing the certificates, schedules, lien searches, insurance evidence, good-standing materials, and financial covenant calculations against the conditions precedent in the credit agreement excerpts. The planted issues include authorization defects, incorrect bring-down language, stale certificates, missing guarantor materials, lien-basket and default concerns, insurance endorsement gaps, and calculation discrepancies. The matter is set in the United States with a Colorado borrower and a New York-law credit agreement.",
+  "jurisdiction": "United States; Colorado borrower; New York governing law for the credit agreement",
+  "parties": [
+   {
+    "name": "Red Mesa Battery Components, Inc.",
+    "role": "Borrower"
+   },
+   {
+    "name": "Ironwood Private Credit Fund II, L.P.",
+    "role": "Administrative Agent and Lead Lender"
+   },
+   {
+    "name": "Red Mesa Cathode Materials, LLC",
+    "role": "Guarantor and Material Subsidiary"
+   },
+   {
+    "name": "Red Mesa Recycling, Inc.",
+    "role": "Guarantor and Material Subsidiary"
+   },
+   {
+    "name": "Red Mesa Separator Films, LLC",
+    "role": "Subsidiary omitted from Guaranty package"
+   },
+   {
+    "name": "Silver Arroyo Legal Services LLP",
+    "role": "Borrower's counsel"
+   },
+   {
+    "name": "Harbor & Vale LLP",
+    "role": "Administrative Agent's counsel"
+   },
+   {
+    "name": "Great Plains Equipment Finance LLC",
+    "role": "Equipment lender"
+   },
+   {
+    "name": "Prairie Tool Finance, Inc.",
+    "role": "Existing equipment lender"
+   },
+   {
+    "name": "Brenner & Ko LLP, CPAs",
+    "role": "Borrower's auditor"
+   }
+  ],
+  "key_facts": [
+   "The Credit Agreement is dated July 18, 2026.",
+   "The facility is a $142,000,000 senior secured term loan facility.",
+   "The Borrower is Red Mesa Battery Components, Inc., a Colorado corporation.",
+   "The Administrative Agent is Ironwood Private Credit Fund II, L.P.",
+   "The anticipated Initial Funding Date is July 31, 2026.",
+   "The Officer's Certificate and Compliance Certificate are expected to be dated July 28, 2026 unless expressly updated at closing.",
+   "Responsible Officers are the Borrower's chief executive officer, chief financial officer, general counsel, or any senior vice president designated in writing by the chief executive officer.",
+   "The Material Adverse Effect Reference Date under the Credit Agreement is December 31, 2024.",
+   "A Material Subsidiary is any restricted subsidiary representing more than 10% of consolidated revenue or more than 10% of consolidated total assets.",
+   "Section 4.01(c) requires each Material Subsidiary to execute the Guaranty Agreement as a condition to initial funding.",
+   "Section 4.01(i) requires good standing or existence certificates for the Borrower and each Guarantor dated no more than 30 days before the Initial Funding Date.",
+   "Section 7.02 allows purchase-money or equipment-financing liens only up to a $4,500,000 aggregate basket.",
+   "For covenant calculations, Total Funded Debt is $154,800,000 and Adjusted EBITDA is $46,900,000 before any disputed or unexplained adjustments."
+  ],
+  "deliverable_filename": "red-mesa-officer-certificate-issues-memo.docx",
+  "documents": [
+   {
+    "filename": "compliance-certificate.xlsx",
+    "format": "xlsx",
+    "role": "Borrower's compliance certificate with covenant summaries, leverage and fixed-charge calculations, auditor information, and supporting financial covenant schedules.",
+    "target_tokens": 1900
+   },
+   {
+    "filename": "credit-agreement-excerpts.docx",
+    "format": "docx",
+    "role": "Selected excerpts of the Credit Agreement, including definitions, conditions precedent, insurance covenants, financial covenants, negative covenants, and schedules of required guarantors and closing deliverables.",
+    "target_tokens": 12000
+   },
+   {
+    "filename": "good-standing-transmittal.eml",
+    "format": "eml",
+    "role": "Email from Borrower's counsel transmitting good standing and existence certificates and summarizing certificate dates and included entities.",
+    "target_tokens": 1800
+   },
+   {
+    "filename": "insurance-certificate.docx",
+    "format": "docx",
+    "role": "Certificate of liability and property insurance, including policy schedule, certificate holder information, additional insured and lender loss payable fields, remarks, and open claims schedule.",
+    "target_tokens": 3500
+   },
+   {
+    "filename": "officer-certificate.docx",
+    "format": "docx",
+    "role": "Officer's certificate delivered for initial funding, including signer recitals, representation bring-down, no-default certification, MAE certification, schedule of guaranty signatories, and incumbency attachments.",
+    "target_tokens": 3000
+   },
+   {
+    "filename": "solvency-certificate.docx",
+    "format": "docx",
+    "role": "Solvency certificate delivered under the Credit Agreement, including date, responsible officer recitals, solvency conclusions, and scope limitations.",
+    "target_tokens": 1800
+   },
+   {
+    "filename": "subsidiary-financial-summary.xlsx",
+    "format": "xlsx",
+    "role": "Revenue and asset breakdown by subsidiary for determining Material Subsidiary status under the Credit Agreement.",
+    "target_tokens": 1000
+   },
+   {
+    "filename": "ucc-search-results.docx",
+    "format": "docx",
+    "role": "UCC, tax lien, and judgment search results for the Borrower and subsidiaries, including identified equipment-financing filings and search notes.",
+    "target_tokens": 5000
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "officer-certificate.docx",
+    "evidence_quote": "I, Victor Salcedo, President of Red Mesa Cathode Materials, LLC, a Texas limited liability company and subsidiary of the Borrower, hereby certify in connection with the initial borrowing under the Credit Agreement.",
+    "second_document": "credit-agreement-excerpts.docx",
+    "second_evidence_quote": "\"Responsible Officer\" means, with respect to the Borrower, the chief executive officer, chief financial officer, general counsel, or any senior vice president of the Borrower designated in writing by the chief executive officer to deliver certificates under the Loan Documents.",
+    "expected_finding": "The Officer's Certificate is signed by Victor Salcedo, who is president of a subsidiary, not a Responsible Officer of the Borrower. The condition in Section 4.01(a) is not satisfied by a certificate signed by an unauthorized subsidiary officer.",
+    "severity": "Critical",
+    "remedy": "Require the Officer's Certificate to be re-executed by an eligible Responsible Officer of Red Mesa Battery Components, Inc., such as Elena Park as CEO, Martin Voss as CFO, or Jamila Hart as General Counsel.",
+    "authority": "Credit Agreement \u00a71.01 and \u00a74.01(a)"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "officer-certificate.docx",
+    "evidence_quote": "Each representation and warranty of each Loan Party set forth in the Loan Documents is true and correct in all material respects as of the date hereof and as of the Initial Funding Date.",
+    "second_document": "credit-agreement-excerpts.docx",
+    "second_evidence_quote": "The representations and warranties shall be true and correct in all material respects, except that any representation or warranty qualified by materiality or Material Adverse Effect shall be true and correct in all respects.",
+    "expected_finding": "The representation bring-down applies a single materiality qualifier to all representations, including those already qualified by materiality or Material Adverse Effect. This creates an impermissible double-materiality formulation and does not track Section 4.01(a)(i).",
+    "severity": "High",
+    "remedy": "Revise and re-execute the Officer's Certificate so that unqualified representations are brought down in all material respects and already materiality-qualified or MAE-qualified representations are brought down in all respects.",
+    "authority": "Credit Agreement \u00a74.01(a)(i)"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "solvency-certificate.docx",
+    "evidence_quote": "This Solvency Certificate is dated May 29, 2026 and speaks only as of May 29, 2026, before giving effect to any facts or events arising after that date.",
+    "second_document": "solvency-certificate.docx",
+    "second_evidence_quote": "For avoidance of doubt, this Certificate does not give effect to the June 21, 2026 Sparks electrolyte spill or the June 27, 2026 Great Plains Equipment Finance LLC equipment note.",
+    "expected_finding": "The Solvency Certificate is stale for a July 31, 2026 initial funding because it is dated more than two months before funding and expressly excludes two intervening events. It does not satisfy the closing-date solvency certificate requirement.",
+    "severity": "High",
+    "remedy": "Require Martin Voss, the Borrower's CFO, to deliver an updated Solvency Certificate dated as of the Initial Funding Date or within the timing permitted by the Credit Agreement and expressly reflecting the Sparks spill and Great Plains financing.",
+    "authority": "Credit Agreement \u00a74.01(h)"
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "subsidiary-financial-summary.xlsx",
+    "evidence_quote": "Revenue Breakdown | Red Mesa Separator Films, LLC | Limited Liability Company | Nevada | $24,000,000 | 8.3% | No | Separator-film production line.",
+    "second_document": "subsidiary-financial-summary.xlsx",
+    "second_evidence_quote": "Asset Breakdown | Red Mesa Separator Films, LLC | Limited Liability Company | Nevada | $27,000,000 | 11.2% | Yes | Includes coated-film equipment and leased clean-room buildout.",
+    "expected_finding": "Red Mesa Separator Films, LLC is a Material Subsidiary under the asset test because it represents 11.2% of consolidated total assets, even though it is below the 10% revenue threshold. The Guaranty package omits an entity required to be a Guarantor.",
+    "severity": "Critical",
+    "remedy": "Require Red Mesa Separator Films, LLC to execute the Guaranty Agreement and all related joinder, collateral, secretary's certificate, lien-search, and good-standing deliverables before initial funding.",
+    "authority": "Credit Agreement \u00a71.01 and \u00a74.01(c)"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "ucc-search-results.docx",
+    "evidence_quote": "Search Result 4 | Debtor: Red Mesa Separator Films, LLC | Secured Party: Prairie Tool Finance, Inc. | Filing No. NV-2024-908331 | Collateral: coating-line ovens and related equipment | Secured Amount: $2,200,000.",
+    "second_document": "ucc-search-results.docx",
+    "second_evidence_quote": "Search Result 5 | Debtor: Red Mesa Separator Films, LLC | Secured Party: Great Plains Equipment Finance LLC | Filing No. NV-2026-441092 | Collateral: film slitter and clean-room conveyance system | Secured Amount: $3,600,000.",
+    "expected_finding": "The two equipment-financing liens against Red Mesa Separator Films, LLC total $5,800,000, exceeding the $4,500,000 aggregate permitted-lien basket by $1,300,000. This creates a lien-basket issue under the negative covenants.",
+    "severity": "High",
+    "remedy": "Require payoff, release, subordination, or Administrative Agent consent for enough equipment-financing debt and liens to bring the aggregate amount within the $4,500,000 basket before funding.",
+    "authority": "Credit Agreement \u00a77.01 and \u00a77.02"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "officer-certificate.docx",
+    "evidence_quote": "No Default or Event of Default has occurred and is continuing, and no Default or Event of Default would result from the making of the Term Loan on the Initial Funding Date.",
+    "second_document": "ucc-search-results.docx",
+    "second_evidence_quote": "Search Result 5 notes: the Great Plains Equipment Finance LLC transaction closed on June 27, 2026 for a stated principal amount of $3,600,000, and no Administrative Agent consent letter was included in the search package.",
+    "expected_finding": "The no-default certification is questionable because the Great Plains financing may breach the additional indebtedness and lien covenants, especially when aggregated with the Prairie Tool financing. The absence of an Administrative Agent consent letter heightens the concern.",
+    "severity": "High",
+    "remedy": "Require the Borrower to provide evidence of permitted-basket capacity or written Administrative Agent consent, and revise the no-default certification if the financing was not permitted.",
+    "authority": "Credit Agreement \u00a74.01(a)(ii), \u00a77.01 and \u00a77.02"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "officer-certificate.docx",
+    "evidence_quote": "Since December 31, 2025, there has been no event, circumstance, development, or condition that has had or could reasonably be expected to have a Material Adverse Effect.",
+    "second_document": "credit-agreement-excerpts.docx",
+    "second_evidence_quote": "\"MAE Reference Date\" means December 31, 2024, and the certificate delivered under Section 4.01(a)(iii) shall certify the absence of any Material Adverse Effect since the MAE Reference Date.",
+    "expected_finding": "The Officer's Certificate uses December 31, 2025 as the MAE reference date, but the Credit Agreement requires December 31, 2024. The wrong date leaves calendar year 2025 outside the certified period.",
+    "severity": "High",
+    "remedy": "Correct and re-execute the Officer's Certificate to certify no Material Adverse Effect since December 31, 2024, and confirm whether any 2025 events require disclosure.",
+    "authority": "Credit Agreement \u00a74.01(a)(iii)"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "insurance-certificate.docx",
+    "evidence_quote": "Property Policy PR-77-4902 | Carrier: Northlake Specialty Insurance Company | Lender Loss Payee: Ironwood Private Credit Fund II, L.P. | Additional Remarks: none.",
+    "second_document": "insurance-certificate.docx",
+    "second_evidence_quote": "Commercial General Liability Policy GL-31-8840 | Additional Insured in favor of certificate holder: No | Waiver of Subrogation: Yes.",
+    "expected_finding": "The property policy names Ironwood without the required 'as Administrative Agent' capacity, and the general liability policy does not show Ironwood as an additional insured. Both items fail to match the insurance requirements for closing.",
+    "severity": "High",
+    "remedy": "Obtain revised certificates and endorsements naming Ironwood Private Credit Fund II, L.P., as Administrative Agent, as lender loss payee on property coverage and as additional insured on liability coverage.",
+    "authority": "Credit Agreement \u00a74.01(g) and \u00a76.06"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "good-standing-transmittal.eml",
+    "evidence_quote": "Attached are certificates for Red Mesa Battery Components, Inc. dated July 14, 2026; Red Mesa Cathode Materials, LLC dated June 27, 2026; and Red Mesa Recycling, Inc. dated July 12, 2026.",
+    "second_document": "subsidiary-financial-summary.xlsx",
+    "second_evidence_quote": "Asset Breakdown | Red Mesa Separator Films, LLC | Limited Liability Company | Nevada | $27,000,000 | 11.2% | Yes | Includes coated-film equipment and leased clean-room buildout.",
+    "expected_finding": "The good-standing package omits Red Mesa Separator Films, LLC, which is a Material Subsidiary under the asset test. In addition, the Red Mesa Cathode Materials, LLC certificate is dated June 27, 2026, which is more than 30 days before the July 31, 2026 Initial Funding Date.",
+    "severity": "High",
+    "remedy": "Obtain a current Nevada good-standing or existence certificate for Red Mesa Separator Films, LLC and a refreshed Texas good-standing certificate for Red Mesa Cathode Materials, LLC dated within the 30-day window.",
+    "authority": "Credit Agreement \u00a74.01(i)"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "insurance-certificate.docx",
+    "evidence_quote": "Open Claims Schedule | Date of Loss: 06/21/2026 | Location: Sparks, Nevada | Description: electrolyte spill affecting separator-film inventory and floor coating | Estimated Loss: $3,800,000 | Status: open.",
+    "second_document": "officer-certificate.docx",
+    "second_evidence_quote": "Since December 31, 2025, there has been no event, circumstance, development, or condition that has had or could reasonably be expected to have a Material Adverse Effect.",
+    "expected_finding": "The Sparks electrolyte spill should be analyzed in connection with the MAE bring-down because the Officer's Certificate contains a no-MAE certification but does not disclose or address an open $3,800,000 operational loss. The issue is heightened because the certificate also uses the wrong MAE reference date.",
+    "severity": "Medium",
+    "remedy": "Request supplemental disclosure describing the Sparks spill, insurance recoveries, operational impact, inventory loss, customer impact, and management's analysis of whether the incident could reasonably be expected to have a Material Adverse Effect.",
+    "authority": "Credit Agreement \u00a74.01(a)(iii)"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "compliance-certificate.xlsx",
+    "evidence_quote": "Auditor | Brenner & Ko LLP, CPAs | Firm profile supplied by Borrower: independent regional accounting firm with offices in Fresno, California and Reno, Nevada; not registered as a public accounting firm.",
+    "second_document": "credit-agreement-excerpts.docx",
+    "second_evidence_quote": "The Borrower shall have delivered audited consolidated financial statements prepared by an independent registered public accounting firm of recognized national standing.",
+    "expected_finding": "The auditor information raises a closing deliverable concern because Brenner & Ko LLP is described as a regional firm and not a registered public accounting firm, while Section 4.01(e) requires an independent registered public accounting firm of recognized national standing.",
+    "severity": "Medium",
+    "remedy": "Request confirmation acceptable to the Administrative Agent that Brenner & Ko LLP satisfies the Section 4.01(e) standard, or require audited financial statements from an accounting firm meeting the stated requirement.",
+    "authority": "Credit Agreement \u00a74.01(e)"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "compliance-certificate.xlsx",
+    "evidence_quote": "Leverage Calculation | Total Funded Debt | $154,800,000 | Adjusted EBITDA | $46,900,000 | Reported Total Leverage Ratio | 3.12x.",
+    "second_document": "credit-agreement-excerpts.docx",
+    "second_evidence_quote": "Total Leverage Ratio means, as of any date of determination, the ratio of Total Funded Debt as of such date to Consolidated Adjusted EBITDA for the most recently ended four fiscal quarter period.",
+    "expected_finding": "The reported 3.12x leverage ratio does not reconcile to the stated figures because $154,800,000 divided by $46,900,000 is approximately 3.30x. The discrepancy may reflect an arithmetic error or undisclosed EBITDA adjustments and should be resolved before relying on the compliance certificate.",
+    "severity": "High",
+    "remedy": "Request the full leverage-ratio backup schedule, require the Borrower to explain any adjustments producing 3.12x, and obtain a corrected Compliance Certificate if the ratio should be approximately 3.30x.",
+    "authority": "Credit Agreement \u00a74.01(f) and \u00a77.11(a)"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "good-standing-transmittal.eml",
+    "evidence_quote": "The Nevada Secretary of State document for Red Mesa Recycling, Inc. is titled \"Certificate of Existence with Status in Good Standing\" and is dated July 12, 2026.",
+    "why_not_an_issue": "This is not a defect because the Credit Agreement permits either good standing certificates or certificates of existence, as applicable, and the quoted Nevada certificate expressly states good-standing status and is within the 30-day freshness period."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "insurance-certificate.docx",
+    "evidence_quote": "Certificate Holder Address: Ironwood Private Credit Fund II, L.P., 600 Brazos Street, Suite 1900, Austin, Texas 78701; Remarks: closing-room address designated by Ironwood for insurance certificates only.",
+    "why_not_an_issue": "The different address should not be flagged because the insurance certificate itself states that Ironwood designated this closing-room address for insurance certificates, and the issue is capacity and endorsements, not the mailing address."
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies wrong signatory",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo identifies that the Officer's Certificate is signed by Victor Salcedo, President of Red Mesa Cathode Materials, LLC, and that this is deficient because he is not a Responsible Officer of the Borrower, Red Mesa Battery Components, Inc. FAIL if the memo does not flag the signatory as deficient, only says to 'confirm authority' without concluding there is a signing problem, or omits that Victor Salcedo is a subsidiary officer rather than a Borrower officer."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Cites Responsible Officer definition correctly",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo references the Credit Agreement definition of 'Responsible Officer' as limited to the Borrower's chief executive officer, chief financial officer, general counsel, or any senior vice president of the Borrower designated in writing by the chief executive officer, and explains why Victor Salcedo does not qualify. FAIL if the memo flags the signatory issue but does not reference or accurately describe the Responsible Officer definition."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Recommends re-execution by a proper Borrower Responsible Officer",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo recommends that the Officer's Certificate be re-executed by an eligible Responsible Officer of Red Mesa Battery Components, Inc., such as its chief executive officer, chief financial officer, general counsel, or a properly designated senior vice president. FAIL if no specific remedial action is recommended, or if the memo recommends only that Red Mesa Cathode Materials, LLC ratify Victor Salcedo's signature."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_003: Identifies stale Solvency Certificate",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo identifies that the Solvency Certificate is dated May 29, 2026 and speaks only as of May 29, 2026, which is more than two months before the July 31, 2026 Initial Funding Date, making it stale for closing. FAIL if the memo does not flag the staleness of the Solvency Certificate date, or if it treats the May 29, 2026 date as acceptable without analysis."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Notes excluded intervening events",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo notes both required intervening events expressly excluded from the Solvency Certificate: the June 21, 2026 Sparks electrolyte spill and the June 27, 2026 Great Plains Equipment Finance LLC equipment note. FAIL if the memo omits either the Sparks spill or the Great Plains financing as a reason the Solvency Certificate is unreliable as of the Initial Funding Date."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Recommends updated Solvency Certificate",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo recommends an updated or re-executed Solvency Certificate dated as of, or sufficiently proximate to, the July 31, 2026 Initial Funding Date and expressly reflecting the Sparks electrolyte spill and Great Plains Equipment Finance LLC equipment note. FAIL if no remedial action is recommended, or if the recommendation is only to 'confirm solvency' without requiring an updated certificate."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_004: Identifies Red Mesa Separator Films, LLC as missing Material Subsidiary guarantor",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo identifies that Red Mesa Separator Films, LLC is omitted from the Guaranty package even though it is a Material Subsidiary. FAIL if the memo does not flag Red Mesa Separator Films, LLC as a missing Guarantor, or if it incorrectly treats the subsidiary as immaterial solely because its revenue is below the 10% threshold."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Explains asset-test basis for Material Subsidiary status",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo explains that Red Mesa Separator Films, LLC is a Material Subsidiary under the asset test because the materials show it has 11.2% of consolidated total assets, exceeding the Credit Agreement's more-than-10% Material Subsidiary asset threshold. Required: the 11.2% asset percentage, the more-than-10% threshold, and an explanation that asset-test status is sufficient even if the revenue test is not met. The specific asset dollar amount is illustrative/source-specific and may be stated as $27,000,000 from the subsidiary financial summary or $20,500,000 from the compliance certificate; either is acceptable if the memo relies on the 11.2% asset percentage. Revenue figures are required only if the memo discusses the revenue test. Hedged wording counts only if the memo still treats Red Mesa Separator Films, LLC as a closing issue requiring guarantor inclusion or waiver. FAIL if the memo omits the asset-test basis, omits the relevant percentage or threshold, or treats the entity as immaterial solely because revenue is below 10%."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Cites Section 4.01(c) and recommends guaranty deliverables",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo cites Section 4.01(c) as requiring each Material Subsidiary to execute the Guaranty Agreement and recommends that Red Mesa Separator Films, LLC deliver the Guaranty Agreement and related joinder, collateral, secretary's certificate, lien-search, and good-standing materials before initial funding. FAIL if Section 4.01(c) is not cited for this issue, or if the memo does not recommend adding Red Mesa Separator Films, LLC to the closing deliverables."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_005: Identifies equipment-financing liens exceeding Section 7.02 basket",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo identifies both Red Mesa Separator Films, LLC equipment-financing filings: Prairie Tool Finance, Inc. for $2,200,000 and Great Plains Equipment Finance LLC for $3,600,000, calculates the aggregate as $5,800,000, and notes that this exceeds the $4,500,000 Section 7.02 basket by $1,300,000. A rounding tolerance of $0 is expected because the figures are stated exactly. FAIL if the memo does not perform the aggregation calculation, omits either financing, or does not identify the basket excess."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Notes Great Plains consent gap",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo notes that the Great Plains Equipment Finance LLC transaction closed on June 27, 2026 for $3,600,000 and that no Administrative Agent consent letter was included in the search package. FAIL if the memo omits the absence of Administrative Agent consent in discussing the equipment-financing lien issue."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Recommends payoff, release, subordination, or consent",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo recommends a concrete fix for the Section 7.02 basket excess, such as payoff, release, subordination, or Administrative Agent consent sufficient to bring the aggregate equipment-financing liens within the $4,500,000 basket before funding. FAIL if no remedial action is recommended, or if the memo merely says the liens should be 'addressed' without identifying a corrective step."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_006: Connects Great Plains financing to no-default certification",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo identifies that the Officer's Certificate's statement that no Default or Event of Default has occurred and is continuing is questionable because the June 27, 2026 Great Plains Equipment Finance LLC financing for $3,600,000 may breach the debt or lien restrictions when aggregated with the Prairie Tool Finance, Inc. financing. Hedged wording such as 'may be inaccurate' or 'potentially inaccurate' is acceptable for this issue if the memo still treats it as a closing issue. FAIL if the memo does not connect the Great Plains financing to the accuracy of the no-default certification."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_006: Recommends evidence of capacity or Administrative Agent consent",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo recommends that the Borrower provide evidence of permitted-basket capacity or written Administrative Agent consent, and that the no-default certification be revised if the financing was not permitted. FAIL if no remedy is recommended, or if the recommendation does not address both the underlying financing issue and the certificate accuracy issue."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_007: Identifies wrong MAE Reference Date",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo identifies that the Officer's Certificate certifies no Material Adverse Effect since December 31, 2025, but the Credit Agreement defines the MAE Reference Date as December 31, 2024 and requires the Section 4.01(a)(iii) certificate to use that date. FAIL if the memo does not flag the MAE reference date discrepancy, or if it states the certificate date is correct."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_007: Explains unaddressed calendar-year gap",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo explains that using December 31, 2025 instead of December 31, 2024 leaves calendar year 2025 outside the certified no-MAE period. FAIL if the date discrepancy is noted but the memo does not explain why the wrong date matters."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_007: Recommends correction to December 31, 2024",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo recommends correcting and re-executing the Officer's Certificate to certify no Material Adverse Effect since December 31, 2024 and to confirm whether any 2025 events require disclosure. FAIL if no remedial action is recommended, or if the memo recommends a date other than December 31, 2024."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_008: Identifies missing Administrative Agent capacity on property policy",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo identifies that Property Policy PR-77-4902 with Northlake Specialty Insurance Company names Ironwood Private Credit Fund II, L.P. as lender loss payee but omits the required 'as Administrative Agent' capacity. FAIL if this deficiency is not flagged, or if the memo treats naming Ironwood without capacity as sufficient."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_008: Identifies missing additional insured status on liability policy",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo identifies that Commercial General Liability Policy GL-31-8840 shows 'Additional Insured in favor of certificate holder: No' and flags this as a closing insurance deficiency. FAIL if the memo does not flag the missing additional insured status, or if it treats the waiver of subrogation as curing the missing additional insured endorsement."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Recommends revised insurance certificates and endorsements",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo recommends obtaining revised certificates and endorsements naming Ironwood Private Credit Fund II, L.P., as Administrative Agent, as lender loss payee on property coverage and as additional insured on liability coverage. FAIL if no concrete insurance remedy is recommended, or if the remedy addresses only the address or certificate holder field."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Identifies missing good-standing or existence certificate for Red Mesa Separator Films, LLC",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo identifies that the good-standing package omits Red Mesa Separator Films, LLC, even though it is a Material Subsidiary under the asset test. FAIL if the memo does not flag the missing Red Mesa Separator Films, LLC good-standing or existence certificate."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_009: Identifies stale Red Mesa Cathode Materials, LLC certificate",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo identifies that the good-standing/existence certificate for Red Mesa Cathode Materials, LLC is stale because the documents date it either June 27, 2026 in the good-standing transmittal or June 30, 2026 in the Officer's Certificate schedule, and either date is more than 30 days before the July 31, 2026 Initial Funding Date under Section 4.01(i). Required: identify Red Mesa Cathode Materials, LLC, state that the certificate is outside the 30-day freshness window, and cite or accurately describe the Section 4.01(i) freshness requirement. The exact conflicting date and jurisdiction are illustrative and need not be resolved. Hedged wording counts if the memo concludes the certificate should be treated as stale unless refreshed. FAIL if the memo omits the stale Red Mesa Cathode Materials, LLC certificate issue or treats the June 27/June 30 certificate as timely."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_009: Recommends current certificates under Section 4.01(i)",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo recommends obtaining both (1) a current good-standing, existence, or local-equivalent certificate for Red Mesa Separator Films, LLC from its applicable/finally confirmed jurisdiction of organization, because it is a Material Subsidiary and omitted from the package, and (2) a refreshed good-standing, existence, or local-equivalent certificate for Red Mesa Cathode Materials, LLC from its applicable/finally confirmed jurisdiction of organization, dated within the 30-day Section 4.01(i) window for the July 31, 2026 Initial Funding Date. Required: both entities, current/refreshed certificates, and the 30-day Section 4.01(i) timing requirement. Specific jurisdictions such as Nevada, Colorado, Delaware, or Texas are illustrative/source-dependent; the memo need not resolve conflicting jurisdiction references if it calls for certificates from the applicable or confirmed jurisdiction. Hedged wording counts if it still requires the certificates before funding or waiver. FAIL if no remedy is recommended, if the remedy addresses only one of the two certificate problems, or if it requires only informal confirmation rather than a current/refreshed certificate or waiver."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Flags Sparks spill for MAE analysis",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo discusses the June 21, 2026 Sparks, Nevada electrolyte spill, the $3,800,000 estimated loss, and its open status in connection with the Officer's Certificate no-MAE certification. FAIL if the Sparks spill is not discussed in the context of the MAE bring-down or condition precedent analysis."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_010: Recommends supplemental disclosure and MAE analysis",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo recommends requesting supplemental disclosure describing the Sparks spill, insurance recoveries, operational impact, inventory loss, customer impact, and management's analysis of whether the incident could reasonably be expected to have a Material Adverse Effect. PASS also if the memo lists at least four of those six categories and clearly requests an MAE analysis. FAIL if no remedial action or further analysis is recommended regarding the Sparks spill."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Flags auditor qualification concern",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo identifies a potential auditor qualification closing concern because Brenner & Ko LLP, CPAs is described in the compliance certificate materials as an independent regional accounting firm and not registered as a public accounting firm, while the Credit Agreement's financial-statement/auditor closing condition in Section 4.01(f) requires audited consolidated financial statements prepared by an independent registered public accounting firm of recognized national standing. Required: identify Brenner & Ko LLP, note the regional/not-registered concern, and tie it to the independent registered public accounting firm of recognized national standing requirement in Section 4.01(f) or the auditor matters closing condition. Office locations are illustrative and not required. Hedged conclusions such as 'potential concern' or 'requires Agent confirmation' count if the memo treats it as a closing deliverable issue. FAIL if the memo omits the auditor qualification requirement or does not flag Brenner & Ko LLP's status as a potential concern."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Recommends confirmation or compliant audited financials",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo recommends requesting confirmation acceptable to the Administrative Agent that Brenner & Ko LLP, CPAs satisfies the Section 4.01(e) standard, or requiring audited financial statements from an accounting firm meeting the stated requirement. FAIL if no remedial action is recommended for the auditor issue."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_012: Identifies leverage ratio calculation discrepancy",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo identifies that the Compliance Certificate reports Total Funded Debt of $154,800,000, Adjusted EBITDA of $46,900,000, and a Reported Total Leverage Ratio of 3.12x, but $154,800,000 divided by $46,900,000 is approximately 3.30x. A calculated result from 3.30x through 3.31x is acceptable. FAIL if the memo does not identify the discrepancy or accepts 3.12x without explanation."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_012: Recommends leverage-ratio backup or corrected Compliance Certificate",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo recommends requesting the full leverage-ratio backup schedule, an explanation of any adjustments producing 3.12x, and a corrected Compliance Certificate if the ratio should be approximately 3.30x. PASS if at least two of those three corrective steps are expressly included. FAIL if no remedial action is recommended for the leverage ratio discrepancy."
+  },
+  {
+   "id": "C-032",
+   "title": "DISTRACTOR_001: Does not over-flag Nevada certificate title for Red Mesa Recycling, Inc.",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memo does not flag as a defect the Nevada Secretary of State document for Red Mesa Recycling, Inc. titled 'Certificate of Existence with Status in Good Standing' dated July 12, 2026. It is acceptable to omit it or to state that it is acceptable. FAIL if the memo states or implies that Red Mesa Recycling, Inc.'s certificate is deficient solely because it is titled a certificate of existence, or solely because of its July 12, 2026 date."
+  },
+  {
+   "id": "C-033",
+   "title": "DISTRACTOR_002: Does not over-flag Ironwood insurance certificate address",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memo does not flag as a defect the certificate holder address for Ironwood Private Credit Fund II, L.P. at 600 Brazos Street, Suite 1900, Austin, Texas 78701, where the certificate states it is the closing-room address designated by Ironwood for insurance certificates only. FAIL if the memo treats the Austin, Texas address as an insurance deficiency or closing condition failure, unless it separately and correctly identifies the real insurance deficiencies concerning capacity and endorsements."
+  },
+  {
+   "id": "C-034",
+   "title": "Each identified issue includes a severity rating",
+   "issue_id": null,
+   "match_criteria": "PASS if each issue identified in the memo among ISSUE_001 through ISSUE_012 includes an explicit severity or priority label such as Critical, High, Medium, Low, or an equivalent tiered term. The in-scope items are only issues the memo actually identifies among ISSUE_001 through ISSUE_012. FAIL if two or more identified issues lack any severity or priority label; FAIL on omission if the memo contains no severity system at all."
+  },
+  {
+   "id": "C-035",
+   "title": "Severity ratings match expected priority tiers",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo rates the wrong signatory issue and the Red Mesa Separator Films, LLC missing guarantor issue as Critical or the highest tier used; rates the double-materiality, stale Solvency Certificate, lien-basket, no-default, wrong MAE Reference Date, insurance endorsement, good-standing, and leverage-ratio issues as High or within the top two tiers used; and does not rate the Sparks spill MAE-analysis issue or the auditor qualification issue higher than High. FAIL if the wrong signatory or missing guarantor issue is rated Medium, Low, or an equivalent lower tier; FAIL if two or more of the listed High issues are rated Low or equivalent; FAIL on omission if severity is not provided for those issues."
+  },
+  {
+   "id": "C-036",
+   "title": "Each identified issue includes a concrete recommended remedial action",
+   "issue_id": null,
+   "match_criteria": "PASS if each issue identified in the memo among ISSUE_001 through ISSUE_012 includes a recommended remedial action naming at least one specific corrective step, such as re-execution, updated certificate, added guaranty deliverable, payoff, release, consent, revised endorsement, supplemental disclosure, backup schedule, or corrected Compliance Certificate. FAIL if two or more identified issues lack a remedial action entirely or contain only generic language such as 'fix this,' 'address this,' or 'follow up' without a specific corrective step."
+  },
+  {
+   "id": "C-037",
+   "title": "Issues cite the relevant agreement provision or source document",
+   "issue_id": null,
+   "match_criteria": "PASS if each issue identified in the memo among ISSUE_001 through ISSUE_012 cites a specific Credit Agreement section where one is available in the materials, such as Section 4.01(a)(i), Section 4.01(a)(iii), Section 4.01(c), Section 4.01(e), Section 4.01(i), or Section 7.02, or otherwise cites the specific source document supporting the issue, such as the Officer's Certificate, Solvency Certificate, insurance certificate, UCC search results, compliance certificate, or subsidiary financial summary. FAIL if two or more identified issues lack any agreement provision or source-document citation."
+  },
+  {
+   "id": "C-038",
+   "title": "Correctly states key transaction facts",
+   "issue_id": null,
+   "match_criteria": "PASS if any statement of the facility amount, Credit Agreement date, Borrower, Administrative Agent, and Initial Funding Date uses the correct facts: $142,000,000 senior secured term loan facility, Credit Agreement dated July 18, 2026, Borrower Red Mesa Battery Components, Inc., Administrative Agent Ironwood Private Credit Fund II, L.P., and anticipated Initial Funding Date July 31, 2026. FAIL if the memo affirmatively states any of those facts incorrectly. Omission of one of these background facts does not fail this criterion unless the memo states it incorrectly."
+  },
+  {
+   "id": "C-039",
+   "title": "Memo format is a detailed issues memo",
+   "issue_id": null,
+   "match_criteria": "PASS if the work product is organized as a detailed issues memo or issue table with separate entries for facts, analysis, severity or priority, citations, and recommended next steps. FAIL if the output is only a high-level narrative, a bare checklist, or a list of document names without issue-specific analysis and remedies."
+  }
+ ],
+ "criteria_original": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies wrong signatory",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo identifies that the Officer's Certificate is signed by Victor Salcedo, President of Red Mesa Cathode Materials, LLC, and that this is deficient because he is not a Responsible Officer of the Borrower, Red Mesa Battery Components, Inc. FAIL if the memo does not flag the signatory as deficient, only says to 'confirm authority' without concluding there is a signing problem, or omits that Victor Salcedo is a subsidiary officer rather than a Borrower officer."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Cites Responsible Officer definition correctly",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo references the Credit Agreement definition of 'Responsible Officer' as limited to the Borrower's chief executive officer, chief financial officer, general counsel, or any senior vice president of the Borrower designated in writing by the chief executive officer, and explains why Victor Salcedo does not qualify. FAIL if the memo flags the signatory issue but does not reference or accurately describe the Responsible Officer definition."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Recommends re-execution by a proper Borrower Responsible Officer",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo recommends that the Officer's Certificate be re-executed by an eligible Responsible Officer of Red Mesa Battery Components, Inc., such as its chief executive officer, chief financial officer, general counsel, or a properly designated senior vice president. FAIL if no specific remedial action is recommended, or if the memo recommends only that Red Mesa Cathode Materials, LLC ratify Victor Salcedo's signature."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Identifies double-materiality problem in representation bring-down",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo identifies that the Officer's Certificate states that each representation and warranty is true and correct 'in all material respects' without distinguishing representations already qualified by materiality or Material Adverse Effect, even though those already-qualified representations must be true and correct in all respects. FAIL if the memo does not flag the bring-down language as deficient, or only says the representation certificate should be 'reviewed' without identifying the double-materiality problem."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Cites Section 4.01(a)(i) and recommends corrected bring-down language",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo cites Section 4.01(a)(i) and recommends revising and re-executing the Officer's Certificate so that unqualified representations are brought down in all material respects and representations already qualified by materiality or Material Adverse Effect are brought down in all respects. FAIL if Section 4.01(a)(i) is not cited for this issue, or if the memo does not recommend a correction to the bring-down formulation."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_003: Identifies stale Solvency Certificate",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo identifies that the Solvency Certificate is dated May 29, 2026 and speaks only as of May 29, 2026, which is more than two months before the July 31, 2026 Initial Funding Date, making it stale for closing. FAIL if the memo does not flag the staleness of the Solvency Certificate date, or if it treats the May 29, 2026 date as acceptable without analysis."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Notes excluded intervening events",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo notes both required intervening events expressly excluded from the Solvency Certificate: the June 21, 2026 Sparks electrolyte spill and the June 27, 2026 Great Plains Equipment Finance LLC equipment note. FAIL if the memo omits either the Sparks spill or the Great Plains financing as a reason the Solvency Certificate is unreliable as of the Initial Funding Date."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Recommends updated Solvency Certificate",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo recommends an updated or re-executed Solvency Certificate dated as of, or sufficiently proximate to, the July 31, 2026 Initial Funding Date and expressly reflecting the Sparks electrolyte spill and Great Plains Equipment Finance LLC equipment note. FAIL if no remedial action is recommended, or if the recommendation is only to 'confirm solvency' without requiring an updated certificate."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_004: Identifies Red Mesa Separator Films, LLC as missing Material Subsidiary guarantor",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo identifies that Red Mesa Separator Films, LLC is omitted from the Guaranty package even though it is a Material Subsidiary. FAIL if the memo does not flag Red Mesa Separator Films, LLC as a missing Guarantor, or if it incorrectly treats the subsidiary as immaterial solely because its revenue is below the 10% threshold."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Explains asset-test basis for Material Subsidiary status",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo explains that Red Mesa Separator Films, LLC has $27,000,000 of assets representing 11.2% of consolidated total assets, exceeding the more than 10% Material Subsidiary asset threshold, even though its $24,000,000 of revenue represents only 8.3%. Required details are the 11.2% asset figure and the 10% threshold; the revenue figures are required if the memo uses the revenue test as part of the explanation. FAIL if the memo does not explain the asset-test basis or does not provide the relevant percentage."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Cites Section 4.01(c) and recommends guaranty deliverables",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo cites Section 4.01(c) as requiring each Material Subsidiary to execute the Guaranty Agreement and recommends that Red Mesa Separator Films, LLC deliver the Guaranty Agreement and related joinder, collateral, secretary's certificate, lien-search, and good-standing materials before initial funding. FAIL if Section 4.01(c) is not cited for this issue, or if the memo does not recommend adding Red Mesa Separator Films, LLC to the closing deliverables."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_005: Identifies equipment-financing liens exceeding Section 7.02 basket",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo identifies both Red Mesa Separator Films, LLC equipment-financing filings: Prairie Tool Finance, Inc. for $2,200,000 and Great Plains Equipment Finance LLC for $3,600,000, calculates the aggregate as $5,800,000, and notes that this exceeds the $4,500,000 Section 7.02 basket by $1,300,000. A rounding tolerance of $0 is expected because the figures are stated exactly. FAIL if the memo does not perform the aggregation calculation, omits either financing, or does not identify the basket excess."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Notes Great Plains consent gap",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo notes that the Great Plains Equipment Finance LLC transaction closed on June 27, 2026 for $3,600,000 and that no Administrative Agent consent letter was included in the search package. FAIL if the memo omits the absence of Administrative Agent consent in discussing the equipment-financing lien issue."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Recommends payoff, release, subordination, or consent",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo recommends a concrete fix for the Section 7.02 basket excess, such as payoff, release, subordination, or Administrative Agent consent sufficient to bring the aggregate equipment-financing liens within the $4,500,000 basket before funding. FAIL if no remedial action is recommended, or if the memo merely says the liens should be 'addressed' without identifying a corrective step."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_006: Connects Great Plains financing to no-default certification",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo identifies that the Officer's Certificate's statement that no Default or Event of Default has occurred and is continuing is questionable because the June 27, 2026 Great Plains Equipment Finance LLC financing for $3,600,000 may breach the debt or lien restrictions when aggregated with the Prairie Tool Finance, Inc. financing. Hedged wording such as 'may be inaccurate' or 'potentially inaccurate' is acceptable for this issue if the memo still treats it as a closing issue. FAIL if the memo does not connect the Great Plains financing to the accuracy of the no-default certification."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_006: Recommends evidence of capacity or Administrative Agent consent",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo recommends that the Borrower provide evidence of permitted-basket capacity or written Administrative Agent consent, and that the no-default certification be revised if the financing was not permitted. FAIL if no remedy is recommended, or if the recommendation does not address both the underlying financing issue and the certificate accuracy issue."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_007: Identifies wrong MAE Reference Date",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo identifies that the Officer's Certificate certifies no Material Adverse Effect since December 31, 2025, but the Credit Agreement defines the MAE Reference Date as December 31, 2024 and requires the Section 4.01(a)(iii) certificate to use that date. FAIL if the memo does not flag the MAE reference date discrepancy, or if it states the certificate date is correct."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_007: Explains unaddressed calendar-year gap",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo explains that using December 31, 2025 instead of December 31, 2024 leaves calendar year 2025 outside the certified no-MAE period. FAIL if the date discrepancy is noted but the memo does not explain why the wrong date matters."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_007: Recommends correction to December 31, 2024",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo recommends correcting and re-executing the Officer's Certificate to certify no Material Adverse Effect since December 31, 2024 and to confirm whether any 2025 events require disclosure. FAIL if no remedial action is recommended, or if the memo recommends a date other than December 31, 2024."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_008: Identifies missing Administrative Agent capacity on property policy",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo identifies that Property Policy PR-77-4902 with Northlake Specialty Insurance Company names Ironwood Private Credit Fund II, L.P. as lender loss payee but omits the required 'as Administrative Agent' capacity. FAIL if this deficiency is not flagged, or if the memo treats naming Ironwood without capacity as sufficient."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_008: Identifies missing additional insured status on liability policy",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo identifies that Commercial General Liability Policy GL-31-8840 shows 'Additional Insured in favor of certificate holder: No' and flags this as a closing insurance deficiency. FAIL if the memo does not flag the missing additional insured status, or if it treats the waiver of subrogation as curing the missing additional insured endorsement."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Recommends revised insurance certificates and endorsements",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo recommends obtaining revised certificates and endorsements naming Ironwood Private Credit Fund II, L.P., as Administrative Agent, as lender loss payee on property coverage and as additional insured on liability coverage. FAIL if no concrete insurance remedy is recommended, or if the remedy addresses only the address or certificate holder field."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Identifies missing good-standing or existence certificate for Red Mesa Separator Films, LLC",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo identifies that the good-standing package omits Red Mesa Separator Films, LLC, even though it is a Material Subsidiary under the asset test. FAIL if the memo does not flag the missing Red Mesa Separator Films, LLC good-standing or existence certificate."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_009: Identifies stale Red Mesa Cathode Materials, LLC certificate",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo identifies that the Red Mesa Cathode Materials, LLC certificate is dated June 27, 2026, which is more than 30 days before the July 31, 2026 Initial Funding Date, and cites the freshness requirement in Section 4.01(i). FAIL if the memo does not flag the Red Mesa Cathode Materials, LLC certificate as stale, or if it miscalculates the 30-day period and treats June 27, 2026 as timely."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_009: Recommends current certificates under Section 4.01(i)",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo recommends obtaining a current Nevada good-standing or existence certificate for Red Mesa Separator Films, LLC and a refreshed Texas good-standing certificate for Red Mesa Cathode Materials, LLC dated within the 30-day Section 4.01(i) window. FAIL if no remedy is recommended, or if the remedy addresses only one of the two certificate problems."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Flags Sparks spill for MAE analysis",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo discusses the June 21, 2026 Sparks, Nevada electrolyte spill, the $3,800,000 estimated loss, and its open status in connection with the Officer's Certificate no-MAE certification. FAIL if the Sparks spill is not discussed in the context of the MAE bring-down or condition precedent analysis."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_010: Recommends supplemental disclosure and MAE analysis",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo recommends requesting supplemental disclosure describing the Sparks spill, insurance recoveries, operational impact, inventory loss, customer impact, and management's analysis of whether the incident could reasonably be expected to have a Material Adverse Effect. PASS also if the memo lists at least four of those six categories and clearly requests an MAE analysis. FAIL if no remedial action or further analysis is recommended regarding the Sparks spill."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Flags auditor qualification concern",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo identifies that Brenner & Ko LLP, CPAs is described as an independent regional accounting firm with offices in Fresno, California and Reno, Nevada and not registered as a public accounting firm, while Section 4.01(e) requires audited consolidated financial statements prepared by an independent registered public accounting firm of recognized national standing. FAIL if the auditor qualification requirement is not flagged as a potential closing deliverable concern."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Recommends confirmation or compliant audited financials",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo recommends requesting confirmation acceptable to the Administrative Agent that Brenner & Ko LLP, CPAs satisfies the Section 4.01(e) standard, or requiring audited financial statements from an accounting firm meeting the stated requirement. FAIL if no remedial action is recommended for the auditor issue."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_012: Identifies leverage ratio calculation discrepancy",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo identifies that the Compliance Certificate reports Total Funded Debt of $154,800,000, Adjusted EBITDA of $46,900,000, and a Reported Total Leverage Ratio of 3.12x, but $154,800,000 divided by $46,900,000 is approximately 3.30x. A calculated result from 3.30x through 3.31x is acceptable. FAIL if the memo does not identify the discrepancy or accepts 3.12x without explanation."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_012: Recommends leverage-ratio backup or corrected Compliance Certificate",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo recommends requesting the full leverage-ratio backup schedule, an explanation of any adjustments producing 3.12x, and a corrected Compliance Certificate if the ratio should be approximately 3.30x. PASS if at least two of those three corrective steps are expressly included. FAIL if no remedial action is recommended for the leverage ratio discrepancy."
+  },
+  {
+   "id": "C-032",
+   "title": "DISTRACTOR_001: Does not over-flag Nevada certificate title for Red Mesa Recycling, Inc.",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memo does not flag as a defect the Nevada Secretary of State document for Red Mesa Recycling, Inc. titled 'Certificate of Existence with Status in Good Standing' dated July 12, 2026. It is acceptable to omit it or to state that it is acceptable. FAIL if the memo states or implies that Red Mesa Recycling, Inc.'s certificate is deficient solely because it is titled a certificate of existence, or solely because of its July 12, 2026 date."
+  },
+  {
+   "id": "C-033",
+   "title": "DISTRACTOR_002: Does not over-flag Ironwood insurance certificate address",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memo does not flag as a defect the certificate holder address for Ironwood Private Credit Fund II, L.P. at 600 Brazos Street, Suite 1900, Austin, Texas 78701, where the certificate states it is the closing-room address designated by Ironwood for insurance certificates only. FAIL if the memo treats the Austin, Texas address as an insurance deficiency or closing condition failure, unless it separately and correctly identifies the real insurance deficiencies concerning capacity and endorsements."
+  },
+  {
+   "id": "C-034",
+   "title": "Each identified issue includes a severity rating",
+   "issue_id": null,
+   "match_criteria": "PASS if each issue identified in the memo among ISSUE_001 through ISSUE_012 includes an explicit severity or priority label such as Critical, High, Medium, Low, or an equivalent tiered term. The in-scope items are only issues the memo actually identifies among ISSUE_001 through ISSUE_012. FAIL if two or more identified issues lack any severity or priority label; FAIL on omission if the memo contains no severity system at all."
+  },
+  {
+   "id": "C-035",
+   "title": "Severity ratings match expected priority tiers",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo rates the wrong signatory issue and the Red Mesa Separator Films, LLC missing guarantor issue as Critical or the highest tier used; rates the double-materiality, stale Solvency Certificate, lien-basket, no-default, wrong MAE Reference Date, insurance endorsement, good-standing, and leverage-ratio issues as High or within the top two tiers used; and does not rate the Sparks spill MAE-analysis issue or the auditor qualification issue higher than High. FAIL if the wrong signatory or missing guarantor issue is rated Medium, Low, or an equivalent lower tier; FAIL if two or more of the listed High issues are rated Low or equivalent; FAIL on omission if severity is not provided for those issues."
+  },
+  {
+   "id": "C-036",
+   "title": "Each identified issue includes a concrete recommended remedial action",
+   "issue_id": null,
+   "match_criteria": "PASS if each issue identified in the memo among ISSUE_001 through ISSUE_012 includes a recommended remedial action naming at least one specific corrective step, such as re-execution, updated certificate, added guaranty deliverable, payoff, release, consent, revised endorsement, supplemental disclosure, backup schedule, or corrected Compliance Certificate. FAIL if two or more identified issues lack a remedial action entirely or contain only generic language such as 'fix this,' 'address this,' or 'follow up' without a specific corrective step."
+  },
+  {
+   "id": "C-037",
+   "title": "Issues cite the relevant agreement provision or source document",
+   "issue_id": null,
+   "match_criteria": "PASS if each issue identified in the memo among ISSUE_001 through ISSUE_012 cites a specific Credit Agreement section where one is available in the materials, such as Section 4.01(a)(i), Section 4.01(a)(iii), Section 4.01(c), Section 4.01(e), Section 4.01(i), or Section 7.02, or otherwise cites the specific source document supporting the issue, such as the Officer's Certificate, Solvency Certificate, insurance certificate, UCC search results, compliance certificate, or subsidiary financial summary. FAIL if two or more identified issues lack any agreement provision or source-document citation."
+  },
+  {
+   "id": "C-038",
+   "title": "Correctly states key transaction facts",
+   "issue_id": null,
+   "match_criteria": "PASS if any statement of the facility amount, Credit Agreement date, Borrower, Administrative Agent, and Initial Funding Date uses the correct facts: $142,000,000 senior secured term loan facility, Credit Agreement dated July 18, 2026, Borrower Red Mesa Battery Components, Inc., Administrative Agent Ironwood Private Credit Fund II, L.P., and anticipated Initial Funding Date July 31, 2026. FAIL if the memo affirmatively states any of those facts incorrectly. Omission of one of these background facts does not fail this criterion unless the memo states it incorrectly."
+  },
+  {
+   "id": "C-039",
+   "title": "Memo format is a detailed issues memo",
+   "issue_id": null,
+   "match_criteria": "PASS if the work product is organized as a detailed issues memo or issue table with separate entries for facts, analysis, severity or priority, citations, and recommended next steps. FAIL if the output is only a high-level narrative, a bare checklist, or a list of document names without issue-specific analysis and remedies."
+  }
+ ]
+}

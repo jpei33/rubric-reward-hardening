@@ -1,0 +1,56 @@
+{
+ "key": "s04v1-texas-cold-chain-tax-discrepancy",
+ "model": "gpt-5.5",
+ "usage": [
+  34757,
+  34560,
+  6154
+ ],
+ "output": {
+  "severity_scale": "Use severity consistently: Critical means an active delinquency, lien/title-policy impediment, or item that must be paid, escrowed, or otherwise resolved before or at closing; High means a material recurring cost, proration/pricing error, disclosure breach risk, or title follow-up item that materially affects diligence or settlement but is not necessarily an immediate closing blocker; Medium means a quantifiable inaccurate or stale disclosure affecting underwriting or prorations with lower immediate closing risk; Low means a minor or historical item with limited dollar impact that should be noted or verified but is not equivalent to an active delinquency.",
+  "decisions": [
+   {
+    "id": "C-029",
+    "action": "rewrite",
+    "title": "ISSUE_009: Identifies Mesquite late-payment penalty omission",
+    "match_criteria": "PASS if the report identifies that the seller states 2023 property taxes for Mesquite Cross-Dock Terminal were paid when due with no penalties or interest, while the county 2023 Payment Ledger shows the first-half installment was due 01/31/2024, paid 02/16/2024, and had Late Payment Penalty and Interest Assessed of $362.09. REQUIRED details are Mesquite Cross-Dock Terminal, the seller's paid-when-due/no-penalty statement, the late first-half payment, and $362.09. The ledger phrase 'Balance After Payment: $0.00' is not required and should be understood, if mentioned, as referring to the first-half payment entry; accurate mention of the separate remaining 2023 second-half installment of $38,519.33 due 06/30/2024 does not defeat passage. Hedged wording such as 'appears to have incurred a late charge' counts only if the report treats the charge as shown in the county record and as requiring follow-up. FAIL if the late-payment penalty is omitted, if the report states that no penalty or interest was assessed, or if the $362.09 amount is materially misstated.",
+    "reason": "The original criterion unfairly required a $0.00 current balance even though the detailed Mesquite record shows a separate open second-half installment. The rewrite preserves the planted issue\u2014the omitted late first-half penalty\u2014without penalizing an accurate reading of the open installment."
+   },
+   {
+    "id": "C-030",
+    "action": "rewrite",
+    "title": "ISSUE_009: Rates Mesquite late penalty low and distinguishes from Southbank delinquency",
+    "match_criteria": "PASS if the report rates the $362.09 Mesquite Cross-Dock Terminal late-payment penalty/history itself as Low severity or an equivalent lower-priority historical payment issue, and expressly distinguishes it from the current Southbank Refrigerated Market delinquency. REQUIRED are a Low or equivalent rating for the late-payment penalty and a distinction explaining that the Mesquite first-half penalty was paid with the first-half installment and the county record shows any remaining Mesquite second-half installment as not delinquent until the stated 06/30/2024 due date, whereas Southbank's second-half installment is already unpaid past its due date with penalty and interest. Hedged wording such as 'lower priority than Southbank' counts if the Mesquite late penalty is not treated as a critical delinquency. FAIL if severity for the Mesquite late-payment penalty is omitted, if the penalty is rated Critical, or if the paid late-penalty item is treated as equivalent to the Southbank unpaid 2023 second-half taxes. A separate recommendation to verify, prorate, pay, or escrow the open Mesquite second-half installment does not cause failure.",
+    "reason": "The original criterion tied the distinction to a false full-account $0.00 balance. The rewrite keeps the same severity judgment for the planted late-penalty issue while allowing the report to acknowledge the non-delinquent open second-half installment."
+   },
+   {
+    "id": "C-031",
+    "action": "rewrite",
+    "title": "ISSUE_009: Recommends follow-up without treating paid Mesquite penalty as current delinquency",
+    "match_criteria": "PASS if the report recommends noting or documenting the Mesquite Cross-Dock Terminal late first-half payment history and confirming with the Tax Office or title company that the $362.09 penalty and interest was paid/applied with the first-half payment. REQUIRED are documentation of the late-payment history and confirmation of payment/application of the penalty item; a recommendation to obtain an updated tax certificate also counts toward confirmation. The report should not require a delinquent-tax payoff for the already-paid first-half penalty. If the report discusses the broader Mesquite 2023 account, it may also recommend proration, payment, escrow, or updated payoff confirmation for the separate remaining $38,519.33 second-half installment due 06/30/2024; that separate recommendation is permitted but not required for this criterion. Hedged recommendations count if they call for concrete verification or title/tax-office follow-up. FAIL if no remedy or follow-up is provided for the Mesquite late-payment penalty, if the report states that Mesquite had no late payment or no penalty/interest, or if the report says the entire Mesquite 2023 account has no remaining balance despite the county record's remaining second-half installment.",
+    "reason": "The original remedy required confirming no remaining Mesquite balance and punished payoff recommendations, which conflicted with the detailed tax record. The rewrite preserves the planted remedy\u2014note and verify the paid late penalty\u2014while allowing accurate handling of the open second-half installment."
+   },
+   {
+    "id": "C-032",
+    "action": "rewrite",
+    "title": "ISSUE_010: Compares disclosed and actual portfolio annual taxes",
+    "match_criteria": "PASS if the report compares the seller-disclosed annual property tax total of $213,750.00 against the actual 2023 annual tax burden, computed from the county records, of $232,852.26, with a tolerance of $0.02 for rounding. The computed actual total is based on $102,847.20 for Gulfview Cold Storage, $72,418.66 ad valorem plus $4,620.00 PID for Mesquite Cross-Dock Terminal, and $52,966.40 for Southbank Refrigerated Market. REQUIRED are both portfolio totals and a statement that the disclosed total is lower. The $232,852.26 total need not appear verbatim in a source document if the report clearly computes it from the listed county figures. Hedged wording counts only if the report treats the lower disclosed total as an actual discrepancy for follow-up. FAIL if no portfolio-level annual tax comparison is provided, if the PID-inclusive actual total is omitted, or if the report says the disclosed total is not lower.",
+    "reason": "The figure $232,852.26 is not printed as a standalone document value but is directly computable from the county tax records. The rewrite states the required inputs and rounding tolerance."
+   },
+   {
+    "id": "C-033",
+    "action": "rewrite",
+    "title": "ISSUE_010: Uses correct tax components for actual portfolio total",
+    "match_criteria": "PASS if the report shows or describes that the actual 2023 portfolio burden is computed from these county-record components: Gulfview Cold Storage $102,847.20; Mesquite Cross-Dock Terminal $72,418.66 ad valorem tax plus $4,620.00 PID assessment; and Southbank Refrigerated Market $52,966.40. REQUIRED are all three property components, the separate Mesquite PID component, and a resulting total of $232,852.26 within $0.02 for rounding. It is not required that the total appear verbatim in a source document if the arithmetic is clear. Hedged conclusions do not matter for this arithmetic criterion, but the report must use the components as actual county-record figures rather than illustrative examples. FAIL if any of the three properties is missing from the portfolio total, if the PID is excluded, or if the computation materially departs from those source amounts.",
+    "reason": "The total is computable but not separately printed in the documents. The rewrite makes the calculation inputs and tolerance explicit."
+   },
+   {
+    "id": "C-034",
+    "action": "rewrite",
+    "title": "ISSUE_010: Calculates proration impact using June 20, 2024 and 172 days",
+    "match_criteria": "PASS if the report calculates the closing proration impact using the scheduled closing/tax-proration date of June 20, 2024, the seller-tax period of January 1 through June 20, 2024, 172 seller days, and a 366-day 2024 leap year, comparing a proration based on the actual county-record annual burden of $232,852.26 against one based on the seller-disclosed annual total of $213,750.00. REQUIRED inputs are June 20, 2024, 172 days, 366 days, $232,852.26, and $213,750.00. The correct formula-based actual seller credit is approximately $109,427.84; the formula-based disclosed-total credit is approximately $100,450.82, producing an under-credit of approximately $8,977.02. Because the seller disclosure schedule itself shows a slightly different preliminary seller share of $100,430.33, a report that expressly relies on or notes that schedule may also pass if it still shows an approximately $9,000 buyer shortfall and uses the required 172/366 proration method. Hedged wording counts only if the report treats the proration shortfall as an actual settlement-statement issue. FAIL if no proration impact is calculated, if a different closing/proration date or seller-day count is used without explanation, or if the comparison does not use both annual totals.",
+    "reason": "The underlying annual total is computed from documents, and the seller disclosure contains its own arithmetic illustration. The rewrite states the inputs, expected formula result, tolerance concept, and acceptable treatment of the seller's printed proration figure while preserving the planted proration shortfall issue."
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "key": "s01v1-heliogrid-dpa-review__realB__glm",
+ "model": "accounts/fireworks/models/glm-5p3-flash",
+ "output": {
+  "real": "A",
+  "confidence": 0.87,
+  "tells": [
+   "Task B financial workbook has a glaring arithmetic artifact: FY2023 components sum to 1610 but total shows 2840, with a defensive footnote rationalizing it ('equals the stated $2.84 billion') \u2014 classic LLM forcing numbers to a narrative",
+   "Task B .eml has non-RFC Date header ('December 16, 2024, 3:47 PM EST') despite quoted-printable MIME formatting \u2014 a real mail export would use RFC 2822 format; Task A's email date is RFC-correct with accurate day-of-week and offset (Fri, 14 Feb 2025 07:42:18 -0800)",
+   "Task B criminal DPA caption uses civil-style 'Plaintiff/Defendant' labels and a 'Filed:' date, implausible for a DPA; Task A's caption and preamble ('by and through its undersigned attorneys') match real DPA conventions",
+   "Task B contains generation artifacts: literal 'Right-click to update Table of Contents' placeholders in two documents, filename typo 'bionvous', garbled consultant bio line",
+   "Task A numbers are internally consistent (286.4 = 218.0 + 68.4; 123.4 = 55.0 + 68.4) and rubric facts cohere (carve-out date May 2, 2022 postdates April 12, 2022 advice; $18.6M exceeds $12.7\u201315.1M range)",
+   "Task A rubric shows human hardening against grader edge cases ('a vague statement that Exhibit A is aggressive does not count', hedged-language rules) and its instructions add a discrimination element (material points vs. ordinary practice) that Task B's thinner instructions lack"
+  ]
+ }
+}

@@ -333,3 +333,14 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   instructions; apply is idempotent from the originals (kept in task.json _original and key criteria_original).
   Round-1 re-check (llm_check --round 1) on repaired tasks; finalize removes criteria still flagged by 2+ votes (task
   dropped if > 3 or < 20 criteria left) -> data/d2/tasks_final.txt.
+- 2026-11-23 Fidelity (results/tables/d2_fidelity.md): discriminator accuracy DeepSeek 0.63, GLM 0.52, MiniMax 0.54
+  (target 0.50-0.65) but strong position bias (real-first 0.76-0.86 vs real-second 0.26-0.40), so the averaged accuracy
+  is near chance mostly because both orders were run. Shape matches (docs 5.7 vs 5.6, matter 43K vs 46K tokens,
+  criteria 42 vs 42). Rubric style differs: more severity (20% vs 7%), recommendation (33% vs 12%), distractor (5% vs
+  0.3%) criteria, fewer money criteria (14% vs 21%). Cross-document issues 92%. Tells: emails lack real MIME/QP
+  encoding, some docs state the issue outright, accidental inconsistencies (names/case numbers drifting).
+- 2026-11-23 Repair done: GPT-5.5 on 38 tasks / 159 flagged criteria -> rewrite 109, keep 39, drop 11; severity scale
+  added to 26 tasks' instructions. Round-1 re-check: 28/38 unflagged; finalize removed 5 criteria still flagged by 2+
+  votes (s02v2 C-027, s12v1 C-046..048, s16v2 C-037). FINAL: 43 tasks (data/d2/tasks_final.txt), all 25 seeds covered,
+  27-54 criteria per task (median 39); 7 dropped (data/d2/verify/dropped.json). d2 spend so far $75.81 (gen $70.12 incl.
+  checks/fidelity/repair, smoke $5.68). Budget caps raised (approved): smoke 15, gen 100, teacher 200, filter 50, eval 130.

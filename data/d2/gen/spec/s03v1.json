@@ -1,0 +1,241 @@
+{
+ "key": "s03v1",
+ "model": "gpt-5.5",
+ "usage": [
+  6259,
+  5888,
+  7238
+ ],
+ "output": {
+  "title": "Identify Tax Issues in IRS Closing Agreement \u2014 HarborLight Robotics Issue Memorandum",
+  "slug": "harborlight-closing-agreement",
+  "work_type": "analyze",
+  "tags": [
+   "tax",
+   "irs",
+   "closing-agreement",
+   "transfer-pricing",
+   "asc-740",
+   "issue-memo"
+  ],
+  "matter_summary": "HarborLight Robotics Corp. is reviewing a draft IRS Form 906 closing agreement resolving LB&I examination issues for tax years 2020 through 2023. The settlement principally concerns a transfer-pricing royalty adjustment involving HarborLight's Canadian affiliate, partial allowance of automation R&D credits, related foreign tax credit effects, penalties, interest, and post-settlement compliance steps. The agent must compare the draft closing agreement against the IRS transmittal, revenue agent report, settlement correspondence, internal tax reserve schedule, and transfer-pricing benchmarking summary. The requested work product is a comprehensive issue memo with severity ratings and recommended fixes before execution.",
+  "jurisdiction": "United States federal income tax; taxpayer headquartered in Massachusetts",
+  "parties": [
+   {
+    "name": "HarborLight Robotics Corp.",
+    "role": "Taxpayer"
+   },
+   {
+    "name": "Internal Revenue Service, Large Business & International Division",
+    "role": "Tax authority"
+   },
+   {
+    "name": "MapleVision Canada ULC",
+    "role": "Canadian controlled affiliate/licensee"
+   },
+   {
+    "name": "Northbank & Sloane LLP",
+    "role": "Taxpayer's outside counsel"
+   },
+   {
+    "name": "Kepler Vance Advisory LLP",
+    "role": "Transfer-pricing economist"
+   },
+   {
+    "name": "Graybridge Assurance LLP",
+    "role": "Taxpayer's external auditor"
+   }
+  ],
+  "key_facts": [
+   "HarborLight Robotics Corp. is a Delaware C corporation headquartered at 88 Commonwealth Pier, Floor 12, Boston, Massachusetts 02210, EIN 82-6049173, ticker HLRB.",
+   "IRS Case No. LBI-2025-1184-BOS covers HarborLight's federal income tax years ending December 31, 2020, December 31, 2021, December 31, 2022, and December 31, 2023.",
+   "The controlled transaction is a royalty paid by MapleVision Canada ULC for licensed warehouse-automation software, robotics control algorithms, and related manufacturing know-how.",
+   "The taxpayer-filed royalty rate was 7.0%, the IRS proposed rate was 13.25%, and the negotiated settlement rate is 10.5%, producing a 3.5 percentage-point incremental royalty.",
+   "Canonical MapleVision net sales are $690,000,000 for 2020, $820,000,000 for 2021, $815,000,000 for 2022, and $855,000,000 for 2023, totaling $3,180,000,000.",
+   "The total incremental royalty income from the settlement is $111,300,000, and the corresponding federal tax at 21% is $23,373,000.",
+   "The agreed total R&D credit restoration is $6,240,000; the correct 2022 restored credit is $1,837,500.",
+   "The foreign tax credit limitation adjustment is $1,890,000 and increases U.S. tax due because allowable foreign tax credits are reduced.",
+   "Interest through the assumed April 30, 2026 payment date is stated as $4,115,000 but should be supported by a year-by-year computation.",
+   "The correct settlement payment is $23,138,000, computed as $23,373,000 minus $6,240,000 plus $1,890,000 plus $4,115,000.",
+   "The draft agreement states a total payment of $19,358,000 because it subtracts, rather than adds, the $1,890,000 foreign tax credit limitation adjustment.",
+   "HarborLight's ASC 740 uncertain tax position reserves total $35,600,000, including only $1,100,000 reserved for the foreign tax credit limitation exposure.",
+   "Massachusetts corporate excise income measure rate referenced in the file is 8.0%, and the Massachusetts reporting deadline for final federal changes referenced in the file is one year."
+  ],
+  "deliverable_filename": "harborlight-closing-agreement-issue-memo.docx",
+  "documents": [
+   {
+    "filename": "draft-closing-agreement-form-906.docx",
+    "format": "docx",
+    "role": "Draft IRS Form 906 closing agreement to be reviewed for substantive, computational, procedural, and drafting issues.",
+    "target_tokens": 8150
+   },
+   {
+    "filename": "irs-letter-907.eml",
+    "format": "eml",
+    "role": "IRS Letter 907 transmittal email describing the proposed closing agreement, execution requirements, penalty scope, and amended return expectations.",
+    "target_tokens": 1700
+   },
+   {
+    "filename": "revenue-agent-report.docx",
+    "format": "docx",
+    "role": "Revenue Agent Report setting out examination findings, accepted settlement positions, computations, and state reporting notes.",
+    "target_tokens": 7100
+   },
+   {
+    "filename": "settlement-correspondence.eml",
+    "format": "eml",
+    "role": "Email chain between IRS Appeals and taxpayer counsel documenting negotiated terms, unresolved drafting points, interest support, and compliance deadlines.",
+    "target_tokens": 3050
+   },
+   {
+    "filename": "tax-reserve-schedule.xlsx",
+    "format": "xlsx",
+    "role": "Internal ASC 740 uncertain tax position schedule and reserve-release model prepared for year-end financial reporting.",
+    "target_tokens": 2450
+   },
+   {
+    "filename": "tp-benchmarking-summary.docx",
+    "format": "docx",
+    "role": "Transfer-pricing benchmarking executive summary for the MapleVision Canada royalty arrangement and arm's-length range.",
+    "target_tokens": 2978
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "draft-closing-agreement-form-906.docx",
+    "evidence_quote": "Exhibit D \u2014 Settlement Payment Computation: \u00a7482 royalty tax at 21% $23,373,000; less R&D credit restoration ($6,240,000); less foreign tax credit limitation adjustment ($1,890,000); plus interest to April 30, 2026 $4,115,000; Total amount due $19,358,000.",
+    "second_document": "revenue-agent-report.docx",
+    "second_evidence_quote": "The foreign tax credit limitation adjustment reduces allowable credits by $1,890,000 and therefore increases HarborLight's U.S. tax due by $1,890,000.",
+    "expected_finding": "The draft settlement computation uses the wrong sign for the FTC limitation adjustment. Because the FTC adjustment increases tax, the corrected total is $23,138,000, not $19,358,000, creating a $3,780,000 understatement.",
+    "severity": "Critical",
+    "remedy": "Revise Exhibit D so the $1,890,000 FTC limitation adjustment is added to the payment computation and confirm all payment, reserve-release, and amended-return schedules use the corrected $23,138,000 total.",
+    "authority": "IRC \u00a7\u00a7901, 904; settlement computation in draft Form 906"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "draft-closing-agreement-form-906.docx",
+    "evidence_quote": "Exhibit B \u2014 Automation R&D Credit Settlement: 2022 | Gross credit disallowed $5,250,000 | Settlement restoration percentage 35% | Restored credit $1,637,500.",
+    "second_document": "revenue-agent-report.docx",
+    "second_evidence_quote": "For 2022, the settlement restores 35% of the $5,250,000 automation-validation credit disallowance, resulting in an allowed credit restoration of $1,837,500.",
+    "expected_finding": "Exhibit B understates the 2022 restored R&D credit by $200,000 compared with the RAR and the 35% restoration formula.",
+    "severity": "Medium",
+    "remedy": "Correct Exhibit B to show a 2022 restored credit of $1,837,500 and verify that the total R&D credit restoration remains $6,240,000 or update the total if needed.",
+    "authority": "IRC \u00a741; RAR agreed R&D credit settlement schedule"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "settlement-correspondence.eml",
+    "evidence_quote": "I did not insert the requested competent-authority reservation; the draft remains silent on whether HarborLight may seek Canadian correlative relief for MapleVision's corresponding income.",
+    "second_document": "revenue-agent-report.docx",
+    "second_evidence_quote": "The agreed \u00a7482 adjustment increases HarborLight's U.S. royalty income from MapleVision Canada ULC by $111,300,000 for 2020 through 2023.",
+    "expected_finding": "The agreement resolves a large U.S. transfer-pricing adjustment but does not preserve HarborLight's ability to seek a Canadian correlative adjustment or competent-authority relief, creating potential double-taxation risk.",
+    "severity": "High",
+    "remedy": "Add language expressly preserving, or at minimum not waiving, MAP and competent-authority rights for correlative relief in Canada.",
+    "authority": "U.S.-Canada Income Tax Convention Articles IX and XXVI; Rev. Proc. 2015-40"
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "draft-closing-agreement-form-906.docx",
+    "evidence_quote": "Taxpayer signature block: HarborLight Robotics Corp., by Tara Mehta, Director of Global Tax.",
+    "second_document": "irs-letter-907.eml",
+    "second_evidence_quote": "Execution guidance: for a corporation, the closing agreement should be signed by an officer authorized to bind the corporation or by an individual whose delegated authority is provided with the executed agreement.",
+    "expected_finding": "The named signatory is listed only as Director of Global Tax, and the file does not establish that she is a corporate officer or has delegated authority to sign the Form 906.",
+    "severity": "High",
+    "remedy": "Confirm Tara Mehta's officer status or obtain and attach a board resolution, incumbency certificate, or other written delegation before execution.",
+    "authority": "IRC \u00a77121; IRM 8.13.1 execution procedures"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "draft-closing-agreement-form-906.docx",
+    "evidence_quote": "The parties agree that 10.5% is the arm's-length royalty rate applicable to the licensed automation-control IP for the Examined Years.",
+    "second_document": "settlement-correspondence.eml",
+    "second_evidence_quote": "No prospective-use disclaimer was carried over into the January draft; the no-precedent paragraph remains open.",
+    "expected_finding": "The draft does not include protective language stating that the 10.5% settlement rate has no precedential or prospective effect for years after 2023, creating future-year audit risk.",
+    "severity": "Medium",
+    "remedy": "Add a clause stating that the 10.5% rate is a compromise solely for 2020-2023 and is without prejudice to either party's position for later years.",
+    "authority": "IRC \u00a77121(b); IRM 8.13.1"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "draft-closing-agreement-form-906.docx",
+    "evidence_quote": "Accrued interest under IRC \u00a76601 through the assumed payment date of April 30, 2026 is $4,115,000.",
+    "second_document": "settlement-correspondence.eml",
+    "second_evidence_quote": "Appeals can provide only the aggregate interest number of $4,115,000; the current transcript package does not include a year-by-year interest schedule or quarterly rate table.",
+    "expected_finding": "The interest amount is a lump sum without enough support to verify the year-by-year computations, rate periods, or compounding assumptions.",
+    "severity": "Medium",
+    "remedy": "Request a detailed interest computation schedule by tax year and rate period before signing, or attach an agreed interest schedule to the final agreement.",
+    "authority": "IRC \u00a76601; IRC \u00a76621"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "draft-closing-agreement-form-906.docx",
+    "evidence_quote": "Section IV. Penalties: All accuracy-related penalties asserted under IRC \u00a76662 for the Examined Years shall be abated in full.",
+    "second_document": "irs-letter-907.eml",
+    "second_evidence_quote": "The proposed agreement abates the \u00a76662 penalty attributable to the transfer-pricing adjustment only; penalties associated with the R&D credit issue are not included in the penalty concession.",
+    "expected_finding": "The closing agreement and Letter 907 conflict on whether penalty abatement covers all \u00a76662 penalties or only transfer-pricing penalties.",
+    "severity": "High",
+    "remedy": "Clarify the intended scope in writing and revise the final agreement, preferably confirming full abatement of all \u00a76662 penalties for the examined years if that is the negotiated deal.",
+    "authority": "IRC \u00a76662; Letter 907 and Form 906 penalty provisions"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "tax-reserve-schedule.xlsx",
+    "evidence_quote": "Reserve Detail | Foreign Tax Credit Limitation \u2014 Canada Source Shift | 2020-2023 | Gross exposure $1,950,000 | Reserve booked $1,100,000 | Status: reasonably possible settlement item.",
+    "second_document": "draft-closing-agreement-form-906.docx",
+    "second_evidence_quote": "Exhibit D includes a foreign tax credit limitation adjustment of $1,890,000.",
+    "expected_finding": "The FTC reserve is under-reserved by approximately $790,000 compared with the settlement amount.",
+    "severity": "Medium",
+    "remedy": "Coordinate with Graybridge Assurance LLP and record any needed incremental tax charge before releasing the remaining ASC 740 reserves.",
+    "authority": "ASC 740-10"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "draft-closing-agreement-form-906.docx",
+    "evidence_quote": "This Agreement determines federal income tax matters only and does not address state or local tax consequences.",
+    "second_document": "revenue-agent-report.docx",
+    "second_evidence_quote": "State reporting note: HarborLight files Massachusetts corporate excise returns, Massachusetts generally follows final federal income changes, the income-measure rate is 8.0% before apportionment, and Mass. Gen. Laws ch. 62C, \u00a730 requires reporting federal changes within one year.",
+    "expected_finding": "The federal transfer-pricing settlement likely creates Massachusetts reporting and tax exposure that the draft does not address; before apportionment, $111,300,000 at 8.0% equals approximately $8,904,000.",
+    "severity": "Medium",
+    "remedy": "Add an internal action item or closing checklist requiring Massachusetts federal-change reporting within one year and quantify the apportioned state tax impact.",
+    "authority": "Mass. Gen. Laws ch. 62C, \u00a730"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "draft-closing-agreement-form-906.docx",
+    "evidence_quote": "Exhibit A \u2014 MapleVision Canada Net Sales: 2021 | $802,000,000 | Settlement royalty rate 10.5% | Filed royalty rate 7.0%.",
+    "second_document": "revenue-agent-report.docx",
+    "second_evidence_quote": "MapleVision Canada ULC net sales accepted for settlement are $690,000,000 for 2020, $820,000,000 for 2021, $815,000,000 for 2022, and $855,000,000 for 2023.",
+    "expected_finding": "Exhibit A understates 2021 MapleVision net sales by $18,000,000. At the 3.5% incremental royalty spread, the royalty shortfall is $630,000 and the federal tax impact is approximately $132,300.",
+    "severity": "High",
+    "remedy": "Correct Exhibit A to show 2021 net sales of $820,000,000 and reconcile all downstream royalty, tax, interest, and payment computations.",
+    "authority": "RAR settlement net-sales schedule"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "draft-closing-agreement-form-906.docx",
+    "evidence_quote": "Taxpayer shall file amended Forms 1120-X for the Examined Years to report the adjustments determined by this Agreement.",
+    "second_document": "irs-letter-907.eml",
+    "second_evidence_quote": "HarborLight must submit the required Forms 1120-X within 75 days after IRS countersignature of the final closing agreement.",
+    "expected_finding": "The draft requires amended federal returns but omits the 75-day filing deadline stated in the IRS transmittal.",
+    "severity": "Medium",
+    "remedy": "Incorporate the 75-day amended-return deadline into the final agreement or an attached compliance schedule.",
+    "authority": "Letter 907 compliance instructions; Form 1120-X filing obligations"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "irs-letter-907.eml",
+    "evidence_quote": "Subject: Letter 907 \u2014 HarborLight Robotics Corp. | EIN 82-6049173 | Case No. LBI-2025-1184-BOS | Tax Years 2020-2023.",
+    "why_not_an_issue": "This matches the taxpayer, EIN, case number, and examined years used throughout the file; the abbreviated subject-line format is not inconsistent with the agreement or RAR."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "tp-benchmarking-summary.docx",
+    "evidence_quote": "The 2024 addendum refreshed the comparable-license set and financial screens for tax years 2020 through 2023 while retaining the 2019 functional interview summary for background facts that did not change.",
+    "why_not_an_issue": "Although the study contains older background interviews, the quoted addendum states that the economic comparables and financial screens were refreshed for the examined years, so the date alone is not a documentation defect."
+   }
+  ]
+ }
+}

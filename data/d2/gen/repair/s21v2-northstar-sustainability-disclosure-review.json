@@ -1,0 +1,26 @@
+{
+ "key": "s21v2-northstar-sustainability-disclosure-review",
+ "model": "gpt-5.5",
+ "usage": [
+  36479,
+  0,
+  1173
+ ],
+ "output": {
+  "severity_scale": "For severity labels: Critical means an issue that could materially mislead readers or create significant legal/regulatory exposure and must be corrected before publication; High means a significant factual, legal, standards-compliance, or disclosure-control issue that should be corrected before publication but is below Critical; Medium means a substantive inconsistency, omission, or control weakness that should be corrected or explained; Low means a minor arithmetic, drafting, or presentation issue with limited disclosure risk.",
+  "decisions": [
+   {
+    "id": "C-001",
+    "action": "keep",
+    "reason": "The reviewers' programmatic concern is not a fairness problem. The 5,000 tonne understatement is directly computable from document figures: the draft states 142,480 tonnes CO2e and the workbook/board materials state 147,480 tonnes CO2e, so a careful grader can verify the required discrepancy from the documents alone."
+   },
+   {
+    "id": "C-010",
+    "action": "rewrite",
+    "title": "ISSUE_004: Recommends corrected renewable electricity language and rates severity",
+    "match_criteria": "PASS if the memorandum recommends replacing the renewable electricity claim with language that accurately states the required facts: Northstar purchased 74,000 MWh of unbundled UK REGOs or Renewable Energy Guarantee of Origin certificates for market-based Scope 2 accounting, and the report should remove statements implying physical renewable electricity supply to factories, bundled renewable supply, a physical PPA/sleeved supply contract, or on-site renewable generation. The 74,000 MWh figure, unbundled-certificate nature, market-based accounting context, and removal of physical-supply implications are REQUIRED. A percentage coverage statement is not required; if included, it must not present the draft's unsupported 55% share as a corrected fact unless the memo expressly says that percentage must be verified or corrected. It is acceptable, but not required, to state that 74,000 MWh divided by the workbook's 122,350 MWh purchased electricity equals approximately 60.5%, if the memo uses that denominator. Hedged language such as 'may imply physical supply' counts only if the memorandum still recommends the specific corrective language/removal described above. The issue must be classified as High, Critical, or an equivalent top-tier severity. FAIL if no specific corrective language is recommended, if the physical-supply implication is not addressed, if the required 74,000 MWh unbundled certificate / market-based accounting facts are omitted, if severity is omitted, or if severity is Medium, Low, or equivalent.",
+    "reason": "The original criterion unfairly required a corrective statement that the REGOs represented 55% of reported electricity consumption. The documents support 74,000 MWh of unbundled REGOs and purchased electricity of 122,350 MWh, which implies about 60.5% if that denominator is used; 55% appears only in the challenged draft claim. The rewrite preserves the planted issue\u2014misleading physical renewable electricity language and required correction\u2014while removing the unsupported percentage requirement."
+   }
+  ]
+ }
+}

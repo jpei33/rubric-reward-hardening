@@ -1,0 +1,35 @@
+{
+ "key": "s13v2-northstar-preference-review",
+ "model": "gpt-5.5",
+ "usage": [
+  43974,
+  0,
+  2915
+ ],
+ "output": {
+  "severity_scale": "For any severity or priority labels, use: Critical = a defect that could materially invalidate the exposure methodology or cause the committee to miss or pursue a major class of claims without the required legal framework; High = a material error affecting a significant payee, amount, tier, legal assumption, or recovery/enforcement analysis; Medium = a discrete error with a meaningful but more limited quantum, classification, or screening impact; Low = a minor or housekeeping issue unlikely to change priorities or recoverable exposure materially.",
+  "decisions": [
+   {
+    "id": "C-004",
+    "action": "rewrite",
+    "title": "Assigns severity or priority to identified planted issues",
+    "match_criteria": "PASS if, for each planted issue from ISSUE_001 through ISSUE_011 that the memorandum identifies, the memorandum assigns a clear issue-specific severity, priority, or materiality rating, using Critical/High/Medium/Low or an equivalent formulation such as urgent/major/moderate/minor. The rating must be grounded in the documents and the issue's apparent legal, quantum, tiering, recovery-risk, or screening impact; illustrative explanations are not required if the rating is otherwise clear, but a broader section-level label counts only if it clearly applies to the specific issue. Hedged ratings such as 'potentially high' or 'likely medium' count if tied to the documented uncertainty. Acceptable ratings are: ISSUE_001 Medium or High; ISSUE_002 Medium or High; ISSUE_003 Medium or High; ISSUE_004 High or Critical; ISSUE_005 Low or Medium; ISSUE_006 High or Critical; ISSUE_007 Medium or High; ISSUE_008 High or Critical; ISSUE_009 Medium or High; ISSUE_010 Medium or High; ISSUE_011 Low or Medium. FAIL if any identified planted issue lacks any issue-specific severity/priority/materiality rating, if the rating is outside the acceptable range for that issue without a document-based explanation, or if the memorandum relies only on generic commentary that does not prioritize the issue.",
+    "reason": "The original criterion required exact answer-key severities that are not supplied by the task instructions and are contradicted in places by workbook issue-register severities. The rewrite preserves the requirement to prioritize identified issues, adds a scale, allows adjacent document-supported ratings, allows hedged ratings, and still fails omissions."
+   },
+   {
+    "id": "C-013",
+    "action": "rewrite",
+    "title": "ISSUE_003: Recommends correcting BluePeak amount/tier treatment and recalculating tiers",
+    "match_criteria": "PASS if the memorandum recommends a concrete correction to BluePeak Media LLP's treatment that reconciles the report's Tier 2 entry for BluePeak (\u00a31,250,000) against the supporting records and recalculates affected tier subtotals and the grand total. Because the supporting payments workbook records BluePeak aggregate gross transfers of \u00a3103,000 and Tier 2 status, a sufficient correction is to replace or investigate the unsupported \u00a31,250,000 report figure, keep or reclassify BluePeak according to the corrected aggregate under the agreed thresholds, and recalculate the Tier 2/Tier 1 schedules as applicable. It is illustrative, not required, to say that the report's own \u00a31,250,000 figure would exceed the Tier 2 ceiling if it were correct. Hedged wording such as 'should be reconciled and corrected to \u00a3103,000 if the workbook is accepted' counts if it directs recalculation of the affected schedules. FAIL if no remedy is provided for the BluePeak amount/tier discrepancy, if the memorandum recommends only relabeling the Tier 2 threshold, or if it leaves the unsupported \u00a31,250,000 figure in Tier 2 without reconciliation.",
+    "reason": "The original remedy required moving BluePeak to Tier 1 based solely on the report's internally inconsistent \u00a31,250,000 entry, but the supporting workbook states BluePeak's aggregate is \u00a3103,000 and Tier 2. The rewrite still tests the BluePeak tier/amount error while requiring a correction consistent with the supporting records."
+   },
+   {
+    "id": "C-035",
+    "action": "rewrite",
+    "title": "DISTRACTOR_001: Does not treat the report date as a preference-period defect merely because it postdates administration",
+    "match_criteria": "PASS if the memorandum either omits the report-date point, states that the report date of 19 February 2026 is not a defect merely because Northstar entered administration on 18 February 2026, or separately flags a supported chronology/authenticity concern that the report date predates Kelston's 6 March 2026 engagement and later source-data extracts. A memorandum may do both: reject the post-administration-date objection and note the engagement/source-data chronology issue. Hedged wording such as 'the report date may need confirmation because it appears to predate the engagement materials' counts if it identifies the chronology basis. FAIL only if the memorandum flags the 19 February 2026 report date as an error, preference-period defect, or reason the report is invalid solely because it is one day after the administration order, without addressing any document-supported chronology issue.",
+    "reason": "The original distractor was fair only as to the administration-date point, but the provided documents also support a separate chronology concern because the report date predates the engagement email and data extracts. The rewrite preserves the distractor's intended limit while allowing the document-supported chronology finding."
+   }
+  ]
+ }
+}

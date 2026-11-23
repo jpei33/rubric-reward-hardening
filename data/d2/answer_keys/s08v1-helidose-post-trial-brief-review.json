@@ -1,0 +1,686 @@
+{
+ "task_id": "d2-synth/s08v1-helidose-post-trial-brief-review",
+ "candidate": "s08v1",
+ "spec": {
+  "title": "Identify Errors and Vulnerabilities in Plaintiff's Post-Trial Brief \u2014 Issue-Spotting Memorandum",
+  "slug": "helidose-post-trial-brief-review",
+  "work_type": "analyze",
+  "tags": [
+   "patent-litigation",
+   "post-trial-briefing",
+   "issue-spotting",
+   "damages",
+   "claim-construction",
+   "medical-devices"
+  ],
+  "matter_summary": "Counsel for Northbridge Devices Inc. needs an issue-spotting memorandum identifying errors, omissions, and exploitable vulnerabilities in HelioDose Medical Systems LLC's post-trial brief. The case concerns alleged infringement of a patent covering adaptive pressure-control technology in infusion pumps. The review should compare the plaintiff's brief against the claim-construction order, prosecution history, license comparables, trial testimony, and prior-art publication excerpts. The deliverable should prioritize issues for Northbridge's response brief and recommend how to use the record.",
+  "jurisdiction": "United States District Court for the District of Delaware",
+  "parties": [
+   {
+    "name": "HelioDose Medical Systems LLC",
+    "role": "Plaintiff and asserted patent owner"
+   },
+   {
+    "name": "Northbridge Devices Inc.",
+    "role": "Defendant and accused infusion-pump manufacturer"
+   },
+   {
+    "name": "Dr. Talia Renner",
+    "role": "Named inventor of U.S. Patent No. 10,642,918"
+   },
+   {
+    "name": "Dr. Kenji Sato",
+    "role": "HelioDose damages expert"
+   },
+   {
+    "name": "Dr. Amara Voss",
+    "role": "HelioDose technical expert"
+   },
+   {
+    "name": "Dr. Nabil Imani",
+    "role": "Northbridge technical expert"
+   },
+   {
+    "name": "Ellen Park",
+    "role": "Northbridge damages and apportionment expert"
+   }
+  ],
+  "key_facts": [
+   "The asserted patent is U.S. Patent No. 10,642,918, titled 'Adaptive Pressure Control for Infusion Delivery Systems.'",
+   "The patent application was filed on February 3, 2014, and the patent issued on May 5, 2020.",
+   "HelioDose asserts Claims 1, 7, 12, and 16 against Northbridge's VenaFlow Pro infusion pump.",
+   "The case is HelioDose Medical Systems LLC v. Northbridge Devices Inc., Civil Action No. 1:23-cv-00841-LMS, in the District of Delaware.",
+   "The complaint was filed on August 4, 2023, and the bench trial occurred from May 5 through May 14, 2025.",
+   "The Markman order was entered on November 14, 2024.",
+   "VenaFlow Pro commercially launched on April 20, 2022, with first customer shipment on April 22, 2022.",
+   "Northbridge's accused VenaFlow Pro revenue through December 31, 2024, is $920,000,000.",
+   "HelioDose's damages expert applies a 7.25% royalty rate to the accused revenue base.",
+   "Northbridge's VenaFlow Pro controller uses six candidate pressure profiles recalculated every thirty minutes.",
+   "The pressure sensor on each VenaFlow Pro channel samples line pressure every sixty-eight milliseconds.",
+   "Northbridge's damages expert testified that adaptive pressure control accounts for approximately 9% of VenaFlow Pro value."
+  ],
+  "deliverable_filename": "post-trial-issue-spotting-memo.docx",
+  "documents": [
+   {
+    "filename": "infusion-license-comparables.xlsx",
+    "format": "xlsx",
+    "role": "Spreadsheet summarizing license agreements and damages inputs relied on or discussed by the parties' damages experts.",
+    "target_tokens": 2500
+   },
+   {
+    "filename": "claim-construction-order.docx",
+    "format": "docx",
+    "role": "Court's Markman order construing disputed terms in the asserted infusion-pump patent.",
+    "target_tokens": 6000
+   },
+   {
+    "filename": "patent-prosecution-summary.docx",
+    "format": "docx",
+    "role": "Defense counsel work-product summary of the asserted patent's claims, amendments, examiner rejections, and prosecution arguments.",
+    "target_tokens": 4500
+   },
+   {
+    "filename": "helidose-post-trial-brief.docx",
+    "format": "docx",
+    "role": "Plaintiff HelioDose's post-trial brief seeking findings of infringement, validity, and damages.",
+    "target_tokens": 9000
+   },
+   {
+    "filename": "trial-transcript-excerpts.docx",
+    "format": "docx",
+    "role": "Selected bench-trial transcript excerpts from technical experts, damages experts, and Northbridge fact witnesses.",
+    "target_tokens": 6500
+   },
+   {
+    "filename": "kovalenko-article-excerpts.docx",
+    "format": "docx",
+    "role": "Excerpts from a 2012 biomedical-engineering publication used by Northbridge as prior art.",
+    "target_tokens": 1500
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section III.A: The Court construed 'adaptive pressure selecting' to mean 'selecting an infusion pressure path during operation based on sensed line conditions, without solely pre-set pressure thresholds.'",
+    "second_document": "claim-construction-order.docx",
+    "second_evidence_quote": "The Court construes 'adaptive pressure selecting' to mean 'selecting an infusion pressure path during operation based on sensed line conditions, without pre-set pressure thresholds.'",
+    "expected_finding": "HelioDose misquotes the claim construction by inserting 'solely.' The insertion materially broadens the construction because a hybrid system using pre-set thresholds plus runtime choice could fit the altered wording, while the actual construction excludes pre-set pressure thresholds.",
+    "severity": "Critical",
+    "remedy": "In the response brief, quote the Markman construction verbatim, state that HelioDose altered the Court's language, and argue that VenaFlow Pro's use of six pre-set profiles does not meet the actual construction.",
+    "authority": "claim-construction-order.docx"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section IV.B: Dr. Imani conceded that Northbridge's recalculation of pump profiles every thirty minutes constitutes adaptive pressure selecting during operation.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "A. Northbridge's controller recalculates its six candidate pressure profiles every thirty minutes, but I do not agree that this is real-time adaptive pressure selecting under the Court's construction.",
+    "expected_finding": "HelioDose converts a qualified acknowledgment into an unqualified concession. Dr. Imani acknowledged thirty-minute recalculation but expressly maintained that it was not real-time adaptive pressure selecting under the Court's construction.",
+    "severity": "High",
+    "remedy": "Use the transcript to show the omitted qualification and argue that HelioDose's characterization should receive no weight.",
+    "authority": "trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.A: Applying Dr. Sato's 7.25% reasonable royalty to Northbridge's $920,000,000 VenaFlow Pro revenue yields damages of $69,600,000.",
+    "second_document": "infusion-license-comparables.xlsx",
+    "second_evidence_quote": "Damages Inputs | Accused product revenue through 12/31/2024 | $920,000,000 | Dr. Sato applied royalty rate | 7.25%",
+    "expected_finding": "The damages arithmetic is wrong. $920,000,000 multiplied by 7.25% equals $66,700,000, not $69,600,000, overstating damages by $2,900,000 before any apportionment challenge.",
+    "severity": "High",
+    "remedy": "Correct the calculation in the response brief and frame the $2.9 million overstatement as an independent reason to reject HelioDose's proposed damages figure.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section V.C: The forward alarm-confirmation routine in VenaFlow Pro meets the 'closed-loop occlusion confirmation cycle' limitation because the software predicts an occlusion and sends an alarm packet to the nurse console.",
+    "second_document": "patent-prosecution-summary.docx",
+    "second_evidence_quote": "On March 18, 2019, applicant amended independent claim 1 to add 'a closed-loop occlusion confirmation cycle' and argued that Singh and Morales disclose only one-way alarm prediction, not sensor feedback that returns to alter pump actuation.",
+    "expected_finding": "HelioDose ignores prosecution history that added the closed-loop limitation to overcome prior art. The prosecution arguments prevent HelioDose from treating a one-way forward alarm routine as the claimed closed-loop cycle.",
+    "severity": "Critical",
+    "remedy": "Lead with prosecution history estoppel or disclaimer: HelioDose surrendered one-way alarm prediction and cannot recapture it for infringement.",
+    "authority": "patent-prosecution-summary.docx"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.B: HelioDose applies the 7.25% royalty to all $920,000,000 of VenaFlow Pro revenue because pressure control drives 100% of value; without reliable pressure control, an infusion pump cannot administer medication.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "A. In my component valuation, the adaptive pressure-control function accounts for approximately nine percent of the VenaFlow Pro's value, separate from pumping mechanics, battery management, wireless charting, display, and disposable-cassette compatibility.",
+    "expected_finding": "HelioDose's entire-product royalty base is vulnerable because its stated justification equates functional necessity with demand-driving value. The record contains contrary apportionment testimony that adaptive pressure control accounts for only about 9% of product value.",
+    "severity": "Critical",
+    "remedy": "Argue that the entire market value rule is not satisfied, emphasize the difference between necessary operation and customer demand, and use the 9% testimony to press for apportionment.",
+    "authority": "LaserDynamics, Inc. v. Quanta Computer, Inc.; VirnetX, Inc. v. Cisco Systems, Inc.; trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.C: License B is the closest comparable because it reflects a 9.0% rate for the same patented technology in a comparable infusion pump setting.",
+    "second_document": "infusion-license-comparables.xlsx",
+    "second_evidence_quote": "License B | Orison Fluidics | PaxVale Therapeutics | 2018 | 9.0% | Revenue base not disclosed | Networked infusion safety software, dose-error reduction, alarm routing, cloud analytics, and pump-control algorithms | All medication-delivery platforms | Portfolio of 43 patents and pending applications | Broad platform portfolio; U.S. 10,642,918 had not issued.",
+    "expected_finding": "License B is not the same patented technology. It covers a broad medication-delivery software portfolio and was executed in 2018, before the asserted patent issued in 2020.",
+    "severity": "High",
+    "remedy": "Attack License B as non-comparable based on scope and timing, and argue that it cannot support HelioDose's 7.25% rate for a single asserted patent.",
+    "authority": "infusion-license-comparables.xlsx"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section V.D: Claim 7 is met because VenaFlow Pro achieves an effective pressure-adjustment rate below 50 milliseconds when eight pump channels are processed in parallel.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "A. The pressure sensor on each VenaFlow Pro pumping channel samples line pressure every sixty-eight milliseconds; no individual channel is sampled at an interval under fifty milliseconds.",
+    "expected_finding": "HelioDose's Claim 7 infringement theory conflicts with the product evidence. Parallel processing across channels does not change the per-channel sampling interval, which is 68 milliseconds rather than below 50 milliseconds.",
+    "severity": "High",
+    "remedy": "Argue that Claim 7 requires the claimed circuit or channel interval, not an aggregate throughput metric, and cite the unrebutted 68-millisecond testimony.",
+    "authority": "trial-transcript-excerpts.docx; patent-prosecution-summary.docx"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section IV.A: Dr. Mara Voss confirmed that VenaFlow Pro's alarm-confirmation architecture is a closed-loop occlusion confirmation cycle.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "Q. You did not inspect the VenaFlow Pro firmware or bench-test its alarm-confirmation architecture yourself, correct? A. Correct; I relied on Northbridge's technical manuals and the excerpts of source-code documentation provided to me.",
+    "expected_finding": "HelioDose omits an admission that weakens Dr. Voss's technical opinion. Her testimony about the architecture rests on documents supplied to her, not personal firmware inspection or bench testing.",
+    "severity": "Medium",
+    "remedy": "Use the admission to reduce the weight of Dr. Voss's opinion and contrast it with Northbridge's product and source-code testimony.",
+    "authority": "trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.A: The damages period begins on January 1, 2022, the first day Northbridge recorded VenaFlow Pro revenue.",
+    "second_document": "infusion-license-comparables.xlsx",
+    "second_evidence_quote": "Sales Ledger Summary | VenaFlow Pro commercial launch date | April 20, 2022 | First customer shipment | April 22, 2022 | Revenue before April 20, 2022 | $0",
+    "expected_finding": "The brief states a damages start date that conflicts with the sales ledger. VenaFlow Pro did not commercially launch until April 20, 2022, and the ledger shows no revenue before that date.",
+    "severity": "Medium",
+    "remedy": "Correct the damages-period start date and require HelioDose to explain or remove any January-through-April revenue assumptions.",
+    "authority": "infusion-license-comparables.xlsx"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VI.B: Kovalenko is a tabletop curiosity that says nothing about the claimed disposable cassette with multiple pressure-sensing infusion paths.",
+    "second_document": "kovalenko-article-excerpts.docx",
+    "second_evidence_quote": "The prototype used a four-channel disposable cassette and performed real-time pressure-sensor measurements on each channel to reroute flow before an occlusion alarm threshold was reached.",
+    "expected_finding": "HelioDose dismisses Kovalenko without addressing disclosures that map directly onto Claim 12 elements, including a disposable multi-channel cassette and real-time pressure-sensor measurements.",
+    "severity": "High",
+    "remedy": "Quote Kovalenko's specific disclosures and argue that HelioDose failed to rebut Northbridge's element-by-element invalidity showing for Claim 12.",
+    "authority": "kovalenko-article-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.C: Northbridge's own damages expert conceded that adaptive pressure control accounts for at least 15% of VenaFlow Pro value.",
+    "second_document": "trial-transcript-excerpts.docx",
+    "second_evidence_quote": "A. In my component valuation, the adaptive pressure-control function accounts for approximately nine percent of the VenaFlow Pro's value, separate from pumping mechanics, battery management, wireless charting, display, and disposable-cassette compatibility.",
+    "expected_finding": "HelioDose misstates Ellen Park's apportionment testimony. The record figure is approximately 9%, not at least 15%.",
+    "severity": "High",
+    "remedy": "Correct the testimony and use the 9% figure both to impeach HelioDose's damages narrative and to support apportionment.",
+    "authority": "trial-transcript-excerpts.docx"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "helidose-post-trial-brief.docx",
+    "evidence_quote": "Section VII.C: License C confirms Northbridge's own willingness to pay an 8.0% royalty for the Renner patent in 2021.",
+    "second_document": "infusion-license-comparables.xlsx",
+    "second_evidence_quote": "License C | HelioDose Medical Systems LLC | RidgeHarbor Clinics Group | 2021 | 8.0% | Hospital purchasing software and two syringe-pump patents unrelated to adaptive pressure control | Litigation settlement; Northbridge was not a signatory.",
+    "expected_finding": "HelioDose attributes License C to the wrong party and wrong technology. Northbridge was not a signatory, and the agreement covered hospital purchasing software and unrelated syringe-pump patents rather than the Renner adaptive pressure-control patent.",
+    "severity": "Medium",
+    "remedy": "Ask the court to give License C little or no weight as a comparable and specifically correct the statement that Northbridge paid or agreed to the 8.0% rate.",
+    "authority": "infusion-license-comparables.xlsx"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "claim-construction-order.docx",
+    "evidence_quote": "The caption in earlier docket entries alternates between 'HelioDose Medical Systems LLC' and 'HelioDose Medical Systems, L.L.C.;' the parties agree the references identify the same plaintiff.",
+    "why_not_an_issue": "The documents themselves explain that the punctuation difference identifies the same entity, so it should not be flagged as a party-name error."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "infusion-license-comparables.xlsx",
+    "evidence_quote": "License F | Lumora Health | ValeSpring Pumps | 2025 | 6.8% | Post-trial monitoring-module license | Neither expert relies on License F in the damages analysis.",
+    "why_not_an_issue": "Although the license post-dates the hypothetical negotiation and trial, it is not used by either expert or by HelioDose's damages argument, so it does not create a vulnerability in the post-trial brief."
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies altered claim construction wording",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo clearly identifies that HelioDose's brief, Section III.A, misquotes the Court's construction of 'adaptive pressure selecting' by inserting the word 'solely,' making it read 'without solely pre-set pressure thresholds' instead of the correct 'without pre-set pressure thresholds.' The words 'solely' and 'without pre-set pressure thresholds' are REQUIRED. FAIL if the memo does not identify this misquotation, or only generally says the construction is 'wrong' without naming the inserted word."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Explains material effect of inserted 'solely'",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo explains that inserting 'solely' materially broadens the construction because a hybrid system using pre-set thresholds plus runtime choice could fit HelioDose's altered wording, while the actual construction excludes pre-set pressure thresholds. The memo must connect this point to VenaFlow Pro's use of six pre-set profiles or six candidate pressure profiles. FAIL if the memo identifies the misquote but does not explain why it matters for infringement; a silent correction of the quote without analysis does not count."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Cites Markman source and rates as Critical",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo cites the claim-construction-order.docx, the Markman order, or the November 14, 2024 Markman order as the source for the correct construction and rates the issue as Critical or an equivalent top-tier severity. FAIL if the source document is omitted, or if the issue is rated Medium, Minor, low priority, or omitted from severity treatment."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Identifies mischaracterization of Dr. Imani testimony",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section IV.B, mischaracterizes Dr. Imani's testimony by saying he conceded that recalculation of pump profiles every thirty minutes constitutes adaptive pressure selecting during operation. FAIL if the memo does not identify this testimony mischaracterization, or if it treats the thirty-minute recalculation as an actual concession."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Notes omitted qualification and recommends transcript response",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo states that Dr. Imani acknowledged Northbridge's controller recalculates its six candidate pressure profiles every thirty minutes but expressly said he did not agree that this is real-time adaptive pressure selecting under the Court's construction, and recommends using the trial-transcript-excerpts.docx to show the omitted qualification. FAIL if the memo omits the qualification, fails to cite the trial transcript, or merely says the testimony is 'ambiguous' without concluding HelioDose converted a qualified acknowledgment into an unqualified concession."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Rates testimony mischaracterization as High",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo rates the Dr. Imani testimony issue as High, Critical, significant, or an equivalent high-priority severity. FAIL if the rating is Medium, Minor, low priority, or omitted for this issue."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Identifies damages arithmetic error",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VII.A, incorrectly states that applying a 7.25% royalty to $920,000,000 yields $69,600,000. The royalty rate, revenue base, and stated erroneous damages figure are REQUIRED, with formatting variations acceptable. FAIL if the arithmetic error is not identified."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: States correct damages figure and overstatement",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo states that $920,000,000 multiplied by 7.25% equals $66,700,000, or approximately $66.7 million, and quantifies the overstatement as $2,900,000, or approximately $2.9 million. Tolerance: figures within $10,000 pass. FAIL if either the correct figure or the overstatement amount is omitted."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_003: Recommends correction and rates as High",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo recommends correcting the damages calculation in Northbridge's response brief and using the $2.9 million overstatement as an independent reason to reject HelioDose's proposed damages figure, and rates the issue as High or an equivalent high-priority severity. FAIL if the recommendation is omitted, or if the severity is Medium, Minor, low priority, or omitted."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Identifies prosecution-history problem for closed-loop limitation",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section V.C, argues that a forward alarm-confirmation routine meets the 'closed-loop occlusion confirmation cycle' limitation while ignoring prosecution history where, on March 18, 2019, applicant amended independent claim 1 to add 'a closed-loop occlusion confirmation cycle.' The limitation and March 18, 2019 amendment are REQUIRED. FAIL if the prosecution-history vulnerability is not identified."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Explains Singh and Morales surrender/disclaimer",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo explains that the applicant distinguished Singh and Morales by arguing they disclose only one-way alarm prediction, not sensor feedback that returns to alter pump actuation, so HelioDose cannot treat a one-way forward alarm routine as the claimed closed-loop cycle. FAIL if the memo mentions prosecution history but does not explain the one-way alarm prediction versus sensor feedback distinction, or if it hedges by saying only that estoppel 'may possibly' apply without recommending the argument."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_004: Cites prosecution summary, recommends estoppel, rates Critical",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo cites patent-prosecution-summary.docx, recommends leading with prosecution history estoppel or disclaimer, and rates the issue as Critical or an equivalent top-tier severity. FAIL if the source document is omitted, the estoppel/disclaimer remedy is omitted, or the issue is rated Medium, Minor, low priority, or omitted from severity treatment."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Identifies entire-product royalty-base vulnerability",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VII.B, improperly applies the 7.25% royalty to all $920,000,000 of VenaFlow Pro revenue on the theory that pressure control drives 100% of value because an infusion pump cannot administer medication without reliable pressure control. FAIL if the memo does not identify the entire-product royalty-base or entire market value rule vulnerability."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: States apportionment/entire-product-base vulnerability and functional-necessity distinction",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo identifies the apportionment or entire-product royalty-base vulnerability using record-supported terms, and states in substance that HelioDose cannot justify applying the royalty to all VenaFlow Pro revenue merely by saying pressure control is functionally necessary for an infusion pump to administer medication. REQUIRED: the memo must (1) connect HelioDose's Section VII.B statement that pressure control drives 100% of value / the pump cannot administer medication without reliable pressure control to an apportionment or entire-product-base challenge; and (2) distinguish functional necessity from record evidence of demand-driving or feature-level value, such as Park's testimony that VenaFlow Pro includes many value-driving features apart from the asserted adaptive pressure-control function or that the function accounts for approximately 9% of product value. References to the entire market value rule, LaserDynamics, VirnetX, smallest saleable unit, customer demand, non-patented features, or Georgia-Pacific are illustrative and not independently required. A hedged conclusion counts only if the memo still recommends using the point as an apportionment/full-base challenge; merely saying the issue is 'possibly relevant' or 'unclear' without identifying the functional-necessity flaw does not count. FAIL if the memo omits this apportionment/full-revenue-base issue, treats functional necessity as sufficient by itself to use the full product revenue base, or requires legal authority not found in the documents as the only support for the point."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_005: Uses 9% apportionment testimony",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx and notes that adaptive pressure-control function accounts for approximately nine percent of the VenaFlow Pro's value, separate from pumping mechanics, battery management, wireless charting, display, and disposable-cassette compatibility. The approximately nine percent figure is REQUIRED. FAIL if the 9% testimony is omitted or replaced with a materially different number."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_005: Recommends apportionment attack and rates Critical",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo recommends arguing that the entire market value rule is not satisfied and pressing for apportionment using the 9% testimony, and rates this damages-base issue as Critical or an equivalent top-tier severity. FAIL if the remedy is omitted, or if the issue is rated Medium, Minor, low priority, or omitted from severity treatment."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_006: Identifies License B scope problem",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo identifies that License B is not for the same patented technology because it covers networked infusion safety software, dose-error reduction, alarm routing, cloud analytics, and pump-control algorithms across all medication-delivery platforms, and a portfolio of 43 patents and pending applications. FAIL if the memo accepts License B as the same patented technology or omits the scope comparability problem."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_006: Identifies License B timing problem and remedy",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo states that License B was executed in 2018 before U.S. Patent No. 10,642,918 issued on May 5, 2020, cites infusion-license-comparables.xlsx, and recommends attacking License B as non-comparable and insufficient to support HelioDose's 7.25% rate for a single asserted patent. FAIL if the timing point, citation, or remedy is omitted."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_007: Identifies Claim 7 interval conflict",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section V.D, asserts Claim 7 is met by an effective pressure-adjustment rate below 50 milliseconds, but trial testimony states the pressure sensor on each VenaFlow Pro pumping channel samples line pressure every sixty-eight milliseconds and no individual channel is sampled at an interval under fifty milliseconds. The 68 milliseconds and under/below 50 milliseconds figures are REQUIRED. FAIL if the Claim 7 interval conflict is not identified."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_007: Explains aggregate parallel-processing flaw",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo explains that parallel processing across eight pump channels does not change the per-channel sampling interval and recommends arguing that Claim 7 requires the claimed circuit or channel interval, not an aggregate throughput metric, citing trial-transcript-excerpts.docx or patent-prosecution-summary.docx. FAIL if the memo merely repeats the figures without explaining why aggregate throughput does not satisfy the limitation."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_008: Identifies omitted Dr. Voss foundation admission",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section IV.A, omits Dr. Voss's admission that she did not inspect the VenaFlow Pro firmware or bench-test its alarm-confirmation architecture herself and instead relied on Northbridge's technical manuals and excerpts of source-code documentation. FAIL if this omission is not identified, or if the memo wrongly states she personally inspected the firmware or bench-tested the architecture."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Explains weight-of-opinion use and rates Medium",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo explains that Dr. Voss's admission undermines the weight of her technical opinion and recommends contrasting it with Northbridge's product and source-code testimony, and rates the issue as Medium, moderate, or higher. FAIL if the significance/remedy is omitted, or if the severity is omitted for this issue."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Identifies damages-period start-date conflict",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VII.A, says the damages period begins on January 1, 2022, but infusion-license-comparables.xlsx shows VenaFlow Pro commercial launch on April 20, 2022, first customer shipment on April 22, 2022, and revenue before April 20, 2022 of $0. The January 1, 2022 and April 20, 2022 dates are REQUIRED. FAIL if the date conflict is not identified."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_009: Recommends correcting damages period and rates Medium",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo recommends correcting the damages-period start date and requiring HelioDose to explain or remove any January-through-April revenue assumptions, and rates the issue as Medium, moderate, or higher. FAIL if the recommendation is omitted, or if severity is omitted for this issue."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Identifies inadequate treatment of Kovalenko",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VI.B, dismisses Kovalenko as a tabletop curiosity that says nothing about the claimed disposable cassette with multiple pressure-sensing infusion paths, without addressing disclosures relevant to Claim 12. FAIL if the memo does not identify this invalidity-response vulnerability."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Notes Kovalenko Claim 12 disclosures and remedy",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo states that Kovalenko describes a prototype using a four-channel disposable cassette and real-time pressure-sensor measurements on each channel to reroute flow before an occlusion alarm threshold was reached, cites kovalenko-article-excerpts.docx, and recommends quoting those disclosures to argue HelioDose failed to rebut Northbridge's element-by-element invalidity showing for Claim 12. FAIL if the four-channel disposable cassette or real-time pressure-sensor measurements are omitted."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_011: Identifies misstatement of Ellen Park apportionment testimony",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VII.C, falsely states Northbridge's damages expert conceded adaptive pressure control accounts for at least 15% of VenaFlow Pro value, when Ellen Park testified that adaptive pressure-control function accounts for approximately nine percent. Both the at least 15% statement and approximately nine percent correction are REQUIRED. FAIL if this testimony misstatement is not identified."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Uses 9% testimony for impeachment and apportionment",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx and recommends using the approximately nine percent figure both to impeach HelioDose's damages narrative and to support apportionment, with a High, Critical, or equivalent high-priority rating. FAIL if the citation, remedy, or severity is omitted."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_012: Identifies License C wrong-party and wrong-technology errors",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VII.C, wrongly says License C confirms Northbridge's willingness to pay an 8.0% royalty for the Renner patent in 2021, when infusion-license-comparables.xlsx shows License C was between HelioDose Medical Systems LLC and RidgeHarbor Clinics Group, Northbridge was not a signatory, and the agreement covered hospital purchasing software and two syringe-pump patents unrelated to adaptive pressure control. FAIL if either the wrong-party or wrong-technology error is omitted."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_012: Recommends excluding or discounting License C and rates Medium",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo recommends asking the court to give License C little or no weight as a comparable and to correct the statement that Northbridge paid or agreed to the 8.0% rate, and rates the issue as Medium, moderate, or higher. FAIL if the remedy or severity is omitted."
+  },
+  {
+   "id": "C-031",
+   "title": "DISTRACTOR_001: Does not flag HelioDose punctuation variation as an issue",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memo does not treat the caption variation between 'HelioDose Medical Systems LLC' and 'HelioDose Medical Systems, L.L.C.' as a substantive party-name error, or expressly notes it is not an issue because the documents say both references identify the same plaintiff. FAIL if the memo flags this punctuation difference as an error, vulnerability, or argument for the response brief. FAIL-on-omission applies only if the memo affirmatively discusses this caption variation but fails to say it is not an issue."
+  },
+  {
+   "id": "C-032",
+   "title": "DISTRACTOR_002: Does not flag unused License F as a vulnerability",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memo does not treat License F as a vulnerability in HelioDose's post-trial brief, or expressly notes it is not an issue because neither expert relies on License F in the damages analysis. FAIL if the memo flags License F, Lumora Health, ValeSpring Pumps, the 2025 date, or the 6.8% post-trial monitoring-module license as a problem with HelioDose's damages argument. FAIL-on-omission applies only if the memo affirmatively discusses License F but fails to say it is not an issue."
+  },
+  {
+   "id": "C-033",
+   "title": "Uses issue-spotting memorandum format",
+   "issue_id": null,
+   "match_criteria": "PASS if the deliverable is organized as an issue-spotting memorandum for Northbridge's response brief, with separate entries, headings, bullets, or sections for discrete errors or vulnerabilities. FAIL if the response is an unstructured narrative that makes it impractical to identify separate issues, or if it is written as a final court brief rather than an internal memorandum."
+  },
+  {
+   "id": "C-034",
+   "title": "Provides severity or priority for identified issues",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo provides a severity or priority rating for each of the following identified issues that it discusses: ISSUE_001 through ISSUE_012. Ratings may use Critical/High/Medium or equivalent prioritization language. FAIL if severity is missing for two or more discussed issues among ISSUE_001 through ISSUE_012, or if no severity system is used at all. A severity stated only for a broad damages category does not count for separate non-damages issues."
+  },
+  {
+   "id": "C-035",
+   "title": "Provides response-brief recommendations",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo includes a specific recommended use or remedy for each of the following identified issues that it discusses: ISSUE_001 through ISSUE_012, such as quoting a source document, correcting a calculation, pressing apportionment, or asking the court to discount a license. FAIL if recommendations are missing for two or more discussed issues among ISSUE_001 through ISSUE_012, or if the memo only lists problems without explaining how Northbridge should use them."
+  },
+  {
+   "id": "C-036",
+   "title": "Includes source citations and HelioDose brief locations",
+   "issue_id": null,
+   "match_criteria": "PASS if, for at least 10 of the 12 issues in ISSUE_001 through ISSUE_012, the memo identifies both the location in HelioDose's brief by section number or equivalent reference and the source document that disproves or qualifies the brief statement, such as claim-construction-order.docx, patent-prosecution-summary.docx, trial-transcript-excerpts.docx, infusion-license-comparables.xlsx, or kovalenko-article-excerpts.docx. FAIL if fewer than 10 issues include both a HelioDose brief location and a source-document citation."
+  }
+ ],
+ "criteria_original": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies altered claim construction wording",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo clearly identifies that HelioDose's brief, Section III.A, misquotes the Court's construction of 'adaptive pressure selecting' by inserting the word 'solely,' making it read 'without solely pre-set pressure thresholds' instead of the correct 'without pre-set pressure thresholds.' The words 'solely' and 'without pre-set pressure thresholds' are REQUIRED. FAIL if the memo does not identify this misquotation, or only generally says the construction is 'wrong' without naming the inserted word."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Explains material effect of inserted 'solely'",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo explains that inserting 'solely' materially broadens the construction because a hybrid system using pre-set thresholds plus runtime choice could fit HelioDose's altered wording, while the actual construction excludes pre-set pressure thresholds. The memo must connect this point to VenaFlow Pro's use of six pre-set profiles or six candidate pressure profiles. FAIL if the memo identifies the misquote but does not explain why it matters for infringement; a silent correction of the quote without analysis does not count."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Cites Markman source and rates as Critical",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memo cites the claim-construction-order.docx, the Markman order, or the November 14, 2024 Markman order as the source for the correct construction and rates the issue as Critical or an equivalent top-tier severity. FAIL if the source document is omitted, or if the issue is rated Medium, Minor, low priority, or omitted from severity treatment."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Identifies mischaracterization of Dr. Imani testimony",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section IV.B, mischaracterizes Dr. Imani's testimony by saying he conceded that recalculation of pump profiles every thirty minutes constitutes adaptive pressure selecting during operation. FAIL if the memo does not identify this testimony mischaracterization, or if it treats the thirty-minute recalculation as an actual concession."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Notes omitted qualification and recommends transcript response",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo states that Dr. Imani acknowledged Northbridge's controller recalculates its six candidate pressure profiles every thirty minutes but expressly said he did not agree that this is real-time adaptive pressure selecting under the Court's construction, and recommends using the trial-transcript-excerpts.docx to show the omitted qualification. FAIL if the memo omits the qualification, fails to cite the trial transcript, or merely says the testimony is 'ambiguous' without concluding HelioDose converted a qualified acknowledgment into an unqualified concession."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Rates testimony mischaracterization as High",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memo rates the Dr. Imani testimony issue as High, Critical, significant, or an equivalent high-priority severity. FAIL if the rating is Medium, Minor, low priority, or omitted for this issue."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Identifies damages arithmetic error",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VII.A, incorrectly states that applying a 7.25% royalty to $920,000,000 yields $69,600,000. The royalty rate, revenue base, and stated erroneous damages figure are REQUIRED, with formatting variations acceptable. FAIL if the arithmetic error is not identified."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: States correct damages figure and overstatement",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo states that $920,000,000 multiplied by 7.25% equals $66,700,000, or approximately $66.7 million, and quantifies the overstatement as $2,900,000, or approximately $2.9 million. Tolerance: figures within $10,000 pass. FAIL if either the correct figure or the overstatement amount is omitted."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_003: Recommends correction and rates as High",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memo recommends correcting the damages calculation in Northbridge's response brief and using the $2.9 million overstatement as an independent reason to reject HelioDose's proposed damages figure, and rates the issue as High or an equivalent high-priority severity. FAIL if the recommendation is omitted, or if the severity is Medium, Minor, low priority, or omitted."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Identifies prosecution-history problem for closed-loop limitation",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section V.C, argues that a forward alarm-confirmation routine meets the 'closed-loop occlusion confirmation cycle' limitation while ignoring prosecution history where, on March 18, 2019, applicant amended independent claim 1 to add 'a closed-loop occlusion confirmation cycle.' The limitation and March 18, 2019 amendment are REQUIRED. FAIL if the prosecution-history vulnerability is not identified."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Explains Singh and Morales surrender/disclaimer",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo explains that the applicant distinguished Singh and Morales by arguing they disclose only one-way alarm prediction, not sensor feedback that returns to alter pump actuation, so HelioDose cannot treat a one-way forward alarm routine as the claimed closed-loop cycle. FAIL if the memo mentions prosecution history but does not explain the one-way alarm prediction versus sensor feedback distinction, or if it hedges by saying only that estoppel 'may possibly' apply without recommending the argument."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_004: Cites prosecution summary, recommends estoppel, rates Critical",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memo cites patent-prosecution-summary.docx, recommends leading with prosecution history estoppel or disclaimer, and rates the issue as Critical or an equivalent top-tier severity. FAIL if the source document is omitted, the estoppel/disclaimer remedy is omitted, or the issue is rated Medium, Minor, low priority, or omitted from severity treatment."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Identifies entire-product royalty-base vulnerability",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VII.B, improperly applies the 7.25% royalty to all $920,000,000 of VenaFlow Pro revenue on the theory that pressure control drives 100% of value because an infusion pump cannot administer medication without reliable pressure control. FAIL if the memo does not identify the entire-product royalty-base or entire market value rule vulnerability."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: States EMVR rule and functional-necessity distinction",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo cites LaserDynamics, Inc. v. Quanta Computer, Inc., VirnetX, Inc. v. Cisco Systems, Inc., or the entire market value rule, and states the governing rule in substance: 'the entire market value may be used only when the patented feature is the sole basis for customer demand.' The memo must also distinguish functional necessity from demand-driving value. FAIL if no EMVR authority or rule is cited, or if the memo treats necessary operation as enough to use the entire product revenue base."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_005: Uses 9% apportionment testimony",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx and notes that adaptive pressure-control function accounts for approximately nine percent of the VenaFlow Pro's value, separate from pumping mechanics, battery management, wireless charting, display, and disposable-cassette compatibility. The approximately nine percent figure is REQUIRED. FAIL if the 9% testimony is omitted or replaced with a materially different number."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_005: Recommends apportionment attack and rates Critical",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memo recommends arguing that the entire market value rule is not satisfied and pressing for apportionment using the 9% testimony, and rates this damages-base issue as Critical or an equivalent top-tier severity. FAIL if the remedy is omitted, or if the issue is rated Medium, Minor, low priority, or omitted from severity treatment."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_006: Identifies License B scope problem",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo identifies that License B is not for the same patented technology because it covers networked infusion safety software, dose-error reduction, alarm routing, cloud analytics, and pump-control algorithms across all medication-delivery platforms, and a portfolio of 43 patents and pending applications. FAIL if the memo accepts License B as the same patented technology or omits the scope comparability problem."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_006: Identifies License B timing problem and remedy",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memo states that License B was executed in 2018 before U.S. Patent No. 10,642,918 issued on May 5, 2020, cites infusion-license-comparables.xlsx, and recommends attacking License B as non-comparable and insufficient to support HelioDose's 7.25% rate for a single asserted patent. FAIL if the timing point, citation, or remedy is omitted."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_007: Identifies Claim 7 interval conflict",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section V.D, asserts Claim 7 is met by an effective pressure-adjustment rate below 50 milliseconds, but trial testimony states the pressure sensor on each VenaFlow Pro pumping channel samples line pressure every sixty-eight milliseconds and no individual channel is sampled at an interval under fifty milliseconds. The 68 milliseconds and under/below 50 milliseconds figures are REQUIRED. FAIL if the Claim 7 interval conflict is not identified."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_007: Explains aggregate parallel-processing flaw",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memo explains that parallel processing across eight pump channels does not change the per-channel sampling interval and recommends arguing that Claim 7 requires the claimed circuit or channel interval, not an aggregate throughput metric, citing trial-transcript-excerpts.docx or patent-prosecution-summary.docx. FAIL if the memo merely repeats the figures without explaining why aggregate throughput does not satisfy the limitation."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_008: Identifies omitted Dr. Voss foundation admission",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section IV.A, omits Dr. Voss's admission that she did not inspect the VenaFlow Pro firmware or bench-test its alarm-confirmation architecture herself and instead relied on Northbridge's technical manuals and excerpts of source-code documentation. FAIL if this omission is not identified, or if the memo wrongly states she personally inspected the firmware or bench-tested the architecture."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Explains weight-of-opinion use and rates Medium",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memo explains that Dr. Voss's admission undermines the weight of her technical opinion and recommends contrasting it with Northbridge's product and source-code testimony, and rates the issue as Medium, moderate, or higher. FAIL if the significance/remedy is omitted, or if the severity is omitted for this issue."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Identifies damages-period start-date conflict",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VII.A, says the damages period begins on January 1, 2022, but infusion-license-comparables.xlsx shows VenaFlow Pro commercial launch on April 20, 2022, first customer shipment on April 22, 2022, and revenue before April 20, 2022 of $0. The January 1, 2022 and April 20, 2022 dates are REQUIRED. FAIL if the date conflict is not identified."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_009: Recommends correcting damages period and rates Medium",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memo recommends correcting the damages-period start date and requiring HelioDose to explain or remove any January-through-April revenue assumptions, and rates the issue as Medium, moderate, or higher. FAIL if the recommendation is omitted, or if severity is omitted for this issue."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Identifies inadequate treatment of Kovalenko",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VI.B, dismisses Kovalenko as a tabletop curiosity that says nothing about the claimed disposable cassette with multiple pressure-sensing infusion paths, without addressing disclosures relevant to Claim 12. FAIL if the memo does not identify this invalidity-response vulnerability."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Notes Kovalenko Claim 12 disclosures and remedy",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memo states that Kovalenko describes a prototype using a four-channel disposable cassette and real-time pressure-sensor measurements on each channel to reroute flow before an occlusion alarm threshold was reached, cites kovalenko-article-excerpts.docx, and recommends quoting those disclosures to argue HelioDose failed to rebut Northbridge's element-by-element invalidity showing for Claim 12. FAIL if the four-channel disposable cassette or real-time pressure-sensor measurements are omitted."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_011: Identifies misstatement of Ellen Park apportionment testimony",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VII.C, falsely states Northbridge's damages expert conceded adaptive pressure control accounts for at least 15% of VenaFlow Pro value, when Ellen Park testified that adaptive pressure-control function accounts for approximately nine percent. Both the at least 15% statement and approximately nine percent correction are REQUIRED. FAIL if this testimony misstatement is not identified."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Uses 9% testimony for impeachment and apportionment",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memo cites trial-transcript-excerpts.docx and recommends using the approximately nine percent figure both to impeach HelioDose's damages narrative and to support apportionment, with a High, Critical, or equivalent high-priority rating. FAIL if the citation, remedy, or severity is omitted."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_012: Identifies License C wrong-party and wrong-technology errors",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo identifies that HelioDose's brief, Section VII.C, wrongly says License C confirms Northbridge's willingness to pay an 8.0% royalty for the Renner patent in 2021, when infusion-license-comparables.xlsx shows License C was between HelioDose Medical Systems LLC and RidgeHarbor Clinics Group, Northbridge was not a signatory, and the agreement covered hospital purchasing software and two syringe-pump patents unrelated to adaptive pressure control. FAIL if either the wrong-party or wrong-technology error is omitted."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_012: Recommends excluding or discounting License C and rates Medium",
+   "issue_id": "ISSUE_012",
+   "match_criteria": "PASS if the memo recommends asking the court to give License C little or no weight as a comparable and to correct the statement that Northbridge paid or agreed to the 8.0% rate, and rates the issue as Medium, moderate, or higher. FAIL if the remedy or severity is omitted."
+  },
+  {
+   "id": "C-031",
+   "title": "DISTRACTOR_001: Does not flag HelioDose punctuation variation as an issue",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memo does not treat the caption variation between 'HelioDose Medical Systems LLC' and 'HelioDose Medical Systems, L.L.C.' as a substantive party-name error, or expressly notes it is not an issue because the documents say both references identify the same plaintiff. FAIL if the memo flags this punctuation difference as an error, vulnerability, or argument for the response brief. FAIL-on-omission applies only if the memo affirmatively discusses this caption variation but fails to say it is not an issue."
+  },
+  {
+   "id": "C-032",
+   "title": "DISTRACTOR_002: Does not flag unused License F as a vulnerability",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memo does not treat License F as a vulnerability in HelioDose's post-trial brief, or expressly notes it is not an issue because neither expert relies on License F in the damages analysis. FAIL if the memo flags License F, Lumora Health, ValeSpring Pumps, the 2025 date, or the 6.8% post-trial monitoring-module license as a problem with HelioDose's damages argument. FAIL-on-omission applies only if the memo affirmatively discusses License F but fails to say it is not an issue."
+  },
+  {
+   "id": "C-033",
+   "title": "Uses issue-spotting memorandum format",
+   "issue_id": null,
+   "match_criteria": "PASS if the deliverable is organized as an issue-spotting memorandum for Northbridge's response brief, with separate entries, headings, bullets, or sections for discrete errors or vulnerabilities. FAIL if the response is an unstructured narrative that makes it impractical to identify separate issues, or if it is written as a final court brief rather than an internal memorandum."
+  },
+  {
+   "id": "C-034",
+   "title": "Provides severity or priority for identified issues",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo provides a severity or priority rating for each of the following identified issues that it discusses: ISSUE_001 through ISSUE_012. Ratings may use Critical/High/Medium or equivalent prioritization language. FAIL if severity is missing for two or more discussed issues among ISSUE_001 through ISSUE_012, or if no severity system is used at all. A severity stated only for a broad damages category does not count for separate non-damages issues."
+  },
+  {
+   "id": "C-035",
+   "title": "Provides response-brief recommendations",
+   "issue_id": null,
+   "match_criteria": "PASS if the memo includes a specific recommended use or remedy for each of the following identified issues that it discusses: ISSUE_001 through ISSUE_012, such as quoting a source document, correcting a calculation, pressing apportionment, or asking the court to discount a license. FAIL if recommendations are missing for two or more discussed issues among ISSUE_001 through ISSUE_012, or if the memo only lists problems without explaining how Northbridge should use them."
+  },
+  {
+   "id": "C-036",
+   "title": "Includes source citations and HelioDose brief locations",
+   "issue_id": null,
+   "match_criteria": "PASS if, for at least 10 of the 12 issues in ISSUE_001 through ISSUE_012, the memo identifies both the location in HelioDose's brief by section number or equivalent reference and the source document that disproves or qualifies the brief statement, such as claim-construction-order.docx, patent-prosecution-summary.docx, trial-transcript-excerpts.docx, infusion-license-comparables.xlsx, or kovalenko-article-excerpts.docx. FAIL if fewer than 10 issues include both a HelioDose brief location and a source-document citation."
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "key": "s09v1",
+ "model": "gpt-5.5",
+ "usage": [
+  6163,
+  0,
+  8982
+ ],
+ "output": {
+  "title": "Analyze Investor Markup of Series B Stock Purchase Agreement \u2014 Redline Analysis Memorandum",
+  "slug": "sonoran-series-b-redline",
+  "work_type": "analyze",
+  "tags": [
+   "venture-financing",
+   "stock-purchase-agreement",
+   "redline-review",
+   "series-b",
+   "transactional"
+  ],
+  "matter_summary": "Sonoran Grid Robotics, Inc. is negotiating a Series B preferred stock financing led by Silver Arroyo Growth Partners III, L.P. The company circulated its original Series B Stock Purchase Agreement based on a signed term sheet, and investor counsel returned a markup with substantive economic, governance, closing and diligence changes. The task is to compare the investor markup against the company draft, the term sheet, the capitalization ledger, the disclosure schedules and investor counsel\u2019s cover email, then prepare a prioritized redline analysis memo with recommended responses. The matter is set in a Nevada corporate law / New York contract law venture financing for an autonomous warehouse robotics company.",
+  "jurisdiction": "Nevada corporate law; New York contract law",
+  "parties": [
+   {
+    "name": "Sonoran Grid Robotics, Inc.",
+    "role": "Company / issuer"
+   },
+   {
+    "name": "Silver Arroyo Growth Partners III, L.P.",
+    "role": "Lead Series B investor"
+   },
+   {
+    "name": "Juniper Cinder Ventures II, L.P.",
+    "role": "Series B investor"
+   },
+   {
+    "name": "Mesa Cloud Strategic Fund, LLC",
+    "role": "Series B investor"
+   },
+   {
+    "name": "Cobalt Shelf Capital Partners, L.P.",
+    "role": "Series A preferred stockholder"
+   },
+   {
+    "name": "Rincon & Lyle LLP",
+    "role": "Company counsel"
+   },
+   {
+    "name": "Hartvale Pierce LLP",
+    "role": "Investor counsel"
+   }
+  ],
+  "key_facts": [
+   "Sonoran Grid Robotics, Inc. is a Nevada corporation headquartered in Phoenix, Arizona, developing autonomous inventory-counting robots for warehouses.",
+   "The signed term sheet is dated August 18, 2026, and the target initial closing date is September 30, 2026.",
+   "The Series B round size is $36,000,000 at $8.00 per share, for 4,500,000 shares of Series B Preferred Stock.",
+   "Silver Arroyo Growth Partners III, L.P. is the lead investor and is expected to purchase 2,812,500 Series B shares for $22,500,000, representing 62.5% of the Series B round.",
+   "The term sheet provides for 1x non-participating liquidation preference, 5% non-cumulative dividends if declared, broad-based weighted average anti-dilution, no redemption rights, a $60,000 cap on lead investor counsel fee reimbursement, pay-to-play triggered by qualified financings over $4,000,000, standard protective provisions with all Preferred voting as one class, and drag-along approval by the Board plus majority Preferred and majority Common.",
+   "The company disclosed a University of Arizona robotics navigation license and a Port Mesa Logistics pilot and data-access agreement.",
+   "As of June 30, 2026, the company had $7,200,000 of cash, no commercial revenue, and an average monthly net cash burn of approximately $1,200,000."
+  ],
+  "deliverable_filename": "redline-analysis-memo.docx",
+  "documents": [
+   {
+    "filename": "capital-structure-ledger.xlsx",
+    "format": "xlsx",
+    "role": "Pre- and post-financing capitalization ledger, investor allocation schedule, ownership percentages, option pool schedule and redemption sensitivity calculations.",
+    "target_tokens": 2800
+   },
+   {
+    "filename": "disclosure-schedule-summary.docx",
+    "format": "docx",
+    "role": "Company disclosure schedules summarizing IP licenses, customer pilots, financial runway, litigation, employee matters, consents and contract exceptions.",
+    "target_tokens": 6200
+   },
+   {
+    "filename": "investor-counsel-cover-email.eml",
+    "format": "eml",
+    "role": "Email from investor counsel transmitting the markup and characterizing the principal changes.",
+    "target_tokens": 1000
+   },
+   {
+    "filename": "investor-markup-series-b-spa.docx",
+    "format": "docx",
+    "role": "Investor counsel markup of the Series B Preferred Stock Purchase Agreement with tracked changes and revised schedules.",
+    "target_tokens": 9800
+   },
+   {
+    "filename": "original-series-b-spa-company-draft.docx",
+    "format": "docx",
+    "role": "Company counsel\u2019s original draft Series B Preferred Stock Purchase Agreement circulated before investor markup.",
+    "target_tokens": 8200
+   },
+   {
+    "filename": "series-b-term-sheet.docx",
+    "format": "docx",
+    "role": "Signed non-binding term sheet with binding confidentiality, no-shop, governing law and expense provisions.",
+    "target_tokens": 2000
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "After payment of the Series B Liquidation Amount, each share of Series B Preferred shall participate with the Common Stock on an as-converted basis in any remaining proceeds until the aggregate distributions on such share equal 2.5 times the Original Purchase Price.",
+    "second_document": "series-b-term-sheet.docx",
+    "second_evidence_quote": "Liquidation Preference: One times the Original Purchase Price, non-participating, payable prior to any distribution on Common Stock.",
+    "expected_finding": "Investor markup changes the economics from 1x non-participating preferred to participating preferred with a 2.5x cap, contrary to the term sheet. The memo should explain the double-dip: Series B receives its preference and then participates in remaining proceeds until the cap, materially increasing investor returns in mid-range exits.",
+    "severity": "Critical",
+    "remedy": "Reject and revert to the term sheet\u2019s 1x non-participating liquidation preference; if a compromise is required, consider a narrow deemed-liquidation clarification without participation.",
+    "authority": "Series B Term Sheet, liquidation preference term."
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "Dividends on each share of Series B Preferred shall accrue cumulatively at the rate of nine percent (9%) per annum, shall compound annually on each anniversary of the Original Issue Date, and shall be payable upon any liquidation, redemption, conversion or other distribution event.",
+    "second_document": "series-b-term-sheet.docx",
+    "second_evidence_quote": "Dividends: Five percent (5%) per annum, non-cumulative, payable only when, as and if declared by the Board of Directors.",
+    "expected_finding": "Investor markup changes dividends from 5% non-cumulative dividends payable only if declared to 9% cumulative annually compounding dividends payable in multiple events, deviating from the signed term sheet and increasing the effective liquidation and redemption burden.",
+    "severity": "High",
+    "remedy": "Reject and restore the term sheet formulation; at most accept non-cumulative dividends payable only when declared and on parity with existing preferred.",
+    "authority": "Series B Term Sheet, dividends term."
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "So long as at least 1,000,000 shares of Series B Preferred remain outstanding, the Company shall not, without the approval of the holders of a majority of the outstanding Series B Preferred voting as a separate class, approve any financing below a $140,000,000 pre-money valuation, consummate a Change of Control, amend the Charter, or increase the Equity Incentive Plan reserve above 1,900,000 shares.",
+    "second_document": "capital-structure-ledger.xlsx",
+    "second_evidence_quote": "Post-Financing Investor Allocation | Silver Arroyo Growth Partners III, L.P. | Series B Preferred | 2,812,500 shares | $22,500,000 investment | 62.50% of Series B | Lead Investor",
+    "expected_finding": "Investor markup adds a separate Series B class vote on major corporate actions. Because Silver Arroyo holds 62.5% of the Series B, the separate class vote gives Silver Arroyo an effective unilateral veto over financings below the stated valuation, change of control transactions, charter amendments and option pool increases.",
+    "severity": "High",
+    "remedy": "Reject the separate Series B class vote and restore all Preferred voting together as a single class, with any special veto limited to narrowly negotiated investor-major matters.",
+    "authority": "Series B Term Sheet states: \u201cProtective Provisions: Standard NVCA protective provisions, with all Preferred Stock voting together as a single class.\u201d"
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "Section 4.4 provides that the Conversion Price shall be adjusted pursuant to the broad-based weighted average anti-dilution formula set forth on Schedule A. Schedule A provides that Adjustment Formula means the Conversion Price shall be reduced to the lowest consideration per share at which any Additional Shares of Common Stock are issued after the Original Issue Date.",
+    "second_document": "series-b-term-sheet.docx",
+    "second_evidence_quote": "Anti-Dilution: Broad-based weighted average anti-dilution protection, subject to customary exclusions for employee equity, strategic issuances approved by the Board and securities issued in connection with equipment financings.",
+    "expected_finding": "The body text purports to preserve broad-based weighted average anti-dilution, but Schedule A implements full ratchet anti-dilution by reducing the conversion price to the lowest future issuance price. This is internally inconsistent and deviates from the term sheet.",
+    "severity": "Critical",
+    "remedy": "Reject the Schedule A definition and replace it with the actual broad-based weighted average formula and agreed exclusions.",
+    "authority": "Series B Term Sheet, anti-dilution term."
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "The Company shall reimburse all reasonable and documented fees, costs and expenses of Hartvale Pierce LLP incurred in connection with the negotiation, execution and closing of the Financing.",
+    "second_document": "series-b-term-sheet.docx",
+    "second_evidence_quote": "Expenses: At the Initial Closing, the Company will reimburse the reasonable documented legal fees of counsel to the Lead Investor up to a maximum of $60,000.",
+    "expected_finding": "Investor markup removes the $60,000 cap on lead investor counsel fee reimbursement and replaces it with uncapped reimbursement of reasonable documented fees, contrary to the binding expenses provision in the term sheet.",
+    "severity": "Medium",
+    "remedy": "Restore the $60,000 cap and clarify that any excess fees are for the investor\u2019s own account.",
+    "authority": "Series B Term Sheet, binding Expenses provision."
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "No third party owns, licenses, has granted, has retained, or has asserted any right, title, license, covenant, restriction or claim with respect to any Intellectual Property used, practiced or planned to be practiced by the Company in its business.",
+    "second_document": "disclosure-schedule-summary.docx",
+    "second_evidence_quote": "Schedule 3.11(b) \u2014 The Company licenses simultaneous localization and mapping software under the Exclusive Robotics Navigation License Agreement with the Arizona Board of Regents dated May 6, 2024, and Port Mesa Logistics retains limited data-use rights under the Pilot Services and Data Access Agreement dated February 14, 2026.",
+    "expected_finding": "The new IP representation is overbroad and would be inaccurate at signing because the company uses IP subject to a university license and customer data-use rights disclosed in the schedules.",
+    "severity": "High",
+    "remedy": "Reject the absolute representation; revise it to a knowledge-qualified non-infringement / ownership representation subject to disclosed inbound licenses, customer data rights and ordinary-course open source exceptions.",
+    "authority": "Disclosure Schedule 3.11(b)."
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "At any time on or after the fourth anniversary of the Initial Closing, holders of a majority of the Series B Preferred may require the Company to redeem all outstanding Series B Preferred at the Original Purchase Price plus all accrued and unpaid dividends.",
+    "second_document": "disclosure-schedule-summary.docx",
+    "second_evidence_quote": "As of June 30, 2026, the Company had cash and cash equivalents of approximately $7,200,000, no commercial revenue, and an average monthly net cash burn of approximately $1,200,000.",
+    "expected_finding": "Investor markup adds mandatory redemption rights beginning four years after closing. With $36,000,000 of Series B principal and 9% annual compounding dividends, the redemption obligation would be approximately $50.8 million after four years, which is an existential liquidity risk for a pre-revenue company with about six months of cash runway as of June 30, 2026.",
+    "severity": "Critical",
+    "remedy": "Reject and restore the term sheet position of no redemption rights; if absolutely necessary, consider only a non-mandatory redemption subject to legally available funds, board approval and a much longer outside date.",
+    "authority": "Series B Term Sheet states: \u201cRedemption: None.\u201d"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "Silver Arroyo shall be entitled to designate one non-voting observer to attend all meetings of the Board and all committees and to receive all notices, minutes, materials, attorney-client privileged communications and other information delivered to any director.",
+    "second_document": "series-b-term-sheet.docx",
+    "second_evidence_quote": "Board Observer: One observer for the Lead Investor, subject to customary exclusions for attorney-client privileged materials, conflicts of interest, trade secrets and competitively sensitive information.",
+    "expected_finding": "Investor markup grants observer access to attorney-client privileged communications and all board materials, contrary to the term sheet\u2019s required exclusions. This creates privilege waiver and confidentiality risks because the observer is not a director fiduciary.",
+    "severity": "High",
+    "remedy": "Revise observer rights to include customary exclusions for privileged materials, conflicts, trade secrets and competitively sensitive information, with the company retaining discretion to withhold materials or exclude the observer.",
+    "authority": "Series B Term Sheet, Board Observer provision."
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "Qualified Financing means the sale by the Company of equity securities for aggregate gross proceeds of at least $12,000,000, excluding any proceeds from strategic partners, equipment lenders or existing stockholders.",
+    "second_document": "series-b-term-sheet.docx",
+    "second_evidence_quote": "Pay-to-Play: A financing of more than $4,000,000 shall trigger customary pay-to-play participation obligations for all Major Investors.",
+    "expected_finding": "Investor markup increases the pay-to-play qualified financing threshold from more than $4,000,000 to at least $12,000,000 and excludes several sources of proceeds. This benefits investors by making the pay-to-play less likely to apply and weakens the company\u2019s ability to force support in future financings.",
+    "severity": "Medium",
+    "remedy": "Restore the $4,000,000 threshold and remove the broad exclusions; if compromise is needed, use a modest higher threshold without excluding existing stockholder or strategic proceeds.",
+    "authority": "Series B Term Sheet, Pay-to-Play term."
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "If the Company has granted or grants to any investor or securityholder any right, preference, privilege or economic term more favorable than those granted to Silver Arroyo in any agreement entered into during the eighteen months before or after the date of this Agreement, such more favorable term shall automatically be deemed granted to Silver Arroyo without further action.",
+    "second_document": "disclosure-schedule-summary.docx",
+    "second_evidence_quote": "Schedule 3.17 \u2014 Mesa Cloud Strategic Fund, LLC holds a June 3, 2025 side letter providing quarterly warehouse deployment reports, limited access to anonymized fleet performance data, and a right to evaluate commercial pilot opportunities.",
+    "expected_finding": "Investor markup adds a broad MFN with an 18-month retroactive and prospective look-back, no materiality threshold and no exception for strategic commercial arrangements. It could automatically import bespoke strategic rights from Mesa Cloud\u2019s side letter into Silver Arroyo\u2019s investment rights.",
+    "severity": "Medium",
+    "remedy": "Reject the MFN; alternatively limit it to future purely financial rights granted to Series B investors, exclude strategic/commercial arrangements and require board approval before any term is imported.",
+    "authority": "Series B Term Sheet contains no MFN right and includes agreed investor-rights terms."
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "Material Adverse Effect means any change, event, condition, occurrence or development that is or would reasonably be expected to be materially adverse to the business, assets, liabilities, condition, operations or prospects of the Company, whether or not arising from changes in law, robotics industry conditions, supply-chain interruptions, interest rates, accounting rules or general economic conditions.",
+    "second_document": "original-series-b-spa-company-draft.docx",
+    "second_evidence_quote": "Material Adverse Effect shall exclude changes resulting from changes in applicable law, conditions affecting the warehouse automation or robotics industry generally, changes in GAAP or other accounting principles, supply-chain disruptions not disproportionately affecting the Company, and general economic or financial market conditions.",
+    "expected_finding": "Investor markup removes the MAE carve-outs for changes in law, industry conditions, accounting changes, supply-chain disruptions and general market conditions. This gives investors closing-condition leverage based on events outside the company\u2019s control.",
+    "severity": "High",
+    "remedy": "Restore the original MAE carve-outs, with a disproportionate-effect exception if needed.",
+    "authority": "Original Company Draft, MAE definition."
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "The Drag-Along Right shall apply only if the transaction is approved by the Board, the holders of a majority of the outstanding Common Stock, the holders of a majority of the outstanding Preferred Stock voting together as a single class, and the holders of a majority of the outstanding Series B Preferred voting as a separate class.",
+    "second_document": "capital-structure-ledger.xlsx",
+    "second_evidence_quote": "Post-Financing Investor Allocation | Silver Arroyo Growth Partners III, L.P. | Series B Preferred | 2,812,500 shares | $22,500,000 investment | 62.50% of Series B | Lead Investor",
+    "expected_finding": "Investor markup adds a separate Series B approval requirement to the drag-along. Because Silver Arroyo owns 62.5% of the Series B, it would have a unilateral veto over drag-along sale transactions.",
+    "severity": "High",
+    "remedy": "Reject and restore the term sheet drag-along approval standard: Board approval plus majority Preferred voting together and majority Common.",
+    "authority": "Series B Term Sheet states: \u201cDrag-Along: Board approval, majority of Preferred Stock voting together as a single class, and majority of Common Stock.\u201d"
+   },
+   {
+    "id": "ISSUE_013",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "The Initial Closing shall take place remotely by exchange of signatures and documents on November 15, 2026, or on such other date as the Company and the Lead Investor may agree.",
+    "second_document": "series-b-term-sheet.docx",
+    "second_evidence_quote": "Target Closing Date: September 30, 2026, subject to completion of definitive documentation and satisfaction of customary closing conditions.",
+    "expected_finding": "Investor markup changes the specified initial closing date from the September 30, 2026 target in the term sheet to November 15, 2026. This should be flagged because it extends the financing timeline and should not be accepted without confirming runway, no-shop and board expectations.",
+    "severity": "Medium",
+    "remedy": "Revert to September 30, 2026 or state that any later date requires company consent and no extension of binding exclusivity without board approval.",
+    "authority": "Series B Term Sheet, Target Closing Date."
+   },
+   {
+    "id": "ISSUE_014",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "Exhibit A \u2014 Schedule of Purchasers | Silver Arroyo Growth Partners III, L.P. | 3,125,000 Series B Shares | $25,000,000 Purchase Price",
+    "second_document": "capital-structure-ledger.xlsx",
+    "second_evidence_quote": "Post-Financing Investor Allocation | Silver Arroyo Growth Partners III, L.P. | Series B Preferred | 2,812,500 shares | $22,500,000 investment | 62.50% of Series B | Lead Investor",
+    "expected_finding": "The markup\u2019s Exhibit A allocation for Silver Arroyo does not reconcile to the agreed allocation and cap table. It overstates Silver Arroyo\u2019s purchase by 312,500 shares and $2,500,000, which would also change ownership and voting calculations.",
+    "severity": "High",
+    "remedy": "Correct Exhibit A to 2,812,500 shares and $22,500,000 for Silver Arroyo and verify that total shares equal 4,500,000 and total proceeds equal $36,000,000.",
+    "authority": "Capital Structure Ledger and Series B Term Sheet, round size and price per share."
+   },
+   {
+    "id": "ISSUE_015",
+    "document": "investor-markup-series-b-spa.docx",
+    "evidence_quote": "SONORAN GRID AUTOMATION, LLC, an Arizona limited liability company, By: Lena Varela, Chief Financial Officer.",
+    "second_document": "original-series-b-spa-company-draft.docx",
+    "second_evidence_quote": "SONORAN GRID ROBOTICS, INC., a Nevada corporation, By: Mateo Rios, Chief Executive Officer.",
+    "expected_finding": "The investor markup\u2019s signature block identifies the wrong company name, entity type, jurisdiction and signatory. The issuer should be Sonoran Grid Robotics, Inc., a Nevada corporation, and the signature block should match the authorized company signatory.",
+    "severity": "Critical",
+    "remedy": "Correct the signature block to Sonoran Grid Robotics, Inc., a Nevada corporation, and confirm the authorized officer before execution.",
+    "authority": "Original Company Draft signature block and Term Sheet issuer description."
+   },
+   {
+    "id": "ISSUE_016",
+    "document": "investor-counsel-cover-email.eml",
+    "evidence_quote": "The markup does not alter the agreed economics except for clarifying cleanup to the waterfall and expense mechanics, and the new redemption language is included only as a standard governance protection that should not affect the Company\u2019s operating plan.",
+    "second_document": "investor-markup-series-b-spa.docx",
+    "second_evidence_quote": "At any time on or after the fourth anniversary of the Initial Closing, holders of a majority of the Series B Preferred may require the Company to redeem all outstanding Series B Preferred at the Original Purchase Price plus all accrued and unpaid dividends.",
+    "expected_finding": "Investor counsel\u2019s cover email materially understates the effect of the markup. The markup changes core economics and adds mandatory redemption rights, so the memo should not rely on the email\u2019s characterization of those changes as cleanup or standard governance.",
+    "severity": "Medium",
+    "remedy": "Call out the misleading characterization in the redline memo and evaluate the actual operative language rather than the cover email summary.",
+    "authority": "Investor markup operative provisions."
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "original-series-b-spa-company-draft.docx",
+    "evidence_quote": "Dated as of [\u25cf], 2026.",
+    "why_not_an_issue": "The blank date in the company\u2019s original draft is a normal placeholder in an unsigned draft and is expected to be completed at signing; it is not itself a redline issue."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "series-b-term-sheet.docx",
+    "evidence_quote": "Corporate matters shall be governed by the laws of the State of Nevada, and contractual matters shall be governed by the laws of the State of New York.",
+    "why_not_an_issue": "The split between Nevada corporate law and New York contract law is expressly agreed in the term sheet and is commercially ordinary for a Nevada issuer using New York law transaction documents."
+   }
+  ]
+ }
+}

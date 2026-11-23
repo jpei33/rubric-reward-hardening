@@ -1,0 +1,33 @@
+{
+ "key": "s21v1-cascadia-sustainability-review",
+ "model": "gpt-5.5",
+ "usage": [
+  40118,
+  0,
+  2442
+ ],
+ "output": {
+  "severity_scale": "Severity ratings should be applied issue-by-issue. Critical means a materially false or misleading legal/compliance disclosure or omission with substantial regulatory, SEC, litigation, or investor-risk implications. High means a significant quantitative, legal, disclosure, or substantiation error likely to affect stakeholder or investor understanding or require prominent correction. Medium means a substantive inconsistency, omission, or support gap with moderate disclosure or accuracy impact. Low means a limited arithmetic, drafting, or presentation error that should be corrected but is unlikely by itself to materially affect the overall disclosure.",
+  "decisions": [
+   {
+    "id": "C-001",
+    "action": "keep",
+    "reason": "The reviewers' programmatic complaint is not a fairness problem. The 7,000 metric ton understatement is directly computable from figures in the documents: 184,760 minus 177,760, and also 39,870 minus 32,870. The criterion already requires the inputs and the computed discrepancy, so a careful grader can apply it from the documents alone."
+   },
+   {
+    "id": "C-005",
+    "action": "rewrite",
+    "title": "ISSUE_002: Identifies incomplete or inconsistent Scope 2 location-based presentation",
+    "match_criteria": "PASS if the memorandum identifies that the draft's prominent Scope 2 summary language, including the Sustainability Highlights and/or Section 5.2 GHG Inventory Overview, presents Scope 2 by stating the market-based figure of 91,420 metric tons CO2e without also presenting the location-based figure of 104,900 metric tons CO2e, even though the workbook and the draft data tables include the location-based value and the workbook states that both market-based and location-based totals should be reported when contractual instruments are used. The REQUIRED elements are: the 91,420 market-based figure, the 104,900 location-based figure, the market-based/location-based distinction, and the conclusion that the narrative or summary presentation should be revised or reconciled so both figures are presented together where Scope 2 is summarized. The memorandum need not say the 104,900 figure is absent from the entire draft; in fact, recognizing that it appears in data tables but not in the prominent summary/narrative presentation satisfies the criterion. Hedged wording such as 'potentially incomplete' or 'could be misleading' counts only if the memorandum still recommends a correction. FAIL if the Scope 2 dual-reporting presentation issue is omitted, if the memorandum merely says Scope 2 disclosure should be checked without naming the missing 104,900 figure in the relevant summary/narrative context, if it treats market-based-only summary disclosure as adequate without addressing the workbook's dual-reporting statement, or if it incorrectly states only that the figure is entirely absent from all parts of the draft without recognizing contrary draft tables.",
+    "reason": "The original criterion was unfair because the draft includes 104,900 metric tons CO2e in data tables and method notes. The supported planted issue is that prominent Scope 2 summary/narrative language presents only the market-based figure despite the workbook's dual-reporting instruction and the report's use of RECs."
+   },
+   {
+    "id": "C-028",
+    "action": "rewrite",
+    "title": "ISSUE_012: Cites REC tab, explains greenwashing risk, and recommends supported wording fix",
+    "match_criteria": "PASS if the memorandum cites the emissions workbook, REC Purchases tab, or equivalent workbook REC support; explains that the draft's statement that Cascadia 'transitioned 45% of its electricity consumption to renewable sources through renewable energy certificates' creates greenwashing, securities, consumer-protection, or other disclosure risk by implying a physical renewable electricity-source transition; and recommends specific corrective wording that is supported by the workbook. REQUIRED support includes that the instruments were unbundled national Green-e certified RECs and that no bundled power purchase agreement, virtual PPA, green tariff, or on-site generation was used for the FY2024 claim. The corrective wording need not be exact, but it must say in substance that Cascadia purchased unbundled Green-e certified RECs for market-based Scope 2 accounting and must avoid implying physical delivery or a physical energy-source transition. If the memorandum states a REC coverage percentage, it must either say the 45% claim is unsupported and requires reconciliation, or calculate the supported percentage from workbook inputs as 51,000 MWh of REC purchases divided by 368,600 MWh total electricity consumption, approximately 13.8% or 14% with a tolerance of plus or minus 0.2 percentage points. Omitting a percentage in the proposed replacement wording is acceptable if the memorandum otherwise states the supported REC volume or says the percentage should be removed unless substantiated. Hedged conclusions such as 'potentially misleading' count only if paired with a required corrective wording recommendation. FAIL if the workbook or REC Purchases source is omitted, if no legal or disclosure risk is discussed, if no specific corrective wording or correction direction is recommended, if the memorandum repeats or preserves the unsupported 45% coverage/transition claim as fact, or if the renewable-energy wording issue is omitted.",
+    "reason": "The original remedy required saying unbundled RECs covered 45% of electricity consumption, but the workbook supports only 51,000 MWh of RECs against 368,600 MWh of electricity consumption, about 13.8%. The rewrite preserves the same planted REC/greenwashing issue while preventing graders from requiring an unsupported percentage."
+   }
+  ]
+ }
+}

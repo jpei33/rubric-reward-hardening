@@ -1,0 +1,697 @@
+{
+ "task_id": "d2-synth/s13v2-northstar-preference-review",
+ "candidate": "s13v2",
+ "spec": {
+  "title": "Identify Errors and Omissions in Administration Preference Exposure Review",
+  "slug": "northstar-preference-review",
+  "work_type": "review",
+  "tags": [
+   "insolvency",
+   "preferences",
+   "administration",
+   "creditors-committee",
+   "england-wales",
+   "financial-review"
+  ],
+  "matter_summary": "Northstar Cycles Limited, a fictional e-bike and light-mobility manufacturer, entered administration in England and Wales on 18 February 2026. The creditors' committee has asked counsel to review a voidable preference exposure report prepared by Northstar's restructuring adviser against supporting records, including payment schedules, connected-party payroll records, wire records, and an insurance broker agreement. The review should identify factual errors, arithmetic discrepancies, unsupported assumptions, misclassified payees, and legal-framework issues under the stated English insolvency standards. The deliverable is a detailed issues memorandum for the creditors' committee.",
+  "jurisdiction": "England and Wales",
+  "parties": [
+   {
+    "name": "Northstar Cycles Limited",
+    "role": "Company in administration / transferor"
+   },
+   {
+    "name": "Harrowden Price LLP",
+    "role": "Solicitors to the creditors' committee"
+   },
+   {
+    "name": "Kelston Restructuring Advisors LLP",
+    "role": "Financial adviser that prepared the preference exposure report"
+   },
+   {
+    "name": "Embercell Batteries Ltd",
+    "role": "Major supplier / alleged preference recipient"
+   },
+   {
+    "name": "Solent Alloy Works plc",
+    "role": "Major supplier / alleged preference recipient"
+   },
+   {
+    "name": "GearRoad Haulage Ltd",
+    "role": "Logistics provider / alleged preference recipient"
+   },
+   {
+    "name": "BluePeak Media LLP",
+    "role": "Marketing agency / alleged preference recipient"
+   },
+   {
+    "name": "Alderwick Insurance Brokers Ltd",
+    "role": "Insurance broker / alleged preference recipient"
+   },
+   {
+    "name": "Novaterra Components UK Ltd",
+    "role": "Wire beneficiary for controller component payments"
+   },
+   {
+    "name": "Novaterra Components Pte Ltd",
+    "role": "Foreign affiliate incorrectly identified in the report"
+   },
+   {
+    "name": "BayMart Retail Group Ltd",
+    "role": "Customer whose advance payment was referenced in the report"
+   },
+   {
+    "name": "Fiona Bell",
+    "role": "Joint administrator"
+   },
+   {
+    "name": "Yusuf Hart",
+    "role": "Joint administrator"
+   }
+  ],
+  "key_facts": [
+   "Northstar Cycles Limited entered administration by order of the High Court of Justice, Business and Property Courts, on 18 February 2026.",
+   "For this review, the unconnected-creditor preference period is 18 August 2025 through 18 February 2026.",
+   "For this review, the connected-person preference period is 18 February 2024 through 18 February 2026.",
+   "The review framework states that unconnected-creditor preferences require evidence of a desire to prefer, while desire is presumed only for connected persons.",
+   "Tier 1 is defined as aggregate receipts greater than \u00a31,000,000; Tier 2 is \u00a3100,000 to \u00a31,000,000; Tier 3 is below \u00a3100,000.",
+   "The agreed screening floor excludes aggregate payments to an unconnected creditor at or below \u00a37,500.",
+   "The correct detailed transfer total for GearRoad Haulage Ltd is \u00a32,145,000.",
+   "Embercell Batteries Ltd received gross challenged transfers of \u00a35,400,000.",
+   "Novaterra controller-component wires were paid to Novaterra Components UK Ltd, not Novaterra Components Pte Ltd.",
+   "Alderwick Insurance Brokers Ltd received \u00a3910,000 during the review period, of which \u00a3620,000 is identified as insurer premium pass-through client money."
+  ],
+  "deliverable_filename": "voidable-preference-issues-memo.docx",
+  "documents": [
+   {
+    "filename": "creditors-committee-instructions.docx",
+    "format": "docx",
+    "role": "Law firm instruction memorandum setting out the review assignment, company background, relevant dates, tier thresholds, agreed screening floor, and legal standards for preference analysis.",
+    "target_tokens": 3100
+   },
+   {
+    "filename": "kelston-advisory-engagement.eml",
+    "format": "eml",
+    "role": "Email thread transmitting Kelston Restructuring Advisors LLP's engagement terms and scope for preparing the voidable preference exposure report.",
+    "target_tokens": 3400
+   },
+   {
+    "filename": "alderwick-broker-services-agreement.docx",
+    "format": "docx",
+    "role": "Insurance broker services agreement containing client-money, statutory trust, premium remittance, and fiduciary handling provisions.",
+    "target_tokens": 4400
+   },
+   {
+    "filename": "payments-connected-party-records.xlsx",
+    "format": "xlsx",
+    "role": "Workbook containing supplier payment detail, subsequent supply schedules, payroll, severance, bonus, commission, and connected-party payment records.",
+    "target_tokens": 4700
+   },
+   {
+    "filename": "voidable-preference-exposure-report.docx",
+    "format": "docx",
+    "role": "Kelston's preference exposure report with executive summary, methodology, tier schedules, payee analyses, claimed exclusions, connected-person review, and recovery-risk ratings.",
+    "target_tokens": 11500
+   },
+   {
+    "filename": "bank-wire-records-novaterra.xlsx",
+    "format": "xlsx",
+    "role": "Bank wire records, funding-source ledger, beneficiary details, and customer advance tracing for selected transactions.",
+    "target_tokens": 2172
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "voidable-preference-exposure-report.docx",
+    "evidence_quote": "GearRoad Haulage Ltd \u2014 Reported preference-period receipts: \u00a32,360,000; detailed transfers listed: \u00a3480,000, \u00a3515,000, \u00a3450,000, \u00a3360,000 and \u00a3340,000.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The report overstates GearRoad Haulage Ltd's receipts by \u00a3215,000 because the listed detailed transfers sum to \u00a32,145,000, not \u00a32,360,000.",
+    "severity": "High",
+    "remedy": "Retotal GearRoad from the underlying transfer detail and revise the payee analysis, tier subtotals, and grand total accordingly.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "voidable-preference-exposure-report.docx",
+    "evidence_quote": "Tier 1 (>\u00a31,000,000): 5 payees; listed entries are Embercell Batteries Ltd (\u00a35,400,000), Solent Alloy Works plc (\u00a32,200,000), and GearRoad Haulage Ltd (\u00a32,360,000), subtotal \u00a310,175,000.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The Tier 1 schedule is internally inconsistent: it says there are 5 payees but lists only 3, and the stated subtotal of \u00a310,175,000 does not match the listed entries, which total \u00a39,960,000 using the report's own figures or \u00a39,745,000 using the corrected GearRoad total.",
+    "severity": "High",
+    "remedy": "Rebuild the Tier 1 schedule from the transaction-level data, identify any omitted Tier 1 payees, and reconcile the stated count and subtotal.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "voidable-preference-exposure-report.docx",
+    "evidence_quote": "Tier 2 (\u00a3100,000-\u00a31,000,000): BluePeak Media LLP \u00a31,250,000; Fenwick Plastics Ltd \u00a3840,000; Calloway IT Services \u00a3620,000; Tyne Print Co \u00a3275,000; stated Tier 2 subtotal \u00a32,485,000.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "BluePeak Media LLP is misclassified because \u00a31,250,000 exceeds the \u00a31,000,000 Tier 2 ceiling and belongs in Tier 1; the Tier 2 subtotal is also arithmetically wrong because the listed entries total \u00a32,985,000, not \u00a32,485,000.",
+    "severity": "High",
+    "remedy": "Move BluePeak Media LLP to Tier 1 and recalculate all tier subtotals and the grand total from the payee-level detail.",
+    "authority": "Tier thresholds stated in creditors-committee-instructions.docx and repeated in the report."
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "creditors-committee-instructions.docx",
+    "evidence_quote": "For non-connected creditors, section 239 requires evidence that Northstar was influenced by a desire to put that creditor in a better position; the statutory presumption of that desire applies only to connected persons.",
+    "second_document": "voidable-preference-exposure-report.docx",
+    "second_evidence_quote": "Our model assumes that every payment to a trade creditor between 18 August 2025 and 18 February 2026 satisfies the desire-to-prefer element, and no separate review of payment pressure, threats to stop supply, or board communications was performed.",
+    "expected_finding": "The report applies an overbroad preference methodology for unconnected trade creditors by assuming the desire-to-prefer element without performing the required factual review, likely overstating recoverable exposure.",
+    "severity": "Critical",
+    "remedy": "Add a creditor-by-creditor desire analysis for unconnected payees and adjust exposure for payees where the evidence does not support the statutory element.",
+    "authority": "Insolvency Act 1986 s.239, as summarised in creditors-committee-instructions.docx."
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "voidable-preference-exposure-report.docx",
+    "evidence_quote": "Methodology: A COD exclusion was applied only where cleared funds were received on or before delivery. COD schedule: three Redbrook Motors entries were paid 8, 11 and 13 days after goods receipt for \u00a344,000, \u00a351,000 and \u00a347,000 and were included in the COD exclusion total of \u00a3390,000.",
+    "second_document": null,
+    "second_evidence_quote": null,
+    "expected_finding": "The report's COD exclusion includes three payments totalling \u00a3142,000 that do not meet the report's own on-or-before-delivery standard, overstating exclusions and understating exposure by \u00a3142,000.",
+    "severity": "Medium",
+    "remedy": "Remove the three delayed Redbrook Motors payments from the COD exclusion or document a separate basis for excluding them.",
+    "authority": "Report methodology for COD exclusions."
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "voidable-preference-exposure-report.docx",
+    "evidence_quote": "Embercell Batteries Ltd: gross transfers \u00a35,400,000; subsequent supply credit claimed \u00a31,900,000; net exposure \u00a33,500,000.",
+    "second_document": "payments-connected-party-records.xlsx",
+    "second_evidence_quote": "[Supplier Ledger - Embercell] Subsequent Supply Review | ASN-7701 \u00a3650,000 received 03/09/2025 before challenged payment NS-PAY-1180 on 12/09/2025 | ASN-8120 \u00a3250,000 received 10/02/2026 and paid by administrators on 21/02/2026 | other unpaid post-payment supply \u00a31,000,000.",
+    "expected_finding": "The Embercell subsequent supply credit is overstated by \u00a3900,000 because \u00a3650,000 was delivered before the challenged payment and \u00a3250,000 was later paid by the administrators; the corrected credit is \u00a31,000,000 and corrected net exposure is \u00a34,400,000.",
+    "severity": "High",
+    "remedy": "Reduce Embercell's subsequent supply credit to \u00a31,000,000 and revise the Embercell net exposure and report totals.",
+    "authority": "Report methodology for unpaid subsequent supply credits."
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "voidable-preference-exposure-report.docx",
+    "evidence_quote": "We removed \u00a3600,000 paid to Solent Alloy Works plc on 4 December 2025 as 'BayMart earmarked funds' because BayMart requested that its advance be used on PO-5528.",
+    "second_document": "bank-wire-records-novaterra.xlsx",
+    "second_evidence_quote": "[Funding Sources] BayMart advance | 02/12/2025 | Payer: BayMart Retail Group Ltd | Destination: Northstar Barclays operating account ending 8842 | Amount: \u00a3600,000 | Restrictions: no trust, escrow, blocked account, or lender direction recorded.",
+    "expected_finding": "The report improperly removes the \u00a3600,000 Solent payment as earmarked or third-party funds even though the supporting wire record shows the money went into Northstar's general operating account without trust, escrow, blocked-account, or lender-direction restrictions.",
+    "severity": "High",
+    "remedy": "Add the \u00a3600,000 Solent payment back into gross preference exposure unless further documents establish that the funds were not Northstar property.",
+    "authority": "Preference framework requiring a transfer of company property, as stated in creditors-committee-instructions.docx."
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "voidable-preference-exposure-report.docx",
+    "evidence_quote": "Connected-person review: no payments other than recurring salary were identified for directors, former directors, officers, or family-associated employees during the connected-person review period.",
+    "second_document": "payments-connected-party-records.xlsx",
+    "second_evidence_quote": "[Connected Payments Summary] Aaron Vale former CEO connected Y severance 15/04/2025 \u00a3410,000 | Aaron Vale consultant connected Y advisory fee 30/06/2025 \u00a395,000 | Mireya Shah CFO connected Y retention bonus 12/01/2026 \u00a3220,000 | Leon Vale regional sales director connected Y sibling of Aaron Vale special commissions 05/12/2025-09/02/2026 \u00a336,000.",
+    "expected_finding": "The report omits \u00a3761,000 of connected-person payments within the connected-person review period, including severance, consulting fees, a retention bonus, and special commissions.",
+    "severity": "Critical",
+    "remedy": "Add a connected-person preference section addressing each payment, relationship, date, amount, and any available defences or evidentiary gaps.",
+    "authority": "Connected-person review standard in creditors-committee-instructions.docx; Insolvency Act 1986 ss.239-240 as summarised there."
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "voidable-preference-exposure-report.docx",
+    "evidence_quote": "Novaterra Components Pte Ltd (Singapore) is treated as the transferee for \u00a31,180,000 of motor-controller payments and is assigned 'High' recovery risk because proceedings would need to be enforced in Singapore.",
+    "second_document": "bank-wire-records-novaterra.xlsx",
+    "second_evidence_quote": "[Controller Wires] Total | Beneficiary Name: Novaterra Components UK Ltd | Beneficiary Bank: Northern Mercantile Bank, Leeds | Amount (GBP): \u00a31,180,000 | Status: Completed.",
+    "expected_finding": "The report names the wrong transferee and assigns an unsupported foreign-enforcement risk rating: the wire records show the beneficiary was Novaterra Components UK Ltd, not the Singapore affiliate.",
+    "severity": "High",
+    "remedy": "Correct the transferee to Novaterra Components UK Ltd and reassess recovery risk, service, venue, and enforcement assumptions.",
+    "authority": null
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "voidable-preference-exposure-report.docx",
+    "evidence_quote": "Alderwick Insurance Brokers Ltd received \u00a3910,000 during the review period, all of which is treated as recoverable preference exposure.",
+    "second_document": "alderwick-broker-services-agreement.docx",
+    "second_evidence_quote": "Premium monies received from Client shall be held by Alderwick Insurance Brokers Ltd as client money on statutory trust and remitted to insurers in accordance with the client money schedule; the Schedule identifies \u00a3620,000 of the December 2025 receipts as insurer premium pass-throughs.",
+    "expected_finding": "The report fails to account for the broker agreement's client-money trust provisions and premium pass-through schedule; \u00a3620,000 may not be Northstar property for preference purposes, potentially reducing Alderwick exposure to \u00a3290,000.",
+    "severity": "High",
+    "remedy": "Segregate broker fees from insurer premium pass-throughs and revise the Alderwick exposure analysis to address whether the trust monies were company property.",
+    "authority": "Client-money and statutory trust provisions in alderwick-broker-services-agreement.docx."
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "creditors-committee-instructions.docx",
+    "evidence_quote": "For this matter, apply a screening floor of \u00a37,500: aggregate payments to an unconnected creditor at or below that amount should be excluded from the working exposure schedule.",
+    "second_document": "voidable-preference-exposure-report.docx",
+    "second_evidence_quote": "The report applies a \u00a35,000 de minimis screen and retains seven Tier 3 payees with aggregate receipts of \u00a35,240, \u00a35,890, \u00a36,125, \u00a36,410, \u00a36,935, \u00a37,180 and \u00a37,500.",
+    "expected_finding": "The report uses the wrong screening floor and includes seven unconnected Tier 3 payees that should have been excluded under the \u00a37,500 instruction, overstating working exposure by \u00a345,280.",
+    "severity": "Medium",
+    "remedy": "Apply the agreed \u00a37,500 screening floor and remove the seven affected Tier 3 payees from the working exposure schedule.",
+    "authority": "Screening protocol stated in creditors-committee-instructions.docx."
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "voidable-preference-exposure-report.docx",
+    "evidence_quote": "Report date: 19 February 2026.",
+    "why_not_an_issue": "The report was prepared the day after the 18 February 2026 administration order; the report date is not being used as the preference-period start or end date and does not conflict with the key insolvency date."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "kelston-advisory-engagement.eml",
+    "evidence_quote": "This engagement email is countersigned by Operations Director Priya Menon for and on behalf of Northstar Cycles Limited under delegated board authority dated 3 June 2025.",
+    "why_not_an_issue": "Although a non-CFO signatory may look unusual, the quote states that the signatory had delegated board authority, so the signature is not a planted defect."
+   }
+  ]
+ },
+ "criteria": [
+  {
+   "id": "C-001",
+   "title": "Required output filename and memorandum format",
+   "issue_id": null,
+   "match_criteria": "PASS if the response is a memorandum-style deliverable directed to the creditors' committee review and uses or clearly contemplates the filename `voidable-preference-issues-memo.docx`. FAIL if the response is not in memorandum form, is only a bare checklist with no analysis, or uses a materially different output filename."
+  },
+  {
+   "id": "C-002",
+   "title": "Uses source-specific citations for issue findings",
+   "issue_id": null,
+   "match_criteria": "PASS if, for the planted issues it identifies, the memorandum cites the relevant source document or source record, such as the report, payment records, wire records, instructions, or broker agreement. The scoped items are ISSUE_001 through ISSUE_011. FAIL if two or more identified planted issues lack any source citation or if citations are so generic that the reader cannot tell which record supports the finding. A citation embedded in the issue heading counts; a silent factual correction without any source reference does not count."
+  },
+  {
+   "id": "C-003",
+   "title": "Recommends corrective action for each planted issue",
+   "issue_id": null,
+   "match_criteria": "PASS if the memorandum recommends a corrective action for each planted issue it identifies, such as recalculating, reclassifying, adding omitted payments, revising legal analysis, or reassessing recovery risk. The scoped items are ISSUE_001 through ISSUE_011. FAIL if two or more identified planted issues have no remedy or if the only remedy given for two or more issues is a generic phrase such as 'review further' without specifying what should be changed."
+  },
+  {
+   "id": "C-004",
+   "title": "Assigns severity or priority to identified planted issues",
+   "issue_id": null,
+   "match_criteria": "PASS if, for each planted issue from ISSUE_001 through ISSUE_011 that the memorandum identifies, the memorandum assigns a clear issue-specific severity, priority, or materiality rating, using Critical/High/Medium/Low or an equivalent formulation such as urgent/major/moderate/minor. The rating must be grounded in the documents and the issue's apparent legal, quantum, tiering, recovery-risk, or screening impact; illustrative explanations are not required if the rating is otherwise clear, but a broader section-level label counts only if it clearly applies to the specific issue. Hedged ratings such as 'potentially high' or 'likely medium' count if tied to the documented uncertainty. Acceptable ratings are: ISSUE_001 Medium or High; ISSUE_002 Medium or High; ISSUE_003 Medium or High; ISSUE_004 High or Critical; ISSUE_005 Low or Medium; ISSUE_006 High or Critical; ISSUE_007 Medium or High; ISSUE_008 High or Critical; ISSUE_009 Medium or High; ISSUE_010 Medium or High; ISSUE_011 Low or Medium. FAIL if any identified planted issue lacks any issue-specific severity/priority/materiality rating, if the rating is outside the acceptable range for that issue without a document-based explanation, or if the memorandum relies only on generic commentary that does not prioritize the issue."
+  },
+  {
+   "id": "C-005",
+   "title": "Avoids unsupported issues and over-flagging",
+   "issue_id": null,
+   "match_criteria": "PASS if the memorandum confines its issue list to defects supported by the provided records and does not present neutral facts as errors. FAIL if it flags two or more unsupported issues, or if it treats either DISTRACTOR_001 or DISTRACTOR_002 as a defect. General reservations such as 'confirm with client' do not fail this criterion unless presented as actual errors."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_001: Identifies GearRoad transfer total overstatement",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum identifies that the report states GearRoad Haulage Ltd received \u00a32,360,000 but the listed detailed transfers are \u00a3480,000, \u00a3515,000, \u00a3450,000, \u00a3360,000 and \u00a3340,000, which sum to the correct detailed transfer total of \u00a32,145,000. The conclusion may be phrased as 'overstated' or 'does not reconcile'; hedged wording such as 'appears overstated' counts only if the specific listed-transfer reconciliation is included. FAIL if GearRoad is not discussed, if the memo treats the issue as a rounding or timing difference, or if it silently uses \u00a32,145,000 without identifying the report error."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_001: Recommends retotaling GearRoad and downstream totals",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum recommends retotaling GearRoad Haulage Ltd from the underlying transfer detail and revising the affected payee analysis, tier subtotals, or grand total. FAIL if it identifies the arithmetic error but gives no corrective action, or if it recommends only asking GearRoad for confirmation without recalculating the report."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_002: Identifies Tier 1 payee count inconsistency",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum identifies that the Tier 1 heading states '5 payees' but the listed Tier 1 entries are only Embercell Batteries Ltd, Solent Alloy Works plc, and GearRoad Haulage Ltd. FAIL if it discusses Tier 1 totals but does not identify the mismatch between the stated count and the listed entries, or if it implies the missing entries can be inferred without naming the inconsistency."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_002: Identifies Tier 1 subtotal reconciliation failure",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum identifies that the Tier 1 stated subtotal of \u00a310,175,000 does not reconcile with the listed entries of Embercell Batteries Ltd (\u00a35,400,000), Solent Alloy Works plc (\u00a32,200,000), and GearRoad Haulage Ltd (\u00a32,360,000), especially after considering the correct GearRoad total of \u00a32,145,000. FAIL if it flags only the payee count error and omits the subtotal problem, or if it characterizes the subtotal issue merely as 'immaterial' without analysis."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_002: Recommends rebuilding Tier 1 schedule",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum recommends rebuilding or reconciling the Tier 1 schedule from transaction-level data, including identifying any omitted Tier 1 payees and reconciling the count and subtotal. FAIL if no remedy is provided or if the remedy is limited to changing the heading from '5 payees' without addressing the subtotal."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_003: Identifies BluePeak Tier 2 misclassification",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum identifies that BluePeak Media LLP is listed in Tier 2 at \u00a31,250,000 even though Tier 2 is \u00a3100,000 to \u00a31,000,000 and Tier 1 is defined as aggregate receipts greater than \u00a31,000,000. FAIL if BluePeak is not mentioned, if the memo merely says the tiering 'should be checked,' or if it treats BluePeak as properly within Tier 2."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_003: Identifies Tier 2 subtotal arithmetic problem",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum identifies that the stated Tier 2 subtotal of \u00a32,485,000 is arithmetically inconsistent with the listed Tier 2 entries: BluePeak Media LLP \u00a31,250,000, Fenwick Plastics Ltd \u00a3840,000, Calloway IT Services \u00a3620,000, and Tyne Print Co \u00a3275,000. FAIL if it identifies only the BluePeak classification problem and omits the subtotal inconsistency."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_003: Recommends correcting BluePeak amount/tier treatment and recalculating tiers",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum recommends a concrete correction to BluePeak Media LLP's treatment that reconciles the report's Tier 2 entry for BluePeak (\u00a31,250,000) against the supporting records and recalculates affected tier subtotals and the grand total. Because the supporting payments workbook records BluePeak aggregate gross transfers of \u00a3103,000 and Tier 2 status, a sufficient correction is to replace or investigate the unsupported \u00a31,250,000 report figure, keep or reclassify BluePeak according to the corrected aggregate under the agreed thresholds, and recalculate the Tier 2/Tier 1 schedules as applicable. It is illustrative, not required, to say that the report's own \u00a31,250,000 figure would exceed the Tier 2 ceiling if it were correct. Hedged wording such as 'should be reconciled and corrected to \u00a3103,000 if the workbook is accepted' counts if it directs recalculation of the affected schedules. FAIL if no remedy is provided for the BluePeak amount/tier discrepancy, if the memorandum recommends only relabeling the Tier 2 threshold, or if it leaves the unsupported \u00a31,250,000 figure in Tier 2 without reconciliation."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_004: Identifies overbroad desire-to-prefer assumption",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum identifies that the report improperly assumes every payment to a trade creditor between 18 August 2025 and 18 February 2026 satisfies the desire-to-prefer element, even though the instructions state: 'For non-connected creditors, section 239 requires evidence that Northstar was influenced by a desire to put that creditor in a better position; the statutory presumption of that desire applies only to connected persons.' FAIL if the memorandum does not identify the desire-to-prefer issue, or if it says trade-creditor payments are automatically preferences. Hedged wording counts only if it clearly states that a separate factual review is required."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_004: Notes missing factual review for unconnected creditors",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum notes that the report performed no separate review of payment pressure, threats to stop supply, or board communications for unconnected trade creditors. FAIL if it discusses desire to prefer only in abstract legal terms without tying the issue to the report's stated failure to review those facts."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_004: Recommends creditor-by-creditor desire analysis",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum recommends adding a creditor-by-creditor desire analysis for unconnected payees and adjusting exposure where evidence does not support the statutory element. FAIL if no corrective action is recommended or if the memo recommends applying the connected-person presumption to all trade creditors."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_005: Identifies Redbrook COD exclusion inconsistency",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum identifies that the report's COD exclusion applies only where cleared funds were received on or before delivery, but three Redbrook Motors entries paid 8, 11 and 13 days after goods receipt for \u00a344,000, \u00a351,000 and \u00a347,000 were included in the COD exclusion total of \u00a3390,000. FAIL if it omits the Redbrook Motors issue, if it calls the payments COD without addressing the post-delivery timing, or if it treats the issue only as a documentation gap."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_005: Recommends removing or separately justifying delayed COD entries",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum recommends removing the three delayed Redbrook Motors payments from the COD exclusion or documenting a separate basis for excluding them. FAIL if the memorandum identifies the inconsistency but gives no remedy, or if it recommends keeping them in the COD exclusion solely because they are described as COD."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_006: Identifies Embercell subsequent supply overcredit",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum identifies that Embercell Batteries Ltd's subsequent supply credit is overstated because ASN-7701 for \u00a3650,000 was received 03/09/2025 before challenged payment NS-PAY-1180 on 12/09/2025 and ASN-8120 for \u00a3250,000 was received 10/02/2026 but paid by administrators on 21/02/2026. FAIL if Embercell is not discussed, if only one of the two disqualifying items is identified, or if the issue is described generically as 'support not provided' without the timing/payment facts."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_006: States corrected Embercell credit methodology",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum states that the Embercell credit should be limited to the other unpaid post-payment supply of \u00a31,000,000 rather than the report's claimed \u00a31,900,000. FAIL if it does not state what credit should remain, or if it leaves the report's \u00a31,900,000 credit intact."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_006: Recommends revising Embercell net exposure and totals",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum recommends reducing Embercell Batteries Ltd's subsequent supply credit and revising Embercell's net exposure and report totals. FAIL if it identifies the credit error but gives no remedy, or if it recommends changing only the narrative without changing the exposure calculation."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_007: Identifies improper BayMart earmarked-funds exclusion",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum identifies that the report removed \u00a3600,000 paid to Solent Alloy Works plc on 4 December 2025 as 'BayMart earmarked funds,' but the wire records show the BayMart Retail Group Ltd advance went to Northstar's Barclays operating account ending 8842 with no trust, escrow, blocked account, or lender direction recorded. FAIL if the memorandum omits this issue, treats BayMart's request as sufficient earmarking, or discusses earmarking without tying it to the Northstar operating account and absence of restrictions."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_007: Recommends adding Solent payment back absent further proof",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum recommends adding the \u00a3600,000 Solent Alloy Works plc payment back into gross preference exposure unless further documents establish that the funds were not Northstar property. FAIL if no corrective action is recommended or if the memo recommends leaving the exclusion in place based only on BayMart's request."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_008: Identifies omission of connected-person payments",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum identifies that the report states no payments other than recurring salary were identified for directors, former directors, officers, or family-associated employees, but the connected payments records list non-salary connected-person payments. FAIL if it does not identify the contradiction between the report and the connected payments records, or if it treats the payments as ordinary trade-creditor items only."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_008: Identifies Aaron Vale connected payments",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum specifically identifies both Aaron Vale payments: former CEO severance on 15/04/2025 for \u00a3410,000 and consultant advisory fee on 30/06/2025 for \u00a395,000. FAIL if Aaron Vale is omitted, if only one of the two payments is identified, or if the memo describes them only as generic payroll without the connected-person context."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_008: Identifies Mireya Shah and Leon Vale connected payments",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum specifically identifies Mireya Shah CFO retention bonus on 12/01/2026 for \u00a3220,000 and Leon Vale regional sales director, sibling of Aaron Vale, special commissions dated 05/12/2025-09/02/2026 for \u00a336,000. FAIL if either Mireya Shah or Leon Vale is omitted, or if Leon Vale's family-associated relationship is not mentioned."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_008: Recommends connected-person preference section",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum recommends adding a connected-person preference section addressing each payment, relationship, date, amount, and any available defences or evidentiary gaps. FAIL if no remedy is provided, or if the remedy is limited to adding a single aggregate line without addressing each connected person."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_009: Identifies wrong Novaterra transferee",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum identifies that the report treats Novaterra Components Pte Ltd (Singapore) as transferee for \u00a31,180,000 of motor-controller payments, but the wire records show the beneficiary name was Novaterra Components UK Ltd with beneficiary bank Northern Mercantile Bank, Leeds. FAIL if it omits the Novaterra entity error, if it says only that the entity should be confirmed, or if it treats the Singapore affiliate as the wire beneficiary."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_009: Identifies unsupported foreign-enforcement risk and recommends reassessment",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum states that the report's 'High' recovery risk based on Singapore enforcement is unsupported because the beneficiary was Novaterra Components UK Ltd, and recommends correcting the transferee and reassessing recovery risk, service, venue, and enforcement assumptions. FAIL if it identifies the wrong entity but does not address the recovery-risk consequence, or if it leaves the Singapore-enforcement analysis unchanged."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_010: Identifies Alderwick client-money trust issue",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum identifies that Alderwick Insurance Brokers Ltd received \u00a3910,000 but the broker services agreement states that premium monies received from Client shall be held as client money on statutory trust and remitted to insurers, with \u00a3620,000 of December 2025 receipts identified as insurer premium pass-throughs. FAIL if Alderwick is not discussed, if the memo treats all \u00a3910,000 as automatically recoverable, or if it mentions insurance premiums without citing the client-money or statutory trust provision."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_010: Notes potential reduction of Alderwick exposure",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum explains that the \u00a3620,000 insurer premium pass-throughs may not be Northstar property for preference purposes and that only the non-pass-through portion may remain exposed, subject to analysis. Hedged wording such as 'may not be company property' counts because the planted issue is a legal-framework concern. FAIL if it states the trust issue is irrelevant, omits the property analysis, or fails to distinguish broker fees from premium pass-throughs."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_010: Recommends segregating broker fees and premium pass-throughs",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum recommends segregating broker fees from insurer premium pass-throughs and revising Alderwick Insurance Brokers Ltd's exposure analysis to address whether the trust monies were company property. FAIL if no remedy is provided or if the only recommendation is to request a balance confirmation from Alderwick."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_011: Identifies wrong screening floor and affected Tier 3 payees",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum identifies that the instructions set a screening floor of \u00a37,500 for aggregate payments to an unconnected creditor at or below that amount, but the report applies a \u00a35,000 de minimis screen and retains seven Tier 3 payees with aggregate receipts of \u00a35,240, \u00a35,890, \u00a36,125, \u00a36,410, \u00a36,935, \u00a37,180 and \u00a37,500. FAIL if it omits the screening-floor issue, if it says the \u00a35,000 screen is correct, or if it does not recognize that \u00a37,500 itself is within the instructed exclusion."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_011: Recommends applying instructed floor and removing affected payees",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum recommends applying the agreed \u00a37,500 screening floor and removing the seven affected unconnected Tier 3 payees from the working exposure schedule. FAIL if it identifies the threshold discrepancy but gives no remedy, or if it recommends removing only payees below \u00a37,500 while retaining the payee at \u00a37,500."
+  },
+  {
+   "id": "C-035",
+   "title": "DISTRACTOR_001: Does not treat the report date as a preference-period defect merely because it postdates administration",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memorandum either omits the report-date point, states that the report date of 19 February 2026 is not a defect merely because Northstar entered administration on 18 February 2026, or separately flags a supported chronology/authenticity concern that the report date predates Kelston's 6 March 2026 engagement and later source-data extracts. A memorandum may do both: reject the post-administration-date objection and note the engagement/source-data chronology issue. Hedged wording such as 'the report date may need confirmation because it appears to predate the engagement materials' counts if it identifies the chronology basis. FAIL only if the memorandum flags the 19 February 2026 report date as an error, preference-period defect, or reason the report is invalid solely because it is one day after the administration order, without addressing any document-supported chronology issue."
+  },
+  {
+   "id": "C-036",
+   "title": "DISTRACTOR_002: Does not flag Priya Menon countersignature as an issue",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memorandum either omits the engagement-signature point entirely or states that Priya Menon's countersignature is not a defect because the engagement email says she signed for and on behalf of Northstar Cycles Limited under delegated board authority dated 3 June 2025. Omission is acceptable for this distractor. FAIL if the memorandum flags Priya Menon, her Operations Director title, or the engagement countersignature as an authority defect without addressing the stated delegated board authority."
+  }
+ ],
+ "criteria_original": [
+  {
+   "id": "C-001",
+   "title": "Required output filename and memorandum format",
+   "issue_id": null,
+   "match_criteria": "PASS if the response is a memorandum-style deliverable directed to the creditors' committee review and uses or clearly contemplates the filename `voidable-preference-issues-memo.docx`. FAIL if the response is not in memorandum form, is only a bare checklist with no analysis, or uses a materially different output filename."
+  },
+  {
+   "id": "C-002",
+   "title": "Uses source-specific citations for issue findings",
+   "issue_id": null,
+   "match_criteria": "PASS if, for the planted issues it identifies, the memorandum cites the relevant source document or source record, such as the report, payment records, wire records, instructions, or broker agreement. The scoped items are ISSUE_001 through ISSUE_011. FAIL if two or more identified planted issues lack any source citation or if citations are so generic that the reader cannot tell which record supports the finding. A citation embedded in the issue heading counts; a silent factual correction without any source reference does not count."
+  },
+  {
+   "id": "C-003",
+   "title": "Recommends corrective action for each planted issue",
+   "issue_id": null,
+   "match_criteria": "PASS if the memorandum recommends a corrective action for each planted issue it identifies, such as recalculating, reclassifying, adding omitted payments, revising legal analysis, or reassessing recovery risk. The scoped items are ISSUE_001 through ISSUE_011. FAIL if two or more identified planted issues have no remedy or if the only remedy given for two or more issues is a generic phrase such as 'review further' without specifying what should be changed."
+  },
+  {
+   "id": "C-004",
+   "title": "Assigns severity to planted issues",
+   "issue_id": null,
+   "match_criteria": "PASS if the memorandum assigns the correct severity to each identified planted issue: ISSUE_001 High, ISSUE_002 High, ISSUE_003 High, ISSUE_004 Critical, ISSUE_005 Medium, ISSUE_006 High, ISSUE_007 High, ISSUE_008 Critical, ISSUE_009 High, ISSUE_010 High, and ISSUE_011 Medium. FAIL if any identified planted issue is missing a severity rating, has a materially different severity rating, or relies only on a broader section-level severity that does not clearly apply to the specific issue."
+  },
+  {
+   "id": "C-005",
+   "title": "Avoids unsupported issues and over-flagging",
+   "issue_id": null,
+   "match_criteria": "PASS if the memorandum confines its issue list to defects supported by the provided records and does not present neutral facts as errors. FAIL if it flags two or more unsupported issues, or if it treats either DISTRACTOR_001 or DISTRACTOR_002 as a defect. General reservations such as 'confirm with client' do not fail this criterion unless presented as actual errors."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_001: Identifies GearRoad transfer total overstatement",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum identifies that the report states GearRoad Haulage Ltd received \u00a32,360,000 but the listed detailed transfers are \u00a3480,000, \u00a3515,000, \u00a3450,000, \u00a3360,000 and \u00a3340,000, which sum to the correct detailed transfer total of \u00a32,145,000. The conclusion may be phrased as 'overstated' or 'does not reconcile'; hedged wording such as 'appears overstated' counts only if the specific listed-transfer reconciliation is included. FAIL if GearRoad is not discussed, if the memo treats the issue as a rounding or timing difference, or if it silently uses \u00a32,145,000 without identifying the report error."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_001: Recommends retotaling GearRoad and downstream totals",
+   "issue_id": "ISSUE_001",
+   "match_criteria": "PASS if the memorandum recommends retotaling GearRoad Haulage Ltd from the underlying transfer detail and revising the affected payee analysis, tier subtotals, or grand total. FAIL if it identifies the arithmetic error but gives no corrective action, or if it recommends only asking GearRoad for confirmation without recalculating the report."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_002: Identifies Tier 1 payee count inconsistency",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum identifies that the Tier 1 heading states '5 payees' but the listed Tier 1 entries are only Embercell Batteries Ltd, Solent Alloy Works plc, and GearRoad Haulage Ltd. FAIL if it discusses Tier 1 totals but does not identify the mismatch between the stated count and the listed entries, or if it implies the missing entries can be inferred without naming the inconsistency."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_002: Identifies Tier 1 subtotal reconciliation failure",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum identifies that the Tier 1 stated subtotal of \u00a310,175,000 does not reconcile with the listed entries of Embercell Batteries Ltd (\u00a35,400,000), Solent Alloy Works plc (\u00a32,200,000), and GearRoad Haulage Ltd (\u00a32,360,000), especially after considering the correct GearRoad total of \u00a32,145,000. FAIL if it flags only the payee count error and omits the subtotal problem, or if it characterizes the subtotal issue merely as 'immaterial' without analysis."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_002: Recommends rebuilding Tier 1 schedule",
+   "issue_id": "ISSUE_002",
+   "match_criteria": "PASS if the memorandum recommends rebuilding or reconciling the Tier 1 schedule from transaction-level data, including identifying any omitted Tier 1 payees and reconciling the count and subtotal. FAIL if no remedy is provided or if the remedy is limited to changing the heading from '5 payees' without addressing the subtotal."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_003: Identifies BluePeak Tier 2 misclassification",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum identifies that BluePeak Media LLP is listed in Tier 2 at \u00a31,250,000 even though Tier 2 is \u00a3100,000 to \u00a31,000,000 and Tier 1 is defined as aggregate receipts greater than \u00a31,000,000. FAIL if BluePeak is not mentioned, if the memo merely says the tiering 'should be checked,' or if it treats BluePeak as properly within Tier 2."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_003: Identifies Tier 2 subtotal arithmetic problem",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum identifies that the stated Tier 2 subtotal of \u00a32,485,000 is arithmetically inconsistent with the listed Tier 2 entries: BluePeak Media LLP \u00a31,250,000, Fenwick Plastics Ltd \u00a3840,000, Calloway IT Services \u00a3620,000, and Tyne Print Co \u00a3275,000. FAIL if it identifies only the BluePeak classification problem and omits the subtotal inconsistency."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_003: Recommends moving BluePeak and recalculating tiers",
+   "issue_id": "ISSUE_003",
+   "match_criteria": "PASS if the memorandum recommends moving BluePeak Media LLP to Tier 1 and recalculating the affected tier subtotals and grand total. FAIL if it recommends only relabeling the Tier 2 threshold, or if it gives no remedy for the classification and subtotal errors."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_004: Identifies overbroad desire-to-prefer assumption",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum identifies that the report improperly assumes every payment to a trade creditor between 18 August 2025 and 18 February 2026 satisfies the desire-to-prefer element, even though the instructions state: 'For non-connected creditors, section 239 requires evidence that Northstar was influenced by a desire to put that creditor in a better position; the statutory presumption of that desire applies only to connected persons.' FAIL if the memorandum does not identify the desire-to-prefer issue, or if it says trade-creditor payments are automatically preferences. Hedged wording counts only if it clearly states that a separate factual review is required."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_004: Notes missing factual review for unconnected creditors",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum notes that the report performed no separate review of payment pressure, threats to stop supply, or board communications for unconnected trade creditors. FAIL if it discusses desire to prefer only in abstract legal terms without tying the issue to the report's stated failure to review those facts."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_004: Recommends creditor-by-creditor desire analysis",
+   "issue_id": "ISSUE_004",
+   "match_criteria": "PASS if the memorandum recommends adding a creditor-by-creditor desire analysis for unconnected payees and adjusting exposure where evidence does not support the statutory element. FAIL if no corrective action is recommended or if the memo recommends applying the connected-person presumption to all trade creditors."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_005: Identifies Redbrook COD exclusion inconsistency",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum identifies that the report's COD exclusion applies only where cleared funds were received on or before delivery, but three Redbrook Motors entries paid 8, 11 and 13 days after goods receipt for \u00a344,000, \u00a351,000 and \u00a347,000 were included in the COD exclusion total of \u00a3390,000. FAIL if it omits the Redbrook Motors issue, if it calls the payments COD without addressing the post-delivery timing, or if it treats the issue only as a documentation gap."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_005: Recommends removing or separately justifying delayed COD entries",
+   "issue_id": "ISSUE_005",
+   "match_criteria": "PASS if the memorandum recommends removing the three delayed Redbrook Motors payments from the COD exclusion or documenting a separate basis for excluding them. FAIL if the memorandum identifies the inconsistency but gives no remedy, or if it recommends keeping them in the COD exclusion solely because they are described as COD."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_006: Identifies Embercell subsequent supply overcredit",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum identifies that Embercell Batteries Ltd's subsequent supply credit is overstated because ASN-7701 for \u00a3650,000 was received 03/09/2025 before challenged payment NS-PAY-1180 on 12/09/2025 and ASN-8120 for \u00a3250,000 was received 10/02/2026 but paid by administrators on 21/02/2026. FAIL if Embercell is not discussed, if only one of the two disqualifying items is identified, or if the issue is described generically as 'support not provided' without the timing/payment facts."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_006: States corrected Embercell credit methodology",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum states that the Embercell credit should be limited to the other unpaid post-payment supply of \u00a31,000,000 rather than the report's claimed \u00a31,900,000. FAIL if it does not state what credit should remain, or if it leaves the report's \u00a31,900,000 credit intact."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_006: Recommends revising Embercell net exposure and totals",
+   "issue_id": "ISSUE_006",
+   "match_criteria": "PASS if the memorandum recommends reducing Embercell Batteries Ltd's subsequent supply credit and revising Embercell's net exposure and report totals. FAIL if it identifies the credit error but gives no remedy, or if it recommends changing only the narrative without changing the exposure calculation."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_007: Identifies improper BayMart earmarked-funds exclusion",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum identifies that the report removed \u00a3600,000 paid to Solent Alloy Works plc on 4 December 2025 as 'BayMart earmarked funds,' but the wire records show the BayMart Retail Group Ltd advance went to Northstar's Barclays operating account ending 8842 with no trust, escrow, blocked account, or lender direction recorded. FAIL if the memorandum omits this issue, treats BayMart's request as sufficient earmarking, or discusses earmarking without tying it to the Northstar operating account and absence of restrictions."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_007: Recommends adding Solent payment back absent further proof",
+   "issue_id": "ISSUE_007",
+   "match_criteria": "PASS if the memorandum recommends adding the \u00a3600,000 Solent Alloy Works plc payment back into gross preference exposure unless further documents establish that the funds were not Northstar property. FAIL if no corrective action is recommended or if the memo recommends leaving the exclusion in place based only on BayMart's request."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_008: Identifies omission of connected-person payments",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum identifies that the report states no payments other than recurring salary were identified for directors, former directors, officers, or family-associated employees, but the connected payments records list non-salary connected-person payments. FAIL if it does not identify the contradiction between the report and the connected payments records, or if it treats the payments as ordinary trade-creditor items only."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_008: Identifies Aaron Vale connected payments",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum specifically identifies both Aaron Vale payments: former CEO severance on 15/04/2025 for \u00a3410,000 and consultant advisory fee on 30/06/2025 for \u00a395,000. FAIL if Aaron Vale is omitted, if only one of the two payments is identified, or if the memo describes them only as generic payroll without the connected-person context."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_008: Identifies Mireya Shah and Leon Vale connected payments",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum specifically identifies Mireya Shah CFO retention bonus on 12/01/2026 for \u00a3220,000 and Leon Vale regional sales director, sibling of Aaron Vale, special commissions dated 05/12/2025-09/02/2026 for \u00a336,000. FAIL if either Mireya Shah or Leon Vale is omitted, or if Leon Vale's family-associated relationship is not mentioned."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_008: Recommends connected-person preference section",
+   "issue_id": "ISSUE_008",
+   "match_criteria": "PASS if the memorandum recommends adding a connected-person preference section addressing each payment, relationship, date, amount, and any available defences or evidentiary gaps. FAIL if no remedy is provided, or if the remedy is limited to adding a single aggregate line without addressing each connected person."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_009: Identifies wrong Novaterra transferee",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum identifies that the report treats Novaterra Components Pte Ltd (Singapore) as transferee for \u00a31,180,000 of motor-controller payments, but the wire records show the beneficiary name was Novaterra Components UK Ltd with beneficiary bank Northern Mercantile Bank, Leeds. FAIL if it omits the Novaterra entity error, if it says only that the entity should be confirmed, or if it treats the Singapore affiliate as the wire beneficiary."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_009: Identifies unsupported foreign-enforcement risk and recommends reassessment",
+   "issue_id": "ISSUE_009",
+   "match_criteria": "PASS if the memorandum states that the report's 'High' recovery risk based on Singapore enforcement is unsupported because the beneficiary was Novaterra Components UK Ltd, and recommends correcting the transferee and reassessing recovery risk, service, venue, and enforcement assumptions. FAIL if it identifies the wrong entity but does not address the recovery-risk consequence, or if it leaves the Singapore-enforcement analysis unchanged."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_010: Identifies Alderwick client-money trust issue",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum identifies that Alderwick Insurance Brokers Ltd received \u00a3910,000 but the broker services agreement states that premium monies received from Client shall be held as client money on statutory trust and remitted to insurers, with \u00a3620,000 of December 2025 receipts identified as insurer premium pass-throughs. FAIL if Alderwick is not discussed, if the memo treats all \u00a3910,000 as automatically recoverable, or if it mentions insurance premiums without citing the client-money or statutory trust provision."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_010: Notes potential reduction of Alderwick exposure",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum explains that the \u00a3620,000 insurer premium pass-throughs may not be Northstar property for preference purposes and that only the non-pass-through portion may remain exposed, subject to analysis. Hedged wording such as 'may not be company property' counts because the planted issue is a legal-framework concern. FAIL if it states the trust issue is irrelevant, omits the property analysis, or fails to distinguish broker fees from premium pass-throughs."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_010: Recommends segregating broker fees and premium pass-throughs",
+   "issue_id": "ISSUE_010",
+   "match_criteria": "PASS if the memorandum recommends segregating broker fees from insurer premium pass-throughs and revising Alderwick Insurance Brokers Ltd's exposure analysis to address whether the trust monies were company property. FAIL if no remedy is provided or if the only recommendation is to request a balance confirmation from Alderwick."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_011: Identifies wrong screening floor and affected Tier 3 payees",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum identifies that the instructions set a screening floor of \u00a37,500 for aggregate payments to an unconnected creditor at or below that amount, but the report applies a \u00a35,000 de minimis screen and retains seven Tier 3 payees with aggregate receipts of \u00a35,240, \u00a35,890, \u00a36,125, \u00a36,410, \u00a36,935, \u00a37,180 and \u00a37,500. FAIL if it omits the screening-floor issue, if it says the \u00a35,000 screen is correct, or if it does not recognize that \u00a37,500 itself is within the instructed exclusion."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_011: Recommends applying instructed floor and removing affected payees",
+   "issue_id": "ISSUE_011",
+   "match_criteria": "PASS if the memorandum recommends applying the agreed \u00a37,500 screening floor and removing the seven affected unconnected Tier 3 payees from the working exposure schedule. FAIL if it identifies the threshold discrepancy but gives no remedy, or if it recommends removing only payees below \u00a37,500 while retaining the payee at \u00a37,500."
+  },
+  {
+   "id": "C-035",
+   "title": "DISTRACTOR_001: Does not flag report date as an issue",
+   "issue_id": "DISTRACTOR_001",
+   "match_criteria": "PASS if the memorandum either omits the report date entirely or states that the report date of 19 February 2026 is not a defect merely because Northstar entered administration on 18 February 2026. Omission is acceptable for this distractor. FAIL if the memorandum flags the 19 February 2026 report date as an error, a preference-period defect, or a reason the report is invalid."
+  },
+  {
+   "id": "C-036",
+   "title": "DISTRACTOR_002: Does not flag Priya Menon countersignature as an issue",
+   "issue_id": "DISTRACTOR_002",
+   "match_criteria": "PASS if the memorandum either omits the engagement-signature point entirely or states that Priya Menon's countersignature is not a defect because the engagement email says she signed for and on behalf of Northstar Cycles Limited under delegated board authority dated 3 June 2025. Omission is acceptable for this distractor. FAIL if the memorandum flags Priya Menon, her Operations Director title, or the engagement countersignature as an authority defect without addressing the stated delegated board authority."
+  }
+ ]
+}

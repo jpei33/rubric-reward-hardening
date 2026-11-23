@@ -1,0 +1,244 @@
+{
+ "key": "s04v2",
+ "model": "gpt-5.5",
+ "usage": [
+  6235,
+  5888,
+  7871
+ ],
+ "output": {
+  "title": "Compare Municipal Property Tax Certificates against Vendor Disclosure Statement \u2014 Discrepancy Report for Ontario Commercial Portfolio Acquisition",
+  "slug": "ontario-municipal-tax-portfolio",
+  "work_type": "analyze",
+  "tags": [
+   "real-estate",
+   "commercial-property",
+   "municipal-tax",
+   "due-diligence",
+   "ontario",
+   "discrepancy-report"
+  ],
+  "matter_summary": "Pelican Bay Income Trust is acquiring a three-property Ontario commercial portfolio from Northlight Urban Assets Inc. The buyer has asked counsel to compare the vendor's disclosure certificate against municipal tax certificates and the broker's portfolio summary. The work product is a discrepancy report focused on municipal realty taxes, current value assessment figures, local improvement charges, arrears, tax enforcement history, property measurements, and closing proration impacts. The scheduled closing date is July 31, 2025, and realty tax adjustments are to be calculated from January 1, 2025 through closing.",
+  "jurisdiction": "Ontario, Canada",
+  "parties": [
+   {
+    "name": "Northlight Urban Assets Inc.",
+    "role": "Seller / Vendor"
+   },
+   {
+    "name": "Pelican Bay Income Trust",
+    "role": "Buyer / Purchaser"
+   },
+   {
+    "name": "Keystone Row Commercial Realty Ltd.",
+    "role": "Listing broker"
+   },
+   {
+    "name": "Harbourgate Title Services Inc.",
+    "role": "Title and escrow coordinator"
+   },
+   {
+    "name": "City of Hamilton",
+    "role": "Municipal taxing authority for Property A"
+   },
+   {
+    "name": "City of Mississauga",
+    "role": "Municipal taxing authority for Property B"
+   },
+   {
+    "name": "City of Ottawa",
+    "role": "Municipal taxing authority for Property C"
+   }
+  ],
+  "key_facts": [
+   "Scheduled closing date: July 31, 2025; realty tax proration period for seller credit is January 1 through July 31, 2025, or 212 days out of 365.",
+   "Property A is Alder Quay Studios, 18 Briarwick Avenue, Hamilton, Ontario, roll number 2518-040-112-66300-0000, with actual 2024 annual municipal realty taxes of $119,906.40.",
+   "Property B is Finchley Cold Storage, 604 Norpark Drive, Mississauga, Ontario, roll number 2110-070-332-48150-0000, with actual 2024 annual ad valorem municipal realty taxes of $104,588.20.",
+   "Property B has a current value assessment of $6,680,000 and a recurring Stormwater Retrofit Local Improvement Charge of $6,240.00 per year through 2031.",
+   "Property C is Cobalt Lane Clinic Plaza, 97 Cobalt Lane, Ottawa, Ontario, roll number 0614-022-014-90800-0000, with actual 2024 annual municipal realty taxes of $78,692.15 and municipal-record gross floor area of 20,950 square feet.",
+   "Property C has unpaid 2024 final-installment municipal taxes of $39,346.08 principal, plus interest and penalties accruing at 1.25% per month.",
+   "Seller-disclosed annual municipal taxes total $285,091, while actual 2024 annual taxes and local improvement charges total $309,426.75."
+  ],
+  "deliverable_filename": "ontario-municipal-tax-discrepancy-report.docx",
+  "documents": [
+   {
+    "filename": "broker-portfolio-summary.xlsx",
+    "format": "xlsx",
+    "role": "Broker portfolio summary containing property descriptions, disclosed taxes, disclosed assessments, building areas, price-per-square-foot calculations, occupancy, and portfolio totals.",
+    "target_tokens": 1900
+   },
+   {
+    "filename": "vendor-disclosure-certificate.docx",
+    "format": "docx",
+    "role": "Vendor disclosure certificate and transaction disclosure schedule for the three-property Ontario commercial portfolio.",
+    "target_tokens": 9200
+   },
+   {
+    "filename": "tax-certificate-property-a.docx",
+    "format": "docx",
+    "role": "Municipal tax certificate and assessment summary for Property A, Alder Quay Studios in Hamilton.",
+    "target_tokens": 3500
+   },
+   {
+    "filename": "tax-certificate-property-b.docx",
+    "format": "docx",
+    "role": "Municipal tax certificate and assessment summary for Property B, Finchley Cold Storage in Mississauga.",
+    "target_tokens": 4700
+   },
+   {
+    "filename": "tax-certificate-property-c.docx",
+    "format": "docx",
+    "role": "Municipal tax certificate, arrears statement, enforcement-history extract, and assessment summary for Property C, Cobalt Lane Clinic Plaza in Ottawa.",
+    "target_tokens": 5575
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 2, Property B: Finchley Cold Storage is disclosed with a 2024 Current Value Assessment of $6,250,000.",
+    "second_document": "tax-certificate-property-b.docx",
+    "second_evidence_quote": "Assessment Summary: Current Value Assessment for 2024 taxation is $6,680,000, property class CT Commercial Taxable.",
+    "expected_finding": "Identify that Property B's CVA is understated in the vendor disclosure by $430,000, approximately 6.4% below the municipal tax certificate figure.",
+    "severity": "Medium",
+    "remedy": "Request an amended disclosure and confirm whether any price, financing, or tax-proration calculations relied on the lower CVA.",
+    "authority": "Vendor Disclosure Certificate, certification paragraph; municipal tax certificate assessment summary"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 2, Property B: There are no local improvement charges, business improvement area charges, special levies, or other municipal charges affecting Finchley Cold Storage other than ordinary annual realty taxes.",
+    "second_document": "tax-certificate-property-b.docx",
+    "second_evidence_quote": "Special Charges: Stormwater Retrofit Local Improvement Charge, By-law MS-2021-44, annual amount $6,240.00, levied each year 2024 through 2031 and collectible in the same manner as municipal taxes.",
+    "expected_finding": "Flag the undisclosed Property B local improvement charge of $6,240 per year and note that it is recurring through 2031 and collectible with taxes, so it will burden the buyer after closing.",
+    "severity": "High",
+    "remedy": "Demand corrected disclosure, require seller credit or price adjustment for the remaining charge stream, and use the charge in closing tax prorations.",
+    "authority": "Tax Certificate Property B special-charges legend; Vendor Disclosure Certificate municipal charges representation"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 3, Property C: All municipal realty taxes, utility charges added to the tax roll, penalties, and interest for Cobalt Lane Clinic Plaza have been paid when due and no arrears are outstanding.",
+    "second_document": "tax-certificate-property-c.docx",
+    "second_evidence_quote": "Arrears Detail: 2024 Final Instalment due December 5, 2024, principal $39,346.08, amount paid $0.00, interest and penalty to May 31, 2025 $2,459.13, balance $41,805.21.",
+    "expected_finding": "Identify that Property C has unpaid 2024 final-installment taxes despite the vendor's statement that all taxes are current, quantify principal at $39,346.08, note accrued interest/penalty of $2,459.13, and treat it as a critical closing issue.",
+    "severity": "Critical",
+    "remedy": "Require payment from seller before closing or an escrow holdback/closing credit covering principal, accrued interest, and per-diem accruals through the actual payment date.",
+    "authority": "Tax Certificate Property C arrears detail; Vendor Disclosure Certificate tax-current representation"
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 3, Property C: No tax arrears certificate, tax sale proceeding, municipal lien, or similar tax enforcement step has ever been registered or commenced for Cobalt Lane Clinic Plaza during Seller's ownership.",
+    "second_document": "tax-certificate-property-c.docx",
+    "second_evidence_quote": "Tax Enforcement History: Tax Arrears Certificate registered February 18, 2023 as Instrument OC-9237741 for unpaid 2021 taxes and cancelled August 4, 2023 as Instrument OC-9412086 following redemption.",
+    "expected_finding": "Identify the undisclosed prior tax arrears certificate on Property C, note that it was later redeemed/cancelled, and connect it with the current arrears as evidence of a recurring tax-payment issue.",
+    "severity": "High",
+    "remedy": "Request copies of the tax arrears certificate, cancellation instrument, and payment receipts; require amended disclosure and consider enhanced closing protections.",
+    "authority": "Tax Certificate Property C enforcement-history extract; Vendor Disclosure Certificate enforcement-history representation"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 1, Property A: Annual municipal realty taxes for Alder Quay Studios are $112,840.",
+    "second_document": "tax-certificate-property-a.docx",
+    "second_evidence_quote": "Tax Levy History: 2024 Final Levy total $119,906.40; 2023 Final Levy total $112,841.05.",
+    "expected_finding": "Identify that Property A's disclosed annual taxes are understated by $7,066.40 compared with the 2024 final levy and observe that the disclosed amount appears to be based on the prior-year 2023 levy.",
+    "severity": "Medium",
+    "remedy": "Use the 2024 final levy for diligence and closing adjustments, and require the vendor to amend the tax schedule.",
+    "authority": "Tax Certificate Property A tax levy history"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 2, Property B: Annual municipal realty taxes for Finchley Cold Storage are $98,215.",
+    "second_document": "tax-certificate-property-b.docx",
+    "second_evidence_quote": "Tax Levy History: 2024 General and Education Taxes $104,588.20; 2023 General and Education Taxes $98,214.77.",
+    "expected_finding": "Identify that Property B's ad valorem taxes are understated by $6,373.20 because the disclosure uses the prior-year amount, and calculate that including the undisclosed $6,240 local improvement charge the actual annual burden is $110,828.20 versus $98,215 disclosed, an understatement of $12,613.20 or about 12.8%.",
+    "severity": "High",
+    "remedy": "Use the 2024 tax certificate amount plus the local improvement charge for underwriting and prorations; request a corrected schedule and seller credit for any shortfall.",
+    "authority": "Tax Certificate Property B tax levy history and special-charges section"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 3, Property C: Annual municipal realty taxes for Cobalt Lane Clinic Plaza are $74,036.",
+    "second_document": "tax-certificate-property-c.docx",
+    "second_evidence_quote": "Tax Levy History: 2024 Final Levy total $78,692.15; 2023 Final Levy total $74,035.88.",
+    "expected_finding": "Identify that Property C's disclosed annual taxes are understated by $4,656.15 compared with the 2024 final levy and that the disclosure appears to rely on the 2023 levy.",
+    "severity": "Medium",
+    "remedy": "Correct the disclosure and use the 2024 levy in proration and cash-flow analysis.",
+    "authority": "Tax Certificate Property C tax levy history"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "broker-portfolio-summary.xlsx",
+    "evidence_quote": "[Summary] Cobalt Lane Clinic Plaza | 97 Cobalt Lane | Ottawa | ON | Roll 0614-022-014-90800-0000 | Medical Retail Plaza | Gross Building Area (SF) 22,800 | Asking Price $5,925,000 | Price per SF $259.87",
+    "second_document": "tax-certificate-property-c.docx",
+    "second_evidence_quote": "Property Description: Gross floor area recorded for assessment purposes is 20,950 square feet.",
+    "expected_finding": "Identify that the broker summary overstates Property C's building area by 1,850 square feet, approximately 8.8%, and note the price-per-square-foot impact: $5,925,000 divided by 20,950 square feet is about $282.82 per square foot rather than $259.87.",
+    "severity": "High",
+    "remedy": "Require seller/broker confirmation of rentable and gross areas, obtain plans or measurement certificate, and revisit valuation metrics before waiver of diligence conditions.",
+    "authority": "Broker portfolio summary; Tax Certificate Property C property-description section"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Schedule 2, Property B: Seller has not incurred late-payment penalties or interest on municipal taxes for Finchley Cold Storage during the last three tax years.",
+    "second_document": "tax-certificate-property-b.docx",
+    "second_evidence_quote": "Payment History: 2024 Interim Instalment due March 15, 2024, paid April 8, 2024, late payment penalty $522.94, balance after payment $0.00.",
+    "expected_finding": "Identify the undisclosed late-payment penalty on Property B, quantify it at $522.94, and classify it as low severity because the installment was paid and the current balance is zero.",
+    "severity": "Low",
+    "remedy": "Ask seller to correct the payment-history response and confirm no unpaid penalty or interest remains.",
+    "authority": "Tax Certificate Property B payment history"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "broker-portfolio-summary.xlsx",
+    "evidence_quote": "[Portfolio Total] Annual Municipal Realty Taxes (Disclosed) $285,091 | Local Improvements / Special Charges None | Scheduled Closing Date July 31, 2025",
+    "second_document": "vendor-disclosure-certificate.docx",
+    "second_evidence_quote": "Section 8.4: Realty taxes and municipal charges are to be adjusted as of the Closing Date, with Seller responsible for the period from January 1, 2025 through and including July 31, 2025.",
+    "expected_finding": "Calculate that seller-disclosed annual taxes total $285,091, while actual 2024 annual taxes plus the Property B local improvement charge total $309,426.75; the portfolio-level annual understatement is $24,335.75, about 8.5%. For the 212-day seller proration period, the seller credit should be approximately $179,722 using actual figures rather than approximately $165,587 using disclosed figures, a buyer shortfall of about $14,135.",
+    "severity": "High",
+    "remedy": "Direct the closing team to calculate tax prorations using municipal tax certificate figures and the local improvement charge, not the vendor or broker disclosed figures.",
+    "authority": "Vendor Disclosure Certificate Section 8.4 proration provision; municipal tax certificate levy totals"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "vendor-disclosure-certificate.docx",
+    "evidence_quote": "Certification: The Vendor certifies that the responses in this Certificate and its schedules are complete and accurate in all material respects and will deliver a written amendment promptly if any response becomes incomplete or inaccurate before closing.",
+    "second_document": "tax-certificate-property-b.docx",
+    "second_evidence_quote": "Special Charges: Stormwater Retrofit Local Improvement Charge, By-law MS-2021-44, annual amount $6,240.00, levied each year 2024 through 2031 and collectible in the same manner as municipal taxes.",
+    "expected_finding": "Conclude that the municipal tax discrepancies and omissions make the vendor's certification inaccurate and trigger the contractual obligation to provide a written amendment or corrected disclosure before closing.",
+    "severity": "High",
+    "remedy": "Demand an amended vendor disclosure certificate covering corrected tax levies, the Property B local improvement charge, Property C arrears, and Property C tax enforcement history; reserve rights for misrepresentation remedies if the seller refuses.",
+    "authority": "Vendor Disclosure Certificate certification paragraph and amendment covenant"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "tax-certificate-property-c.docx",
+    "evidence_quote": "Certificate Legend: Taxes, penalties, interest, and charges added to the tax roll are a lien on the land and have priority over every claim, privilege, lien, or encumbrance of every person except the Crown.",
+    "second_document": "vendor-disclosure-certificate.docx",
+    "second_evidence_quote": "Section 9.2: Seller will convey title on closing free and clear of registered liens, municipal tax arrears, and title exceptions other than the permitted encumbrances listed in Schedule 6.",
+    "expected_finding": "Flag the Property C arrears as a title and closing issue because unpaid municipal taxes constitute a priority lien and must be cleared for title to be delivered as promised.",
+    "severity": "Critical",
+    "remedy": "Require discharge/payment of all Property C arrears and accrued interest before closing or a title-company-approved escrow holdback sufficient to remove any municipal tax exception.",
+    "authority": "Municipal Act, 2001 priority rule as summarized in Tax Certificate Property C certificate legend; Vendor Disclosure Certificate Section 9.2"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "tax-certificate-property-a.docx",
+    "evidence_quote": "Roll Number Display: 2518 040 112 66300 0000; electronic payment reference may also appear as 2518-040-112-66300-0000.",
+    "why_not_an_issue": "This is only a formatting variation in the same municipal roll number, not a different parcel or an inconsistency."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "broker-portfolio-summary.xlsx",
+    "evidence_quote": "[Summary] Alder Quay Studios | Lot Size 1.64 acres | Lot Size 71,438 square feet",
+    "why_not_an_issue": "The square-foot figure is a normal rounded conversion of 1.64 acres and does not indicate a material area discrepancy."
+   }
+  ]
+ }
+}

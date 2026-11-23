@@ -1,0 +1,35 @@
+{
+ "key": "s17v2-uk-solar-receivables-sale-review",
+ "model": "gpt-5.5",
+ "usage": [
+  39476,
+  0,
+  2142
+ ],
+ "output": {
+  "severity_scale": "For severity/priority ratings: Critical means an issue that could prevent closing or materially undermine true sale, perfection, enforceability, bankruptcy remoteness, investor protection or the transaction structure unless fixed; High means a material issue that should be resolved before signing/closing but may be curable through drafting or conditions; Medium means a meaningful drafting, operational, disclosure or consistency risk that should be corrected but is less likely by itself to defeat the transaction; Low means a housekeeping or conforming point.",
+  "decisions": [
+   {
+    "id": "C-012",
+    "action": "rewrite",
+    "title": "ISSUE_005: Identifies cure period mismatch",
+    "match_criteria": "PASS if the memorandum identifies that the draft cure/repurchase period for breached Receivable representations is longer than the 30-day period assumed in the transaction structure memo or pool materials. The required point is the mismatch between the draft's extended cure period and the 30-day after notice/discovery standard; it is acceptable to identify the draft period as either seventy-five days after notice/knowledge under Section 6.06 or sixty days after Seller agreement under clause 7.3, because the provided documents contain both descriptions. Clause numbers and exact trigger language are illustrative, not required, so long as the memorandum makes clear that the draft period is too long and contrasts it with the 30-day notice/discovery assumption. Hedged wording counts if it still flags the longer-than-30-day cure period as a drafting deficiency. FAIL if the cure-period mismatch is omitted, if no comparison to the 30-day standard is made, or if the memorandum treats the draft period as consistent with the structure memo.",
+    "reason": "The documents give conflicting accounts of the draft cure clause: the issue memorandum states 75 days in Section 6.06, while investor counsel states 60 days in clause 7.3. The fair criterion should test the same planted issue\u2014the cure period is longer than the 30-day assumption\u2014without requiring one disputed period or clause number."
+   },
+   {
+    "id": "C-025",
+    "action": "rewrite",
+    "title": "ISSUE_010: Identifies non-English governing-law or applicable-law conflict",
+    "match_criteria": "PASS if the memorandum identifies that the draft sale agreement contains a non-English governing-law or applicable-law reference inconsistent with the transaction structure memo's assumption that English law governs the sale documents, the transfer of Receivables, notices to customers, collections trust arrangements and perfection analysis for the UK customer contracts. The required point is the conflict with the English-law transaction assumption; it is acceptable to identify the conflicting draft language as Ontario/Canadian federal law in Section 10.09 or as a residual applicable New York law reference in clause 15.7, because the provided documents contain both descriptions. The exact clause number is illustrative, not required, if the content of the non-English law conflict is clearly identified. Hedged wording counts if it still flags the non-English law reference as a drafting deficiency needing correction. FAIL if the governing-law/applicable-law conflict is omitted, if the memorandum treats the non-English law reference as consistent with the transaction structure, or if it only states generally that English law is expected without identifying a conflicting draft provision or reference.",
+    "reason": "The documents conflict: the issue memorandum describes an Ontario/Canada governing-law clause, while investor counsel refers to an English-law agreement with a residual New York law reference. The criterion can be made fair by allowing either documented non-English law inconsistency while still testing the same planted governing-law conflict."
+   },
+   {
+    "id": "C-036",
+    "action": "rewrite",
+    "title": "Includes appropriate severity rating for each issue",
+    "match_criteria": "PASS if each of ISSUE_001 through ISSUE_012 has an express severity, priority or risk rating, and the ratings are not lower than the following: ISSUE_001 High or Critical; ISSUE_002 Critical or High; ISSUE_003 High; ISSUE_004 Medium; ISSUE_005 Medium; ISSUE_006 High; ISSUE_007 High; ISSUE_008 Critical or High; ISSUE_009 Medium; ISSUE_010 High; ISSUE_011 Medium; ISSUE_012 High. These specified minimum ratings are required; examples of rating labels such as 'priority' or 'risk' are illustrative and equivalent labels count if their relative seriousness is clear. A higher rating than Medium for ISSUE_004, ISSUE_005, ISSUE_009 or ISSUE_011 is acceptable if explained or if the memorandum's scale treats the higher label as a material issue requiring pre-closing correction. Hedged or qualified severity statements count only if they still assign an express rating or clearly equivalent priority level to the issue. FAIL if any issue is omitted or lacks a rating, if ISSUE_001 is rated below High, if ISSUE_002 or ISSUE_008 is rated Medium or Low, or if any issue requiring High above is rated Low.",
+    "reason": "The provided issue memorandum rates the delayed perfection issue as High and uses a High/Medium/Low scale with no Critical category. Requiring Critical for ISSUE_001 is unfair from the documents; allowing High or Critical preserves the same severity assessment that the issue is material and must not be downgraded."
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "key": "s23v1-blue-mesa-cold-storage-loan-review",
+ "model": "gpt-5.5",
+ "usage": [
+  46063,
+  0,
+  1182
+ ],
+ "output": {
+  "severity_scale": "Severity/priority tiers should be applied from the borrower-side perspective: Critical means a must-fix issue that creates existential or disproportionate exposure, execution/enforceability risk, or full-recourse/uncapped liability inconsistent with the deal; High means a material legal or economic issue that should be raised forcefully and resolved before signing; Medium means a meaningful borrower-unfavorable business or drafting point that should be negotiated but is not likely by itself to block closing; Low means a cleanup, clarification, or lower-impact point.",
+  "decisions": [
+   {
+    "id": "C-002",
+    "action": "rewrite",
+    "title": "ISSUE_001: Quantifies NOI trigger using underwriting",
+    "match_criteria": "PASS if the memorandum ties the guaranty NOI recourse trigger to the Underwritten Stabilized NOI / Underwritten NOI figure of $3,072,000 shown in the underwriting or guaranty and calculates the 82% trigger threshold as approximately $2,519,040, using the formula 0.82 \u00d7 $3,072,000, with a tolerance of $1,000. The required element is the computed NOI threshold; mentioning that the entire $38,400,000 loan would become recourse is illustrative and does not by itself satisfy this criterion. Approximate or hedged wording such as 'about' or 'approximately' counts if the calculation is present and materially correct. FAIL if the issue is omitted, if no numerical NOI threshold is provided, or if the threshold is materially incorrect.",
+    "reason": "The flagged dollar figure is not verbatim in the documents but is directly computable from documented inputs. Rewriting makes the inputs, formula, tolerance, required element, and omission rule explicit."
+   },
+   {
+    "id": "C-018",
+    "action": "rewrite",
+    "title": "ISSUE_007: Identifies refrigeration reserve cash-flow mismatch",
+    "match_criteria": "PASS if the memorandum identifies the cash-flow mismatch between the draft loan agreement's Refrigeration and Replacement Reserve requirement of $0.20 per rentable square foot per year on 482,000 square feet and the underwriting budget's Replacement/Equipment Reserve of $57,840 per year, or $0.12 per SF on 482,000 SF. The required calculation is that the lender-required reserve is approximately $96,400 per year, using $0.20 \u00d7 482,000 SF, and that it exceeds the underwriting budget by approximately $38,560 per year, using $96,400 \u2212 $57,840; each computed dollar amount may vary by up to $500. Stating that the reserve is simply 'higher' is illustrative only and is not sufficient without the numerical comparison. Approximate or hedged wording such as 'about' or 'appears to exceed' counts if the calculations are present and materially correct. FAIL if the reserve discrepancy is omitted, if no annual dollar mismatch is calculated, or if the calculation is materially incorrect.",
+    "reason": "The flagged dollar figures are not verbatim in the documents but are directly computable from documented per-square-foot reserve amounts, square footage, and underwriting budget. Rewriting states the inputs, formulas, tolerance, required elements, and omission rule."
+   }
+  ]
+ }
+}

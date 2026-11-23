@@ -1,0 +1,16 @@
+{
+ "key": "s10v1-mopc-classification-research__realB__glm",
+ "model": "accounts/fireworks/models/glm-5p3-flash",
+ "output": {
+  "real": "A",
+  "confidence": 0.65,
+  "tells": [
+   "B's email domain (crestviewoutdoor.com) mismatches the company (Aldersgate Outdoor Living) across all three senders \u2014 classic entity drift from AI generation",
+   "B's plain-text email contains markdown **bold** and hand-simulated quoted-printable (soft breaks at ~77 chars, over the 76-char QP limit) \u2014 LLM drafting artifacts, not a real .eml export",
+   "B's title ('New Job Role') and instructions ('the attached specialist role', FLSA-only) are generic template fills, and the instructions don't cover the rubric's heavy California-law focus \u2014 instruction/rubric drift",
+   "A's rubric shows professional rubric engineering: issue-tagged criteria (ISSUE_001...), calibrated PASS/FAIL with anti-gaming clauses ('a silent salary increase in a table does not pass...'), and formatting-tolerance guidance for the judge",
+   "A's title and instructions are specific and coherent with the rubric (federal + applicable state law \u2194 NY/WA criteria), and entities are consistent throughout (harborlane.com, names, roles)",
+   "Both tasks are legally accurate (NY $1,237.50/wk, WA $1,499.40/wk for 51+ employers, CA $68,640 = 2\u00d7$16.50\u00d72080), so accuracy doesn't discriminate; A's single flaw (GC email dated Jan 14, 2025 citing Northstar letter dated May 8, 2025) reads like a late document-insertion revision slip, whereas B shows a cluster of independent generation tells"
+  ]
+ }
+}

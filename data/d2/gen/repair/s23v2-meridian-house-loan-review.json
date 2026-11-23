@@ -1,0 +1,36 @@
+{
+ "key": "s23v2-meridian-house-loan-review",
+ "model": "gpt-5.5",
+ "usage": [
+  44042,
+  0,
+  2543
+ ],
+ "output": {
+  "severity_scale": null,
+  "decisions": [
+   {
+    "id": "C-002",
+    "action": "keep",
+    "reason": "The reviewers' programmatic concern is not substantive. The trigger level is computable from document-provided inputs: \u00a33,079,125 Underwritten Stabilised NOI multiplied by 82% equals \u00a32,524,882.50, and the criterion already states the input figure and tolerance."
+   },
+   {
+    "id": "C-018",
+    "action": "keep",
+    "reason": "The figures are computable from the documents. The draft loan agreement gives \u00a30.45 per square foot per annum, the underwriting gives 412,000 square feet and a \u00a3131,840 budget, so \u00a30.45 x 412,000 = \u00a3185,400 and the excess is \u00a353,560. The criterion also states tolerances."
+   },
+   {
+    "id": "C-025",
+    "action": "keep",
+    "reason": "The monetary exposure is computable from document-provided inputs: 0.75% exit fee multiplied by the \u00a338,250,000 loan principal equals \u00a3286,875. The criterion already allows a tolerance."
+   },
+   {
+    "id": "C-037",
+    "action": "rewrite",
+    "title": "Provides severity or priority for identified planted issues",
+    "match_criteria": "PASS if every planted issue from ISSUE_001 through ISSUE_013 that the memorandum identifies includes an explicit severity or priority rating. The required priority level is assessed using the rating scale the memorandum actually uses: ISSUE_001, ISSUE_002, and ISSUE_013 must be rated at the top available priority/severity level, which may be 'High' if the memorandum follows the instructed High / Medium / Low scale, or 'Critical' / highest if the memorandum voluntarily uses a Critical category; ISSUE_003, ISSUE_004, ISSUE_005, ISSUE_010, and ISSUE_011 must be rated High or higher; ISSUE_006, ISSUE_007, ISSUE_008, ISSUE_009, and ISSUE_012 must be rated Medium or higher. The issue-to-priority mapping in the preceding sentence is required; exact label wording such as 'priority' versus 'severity' is illustrative so long as the level is clear. Hedged analysis of the legal or commercial risk counts only if accompanied by an explicit priority/severity label. FAIL if two or more identified planted issues omit a severity/priority rating, are unrated, or are rated materially lower than the required level under the memorandum's own scale. If an issue is entirely omitted, grade that omission under the issue-specific criterion, not under this global criterion.",
+    "reason": "The original criterion unfairly required 'Critical' for three issues even though the task instructions told the drafter to use a High / Medium / Low priority scale. The rewrite preserves the severity-rating requirement while allowing a memorandum that followed the instructed scale to receive credit for rating those top-tier issues High."
+   }
+  ]
+ }
+}

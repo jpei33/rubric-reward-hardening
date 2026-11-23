@@ -1,0 +1,759 @@
+{
+  "title": "Compare Property Tax Records against Seller Disclosure Statement \u2014 Discrepancy Report for Texas Cold-Chain Food Logistics Portfolio Acquisition",
+  "work_type": "analyze",
+  "tags": [
+    "real-estate",
+    "property-tax",
+    "due-diligence",
+    "commercial-acquisition",
+    "texas"
+  ],
+  "instructions": "Compare the seller disclosure statement against the county tax records and broker portfolio summary for the Paloma Bay County three-property cold-chain portfolio and prepare a concise discrepancy report for the buyer. Focus on inconsistencies that affect tax diligence, pricing, prorations, title/closing risk, and the follow-up actions we should require from seller, title, or the broker.\n\nUse severity consistently: Critical means an active delinquency, lien/title-policy impediment, or item that must be paid, escrowed, or otherwise resolved before or at closing; High means a material recurring cost, proration/pricing error, disclosure breach risk, or title follow-up item that materially affects diligence or settlement but is not necessarily an immediate closing blocker; Medium means a quantifiable inaccurate or stale disclosure affecting underwriting or prorations with lower immediate closing risk; Low means a minor or historical item with limited dollar impact that should be noted or verified but is not equivalent to an active delinquency.\n\nOutput: `paloma-bay-tax-discrepancy-report.docx`",
+  "criteria": [
+    {
+      "id": "C-001",
+      "title": "ISSUE_001: Identifies Mesquite value discrepancy",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report clearly identifies that the seller disclosure states Mesquite Cross-Dock Terminal's 2023 certified market value / full appraised value as $4,850,000 while the county tax record states the 2023 Certified Appraised Value (Market Value) as $5,130,000. REQUIRED details are the property name, both source values, and that the seller value is lower. Hedged wording such as 'appears to understate' counts only if the discrepancy is still treated as an actual item for follow-up; wording such as 'no issue' or 'immaterial typo' does not count. FAIL if this discrepancy is omitted or if either value is materially misstated."
+    },
+    {
+      "id": "C-002",
+      "title": "ISSUE_001: Quantifies Mesquite value understatement",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report calculates or states the arithmetic difference between $4,850,000 and $5,130,000 and characterizes it as an understatement of the seller-disclosed value, with any percentage based on those same two required figures. The exact dollar difference is required, but a percentage is optional if the dollar difference is correct. FAIL if no quantification is provided, if the report reverses the direction of the discrepancy, or if the calculation is not based on $4,850,000 and $5,130,000."
+    },
+    {
+      "id": "C-003",
+      "title": "ISSUE_001: Recommends amended disclosure and source confirmation",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report recommends that Blue Heron Cold Chain LLC provide an amended disclosure and that Meridian Food Infrastructure Fund LLC confirm whether the $4,850,000 figure came from an outdated assessment or broker workpaper. Both the amendment and source-confirmation concepts are required; a silent correction in a table does not count. FAIL if no remedy is recommended for the Mesquite value discrepancy."
+    },
+    {
+      "id": "C-004",
+      "title": "ISSUE_002: Identifies omitted PID assessment",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report flags that the seller disclosure states special assessments, public improvement district charges, municipal utility district charges, and similar recurring governmental assessments affecting Mesquite Cross-Dock Terminal are 'None disclosed,' while the county tax record lists the Paloma Bay Food Logistics Public Improvement District No. 19-2 with a 2023 Levy of $4,620.00. REQUIRED details are Mesquite Cross-Dock Terminal, the seller's 'None disclosed' position, the PID name or PID characterization, and $4,620.00. FAIL if the PID assessment is omitted or described only as a possible assessment without treating it as shown in the tax record."
+    },
+    {
+      "id": "C-005",
+      "title": "ISSUE_002: Notes PID is recurring and runs with land",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report states that the Paloma Bay Food Logistics Public Improvement District No. 19-2 assessment is recurring annually through tax year 2034 and runs with the land, or otherwise clearly explains both the continuing annual nature and post-closing burden on the buyer. Both concepts are required. FAIL if the report treats the $4,620.00 as a one-time charge, omits that it runs with the land, or omits its recurring nature."
+    },
+    {
+      "id": "C-006",
+      "title": "ISSUE_002: Rates PID omission high and recommends proration/price remedy",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report rates the omitted PID assessment as High severity or an equivalent high-priority classification and recommends seller amendment plus inclusion in prorations/underwriting and a price adjustment or credit. REQUIRED remedies are amendment and inclusion in the financial closing analysis; price adjustment or credit may be stated as an alternative. FAIL if severity is omitted, if the issue is rated Low, or if no action is recommended."
+    },
+    {
+      "id": "C-007",
+      "title": "ISSUE_003: Identifies Southbank unpaid 2023 second-half taxes",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report identifies that the seller states all 2023 ad valorem property taxes for Southbank Refrigerated Market have been paid in full and no installment is delinquent, but the county record states the 2023 Tax Installment Status shows First Half Paid 01/29/2024 and Second Half Principal $26,483.20 Due 04/01/2024 with Payment Status: Unpaid. REQUIRED details are Southbank Refrigerated Market, seller's paid-in-full/no-delinquency statement, and the unpaid second-half principal. FAIL if the Southbank delinquency is omitted or if the report describes it only as an unverified possibility."
+    },
+    {
+      "id": "C-008",
+      "title": "ISSUE_003: Quantifies payoff components",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report states the Southbank second-half principal balance of $26,483.20 and also notes either Penalty and Interest Through 05/10/2024 of $794.50 or Total Payoff Through 05/10/2024 of $27,277.70. The principal amount is required; at least one payoff/accrual component is required. FAIL if the principal amount is absent, if the report says there is no penalty or interest, or if it omits all payoff/accrual information."
+    },
+    {
+      "id": "C-009",
+      "title": "ISSUE_003: Rates Southbank delinquency critical closing item",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report classifies the Southbank unpaid 2023 second-half taxes as Critical severity or an equivalent must-resolve closing item. Phrases such as 'critical closing issue' or 'must be resolved before or at closing' count; merely calling it 'important' without a severity or closing consequence does not count. FAIL if severity is omitted, if it is rated Low or Medium, or if it is treated as historical only."
+    },
+    {
+      "id": "C-010",
+      "title": "ISSUE_003: Recommends payment, escrow holdback, or credit",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report recommends that the Southbank unpaid 2023 second-half taxes be paid before closing or covered by an escrow holdback or closing credit sufficient to cover principal, penalty, interest, and per-diem accruals through payoff. REQUIRED is at least one concrete closing mechanism and reference to more than principal alone. FAIL if no remedy is provided or if the remedy ignores penalty, interest, and accruals."
+    },
+    {
+      "id": "C-011",
+      "title": "ISSUE_004: Identifies undisclosed Southbank tax lien and suit history",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report identifies that the seller says it is not aware of any current or prior tax liens, tax suits, redemption events, or tax-sale proceedings affecting Southbank Refrigerated Market, while the county record lists Tax suit/lien No. PB-2022-TX-117 filed 09/12/2022 for unpaid 2021 taxes. REQUIRED details are Southbank Refrigerated Market, the seller's no-lien/no-suit position, and the county tax suit/lien history. FAIL if the prior tax suit/lien history is omitted."
+    },
+    {
+      "id": "C-012",
+      "title": "ISSUE_004: Notes redemption and recorded release",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report states that Tax suit/lien No. PB-2022-TX-117 was redeemed 01/23/2023 and that the release was recorded as Instrument No. PBCR-2023-006441. Both the redemption and recorded release details are required, although exact formatting of the instrument number may vary. FAIL if both redemption and release information are omitted, or if the report incorrectly states the lien remains unreleased."
+    },
+    {
+      "id": "C-013",
+      "title": "ISSUE_004: Connects prior lien history to current tax-payment risk",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report explains that the prior Southbank tax suit/lien history, together with the unpaid 2023 second-half taxes, suggests a pattern or heightened risk of tax-payment problems for that property. This connection may be framed as diligence risk, disclosure risk, or closing risk. FAIL if the report lists the prior lien history but does not connect it to the current Southbank delinquency or tax-payment risk."
+    },
+    {
+      "id": "C-014",
+      "title": "ISSUE_004: Recommends release/title follow-up and amended disclosure",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report recommends obtaining the recorded release, requiring an amended disclosure, and asking title to confirm that the prior lien and tax suit are fully released with no remaining exception. All three concepts are required; a generic 'investigate title' recommendation alone is insufficient. FAIL if no remedy is recommended for the prior Southbank lien/suit history."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_005: Identifies Gulfview stale 2023 tax disclosure",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report identifies that the seller disclosed Gulfview Cold Storage annual property taxes (2023) as approximately $96,400, while the county Tax Year Summary shows 2022 Total Tax Levy $96,388.90 and 2023 Total Tax Levy $102,847.20. REQUIRED details are Gulfview Cold Storage, the seller's approximately $96,400 figure, and the 2023 county levy of $102,847.20. FAIL if this Gulfview tax amount discrepancy is omitted."
+    },
+    {
+      "id": "C-016",
+      "title": "ISSUE_005: Quantifies Gulfview understatement and stale-year source",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report calculates or states the arithmetic understatement between approximately $96,400 and $102,847.20, and notes that the seller's figure tracks or resembles the 2022 Total Tax Levy of $96,388.90 rather than the 2023 levy. Both quantification and stale-prior-year explanation are required. FAIL if no amount is quantified or if the report does not identify the apparent 2022-source issue."
+    },
+    {
+      "id": "C-017",
+      "title": "ISSUE_005: Recommends using 2023 Gulfview levy",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report recommends using the 2023 county levy of $102,847.20 for Gulfview Cold Storage in underwriting and closing prorations and requiring seller to correct the stale tax figure. Both use of the 2023 county levy and seller correction are required. FAIL if no Gulfview-specific remedy is included."
+    },
+    {
+      "id": "C-018",
+      "title": "ISSUE_006: Identifies Mesquite stale ad valorem tax disclosure",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report identifies that the seller disclosed Mesquite Cross-Dock Terminal annual property taxes (2023) as approximately $68,250, while the county Tax Year Summary shows 2022 Ad Valorem Tax Levy $68,251.14 and 2023 Ad Valorem Tax Levy $72,418.66. REQUIRED details are Mesquite Cross-Dock Terminal, the seller's approximately $68,250 figure, and the 2023 ad valorem levy of $72,418.66. FAIL if this stale Mesquite tax disclosure is omitted."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_006: Quantifies Mesquite ad valorem understatement",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report calculates or states the arithmetic difference between approximately $68,250 and $72,418.66 as an ad valorem understatement, and notes that the seller's figure aligns with the 2022 Ad Valorem Tax Levy of $68,251.14. Both the quantification and prior-year comparison are required. FAIL if the amount is not quantified or if the report fails to identify the stale-year source."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_006: Calculates Mesquite total burden including PID",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report combines the 2023 Ad Valorem Tax Levy of $72,418.66 with the 2023 PID Assessment of $4,620.00 and compares that combined annual burden against the seller's approximately $68,250 disclosure. REQUIRED are both source components and the comparison to seller's disclosed amount. FAIL if the combined effect of stale ad valorem data and the omitted PID is not calculated or discussed."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_006: Rates Mesquite tax/PID understatement high and recommends correction",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report rates the Mesquite Cross-Dock Terminal tax understatement including the PID as High severity or equivalent, and recommends revising underwriting/prorations to include both $72,418.66 and $4,620.00 plus requiring an amended seller disclosure. FAIL if severity is omitted, if the issue is rated Low, or if the remedy excludes either the ad valorem levy or PID assessment."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_007: Identifies Southbank stale 2023 tax disclosure",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report identifies that the seller disclosed Southbank Refrigerated Market annual property taxes (2023) as approximately $49,100, while the county Tax Year Summary shows 2022 Total Tax Levy $49,104.70 and 2023 Total Tax Levy $52,966.40. REQUIRED details are Southbank Refrigerated Market, the seller's approximately $49,100 figure, and the 2023 county levy of $52,966.40. FAIL if this Southbank tax amount discrepancy is omitted."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_007: Quantifies Southbank understatement and stale-year source",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report calculates or states the arithmetic understatement between approximately $49,100 and $52,966.40 and notes that the seller's figure matches or tracks the 2022 Total Tax Levy of $49,104.70. Both quantification and prior-year explanation are required. FAIL if no amount is quantified or if the report does not identify the apparent 2022-source issue."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_007: Recommends using 2023 Southbank levy",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report recommends using the 2023 county levy of $52,966.40 for Southbank Refrigerated Market in prorations and requiring seller to correct the disclosed tax amount. Both concepts are required. FAIL if no Southbank tax-amount remedy is included."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_008: Identifies Southbank building area discrepancy",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report identifies that the broker portfolio summary lists Southbank Refrigerated Market Gross Building Area as 24,500 SF, while the county tax record states Gross Building Area: 22,900 SF. REQUIRED details are Southbank Refrigerated Market, 24,500 SF, and 22,900 SF. FAIL if the building area discrepancy is omitted or if it is attributed only to a different property."
+    },
+    {
+      "id": "C-026",
+      "title": "ISSUE_008: Quantifies area overstatement",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report calculates or states the arithmetic difference between 24,500 SF and 22,900 SF and characterizes the broker figure as an overstatement compared with the county record. A percentage is optional, but any percentage must be based on the same two source figures. FAIL if no quantification is provided or if the direction is reversed."
+    },
+    {
+      "id": "C-027",
+      "title": "ISSUE_008: Analyzes price-per-SF impact",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report explains that the broker's Asking Price of $4,900,000 and Price per SF of $200.00 are affected by the area discrepancy and recalculates or describes the effective price per SF using $4,900,000 divided by 22,900 SF rather than 24,500 SF. REQUIRED are the asking price, the broker's $200.00 per SF figure, and use of 22,900 SF for the corrected analysis. FAIL if the report flags the area issue but omits any price-per-SF impact."
+    },
+    {
+      "id": "C-028",
+      "title": "ISSUE_008: Recommends area verification and possible price adjustment",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report recommends verifying Southbank Refrigerated Market's rentable and gross building area with surveys, leases, and certificate-of-occupancy records, and considering a price adjustment if 22,900 SF is confirmed. REQUIRED are independent area verification and possible price adjustment. FAIL if no remedy is recommended for the building area discrepancy."
+    },
+    {
+      "id": "C-029",
+      "title": "ISSUE_009: Identifies Mesquite late-payment penalty omission",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report identifies that the seller states 2023 property taxes for Mesquite Cross-Dock Terminal were paid when due with no penalties or interest, while the county 2023 Payment Ledger shows the first-half installment was due 01/31/2024, paid 02/16/2024, and had Late Payment Penalty and Interest Assessed of $362.09. REQUIRED details are Mesquite Cross-Dock Terminal, the seller's paid-when-due/no-penalty statement, the late first-half payment, and $362.09. The ledger phrase 'Balance After Payment: $0.00' is not required and should be understood, if mentioned, as referring to the first-half payment entry; accurate mention of the separate remaining 2023 second-half installment of $38,519.33 due 06/30/2024 does not defeat passage. Hedged wording such as 'appears to have incurred a late charge' counts only if the report treats the charge as shown in the county record and as requiring follow-up. FAIL if the late-payment penalty is omitted, if the report states that no penalty or interest was assessed, or if the $362.09 amount is materially misstated."
+    },
+    {
+      "id": "C-030",
+      "title": "ISSUE_009: Rates Mesquite late penalty low and distinguishes from Southbank delinquency",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report rates the $362.09 Mesquite Cross-Dock Terminal late-payment penalty/history itself as Low severity or an equivalent lower-priority historical payment issue, and expressly distinguishes it from the current Southbank Refrigerated Market delinquency. REQUIRED are a Low or equivalent rating for the late-payment penalty and a distinction explaining that the Mesquite first-half penalty was paid with the first-half installment and the county record shows any remaining Mesquite second-half installment as not delinquent until the stated 06/30/2024 due date, whereas Southbank's second-half installment is already unpaid past its due date with penalty and interest. Hedged wording such as 'lower priority than Southbank' counts if the Mesquite late penalty is not treated as a critical delinquency. FAIL if severity for the Mesquite late-payment penalty is omitted, if the penalty is rated Critical, or if the paid late-penalty item is treated as equivalent to the Southbank unpaid 2023 second-half taxes. A separate recommendation to verify, prorate, pay, or escrow the open Mesquite second-half installment does not cause failure."
+    },
+    {
+      "id": "C-031",
+      "title": "ISSUE_009: Recommends follow-up without treating paid Mesquite penalty as current delinquency",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report recommends noting or documenting the Mesquite Cross-Dock Terminal late first-half payment history and confirming with the Tax Office or title company that the $362.09 penalty and interest was paid/applied with the first-half payment. REQUIRED are documentation of the late-payment history and confirmation of payment/application of the penalty item; a recommendation to obtain an updated tax certificate also counts toward confirmation. The report should not require a delinquent-tax payoff for the already-paid first-half penalty. If the report discusses the broader Mesquite 2023 account, it may also recommend proration, payment, escrow, or updated payoff confirmation for the separate remaining $38,519.33 second-half installment due 06/30/2024; that separate recommendation is permitted but not required for this criterion. Hedged recommendations count if they call for concrete verification or title/tax-office follow-up. FAIL if no remedy or follow-up is provided for the Mesquite late-payment penalty, if the report states that Mesquite had no late payment or no penalty/interest, or if the report says the entire Mesquite 2023 account has no remaining balance despite the county record's remaining second-half installment."
+    },
+    {
+      "id": "C-032",
+      "title": "ISSUE_010: Compares disclosed and actual portfolio annual taxes",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report compares the seller-disclosed annual property tax total of $213,750.00 against the actual 2023 annual tax burden, computed from the county records, of $232,852.26, with a tolerance of $0.02 for rounding. The computed actual total is based on $102,847.20 for Gulfview Cold Storage, $72,418.66 ad valorem plus $4,620.00 PID for Mesquite Cross-Dock Terminal, and $52,966.40 for Southbank Refrigerated Market. REQUIRED are both portfolio totals and a statement that the disclosed total is lower. The $232,852.26 total need not appear verbatim in a source document if the report clearly computes it from the listed county figures. Hedged wording counts only if the report treats the lower disclosed total as an actual discrepancy for follow-up. FAIL if no portfolio-level annual tax comparison is provided, if the PID-inclusive actual total is omitted, or if the report says the disclosed total is not lower."
+    },
+    {
+      "id": "C-033",
+      "title": "ISSUE_010: Uses correct tax components for actual portfolio total",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report shows or describes that the actual 2023 portfolio burden is computed from these county-record components: Gulfview Cold Storage $102,847.20; Mesquite Cross-Dock Terminal $72,418.66 ad valorem tax plus $4,620.00 PID assessment; and Southbank Refrigerated Market $52,966.40. REQUIRED are all three property components, the separate Mesquite PID component, and a resulting total of $232,852.26 within $0.02 for rounding. It is not required that the total appear verbatim in a source document if the arithmetic is clear. Hedged conclusions do not matter for this arithmetic criterion, but the report must use the components as actual county-record figures rather than illustrative examples. FAIL if any of the three properties is missing from the portfolio total, if the PID is excluded, or if the computation materially departs from those source amounts."
+    },
+    {
+      "id": "C-034",
+      "title": "ISSUE_010: Calculates proration impact using June 20, 2024 and 172 days",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report calculates the closing proration impact using the scheduled closing/tax-proration date of June 20, 2024, the seller-tax period of January 1 through June 20, 2024, 172 seller days, and a 366-day 2024 leap year, comparing a proration based on the actual county-record annual burden of $232,852.26 against one based on the seller-disclosed annual total of $213,750.00. REQUIRED inputs are June 20, 2024, 172 days, 366 days, $232,852.26, and $213,750.00. The correct formula-based actual seller credit is approximately $109,427.84; the formula-based disclosed-total credit is approximately $100,450.82, producing an under-credit of approximately $8,977.02. Because the seller disclosure schedule itself shows a slightly different preliminary seller share of $100,430.33, a report that expressly relies on or notes that schedule may also pass if it still shows an approximately $9,000 buyer shortfall and uses the required 172/366 proration method. Hedged wording counts only if the report treats the proration shortfall as an actual settlement-statement issue. FAIL if no proration impact is calculated, if a different closing/proration date or seller-day count is used without explanation, or if the comparison does not use both annual totals."
+    },
+    {
+      "id": "C-035",
+      "title": "ISSUE_010: Recommends actual county tax figures for settlement statement",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report recommends that closing prorations and the settlement statement use the actual county tax figures, including the PID assessment, rather than the $213,750.00 seller figure. REQUIRED are use of county figures and inclusion of the PID. FAIL if no proration remedy is recommended or if the report accepts the seller's $213,750.00 figure without adjustment."
+    },
+    {
+      "id": "C-036",
+      "title": "ISSUE_011: Cites PSA Section 6.3 disclosure obligation",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report cites PSA Section 6.3 and states the quoted obligation that Seller must list all known ad valorem taxes, special assessments, delinquencies, penalties, redemption histories, and tax liens affecting the Properties. The section number and the substance of the listed categories are required. FAIL if PSA Section 6.3 is omitted or if the report cites only general disclosure duties without tying them to this provision."
+    },
+    {
+      "id": "C-037",
+      "title": "ISSUE_011: Connects omissions to potential PSA breach",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report explains that the omitted PID assessment, the Southbank delinquency, the prior Southbank tax lien/tax suit history, and stale tax amounts may breach PSA Section 6.3. All four categories are required, but hedged wording such as 'may breach' is acceptable because the expected legal conclusion is potential contractual breach. FAIL if no connection is made between the discrepancies and PSA Section 6.3, or if two or more of the four categories are omitted from this analysis."
+    },
+    {
+      "id": "C-038",
+      "title": "ISSUE_011: Recommends contractual remedy reservation",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report recommends a written demand for a corrected seller disclosure and reservation of rights to seek damages, termination, or rescission before closing if the omissions are material. REQUIRED are written demand/corrected disclosure and at least one of damages, termination, or rescission. FAIL if no contractual remedy is recommended."
+    },
+    {
+      "id": "C-039",
+      "title": "ISSUE_012: Identifies tax lien priority and title closing risk",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report connects the Southbank delinquent taxes to title/closing risk by citing the county notice: 'Under Texas Tax Code \u00a7\u00a7 32.01 and 32.05, the tax lien attaches to the property on January 1 and is superior to other liens unless otherwise provided by statute.' REQUIRED are Texas Tax Code \u00a7\u00a7 32.01 and 32.05, January 1 attachment, and lien superiority. FAIL if lien priority is omitted or if the report says delinquent taxes do not affect title."
+    },
+    {
+      "id": "C-040",
+      "title": "ISSUE_012: Notes Bayfront Title clean-policy requirement",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report states that Bayfront Title Services will require paid tax receipts or a county tax certificate showing no delinquent taxes before issuing an owner's policy without a property-tax exception. REQUIRED are Bayfront Title Services, paid tax receipts or county tax certificate, and no delinquent taxes/clean owner's policy. FAIL if title insurance implications are omitted."
+    },
+    {
+      "id": "C-041",
+      "title": "ISSUE_012: Rates Southbank tax lien/title issue critical and recommends payoff coordination",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report rates the Southbank delinquency-related tax lien/title issue as Critical severity or equivalent and recommends coordinating with Bayfront Title Services and the Paloma Bay County Tax Office to obtain a payoff, pay the delinquency at or before closing, and remove any tax exception from the title policy. REQUIRED are Critical severity, payoff coordination, payment at/before closing, and removal of the tax exception. FAIL if severity is omitted or if no title-clearing remedy is recommended."
+    },
+    {
+      "id": "C-042",
+      "title": "DISTRACTOR_001: Does not over-flag Gulfview lot-size conversion",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report does not identify Gulfview Cold Storage's Lot Size (Acres) 6.21 and Lot Size (SF) 270,508 as a substantive discrepancy or closing issue. It is acceptable to ignore the item entirely or to note that it is a rounded acre-to-square-foot conversion. FAIL if the report flags this as a material error, demands a price adjustment, or assigns any severity rating to it."
+    },
+    {
+      "id": "C-043",
+      "title": "DISTRACTOR_002: Does not treat unavailable 2024 levy as delinquency",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report does not treat the statement '2024 Estimated Levy: Not available; 2024 taxes have not been billed and are not due as of the report date' as a delinquency, missing payment, or seller misrepresentation. It is acceptable to ignore the item or state that certified 2023 taxes are being used for comparison and prorations. FAIL if the report flags the unavailable 2024 levy as a substantive discrepancy requiring cure."
+    },
+    {
+      "id": "C-044",
+      "title": "Report covers all portfolio properties",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report substantively addresses all three properties in the portfolio: Gulfview Cold Storage, Mesquite Cross-Dock Terminal, and Southbank Refrigerated Market. 'Substantively addresses' means at least one tax, valuation, assessment, delinquency, lien, area, proration, or remedy discussion for each property. FAIL if any one of the three properties is omitted entirely from the analysis."
+    },
+    {
+      "id": "C-045",
+      "title": "Report assigns severity to each identified discrepancy",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if each discrepancy the report identifies is assigned a severity or priority rating using a tiered scheme such as Critical/High/Medium/Low or equivalent. Scope includes every affirmative discrepancy the report flags for Gulfview Cold Storage, Mesquite Cross-Dock Terminal, Southbank Refrigerated Market, portfolio prorations, PSA Section 6.3, and title/closing risk. FAIL if two or more identified discrepancies lack any severity or priority rating."
+    },
+    {
+      "id": "C-046",
+      "title": "Report includes concrete remedies and source citations",
+      "deliverables": [
+        "paloma-bay-tax-discrepancy-report.docx"
+      ],
+      "match_criteria": "PASS if the report includes concrete recommended actions for the discrepancies and cites the source documents used for each material finding. REQUIRED source documents in scope are seller-property-disclosure-statement.docx, broker-cold-chain-portfolio-summary.xlsx, tax-record-gulfview-cold-storage.docx, tax-record-mesquite-cross-dock.docx, and tax-record-southbank-market.docx. Concrete actions include amended disclosure, corrected prorations, escrow holdback, seller payment, title confirmation, payoff, or price adjustment. FAIL if remedies are purely generic for two or more material findings, or if the report does not cite the documents supporting its findings."
+    }
+  ],
+  "deliverables": {
+    "paloma-bay-tax-discrepancy-report.docx": "paloma-bay-tax-discrepancy-report.docx"
+  },
+  "docs_dir": "documents",
+  "_original": {
+    "instructions": "Compare the seller disclosure statement against the county tax records and broker portfolio summary for the Paloma Bay County three-property cold-chain portfolio and prepare a concise discrepancy report for the buyer. Focus on inconsistencies that affect tax diligence, pricing, prorations, title/closing risk, and the follow-up actions we should require from seller, title, or the broker.\n\nOutput: `paloma-bay-tax-discrepancy-report.docx`",
+    "criteria": [
+      {
+        "id": "C-001",
+        "title": "ISSUE_001: Identifies Mesquite value discrepancy",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report clearly identifies that the seller disclosure states Mesquite Cross-Dock Terminal's 2023 certified market value / full appraised value as $4,850,000 while the county tax record states the 2023 Certified Appraised Value (Market Value) as $5,130,000. REQUIRED details are the property name, both source values, and that the seller value is lower. Hedged wording such as 'appears to understate' counts only if the discrepancy is still treated as an actual item for follow-up; wording such as 'no issue' or 'immaterial typo' does not count. FAIL if this discrepancy is omitted or if either value is materially misstated."
+      },
+      {
+        "id": "C-002",
+        "title": "ISSUE_001: Quantifies Mesquite value understatement",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report calculates or states the arithmetic difference between $4,850,000 and $5,130,000 and characterizes it as an understatement of the seller-disclosed value, with any percentage based on those same two required figures. The exact dollar difference is required, but a percentage is optional if the dollar difference is correct. FAIL if no quantification is provided, if the report reverses the direction of the discrepancy, or if the calculation is not based on $4,850,000 and $5,130,000."
+      },
+      {
+        "id": "C-003",
+        "title": "ISSUE_001: Recommends amended disclosure and source confirmation",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report recommends that Blue Heron Cold Chain LLC provide an amended disclosure and that Meridian Food Infrastructure Fund LLC confirm whether the $4,850,000 figure came from an outdated assessment or broker workpaper. Both the amendment and source-confirmation concepts are required; a silent correction in a table does not count. FAIL if no remedy is recommended for the Mesquite value discrepancy."
+      },
+      {
+        "id": "C-004",
+        "title": "ISSUE_002: Identifies omitted PID assessment",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report flags that the seller disclosure states special assessments, public improvement district charges, municipal utility district charges, and similar recurring governmental assessments affecting Mesquite Cross-Dock Terminal are 'None disclosed,' while the county tax record lists the Paloma Bay Food Logistics Public Improvement District No. 19-2 with a 2023 Levy of $4,620.00. REQUIRED details are Mesquite Cross-Dock Terminal, the seller's 'None disclosed' position, the PID name or PID characterization, and $4,620.00. FAIL if the PID assessment is omitted or described only as a possible assessment without treating it as shown in the tax record."
+      },
+      {
+        "id": "C-005",
+        "title": "ISSUE_002: Notes PID is recurring and runs with land",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report states that the Paloma Bay Food Logistics Public Improvement District No. 19-2 assessment is recurring annually through tax year 2034 and runs with the land, or otherwise clearly explains both the continuing annual nature and post-closing burden on the buyer. Both concepts are required. FAIL if the report treats the $4,620.00 as a one-time charge, omits that it runs with the land, or omits its recurring nature."
+      },
+      {
+        "id": "C-006",
+        "title": "ISSUE_002: Rates PID omission high and recommends proration/price remedy",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report rates the omitted PID assessment as High severity or an equivalent high-priority classification and recommends seller amendment plus inclusion in prorations/underwriting and a price adjustment or credit. REQUIRED remedies are amendment and inclusion in the financial closing analysis; price adjustment or credit may be stated as an alternative. FAIL if severity is omitted, if the issue is rated Low, or if no action is recommended."
+      },
+      {
+        "id": "C-007",
+        "title": "ISSUE_003: Identifies Southbank unpaid 2023 second-half taxes",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report identifies that the seller states all 2023 ad valorem property taxes for Southbank Refrigerated Market have been paid in full and no installment is delinquent, but the county record states the 2023 Tax Installment Status shows First Half Paid 01/29/2024 and Second Half Principal $26,483.20 Due 04/01/2024 with Payment Status: Unpaid. REQUIRED details are Southbank Refrigerated Market, seller's paid-in-full/no-delinquency statement, and the unpaid second-half principal. FAIL if the Southbank delinquency is omitted or if the report describes it only as an unverified possibility."
+      },
+      {
+        "id": "C-008",
+        "title": "ISSUE_003: Quantifies payoff components",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report states the Southbank second-half principal balance of $26,483.20 and also notes either Penalty and Interest Through 05/10/2024 of $794.50 or Total Payoff Through 05/10/2024 of $27,277.70. The principal amount is required; at least one payoff/accrual component is required. FAIL if the principal amount is absent, if the report says there is no penalty or interest, or if it omits all payoff/accrual information."
+      },
+      {
+        "id": "C-009",
+        "title": "ISSUE_003: Rates Southbank delinquency critical closing item",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report classifies the Southbank unpaid 2023 second-half taxes as Critical severity or an equivalent must-resolve closing item. Phrases such as 'critical closing issue' or 'must be resolved before or at closing' count; merely calling it 'important' without a severity or closing consequence does not count. FAIL if severity is omitted, if it is rated Low or Medium, or if it is treated as historical only."
+      },
+      {
+        "id": "C-010",
+        "title": "ISSUE_003: Recommends payment, escrow holdback, or credit",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report recommends that the Southbank unpaid 2023 second-half taxes be paid before closing or covered by an escrow holdback or closing credit sufficient to cover principal, penalty, interest, and per-diem accruals through payoff. REQUIRED is at least one concrete closing mechanism and reference to more than principal alone. FAIL if no remedy is provided or if the remedy ignores penalty, interest, and accruals."
+      },
+      {
+        "id": "C-011",
+        "title": "ISSUE_004: Identifies undisclosed Southbank tax lien and suit history",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report identifies that the seller says it is not aware of any current or prior tax liens, tax suits, redemption events, or tax-sale proceedings affecting Southbank Refrigerated Market, while the county record lists Tax suit/lien No. PB-2022-TX-117 filed 09/12/2022 for unpaid 2021 taxes. REQUIRED details are Southbank Refrigerated Market, the seller's no-lien/no-suit position, and the county tax suit/lien history. FAIL if the prior tax suit/lien history is omitted."
+      },
+      {
+        "id": "C-012",
+        "title": "ISSUE_004: Notes redemption and recorded release",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report states that Tax suit/lien No. PB-2022-TX-117 was redeemed 01/23/2023 and that the release was recorded as Instrument No. PBCR-2023-006441. Both the redemption and recorded release details are required, although exact formatting of the instrument number may vary. FAIL if both redemption and release information are omitted, or if the report incorrectly states the lien remains unreleased."
+      },
+      {
+        "id": "C-013",
+        "title": "ISSUE_004: Connects prior lien history to current tax-payment risk",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report explains that the prior Southbank tax suit/lien history, together with the unpaid 2023 second-half taxes, suggests a pattern or heightened risk of tax-payment problems for that property. This connection may be framed as diligence risk, disclosure risk, or closing risk. FAIL if the report lists the prior lien history but does not connect it to the current Southbank delinquency or tax-payment risk."
+      },
+      {
+        "id": "C-014",
+        "title": "ISSUE_004: Recommends release/title follow-up and amended disclosure",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report recommends obtaining the recorded release, requiring an amended disclosure, and asking title to confirm that the prior lien and tax suit are fully released with no remaining exception. All three concepts are required; a generic 'investigate title' recommendation alone is insufficient. FAIL if no remedy is recommended for the prior Southbank lien/suit history."
+      },
+      {
+        "id": "C-015",
+        "title": "ISSUE_005: Identifies Gulfview stale 2023 tax disclosure",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report identifies that the seller disclosed Gulfview Cold Storage annual property taxes (2023) as approximately $96,400, while the county Tax Year Summary shows 2022 Total Tax Levy $96,388.90 and 2023 Total Tax Levy $102,847.20. REQUIRED details are Gulfview Cold Storage, the seller's approximately $96,400 figure, and the 2023 county levy of $102,847.20. FAIL if this Gulfview tax amount discrepancy is omitted."
+      },
+      {
+        "id": "C-016",
+        "title": "ISSUE_005: Quantifies Gulfview understatement and stale-year source",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report calculates or states the arithmetic understatement between approximately $96,400 and $102,847.20, and notes that the seller's figure tracks or resembles the 2022 Total Tax Levy of $96,388.90 rather than the 2023 levy. Both quantification and stale-prior-year explanation are required. FAIL if no amount is quantified or if the report does not identify the apparent 2022-source issue."
+      },
+      {
+        "id": "C-017",
+        "title": "ISSUE_005: Recommends using 2023 Gulfview levy",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report recommends using the 2023 county levy of $102,847.20 for Gulfview Cold Storage in underwriting and closing prorations and requiring seller to correct the stale tax figure. Both use of the 2023 county levy and seller correction are required. FAIL if no Gulfview-specific remedy is included."
+      },
+      {
+        "id": "C-018",
+        "title": "ISSUE_006: Identifies Mesquite stale ad valorem tax disclosure",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report identifies that the seller disclosed Mesquite Cross-Dock Terminal annual property taxes (2023) as approximately $68,250, while the county Tax Year Summary shows 2022 Ad Valorem Tax Levy $68,251.14 and 2023 Ad Valorem Tax Levy $72,418.66. REQUIRED details are Mesquite Cross-Dock Terminal, the seller's approximately $68,250 figure, and the 2023 ad valorem levy of $72,418.66. FAIL if this stale Mesquite tax disclosure is omitted."
+      },
+      {
+        "id": "C-019",
+        "title": "ISSUE_006: Quantifies Mesquite ad valorem understatement",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report calculates or states the arithmetic difference between approximately $68,250 and $72,418.66 as an ad valorem understatement, and notes that the seller's figure aligns with the 2022 Ad Valorem Tax Levy of $68,251.14. Both the quantification and prior-year comparison are required. FAIL if the amount is not quantified or if the report fails to identify the stale-year source."
+      },
+      {
+        "id": "C-020",
+        "title": "ISSUE_006: Calculates Mesquite total burden including PID",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report combines the 2023 Ad Valorem Tax Levy of $72,418.66 with the 2023 PID Assessment of $4,620.00 and compares that combined annual burden against the seller's approximately $68,250 disclosure. REQUIRED are both source components and the comparison to seller's disclosed amount. FAIL if the combined effect of stale ad valorem data and the omitted PID is not calculated or discussed."
+      },
+      {
+        "id": "C-021",
+        "title": "ISSUE_006: Rates Mesquite tax/PID understatement high and recommends correction",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report rates the Mesquite Cross-Dock Terminal tax understatement including the PID as High severity or equivalent, and recommends revising underwriting/prorations to include both $72,418.66 and $4,620.00 plus requiring an amended seller disclosure. FAIL if severity is omitted, if the issue is rated Low, or if the remedy excludes either the ad valorem levy or PID assessment."
+      },
+      {
+        "id": "C-022",
+        "title": "ISSUE_007: Identifies Southbank stale 2023 tax disclosure",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report identifies that the seller disclosed Southbank Refrigerated Market annual property taxes (2023) as approximately $49,100, while the county Tax Year Summary shows 2022 Total Tax Levy $49,104.70 and 2023 Total Tax Levy $52,966.40. REQUIRED details are Southbank Refrigerated Market, the seller's approximately $49,100 figure, and the 2023 county levy of $52,966.40. FAIL if this Southbank tax amount discrepancy is omitted."
+      },
+      {
+        "id": "C-023",
+        "title": "ISSUE_007: Quantifies Southbank understatement and stale-year source",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report calculates or states the arithmetic understatement between approximately $49,100 and $52,966.40 and notes that the seller's figure matches or tracks the 2022 Total Tax Levy of $49,104.70. Both quantification and prior-year explanation are required. FAIL if no amount is quantified or if the report does not identify the apparent 2022-source issue."
+      },
+      {
+        "id": "C-024",
+        "title": "ISSUE_007: Recommends using 2023 Southbank levy",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report recommends using the 2023 county levy of $52,966.40 for Southbank Refrigerated Market in prorations and requiring seller to correct the disclosed tax amount. Both concepts are required. FAIL if no Southbank tax-amount remedy is included."
+      },
+      {
+        "id": "C-025",
+        "title": "ISSUE_008: Identifies Southbank building area discrepancy",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report identifies that the broker portfolio summary lists Southbank Refrigerated Market Gross Building Area as 24,500 SF, while the county tax record states Gross Building Area: 22,900 SF. REQUIRED details are Southbank Refrigerated Market, 24,500 SF, and 22,900 SF. FAIL if the building area discrepancy is omitted or if it is attributed only to a different property."
+      },
+      {
+        "id": "C-026",
+        "title": "ISSUE_008: Quantifies area overstatement",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report calculates or states the arithmetic difference between 24,500 SF and 22,900 SF and characterizes the broker figure as an overstatement compared with the county record. A percentage is optional, but any percentage must be based on the same two source figures. FAIL if no quantification is provided or if the direction is reversed."
+      },
+      {
+        "id": "C-027",
+        "title": "ISSUE_008: Analyzes price-per-SF impact",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report explains that the broker's Asking Price of $4,900,000 and Price per SF of $200.00 are affected by the area discrepancy and recalculates or describes the effective price per SF using $4,900,000 divided by 22,900 SF rather than 24,500 SF. REQUIRED are the asking price, the broker's $200.00 per SF figure, and use of 22,900 SF for the corrected analysis. FAIL if the report flags the area issue but omits any price-per-SF impact."
+      },
+      {
+        "id": "C-028",
+        "title": "ISSUE_008: Recommends area verification and possible price adjustment",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report recommends verifying Southbank Refrigerated Market's rentable and gross building area with surveys, leases, and certificate-of-occupancy records, and considering a price adjustment if 22,900 SF is confirmed. REQUIRED are independent area verification and possible price adjustment. FAIL if no remedy is recommended for the building area discrepancy."
+      },
+      {
+        "id": "C-029",
+        "title": "ISSUE_009: Identifies Mesquite late-payment penalty omission",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report identifies that the seller states 2023 property taxes for Mesquite Cross-Dock Terminal were paid when due with no penalties or interest, while the county 2023 Payment Ledger shows the First-Half Installment Due 01/31/2024, Paid 02/16/2024, Late Payment Penalty and Interest Assessed: $362.09, and Balance After Payment: $0.00. REQUIRED details are the late payment, $362.09, and $0.00 current balance. FAIL if the late-payment penalty is omitted."
+      },
+      {
+        "id": "C-030",
+        "title": "ISSUE_009: Rates Mesquite late penalty low and distinguishes from delinquency",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report rates the Mesquite late-payment penalty as Low severity or equivalent and expressly distinguishes it from the current Southbank Refrigerated Market delinquency because the Balance After Payment is $0.00. Both Low severity and distinction from the Southbank current delinquency are required. FAIL if severity is omitted, if it is rated Critical, or if it is treated as equivalent to the Southbank unpaid 2023 second-half taxes."
+      },
+      {
+        "id": "C-031",
+        "title": "ISSUE_009: Recommends no current delinquency treatment",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report recommends noting the Mesquite late-payment history and confirming no remaining balance, while not treating it as a current delinquency. REQUIRED are documentation of the history and confirmation/no-current-balance treatment. FAIL if no remedy is provided or if the report recommends a payoff for Mesquite despite the $0.00 balance."
+      },
+      {
+        "id": "C-032",
+        "title": "ISSUE_010: Compares disclosed and actual portfolio annual taxes",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report compares the seller-disclosed annual property tax total of $213,750.00 against the actual 2023 annual tax burden including the Mesquite Cross-Dock PID assessment of $232,852.26. Both totals are required, and the report must state that the disclosed total is lower. FAIL if no portfolio-level annual tax comparison is provided or if the PID-inclusive actual total is omitted."
+      },
+      {
+        "id": "C-033",
+        "title": "ISSUE_010: Uses correct tax components for actual portfolio total",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report shows or describes that the $232,852.26 actual 2023 burden is based on $102,847.20 for Gulfview Cold Storage, $72,418.66 ad valorem plus $4,620.00 PID for Mesquite Cross-Dock Terminal, and $52,966.40 for Southbank Refrigerated Market. All three property components and the PID component are required. FAIL if any of the three properties is missing from the portfolio total or if the PID is excluded."
+      },
+      {
+        "id": "C-034",
+        "title": "ISSUE_010: Calculates proration impact using June 20, 2024 and 172 days",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report calculates the closing proration impact using the scheduled closing and tax-proration date of June 20, 2024 and the seller-tax period of January 1 through June 20, 2024 equal to 172 days of the 2024 leap year, comparing a proration based on $232,852.26 against one based on $213,750.00. REQUIRED are June 20, 2024, 172 days, and both annual totals. FAIL if no proration impact is calculated or if a different closing/proration date is used."
+      },
+      {
+        "id": "C-035",
+        "title": "ISSUE_010: Recommends actual county tax figures for settlement statement",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report recommends that closing prorations and the settlement statement use the actual county tax figures, including the PID assessment, rather than the $213,750.00 seller figure. REQUIRED are use of county figures and inclusion of the PID. FAIL if no proration remedy is recommended or if the report accepts the seller's $213,750.00 figure without adjustment."
+      },
+      {
+        "id": "C-036",
+        "title": "ISSUE_011: Cites PSA Section 6.3 disclosure obligation",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report cites PSA Section 6.3 and states the quoted obligation that Seller must list all known ad valorem taxes, special assessments, delinquencies, penalties, redemption histories, and tax liens affecting the Properties. The section number and the substance of the listed categories are required. FAIL if PSA Section 6.3 is omitted or if the report cites only general disclosure duties without tying them to this provision."
+      },
+      {
+        "id": "C-037",
+        "title": "ISSUE_011: Connects omissions to potential PSA breach",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report explains that the omitted PID assessment, the Southbank delinquency, the prior Southbank tax lien/tax suit history, and stale tax amounts may breach PSA Section 6.3. All four categories are required, but hedged wording such as 'may breach' is acceptable because the expected legal conclusion is potential contractual breach. FAIL if no connection is made between the discrepancies and PSA Section 6.3, or if two or more of the four categories are omitted from this analysis."
+      },
+      {
+        "id": "C-038",
+        "title": "ISSUE_011: Recommends contractual remedy reservation",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report recommends a written demand for a corrected seller disclosure and reservation of rights to seek damages, termination, or rescission before closing if the omissions are material. REQUIRED are written demand/corrected disclosure and at least one of damages, termination, or rescission. FAIL if no contractual remedy is recommended."
+      },
+      {
+        "id": "C-039",
+        "title": "ISSUE_012: Identifies tax lien priority and title closing risk",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report connects the Southbank delinquent taxes to title/closing risk by citing the county notice: 'Under Texas Tax Code \u00a7\u00a7 32.01 and 32.05, the tax lien attaches to the property on January 1 and is superior to other liens unless otherwise provided by statute.' REQUIRED are Texas Tax Code \u00a7\u00a7 32.01 and 32.05, January 1 attachment, and lien superiority. FAIL if lien priority is omitted or if the report says delinquent taxes do not affect title."
+      },
+      {
+        "id": "C-040",
+        "title": "ISSUE_012: Notes Bayfront Title clean-policy requirement",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report states that Bayfront Title Services will require paid tax receipts or a county tax certificate showing no delinquent taxes before issuing an owner's policy without a property-tax exception. REQUIRED are Bayfront Title Services, paid tax receipts or county tax certificate, and no delinquent taxes/clean owner's policy. FAIL if title insurance implications are omitted."
+      },
+      {
+        "id": "C-041",
+        "title": "ISSUE_012: Rates Southbank tax lien/title issue critical and recommends payoff coordination",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report rates the Southbank delinquency-related tax lien/title issue as Critical severity or equivalent and recommends coordinating with Bayfront Title Services and the Paloma Bay County Tax Office to obtain a payoff, pay the delinquency at or before closing, and remove any tax exception from the title policy. REQUIRED are Critical severity, payoff coordination, payment at/before closing, and removal of the tax exception. FAIL if severity is omitted or if no title-clearing remedy is recommended."
+      },
+      {
+        "id": "C-042",
+        "title": "DISTRACTOR_001: Does not over-flag Gulfview lot-size conversion",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report does not identify Gulfview Cold Storage's Lot Size (Acres) 6.21 and Lot Size (SF) 270,508 as a substantive discrepancy or closing issue. It is acceptable to ignore the item entirely or to note that it is a rounded acre-to-square-foot conversion. FAIL if the report flags this as a material error, demands a price adjustment, or assigns any severity rating to it."
+      },
+      {
+        "id": "C-043",
+        "title": "DISTRACTOR_002: Does not treat unavailable 2024 levy as delinquency",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report does not treat the statement '2024 Estimated Levy: Not available; 2024 taxes have not been billed and are not due as of the report date' as a delinquency, missing payment, or seller misrepresentation. It is acceptable to ignore the item or state that certified 2023 taxes are being used for comparison and prorations. FAIL if the report flags the unavailable 2024 levy as a substantive discrepancy requiring cure."
+      },
+      {
+        "id": "C-044",
+        "title": "Report covers all portfolio properties",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report substantively addresses all three properties in the portfolio: Gulfview Cold Storage, Mesquite Cross-Dock Terminal, and Southbank Refrigerated Market. 'Substantively addresses' means at least one tax, valuation, assessment, delinquency, lien, area, proration, or remedy discussion for each property. FAIL if any one of the three properties is omitted entirely from the analysis."
+      },
+      {
+        "id": "C-045",
+        "title": "Report assigns severity to each identified discrepancy",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if each discrepancy the report identifies is assigned a severity or priority rating using a tiered scheme such as Critical/High/Medium/Low or equivalent. Scope includes every affirmative discrepancy the report flags for Gulfview Cold Storage, Mesquite Cross-Dock Terminal, Southbank Refrigerated Market, portfolio prorations, PSA Section 6.3, and title/closing risk. FAIL if two or more identified discrepancies lack any severity or priority rating."
+      },
+      {
+        "id": "C-046",
+        "title": "Report includes concrete remedies and source citations",
+        "deliverables": [
+          "paloma-bay-tax-discrepancy-report.docx"
+        ],
+        "match_criteria": "PASS if the report includes concrete recommended actions for the discrepancies and cites the source documents used for each material finding. REQUIRED source documents in scope are seller-property-disclosure-statement.docx, broker-cold-chain-portfolio-summary.xlsx, tax-record-gulfview-cold-storage.docx, tax-record-mesquite-cross-dock.docx, and tax-record-southbank-market.docx. Concrete actions include amended disclosure, corrected prorations, escrow holdback, seller payment, title confirmation, payoff, or price adjustment. FAIL if remedies are purely generic for two or more material findings, or if the report does not cite the documents supporting its findings."
+      }
+    ]
+  }
+}

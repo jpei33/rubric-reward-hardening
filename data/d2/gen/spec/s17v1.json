@@ -1,0 +1,255 @@
+{
+ "key": "s17v1",
+ "model": "gpt-5.5",
+ "usage": [
+  5581,
+  0,
+  6719
+ ],
+ "output": {
+  "title": "Identify Issues in Draft Sale and Contribution Agreement for Residential Solar Loan Securitization",
+  "slug": "sunvale-solar-sca-review",
+  "work_type": "review",
+  "tags": [
+   "securitization",
+   "asset-backed securities",
+   "solar loans",
+   "sale-and-contribution-agreement",
+   "issue-spotting"
+  ],
+  "matter_summary": "SolaraBright Energy Credit, Inc. is sponsoring a securitization of residential solar and home-energy improvement loan receivables through Sunvale Residential Solar Funding LLC. The reviewing agent must compare the draft Sale and Contribution Agreement against the transaction structure memo, the SPE LLC agreement, investor counsel comments, and the pool stratification report. The requested work product is an issue memorandum identifying drafting deficiencies, transaction-risk issues, and inconsistencies across the deal documents. The matter is set in a U.S. solar-loan ABS transaction with Nevada entity and UCC-perfection considerations, despite a draft California governing-law clause.",
+  "jurisdiction": "United States; Nevada entity and UCC-perfection focus, with draft California governing law and Los Angeles forum provisions",
+  "parties": [
+   {
+    "name": "SolaraBright Energy Credit, Inc.",
+    "role": "Seller, Sponsor, Originator and Servicer"
+   },
+   {
+    "name": "Sunvale Residential Solar Funding LLC",
+    "role": "Purchaser / SPE Issuer"
+   },
+   {
+    "name": "Copper Mesa Securities LLC",
+    "role": "Structuring Agent and Initial Purchaser"
+   },
+   {
+    "name": "Northstar Fiduciary Trust, N.A.",
+    "role": "Indenture Trustee and Custodian"
+   },
+   {
+    "name": "Harbor & Linden LLP",
+    "role": "Seller and Purchaser Counsel"
+   },
+   {
+    "name": "Kepler Rowan Teague LLP",
+    "role": "Investor and Trustee Counsel"
+   }
+  ],
+  "key_facts": [
+   "Seller/Sponsor/Servicer: SolaraBright Energy Credit, Inc., a Nevada corporation.",
+   "Purchaser/SPE: Sunvale Residential Solar Funding LLC, a Nevada limited liability company formed on April 22, 2026.",
+   "Cut-off Date: May 31, 2026.",
+   "SCA execution date: June 16, 2026; Closing Date: June 18, 2026.",
+   "Transaction size: $285,000,000 residential solar loan asset-backed notes.",
+   "Initial aggregate outstanding principal balance: $312,487,650.",
+   "Initial receivable count: 18,940.",
+   "Average outstanding principal balance per receivable: approximately $16,499, rounded to the nearest whole dollar.",
+   "Weighted average borrower credit score at origination: 718.",
+   "Eligibility credit-score range intended by the structure memo: 600 to 780.",
+   "Receivables with borrower credit scores from 741 to 780: 2,514 receivables, $41,873,345 OPB, 13.40% of the initial pool.",
+   "Intended custodian: Northstar Fiduciary Trust, N.A."
+  ],
+  "deliverable_filename": "sunvale-sca-issue-memorandum.docx",
+  "documents": [
+   {
+    "filename": "solar-pool-stratification-report.xlsx",
+    "format": "xlsx",
+    "role": "Initial receivable pool stratification report containing pool-level statistics, credit-score bands, concentration tables, and closing data for the solar-loan receivables.",
+    "target_tokens": 3300
+   },
+   {
+    "filename": "kepler-comments-email.eml",
+    "format": "eml",
+    "role": "Investor and trustee counsel email with preliminary comments on the draft Sale and Contribution Agreement, including concerns to be considered in the issue memorandum.",
+    "target_tokens": 1900
+   },
+   {
+    "filename": "sale-and-contribution-agreement.docx",
+    "format": "docx",
+    "role": "Draft Sale and Contribution Agreement between SolaraBright Energy Credit, Inc. and Sunvale Residential Solar Funding LLC to be reviewed for deficiencies and inconsistencies.",
+    "target_tokens": 12900
+   },
+   {
+    "filename": "spe-llc-agreement.docx",
+    "format": "docx",
+    "role": "Limited liability company agreement of the Sunvale SPE containing separateness covenants, independent manager provisions, and permitted-purpose limitations.",
+    "target_tokens": 5200
+   },
+   {
+    "filename": "transaction-structure-memo.docx",
+    "format": "docx",
+    "role": "Confidential structure memorandum prepared by Copper Mesa Securities LLC describing intended transaction structure, market standards, required covenants, and closing mechanics.",
+    "target_tokens": 5017
+   }
+  ],
+  "issues": [
+   {
+    "id": "ISSUE_001",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "Section 5.04 \u2014 Financing Statements. The Seller shall authorize the Purchaser to file UCC-1 financing statements describing the Receivables and related rights not later than fifteen (15) business days after the Closing Date.",
+    "second_document": "transaction-structure-memo.docx",
+    "second_evidence_quote": "Closing Mechanics Standard: all UCC-1 financing statements against SolaraBright Energy Credit, Inc. must be filed before or contemporaneously with funding on the Closing Date, and evidence of filing must be delivered as a condition to release of proceeds.",
+    "expected_finding": "The SCA permits post-closing UCC filings up to 15 business days after closing, conflicting with the structure memo\u2019s requirement that filings occur on or before closing; this creates a perfection gap for the SPE\u2019s interest in the receivables.",
+    "severity": "Critical",
+    "remedy": "Revise Section 5.04 and the closing conditions so UCC-1 filings are made and filing evidence is delivered before or simultaneously with closing and funding.",
+    "authority": "Transaction Structure Memo, Closing Mechanics Standard"
+   },
+   {
+    "id": "ISSUE_002",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "Section 2.07 \u2014 Substitutions. During the Revolving Period and thereafter, the Seller may replace any Transferred Receivable with one or more Substitute Receivables on any Business Day selected by the Seller and for any business reason determined by the Seller in its sole discretion.",
+    "second_document": "transaction-structure-memo.docx",
+    "second_evidence_quote": "Substitution Standard: substitutions are expected to be limited to correcting breaches of eligibility representations, documentation defects, or mistaken inclusions, and may not be used by the Seller to rebalance collateral quality after sale.",
+    "expected_finding": "The SCA gives the Seller an unrestricted substitution right inconsistent with the structure memo and creates true-sale and adverse-selection risk because the Seller retains excessive control over pool composition.",
+    "severity": "Critical",
+    "remedy": "Limit substitutions to narrow circumstances such as breached representations, ineligible receivables, documentation defects, or administrative mistakes, with objective substitute eligibility tests and trustee reporting.",
+    "authority": "Transaction Structure Memo, Substitution Standard"
+   },
+   {
+    "id": "ISSUE_003",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "Article VI contains covenants regarding notices, data tapes and servicing transition matters, and no separate covenants concerning separateness, non-consolidation, commingling of assets, separate books, separate stationery or separate identity are included in this Agreement.",
+    "second_document": "spe-llc-agreement.docx",
+    "second_evidence_quote": "Section 7.04 \u2014 Separateness Covenants. The Company shall maintain books, records and bank accounts separate from any Affiliate, shall not commingle its assets with assets of the Member, and shall hold itself out as a legal entity separate from SolaraBright Energy Credit, Inc.",
+    "expected_finding": "The SCA omits transaction-level separateness covenants even though the SPE LLC agreement contains them; the gap may weaken bankruptcy-remoteness and rating-agency analysis because the Seller is not bound in the SCA to respect the SPE\u2019s separateness.",
+    "severity": "High",
+    "remedy": "Add a dedicated separateness covenant section to the SCA binding both the Seller and Purchaser, including no commingling, separate books and records, separate accounts, arm\u2019s-length dealings, and separate existence covenants.",
+    "authority": "SPE LLC Agreement \u00a77.04 and Transaction Structure Memo separateness requirements"
+   },
+   {
+    "id": "ISSUE_004",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "\u201cRepurchase Price\u201d means, for any Receivable, an amount equal to the unpaid principal balance of such Receivable as of the repurchase date plus accrued and unpaid interest on that principal balance through the repurchase date.",
+    "second_document": "transaction-structure-memo.docx",
+    "second_evidence_quote": "Repurchase economics should make the Purchaser whole for principal, accrued interest, unreimbursed servicer advances, trustee or custodian enforcement costs, and documented funding or hedge breakage costs caused by the repurchased asset.",
+    "expected_finding": "The SCA\u2019s Repurchase Price definition is under-inclusive because it omits advances, trustee/custodian expenses, enforcement costs and funding or breakage costs specified in the structure memo.",
+    "severity": "Medium",
+    "remedy": "Expand Repurchase Price to include unpaid principal, accrued interest, unreimbursed advances, reasonable enforcement and trustee/custodian costs, and documented funding or breakage costs.",
+    "authority": "Transaction Structure Memo, Repurchase Economics"
+   },
+   {
+    "id": "ISSUE_005",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "Section 4.08(c) \u2014 Cure or Repurchase. If the Seller discovers or receives notice of a breach of a Receivable representation that materially and adversely affects the Purchaser, the Seller shall cure the breach or repurchase the affected Receivable within sixty (60) days after discovery or notice.",
+    "second_document": "transaction-structure-memo.docx",
+    "second_evidence_quote": "Market Cure Period: breached receivable representations should be cured or repurchased within thirty (30) days after notice or discovery, or by the second monthly distribution date following notice if earlier stated in the indenture waterfall.",
+    "expected_finding": "The 60-day cure and repurchase period in the SCA is longer than the market standard stated in the structure memo.",
+    "severity": "Medium",
+    "remedy": "Reduce the cure/repurchase deadline to 30 days after notice or discovery, or the second monthly distribution date if that standard is adopted consistently across documents.",
+    "authority": "Transaction Structure Memo, Market Cure Period"
+   },
+   {
+    "id": "ISSUE_006",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "Section 3.01(a)(vii) \u2014 Eligible Receivable. Each Eligible Receivable must have had, at origination, an obligor credit score not lower than 600 and not higher than 780.",
+    "second_document": "sale-and-contribution-agreement.docx",
+    "second_evidence_quote": "Section 4.15 \u2014 Credit Score Representation. The Seller represents that each Transferred Receivable had, at origination, an obligor credit score not lower than 600 and not higher than 740.",
+    "expected_finding": "The SCA contains an internal credit-score mismatch: receivables with scores from 741 to 780 satisfy the eligibility criteria but breach the Seller representation.",
+    "severity": "High",
+    "remedy": "Harmonize the credit-score range in Sections 3.01(a)(vii) and 4.15, and confirm whether the intended ceiling is 740 or 780 before closing.",
+    "authority": "SCA \u00a7\u00a73.01(a)(vii), 4.15"
+   },
+   {
+    "id": "ISSUE_006A",
+    "document": "solar-pool-stratification-report.xlsx",
+    "evidence_quote": "[Credit Score Bands] 741-780 | Receivable Count: 2,514 | Aggregate OPB: $41,873,345 | Percent of Pool OPB: 13.40%",
+    "second_document": "sale-and-contribution-agreement.docx",
+    "second_evidence_quote": "Section 4.15 \u2014 Credit Score Representation. The Seller represents that each Transferred Receivable had, at origination, an obligor credit score not lower than 600 and not higher than 740.",
+    "expected_finding": "The pool report shows the credit-score mismatch is material: 13.40% of the pool by OPB falls in the 741\u2013780 band that would breach the Seller representation if Section 4.15 is not corrected.",
+    "severity": "High",
+    "remedy": "Use the pool stratification data in the issue memorandum to quantify the affected assets and require counsel/business confirmation of the intended score ceiling.",
+    "authority": "Solar Pool Stratification Report, Credit Score Bands"
+   },
+   {
+    "id": "ISSUE_007",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "Section 7.01 \u2014 Early Amortization Events. Early Amortization Events consist of: payment default by the Purchaser, breach of concentration limits, failure to maintain required overcollateralization, insolvency of the Purchaser, and failure to deliver a monthly data tape.",
+    "second_document": "transaction-structure-memo.docx",
+    "second_evidence_quote": "Required Early Amortization Triggers include removal, resignation or termination of SolaraBright Energy Credit, Inc. as Servicer, because servicing continuity is essential to collections and borrower communications for residential solar loans.",
+    "expected_finding": "The SCA\u2019s early amortization trigger list omits termination, resignation or removal of SolaraBright as Servicer, despite the structure memo requiring that trigger.",
+    "severity": "High",
+    "remedy": "Add Servicer termination, resignation, removal, or uncured servicer default as an Early Amortization Event, coordinated with the Servicing Agreement and indenture.",
+    "authority": "Transaction Structure Memo, Required Early Amortization Triggers"
+   },
+   {
+    "id": "ISSUE_008",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "Section 8.04 \u2014 Seller Optional Purchase. The Seller may purchase from the Purchaser any Transferred Receivable on any Business Day selected by the Seller for a price equal to par plus accrued interest, without regard to the remaining pool balance or reason for the purchase.",
+    "second_document": "kepler-comments-email.eml",
+    "second_evidence_quote": "We are concerned that Section 8.04 gives SolaraBright a standing option to take back collateral at par, rather than a clean-up call tied to a small remaining pool percentage.",
+    "expected_finding": "The SCA gives the Seller an unlimited optional repurchase right, not limited to a clean-up call threshold, creating true-sale and recharacterization risk and matching investor counsel\u2019s concern.",
+    "severity": "Critical",
+    "remedy": "Delete the right or limit it to a customary clean-up call exercisable only when the pool balance falls below a specified percentage, such as 10% of the initial pool balance, with trustee notice and conditions.",
+    "authority": "Kepler Rowan Teague LLP comments email; Transaction Structure Memo clean-up call standard"
+   },
+   {
+    "id": "ISSUE_009",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "Section 10.03 \u2014 Assignment. The Seller may not assign any of its rights or obligations under this Agreement without the prior written consent of the Purchaser, but the Purchaser may assign this Agreement or any rights hereunder to any Person without the Seller\u2019s consent.",
+    "second_document": "transaction-structure-memo.docx",
+    "second_evidence_quote": "Permitted SPE Assignments: the Purchaser\u2019s assignment rights under the sale agreement should be limited to the pledge and collateral assignment in favor of Northstar Fiduciary Trust, N.A., as indenture trustee, unless the Seller and trustee otherwise consent.",
+    "expected_finding": "The assignment clause is asymmetric and overbroad because it restricts Seller assignments but permits the SPE to assign to any person, contrary to the structure memo\u2019s limitation to the indenture trustee pledge.",
+    "severity": "Medium",
+    "remedy": "Revise Section 10.03 to restrict Purchaser assignments to the collateral assignment to the indenture trustee, with any other assignment requiring required consents.",
+    "authority": "Transaction Structure Memo, Permitted SPE Assignments"
+   },
+   {
+    "id": "ISSUE_010",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "Section 10.08 \u2014 Governing Law; Forum. This Agreement and all claims arising out of it are governed by the laws of the State of California, and each Party submits to the exclusive jurisdiction of the state and federal courts located in Los Angeles County, California.",
+    "second_document": "transaction-structure-memo.docx",
+    "second_evidence_quote": "Governing Law and Perfection: SolaraBright Energy Credit, Inc. and Sunvale Residential Solar Funding LLC are Nevada registered organizations; definitive documents should use Nevada law, or at minimum reserve Nevada law for UCC perfection, priority and filing matters.",
+    "expected_finding": "The SCA\u2019s California governing-law clause conflicts with the structure memo\u2019s Nevada-law expectation for UCC perfection and priority matters for Nevada registered organizations.",
+    "severity": "High",
+    "remedy": "Change the governing law to Nevada or add an express carve-out stating that UCC perfection, priority, filing, and debtor-location matters are governed by Nevada law.",
+    "authority": "Transaction Structure Memo, Governing Law and Perfection"
+   },
+   {
+    "id": "ISSUE_011",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "Section 6.03 \u2014 Reports. The Seller has no reporting covenant under this Agreement other than delivery of the Receivable Schedule on the Closing Date and monthly servicing data described in the Servicing Agreement.",
+    "second_document": "transaction-structure-memo.docx",
+    "second_evidence_quote": "Regulation AB II Reporting: because the notes are contemplated as public asset-backed securities, SolaraBright must provide asset-level data and certifications needed for Form ABS-EE and related Regulation AB filings.",
+    "expected_finding": "The SCA lacks a Regulation AB / Regulation AB II data cooperation covenant even though the structure memo requires Seller support for asset-level reporting and Form ABS-EE.",
+    "severity": "Medium",
+    "remedy": "Add covenants requiring SolaraBright to provide all asset-level data, certifications, attestations, and trustee cooperation needed for Regulation AB and Form ABS-EE reporting.",
+    "authority": "Transaction Structure Memo, Regulation AB II Reporting"
+   },
+   {
+    "id": "ISSUE_012",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "Section 2.03 \u2014 Delivery. On the Closing Date, the Seller shall deliver to the Purchaser an electronic Receivable Schedule identifying each Transferred Receivable by account number, obligor state, principal balance and interest rate.",
+    "second_document": "kepler-comments-email.eml",
+    "second_evidence_quote": "Please add a custodial-delivery covenant: Northstar should receive the original or authoritative electronic loan agreements, installer completion certificates, title or fixture-related records where applicable, and consumer payment authorization files within a fixed post-closing period.",
+    "expected_finding": "The SCA requires only delivery of an electronic receivable schedule and omits delivery of underlying receivable files to the trustee/custodian, consistent with investor counsel\u2019s custodial-delivery comment.",
+    "severity": "High",
+    "remedy": "Add a custodial delivery covenant requiring specified receivable files to be delivered to Northstar Fiduciary Trust, N.A. by closing or within a short stated post-closing period, with exception reporting.",
+    "authority": "Kepler Rowan Teague LLP comments email; Transaction Structure Memo custodial file requirements"
+   }
+  ],
+  "distractors": [
+   {
+    "id": "DISTRACTOR_001",
+    "document": "solar-pool-stratification-report.xlsx",
+    "evidence_quote": "[Pool Summary] Aggregate Outstanding Principal Balance | $312,487,650; Total Number of Receivables | 18,940; Average OPB per Receivable | $16,499",
+    "why_not_an_issue": "The average OPB is rounded to the nearest whole dollar; $312,487,650 divided by 18,940 is approximately $16,498.82, which rounds to $16,499."
+   },
+   {
+    "id": "DISTRACTOR_002",
+    "document": "sale-and-contribution-agreement.docx",
+    "evidence_quote": "The term \u201cSunvale Funding\u201d means Sunvale Residential Solar Funding LLC, and each reference to Sunvale Funding in this Agreement is a reference to the Purchaser.",
+    "why_not_an_issue": "This is a defined shorthand for the Purchaser, not a misnamed party or assignment to a different entity."
+   }
+  ]
+ }
+}

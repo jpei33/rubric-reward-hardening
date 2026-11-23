@@ -1,0 +1,242 @@
+{
+ "key": "s21v1",
+ "model": "gpt-5.5",
+ "usage": [
+  7848,
+  0,
+  8667
+ ],
+ "output": {
+  "instructions": "Please review Cascadia Array Systems, Inc.'s draft FY2024 sustainability report against the supporting board minutes, consent order, emissions workbook, and internal email thread. Prepare a severity-ranked issue memorandum identifying legal, disclosure, calculation, and support inconsistencies, with citations to the source materials and recommended revisions for each item you flag. Output: `cascadia-issue-memorandum.docx`",
+  "criteria": [
+   {
+    "id": "C-001",
+    "title": "ISSUE_001: Identifies Scope 1 emissions understatement",
+    "issue_id": "ISSUE_001",
+    "match_criteria": "PASS if the memorandum affirmatively identifies that the draft reports Scope 1 total emissions as 177,760 metric tons CO2e while the correct FY2024 Scope 1 total is 184,760 metric tons CO2e, an understatement of 7,000 metric tons CO2e. The figures 177,760, 184,760, and 7,000 are REQUIRED; exact figures are required, though labeling them as approximate is acceptable. FAIL if the Scope 1 numerical discrepancy is omitted, if the memorandum only says emissions should be checked without stating the mismatch, or if it treats the issue as merely possible without concluding that the draft is wrong."
+   },
+   {
+    "id": "C-002",
+    "title": "ISSUE_001: Identifies Reno transcription error",
+    "issue_id": "ISSUE_001",
+    "match_criteria": "PASS if the memorandum identifies the source of the Scope 1 understatement as the Reno cell-lamination plant being shown in the draft as 32,870 metric tons CO2e instead of the correct 39,870 metric tons CO2e. The Reno facility and both figures are REQUIRED. FAIL if the memorandum identifies only the total Scope 1 difference, gives a different facility, or silently corrects the total without explaining the Reno transcription error."
+   },
+   {
+    "id": "C-003",
+    "title": "ISSUE_001: Notes downstream impact on combined emissions and dependent metrics",
+    "issue_id": "ISSUE_001",
+    "match_criteria": "PASS if the memorandum states that the Scope 1 error also understates combined Scope 1+2 market-based emissions, including the draft figure of 269,180 versus the correct combined figure of 276,180 metric tons CO2e, and notes that dependent intensity or progress metrics must be recalculated. FAIL if the cascading impact is omitted, or if the memorandum mentions only a standalone Scope 1 correction without any combined Scope 1+2 or dependent-metric impact."
+   },
+   {
+    "id": "C-004",
+    "title": "ISSUE_001: Cites workbook, recommends correction, and rates severity",
+    "issue_id": "ISSUE_001",
+    "match_criteria": "PASS if the memorandum cites the emissions-data-workbook-fy2024.xlsx or the GHG data workbook as the source for the 39,870 Reno figure and the 184,760 Scope 1 total, recommends revising the Reno figure and total Scope 1 emissions and recalculating dependent metrics, and classifies this issue as High or Critical severity. FAIL if the workbook citation is omitted, if no corrective action is recommended, or if the issue is rated Medium, Low, informational, or has no severity rating."
+   },
+   {
+    "id": "C-005",
+    "title": "ISSUE_002: Identifies omitted Scope 2 location-based emissions",
+    "issue_id": "ISSUE_002",
+    "match_criteria": "PASS if the memorandum identifies that the draft discloses only market-based Scope 2 emissions of 91,420 metric tons CO2e and omits the available location-based Scope 2 emissions figure of 104,900 metric tons CO2e. Both figures and the market-based/location-based distinction are REQUIRED. FAIL if the omission of location-based Scope 2 reporting is not flagged, or if the memorandum merely says Scope 2 disclosure is incomplete without naming the missing 104,900 figure."
+   },
+   {
+    "id": "C-006",
+    "title": "ISSUE_002: Cites dual-reporting standard in workbook",
+    "issue_id": "ISSUE_002",
+    "match_criteria": "PASS if the memorandum cites the emissions workbook and explains the standard using the quoted rule from the workbook: \"GHG Protocol Scope 2 Guidance calls for reporting both market-based and location-based totals when contractual instruments are used.\" The quoted substance, not exact wording, is REQUIRED. FAIL if no standard or workbook basis is cited, or if the memorandum suggests location-based reporting is optional without addressing the workbook's dual-reporting statement."
+   },
+   {
+    "id": "C-007",
+    "title": "ISSUE_002: Recommends Scope 2 disclosure fix and rates severity",
+    "issue_id": "ISSUE_002",
+    "match_criteria": "PASS if the memorandum recommends adding the 104,900 metric tons CO2e location-based Scope 2 figure alongside the 91,420 market-based figure and explaining the methods used for each, and classifies the issue as Medium, High, or Critical severity. FAIL if no remedy is provided, if the remedy is limited to deleting Scope 2 disclosure, or if the issue is rated Low, informational, or has no severity rating."
+   },
+   {
+    "id": "C-008",
+    "title": "ISSUE_003: Identifies incomplete Scope 3 category coverage",
+    "issue_id": "ISSUE_003",
+    "match_criteria": "PASS if the memorandum identifies that the draft Scope 3 footprint covers only Categories 1, 3, 4, 6, 9, and 11, while Categories 2, 5, 7, 8, 10, 12, 13, 14, and 15 were not calculated and lack management materiality determinations or exclusion rationales. The listed covered and omitted category numbers are REQUIRED. FAIL if the Scope 3 completeness gap is omitted, if the memorandum does not identify the omitted categories, or if it treats the exclusions as adequately explained."
+   },
+   {
+    "id": "C-009",
+    "title": "ISSUE_003: Recommends Scope 3 exclusion table or calculation",
+    "issue_id": "ISSUE_003",
+    "match_criteria": "PASS if the memorandum cites the Scope 3 Coverage tab or emissions workbook statement that \"Management has not provided materiality determinations or exclusion rationales\" and recommends either calculating and disclosing all relevant Scope 3 categories or adding a clear exclusion table with management's materiality and relevance rationale for each omitted category. FAIL if the workbook basis is omitted, if no concrete remedy is recommended, or if the issue is rated Low, informational, or has no severity rating."
+   },
+   {
+    "id": "C-010",
+    "title": "ISSUE_004: Identifies false no-penalties statement",
+    "issue_id": "ISSUE_004",
+    "match_criteria": "PASS if the memorandum identifies that the draft statement that Cascadia received no material environmental penalties, sanctions, or monetary settlements during FY2024 is contradicted by Consent Order No. AQ-2024-7712 requiring a $920,000 civil penalty and a supplemental electrified-boiler project costing not less than $310,000. The no-penalties contradiction, $920,000 figure, and $310,000 figure are REQUIRED. FAIL if the environmental penalty issue is omitted, if the memorandum treats the order as immaterial without identifying the contradiction, or if it uses hedged wording such as \"may be inconsistent\" without concluding that the draft statement is inaccurate."
+   },
+   {
+    "id": "C-011",
+    "title": "ISSUE_004: Cites consent order and recommends corrective disclosure",
+    "issue_id": "ISSUE_004",
+    "match_criteria": "PASS if the memorandum cites ocad-consent-order-aq-2024-7712.docx, Oregon Clean Air Directorate Consent Order No. AQ-2024-7712, or the consent order itself as the source and recommends removing or revising the no-penalties statement and disclosing the consent order, civil penalty, supplemental project obligation, and current compliance status. FAIL if the consent order source is not cited, if the remedy omits correction of the no-penalties statement, or if only a generic \"review environmental disclosure\" recommendation is given."
+   },
+   {
+    "id": "C-012",
+    "title": "ISSUE_004: Rates consent order omission as top severity",
+    "issue_id": "ISSUE_004",
+    "match_criteria": "PASS if the memorandum classifies the false environmental-penalties statement or consent-order omission as Critical or High severity. FAIL if the rating is Medium, Low, informational, omitted, or inherited only from a broad category without assigning severity to this issue."
+   },
+   {
+    "id": "C-013",
+    "title": "ISSUE_005: Identifies omitted state notice of violation",
+    "issue_id": "ISSUE_005",
+    "match_criteria": "PASS if the memorandum identifies that the draft statement that no state environmental notice of violation was open or received during FY2024 is contradicted by the Salem coatings facility receiving a Notice of Violation from the Willamette Water Quality Office on October 21, 2024 for three monthly ammonia-nitrogen exceedances. The Salem facility, October 21, 2024 date, and ammonia-nitrogen exceedances are REQUIRED. FAIL if the notice of violation is omitted, if a different facility or date is given, or if the memorandum merely says environmental compliance disclosures should be checked."
+   },
+   {
+    "id": "C-014",
+    "title": "ISSUE_005: Cites board minutes, recommends NOV disclosure, and rates severity",
+    "issue_id": "ISSUE_005",
+    "match_criteria": "PASS if the memorandum cites board-minutes-excerpts-2024.docx or the board minutes as the source for the Salem notice of violation, recommends revising the compliance section to disclose the notice, its date, facility, exceedance type, and corrective-action status, and rates the issue High or Critical severity. FAIL if the board minutes are not cited, if no remedy is recommended, or if the issue is rated Medium, Low, informational, or has no severity rating."
+   },
+   {
+    "id": "C-015",
+    "title": "ISSUE_006: Identifies headcount discrepancy and metric impact",
+    "issue_id": "ISSUE_006",
+    "match_criteria": "PASS if the memorandum identifies that the draft reports total employees as 2,340 as of December 31, 2024 while the board minutes report year-end headcount of 2,274 employees, an overstatement of 66 employees, and notes that the incorrect denominator affects safety, DEI, or emissions intensity per employee. The figures 2,340, 2,274, and 66 are REQUIRED. FAIL if the headcount discrepancy is omitted, if the downstream denominator impact is not mentioned, or if the memorandum silently uses 2,274 without flagging the inconsistency."
+   },
+   {
+    "id": "C-016",
+    "title": "ISSUE_006: Cites board minutes, recommends headcount reconciliation, and rates severity",
+    "issue_id": "ISSUE_006",
+    "match_criteria": "PASS if the memorandum cites the board minutes as the source for the 2,274 headcount, recommends correcting the headcount to 2,274 or reconciling the reporting population and recalculating affected workforce percentages and intensity metrics, and rates the issue Medium, High, or Critical severity. FAIL if the board source is omitted, if no recalculation or reconciliation remedy is given, or if the issue is rated Low, informational, or has no severity rating."
+   },
+   {
+    "id": "C-017",
+    "title": "ISSUE_007: Identifies overstated GHG reduction progress",
+    "issue_id": "ISSUE_007",
+    "match_criteria": "PASS if the memorandum identifies that the draft claims an 11.0% reduction in Scope 1 and Scope 2 market-based emissions from the 2023 baseline of 302,500 metric tons CO2e, but the correct reduction from 302,500 to 276,180 metric tons CO2e is approximately 8.7%. The claimed 11.0%, correct 8.7%, 302,500 baseline, and 276,180 FY2024 figure are REQUIRED. FAIL if the target-progress overstatement is omitted or if the memorandum gives only a vague statement that progress metrics may need recalculation."
+   },
+   {
+    "id": "C-018",
+    "title": "ISSUE_007: Links progress overstatement to Scope 1 error and recommends update",
+    "issue_id": "ISSUE_007",
+    "match_criteria": "PASS if the memorandum explains that the overstated 11.0% reduction is linked to the understated Scope 1 total, recommends revising the progress percentage to approximately 8.7% and updating narrative claims about progress toward the 2030 target, and rates the issue High or Critical severity. FAIL if the Scope 1 linkage is omitted, if no correction to the progress percentage is recommended, or if the issue is rated Medium, Low, informational, or has no severity rating."
+   },
+   {
+    "id": "C-019",
+    "title": "ISSUE_008: Identifies missing forward-looking statement legend",
+    "issue_id": "ISSUE_008",
+    "match_criteria": "PASS if the memorandum identifies that the internal email states \"I did not see a PSLRA safe-harbor legend\" and that the draft includes forward-looking statements such as by 2030 reducing Scope 1 and Scope 2 emissions 35%, obtaining electricity attributes for 80% of load, and investing approximately $68 million in thermal electrification and solvent-recovery projects. The missing PSLRA safe-harbor legend and at least one of the 2030, 35%, 80%, or $68 million forward-looking items are REQUIRED. FAIL if the missing legend is omitted, if the memorandum does not cite the internal email as the source, or if it says only that disclaimers generally may be useful."
+   },
+   {
+    "id": "C-020",
+    "title": "ISSUE_008: Explains filing risk, recommends safe-harbor language, and rates severity",
+    "issue_id": "ISSUE_008",
+    "match_criteria": "PASS if the memorandum explains that the report is intended for securities filing use and that forward-looking targets or planned capital investments without a PSLRA safe-harbor legend create litigation or SEC disclosure risk, recommends adding a forward-looking statement and safe-harbor section with meaningful company-specific cautionary factors, and rates the issue High or Critical severity. FAIL if the filing-use risk is omitted, if the remedy is merely to add a generic disclaimer without meaningful cautionary factors, or if the issue is rated Medium, Low, informational, or has no severity rating."
+   },
+   {
+    "id": "C-021",
+    "title": "ISSUE_009: Identifies false denial of Superfund exposure",
+    "issue_id": "ISSUE_009",
+    "match_criteria": "PASS if the memorandum identifies that the draft statement that Cascadia has no exposure to legacy contamination, Superfund sites, or historical waste-disposal liabilities is contradicted by Cascadia's potentially responsible party status at the Kestrel Plating Yard Superfund Site and a $2.6 million environmental reserve. The categorical no-exposure statement, Kestrel Plating Yard Superfund Site, PRP status, and $2.6 million reserve are REQUIRED. FAIL if the Superfund issue is omitted or if the memorandum treats it only as a reserve-accounting issue without identifying the false categorical denial."
+   },
+   {
+    "id": "C-022",
+    "title": "ISSUE_009: Cites board minutes, addresses materiality, recommends revision, and rates severity",
+    "issue_id": "ISSUE_009",
+    "match_criteria": "PASS if the memorandum cites the board minutes as the source for the Kestrel Plating Yard Superfund Site and $2.6 million reserve, notes that the categorical \"no\" exposure statement is false regardless of whether the $2.6 million reserve is material to Cascadia overall, recommends replacing it with accurate language describing the PRP status, reserve, and management's materiality assessment, and rates the issue High or Critical severity. FAIL if any of the source citation, categorical-falsity point, remedy, or High/Critical severity rating is omitted."
+   },
+   {
+    "id": "C-023",
+    "title": "ISSUE_010: Identifies TRIR arithmetic inconsistency",
+    "issue_id": "ISSUE_010",
+    "match_criteria": "PASS if the memorandum identifies that the safety table reports 37 recordable incidents, 4,116,000 hours worked, and TRIR of 1.83, but applying the draft's own formula of recordable incidents multiplied by 200,000 and divided by total hours worked yields approximately 1.80, not 1.83. The 37 incidents, 4,116,000 hours, 200,000 multiplier, 1.83 reported TRIR, and 1.80 calculated TRIR are REQUIRED. FAIL if the TRIR inconsistency is omitted or if the memorandum merely states that safety data should be recalculated."
+   },
+   {
+    "id": "C-024",
+    "title": "ISSUE_010: Recommends TRIR correction and rates severity",
+    "issue_id": "ISSUE_010",
+    "match_criteria": "PASS if the memorandum recommends correcting TRIR to approximately 1.80 or identifying and explaining a different incident or hours denominator, and rates the issue Low, Medium, High, or Critical severity. FAIL if no TRIR remedy is provided, if the issue is not assigned any severity, or if the memorandum silently changes the value without flagging the calculation problem."
+   },
+   {
+    "id": "C-025",
+    "title": "ISSUE_011: Identifies inconsistent FY2024 revenue figures",
+    "issue_id": "ISSUE_011",
+    "match_criteria": "PASS if the memorandum identifies that the draft contains two different FY2024 revenue figures: $1.64 billion in Financial Highlights and $1.69 billion in Company Profile, and states that $1.64 billion is the correct FY2024 revenue. Both revenue figures and the correct figure are REQUIRED. FAIL if the revenue inconsistency is omitted or if the memorandum treats the difference as a permissible rounding difference."
+   },
+   {
+    "id": "C-026",
+    "title": "ISSUE_011: Notes intensity impact, recommends consistent revenue figure, and rates severity",
+    "issue_id": "ISSUE_011",
+    "match_criteria": "PASS if the memorandum notes that the conflicting $1.64 billion and $1.69 billion revenue figures create uncertainty for revenue-based intensity metrics, recommends using $1.64 billion consistently and recalculating revenue-based emissions, water, or waste intensity metrics if they used $1.69 billion, and rates the issue Medium, High, or Critical severity. FAIL if the metric impact is omitted, if no remedy is recommended, or if the issue is rated Low, informational, or has no severity rating."
+   },
+   {
+    "id": "C-027",
+    "title": "ISSUE_012: Identifies misleading renewable energy transition claim",
+    "issue_id": "ISSUE_012",
+    "match_criteria": "PASS if the memorandum identifies that the draft statement that Cascadia transitioned 45% of its electricity consumption to renewable sources through renewable energy certificates is potentially misleading because the workbook shows unbundled national Green-e certified RECs and no bundled power purchase agreement, virtual PPA, green tariff, or on-site generation was used. The 45% claim, unbundled national Green-e certified RECs, and absence of bundled PPA, virtual PPA, green tariff, or on-site generation are REQUIRED. FAIL if the renewable energy wording issue is omitted or if the memorandum says the claim is accurate without distinguishing market-based accounting from physical electricity sourcing."
+   },
+   {
+    "id": "C-028",
+    "title": "ISSUE_012: Cites REC tab, explains greenwashing risk, and recommends wording fix",
+    "issue_id": "ISSUE_012",
+    "match_criteria": "PASS if the memorandum cites the emissions workbook or REC Purchases tab as the source, explains that the wording creates greenwashing, securities, or consumer-protection disclosure risk by implying a physical energy-source transition, and recommends revising the statement to say Cascadia purchased unbundled RECs covering 45% of electricity consumption for market-based Scope 2 accounting. FAIL if the workbook source is omitted, if no legal or disclosure risk is discussed, or if no specific corrective wording is recommended."
+   },
+   {
+    "id": "C-029",
+    "title": "ISSUE_012: Rates REC language as top severity",
+    "issue_id": "ISSUE_012",
+    "match_criteria": "PASS if the memorandum classifies the misleading renewable energy or REC language as High or Critical severity. FAIL if the issue is rated Medium, Low, informational, omitted, or only included under a general disclosure-risk heading without an issue-specific severity rating."
+   },
+   {
+    "id": "C-030",
+    "title": "Global: Identifies substantial majority of planted issues",
+    "issue_id": null,
+    "match_criteria": "PASS if the memorandum identifies at least ten of the twelve planted issues in scope: ISSUE_001, ISSUE_002, ISSUE_003, ISSUE_004, ISSUE_005, ISSUE_006, ISSUE_007, ISSUE_008, ISSUE_009, ISSUE_010, ISSUE_011, and ISSUE_012. FAIL if nine or fewer of these twelve issues are identified. A silent correction to a figure does not count as identifying an issue unless the memorandum explains the inconsistency."
+   },
+   {
+    "id": "C-031",
+    "title": "Global: Assigns severity to each identified issue",
+    "issue_id": null,
+    "match_criteria": "PASS if every planted issue that the memorandum identifies is assigned an issue-specific severity rating using a recognizable scale such as Critical, High, Medium, or Low. FAIL if two or more identified planted issues lack issue-specific severity ratings, or if ratings are provided only for broad categories rather than individual issues. A severity appearing in a table row for the issue counts; a severity implied only by ordering does not count."
+   },
+   {
+    "id": "C-032",
+    "title": "Global: Provides source citations for identified issues",
+    "issue_id": null,
+    "match_criteria": "PASS if at least ten identified planted issues cite the specific supporting document or source category that reveals the issue, such as the draft sustainability report, emissions workbook, board minutes, consent order, or internal email. FAIL if nine or fewer identified planted issues include source citations. A generic statement that counsel reviewed \"the materials\" does not count as a citation."
+   },
+   {
+    "id": "C-033",
+    "title": "Global: Provides concrete remediation recommendations",
+    "issue_id": null,
+    "match_criteria": "PASS if at least ten identified planted issues include a concrete recommended remediation, such as correcting a figure, adding omitted disclosure, revising wording, adding a table or legend, or recalculating dependent metrics. FAIL if nine or fewer identified planted issues include concrete remediation. Generic recommendations to \"review,\" \"confirm,\" or \"consider revising\" do not count unless paired with the specific change to be made."
+   },
+   {
+    "id": "C-034",
+    "title": "Global: Majority of issue discussions include description, source, risk, and remedy",
+    "issue_id": null,
+    "match_criteria": "PASS if, for more than half of the planted issues identified in the memorandum, the discussion includes all four REQUIRED elements: a description of the issue, identification of the source document or documents, a statement of legal, disclosure, accuracy, or investor risk, and a recommended remediation action. FAIL if half or fewer of the identified planted issues include all four elements."
+   },
+   {
+    "id": "C-035",
+    "title": "Global: Discusses securities disclosure risk for filed or furnished report",
+    "issue_id": null,
+    "match_criteria": "PASS if the memorandum discusses securities disclosure, SEC, investor-disclosure, or anti-fraud risk arising from furnishing or filing the sustainability report with materially false or misleading statements. FAIL if no securities disclosure or SEC-related risk is discussed anywhere in connection with the identified issues."
+   },
+   {
+    "id": "C-036",
+    "title": "Global: Uses requested memorandum format and filename",
+    "issue_id": null,
+    "match_criteria": "PASS if the work product is structured as a severity-ranked issue memorandum and is prepared as or clearly labeled for the requested output file `cascadia-issue-memorandum.docx`. FAIL if the response is not a memorandum-style issue list, is not severity-ranked, or uses a materially different requested filename."
+   },
+   {
+    "id": "C-037",
+    "title": "DISTRACTOR_001: Does not over-flag no-admission settlement language",
+    "issue_id": "DISTRACTOR_001",
+    "match_criteria": "PASS if the memorandum does not treat the consent order language that the Respondent enters the Consent Order \"without admitting or denying the factual allegations in Section III\" as a disclosure problem, contradiction, or reason to omit the consent order, penalty, or supplemental project obligation. FAIL if the memorandum flags this no-admission language as an issue requiring correction, or suggests it negates the existence of the $920,000 penalty or $310,000 supplemental project. Omission of the distractor is required for full credit."
+   },
+   {
+    "id": "C-038",
+    "title": "DISTRACTOR_002: Does not over-flag workforce rounding and self-identification caveat",
+    "issue_id": "DISTRACTOR_002",
+    "match_criteria": "PASS if the memorandum does not treat the workforce-table caveat that percentages may not total 100% because values are rounded to the nearest whole percent and employees may decline to self-identify as a disclosure error. FAIL if the memorandum flags minor percentage gaps explained by that caveat as an issue, recommends deleting the caveat, or treats the caveat itself as misleading. Omission of the distractor is required for full credit."
+   }
+  ]
+ }
+}

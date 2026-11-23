@@ -1,0 +1,21 @@
+{
+ "key": "s09v2-greenarc-series-b-markup",
+ "model": "gpt-5.5",
+ "usage": [
+  43233,
+  0,
+  1017
+ ],
+ "output": {
+  "severity_scale": "Use Critical for deviations that materially change core economics, create existential financing or closing risk, or give an investor control/veto rights inconsistent with the agreed deal; High for major business, governance, enforceability, privilege, or accuracy risks requiring objection before signing; Medium for meaningful but negotiable deviations, inconsistencies, or drafting risks that should be corrected but are not deal-threatening; Low for minor drafting, clerical, or process issues that should be cleaned up but have limited substantive impact.",
+  "decisions": [
+   {
+    "id": "C-040",
+    "action": "rewrite",
+    "title": "ISSUE_015: Identifies investor schedule total-line mismatch and computes understatement",
+    "match_criteria": "PASS if the memo identifies the inconsistency in the investor markup's Exhibit A investor schedule total line stating \"TOTAL Series B Preference Shares | 5,880,000 | Aggregate Purchase Price S$47,040,000\" and compares it to the signed financing terms requiring 6,000,000 Series B Preference Shares for S$48,000,000 in aggregate gross proceeds. The memo must state, or clearly compute, that the stated total line understates the round by 120,000 shares and S$960,000, calculated as 6,000,000 minus 5,880,000 and S$48,000,000 minus S$47,040,000; minor rounding or formatting differences are acceptable. It is sufficient if the memo hedges that the issue may be an internal Exhibit A inconsistency or clerical carryover, because the Exhibit A table elsewhere shows correct totals, so long as it still flags the 5,880,000 / S$47,040,000 total line as requiring correction or reconciliation. FAIL if the memo omits this Exhibit A total-line inconsistency, omits either the share or dollar understatement, treats the 5,880,000 / S$47,040,000 line as correct, or does not reconcile it to the signed financing terms.",
+    "reason": "The understatement figures are not quoted as separate figures in the documents but are directly computable from document-stated inputs. The rewrite identifies the specific total line by content, provides the required calculation inputs and tolerance, and accounts for the adjacent correct table totals while still failing a memo that misses the planted mismatch."
+   }
+  ]
+ }
+}
