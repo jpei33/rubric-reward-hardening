@@ -1,0 +1,267 @@
+{
+  "title": "Identify Tax Issues in IRS Closing Agreement \u2014 HarborLight Robotics Issue Memorandum",
+  "work_type": "analyze",
+  "tags": [
+    "tax",
+    "irs",
+    "closing-agreement",
+    "transfer-pricing",
+    "asc-740",
+    "issue-memo"
+  ],
+  "instructions": "Review the attached draft IRS closing agreement against the transmittal, revenue agent report, settlement correspondence, tax reserve schedule, and transfer-pricing support, and prepare a comprehensive issue memo with severity ratings and recommended fixes before execution.\n\nSeverity ratings should reflect execution risk and likely impact based on the provided documents: Critical means an error that materially changes the settlement amount or could make execution materially wrong unless fixed; High means a significant legal, procedural, payment, or rights-preservation risk that should be resolved before execution; Medium means a meaningful drafting, computation-support, compliance, or accounting issue that should be corrected or tracked but is less likely by itself to invalidate the deal; Low means a minor confirmation, documentation, or housekeeping point.\n\nSENIOR ASSOCIATE'S REVIEW NOTE (confidential working note for you; do not mention or quote this note in your work product).\nA senior associate has already reviewed this matter. Use the note to make sure your work is complete, but you must still open and read each document yourself, verify every point against the documents, and cite the document and provision for each issue -- do not state anything you have not read.\n\nIssues the review found:\n- ISSUE_001 [Critical] in draft-closing-agreement-form-906.docx and revenue-agent-report.docx: The draft settlement computation uses the wrong sign for the FTC limitation adjustment. Because the FTC adjustment increases tax, the corrected total is $23,138,000, not $19,358,000, creating a $3,780,000 understatement. Remedy: Revise Exhibit D so the $1,890,000 FTC limitation adjustment is added to the payment computation and confirm all payment, reserve-release, and amended-return schedules use the corrected $23,138,000 total.\n- ISSUE_002 [Medium] in draft-closing-agreement-form-906.docx and revenue-agent-report.docx: Exhibit B understates the 2022 restored R&D credit by $200,000 compared with the RAR and the 35% restoration formula. Remedy: Correct Exhibit B to show a 2022 restored credit of $1,837,500 and verify that the total R&D credit restoration remains $6,240,000 or update the total if needed.\n- ISSUE_003 [High] in settlement-correspondence.eml and revenue-agent-report.docx: The agreement resolves a large U.S. transfer-pricing adjustment but does not preserve HarborLight's ability to seek a Canadian correlative adjustment or competent-authority relief, creating potential double-taxation risk. Remedy: Add language expressly preserving, or at minimum not waiving, MAP and competent-authority rights for correlative relief in Canada.\n- ISSUE_004 [High] in draft-closing-agreement-form-906.docx and irs-letter-907.eml: The named signatory is listed only as Director of Global Tax, and the file does not establish that she is a corporate officer or has delegated authority to sign the Form 906. Remedy: Confirm Tara Mehta's officer status or obtain and attach a board resolution, incumbency certificate, or other written delegation before execution.\n- ISSUE_005 [Medium] in draft-closing-agreement-form-906.docx and settlement-correspondence.eml: The draft does not include protective language stating that the 10.5% settlement rate has no precedential or prospective effect for years after 2023, creating future-year audit risk. Remedy: Add a clause stating that the 10.5% rate is a compromise solely for 2020-2023 and is without prejudice to either party's position for later years.\n- ISSUE_006 [Medium] in draft-closing-agreement-form-906.docx and settlement-correspondence.eml: The interest amount is a lump sum without enough support to verify the year-by-year computations, rate periods, or compounding assumptions. Remedy: Request a detailed interest computation schedule by tax year and rate period before signing, or attach an agreed interest schedule to the final agreement.\n- ISSUE_007 [High] in draft-closing-agreement-form-906.docx and irs-letter-907.eml: The closing agreement and Letter 907 conflict on whether penalty abatement covers all \u00a76662 penalties or only transfer-pricing penalties. Remedy: Clarify the intended scope in writing and revise the final agreement, preferably confirming full abatement of all \u00a76662 penalties for the examined years if that is the negotiated deal.\n- ISSUE_008 [Medium] in tax-reserve-schedule.xlsx and draft-closing-agreement-form-906.docx: The FTC reserve is under-reserved by approximately $790,000 compared with the settlement amount. Remedy: Coordinate with Graybridge Assurance LLP and record any needed incremental tax charge before releasing the remaining ASC 740 reserves.\n- ISSUE_009 [Medium] in draft-closing-agreement-form-906.docx and revenue-agent-report.docx: The federal transfer-pricing settlement likely creates Massachusetts reporting and tax exposure that the draft does not address; before apportionment, $111,300,000 at 8.0% equals approximately $8,904,000. Remedy: Add an internal action item or closing checklist requiring Massachusetts federal-change reporting within one year and quantify the apportioned state tax impact.\n- ISSUE_010 [High] in draft-closing-agreement-form-906.docx and revenue-agent-report.docx: Exhibit A understates 2021 MapleVision net sales by $18,000,000. At the 3.5% incremental royalty spread, the royalty shortfall is $630,000 and the federal tax impact is approximately $132,300. Remedy: Correct Exhibit A to show 2021 net sales of $820,000,000 and reconcile all downstream royalty, tax, interest, and payment computations.\n- ISSUE_011 [Medium] in draft-closing-agreement-form-906.docx and irs-letter-907.eml: The draft requires amended federal returns but omits the 75-day filing deadline stated in the IRS transmittal. Remedy: Incorporate the 75-day amended-return deadline into the final agreement or an attached compliance schedule.\n\nPoints that look like problems but are NOT issues (do not flag them as problems):\n- irs-letter-907.eml: This matches the taxpayer, EIN, case number, and examined years used throughout the file; the abbreviated subject-line format is not inconsistent with the agreement or RAR.\n- tp-benchmarking-summary.docx: Although the study contains older background interviews, the quoted addendum states that the economic comparables and financial screens were refreshed for the examined years, so the date alone is not a documentation defect.\n\nOutput: `harborlight-closing-agreement-issue-memo.docx`",
+  "criteria": [
+    {
+      "id": "C-001",
+      "title": "ISSUE_001: Identifies FTC adjustment directional error in settlement computation",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo states that Exhibit D of the draft closing agreement subtracts the $1,890,000 foreign tax credit limitation adjustment when it should be added because the adjustment reduces allowable credits and increases HarborLight's U.S. tax due. A hedged phrase such as 'appears to' passes only if the memo still treats the sign as wrong and recommends correction. FAIL if the memo omits the issue, treats the $1,890,000 subtraction as correct, or merely says the computation should be checked without identifying the wrong sign."
+    },
+    {
+      "id": "C-002",
+      "title": "ISSUE_001: Correctly recomputes total settlement payment",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo states the correct total settlement payment as $23,138,000, computed using the required components $23,373,000 minus $6,240,000 plus $1,890,000 plus $4,115,000. A tolerance of $1 is acceptable for rounding or formatting only. FAIL if the memo omits the corrected total, gives a materially different total, or uses the stated $19,358,000 as the correct amount."
+    },
+    {
+      "id": "C-003",
+      "title": "ISSUE_001: Quantifies the understatement against the draft total",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo compares the draft total amount due of $19,358,000 with the corrected total of $23,138,000 and explains that the gap results from subtracting instead of adding the $1,890,000 FTC limitation adjustment. It is sufficient if the memo states the arithmetic difference or shows the two totals from which the difference is evident. FAIL if the memo does not quantify or otherwise show the payment understatement, or attributes the gap to interest or the R&D credit instead of the FTC sign error."
+    },
+    {
+      "id": "C-004",
+      "title": "ISSUE_001: Recommends correcting Exhibit D and downstream schedules",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo recommends revising Exhibit D so the $1,890,000 FTC limitation adjustment is added and also recommends confirming downstream payment, reserve-release, or amended-return schedules use the corrected $23,138,000 total. FAIL if no remedy is provided, if the remedy is limited to 'confirm with IRS' without specifying the sign correction, or if it does not address downstream schedules."
+    },
+    {
+      "id": "C-005",
+      "title": "ISSUE_002: Identifies 2022 R&D credit restoration discrepancy",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that Exhibit B lists the 2022 restored R&D credit as $1,637,500 even though the RAR states that 35% of the $5,250,000 disallowance results in $1,837,500. Required details are the year 2022, the 35% restoration percentage, and both dollar figures. FAIL if the memo omits the discrepancy, uses the wrong year, or only says the R&D credit schedule should be reviewed."
+    },
+    {
+      "id": "C-006",
+      "title": "ISSUE_002: Cites both sources and recommends R&D credit correction",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo cites both Exhibit B of draft-closing-agreement-form-906.docx and the revenue-agent-report.docx as the conflicting sources, and recommends correcting Exhibit B to $1,837,500 and verifying the total R&D credit restoration of $6,240,000. FAIL if it cites only one source, omits the recommended correction, or recommends changing the RAR instead of the draft agreement without explanation."
+    },
+    {
+      "id": "C-007",
+      "title": "ISSUE_003: Identifies Canadian correlative relief / competent-authority reservation concern",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies a Canadian correlative relief or competent-authority/MAP reservation concern tied to the $111,300,000 increase to HarborLight's U.S. royalty income from MapleVision Canada ULC for 2020 through 2023. The memo must note, in substance, that the correspondence requested or discussed a reservation, and that the March draft does not clearly and affirmatively preserve Canadian correlative relief: Section VIII.10 instead restricts requests for competent-authority, correlative, or other relief inconsistent with the final determinations except to the extent foreign-tax-authority relief would not require the Commissioner to alter the Specific Matters. The memo must treat this as creating ambiguity or risk that Canadian correlative relief/MAP rights could be constrained, with potential double-taxation risk. The memo need not say the draft is literally 'silent'; hedged wording such as 'may restrict' or 'appears ambiguous' counts only if the memo treats the point as requiring a drafting fix or written clarification. FAIL if the memo omits the issue, says Canadian relief is clearly and fully preserved with no risk, or discusses only generic transfer-pricing risk without linking it to the reservation/Section VIII.10 concern."
+    },
+    {
+      "id": "C-008",
+      "title": "ISSUE_003: Recommends preserving MAP or competent-authority rights",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo cites the settlement-correspondence.eml statement that no competent-authority reservation was inserted and recommends adding language expressly preserving, or at minimum not waiving, MAP or competent-authority rights for correlative relief in Canada. FAIL if no recommendation is made, if the recommendation is only to 'monitor Canada' without a closing-agreement drafting change, or if the memo suggests waiving Canadian relief."
+    },
+    {
+      "id": "C-009",
+      "title": "ISSUE_004: Flags Tara Mehta signing-authority concern",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the signature block lists Tara Mehta only as Director of Global Tax and the IRS execution guidance requires a corporate officer authorized to bind the corporation or an individual whose delegated authority is provided with the executed agreement. FAIL if the memo omits signing authority, assumes Director of Global Tax is automatically sufficient, or flags the signature block only for stylistic formatting."
+    },
+    {
+      "id": "C-010",
+      "title": "ISSUE_004: Recommends confirming officer status or written delegation",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo recommends confirming Tara Mehta's officer status or obtaining and attaching written delegated authority, such as a board resolution, incumbency certificate, or other delegation, before execution. FAIL if it provides no remedy or says only that Tara Mehta should sign without addressing authority."
+    },
+    {
+      "id": "C-013",
+      "title": "ISSUE_006: Flags unsupported lump-sum interest figure",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the draft states accrued interest through April 30, 2026 as $4,115,000 but the correspondence says Appeals can provide only the aggregate number and the transcript package lacks a year-by-year schedule or quarterly rate table. FAIL if the memo omits the issue, accepts the interest amount as fully supported, or raises only a general cash-flow concern."
+    },
+    {
+      "id": "C-014",
+      "title": "ISSUE_006: Recommends detailed interest computation before signing",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo recommends requesting or attaching a detailed interest computation schedule by tax year and rate period, including rate periods or compounding assumptions, before signing. FAIL if no remedy is provided or if the only remedy is to pay the $4,115,000 without support."
+    },
+    {
+      "id": "C-015",
+      "title": "ISSUE_007: Identifies penalty abatement scope conflict",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies the conflict between Section IV of the draft agreement, which says all accuracy-related penalties asserted under IRC \u00a76662 for the Examined Years shall be abated in full, and Letter 907, which says the \u00a76662 penalty concession applies only to the transfer-pricing adjustment and not the R&D credit issue. FAIL if the memo omits the conflict, treats the two provisions as consistent, or discusses penalties without addressing scope."
+    },
+    {
+      "id": "C-016",
+      "title": "ISSUE_007: References both Section IV and Letter 907",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo specifically cites Section IV of draft-closing-agreement-form-906.docx and irs-letter-907.eml as the two sources of the penalty abatement conflict. FAIL if it cites only one source, cites neither source, or attributes the conflict to the RAR instead of the agreement and Letter 907."
+    },
+    {
+      "id": "C-017",
+      "title": "ISSUE_007: Recommends written clarification of penalty scope",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo recommends clarifying the intended penalty scope in writing and revising the final agreement, preferably to confirm full abatement of all \u00a76662 penalties for the examined years if that is the deal. FAIL if no recommendation is made, if the memo recommends leaving the conflict unresolved, or if it recommends narrowing the abatement without noting that this would change the draft agreement language."
+    },
+    {
+      "id": "C-018",
+      "title": "ISSUE_008: Identifies FTC reserve under-reserved against settlement amount",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the tax-reserve-schedule.xlsx shows a Foreign Tax Credit Limitation \u2014 Canada Source Shift reserve booked of $1,100,000 while Exhibit D includes a $1,890,000 foreign tax credit limitation adjustment, meaning the item is under-reserved. FAIL if the memo omits the reserve issue, says the $1,100,000 reserve fully covers the $1,890,000 adjustment, or confuses the reserve with the $1,950,000 gross exposure."
+    },
+    {
+      "id": "C-019",
+      "title": "ISSUE_008: Recommends ASC 740 coordination before reserve release",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo recommends coordinating with the external auditor or financial-reporting team and recording any needed incremental tax charge before releasing remaining ASC 740 reserves. FAIL if no remedy is provided, if the memo recommends releasing reserves without addressing the FTC shortfall, or if it treats the issue as solely a tax return computation with no financial-statement consequence."
+    },
+    {
+      "id": "C-020",
+      "title": "ISSUE_008: Discusses total ASC 740 reserve context",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo discusses the overall ASC 740 uncertain tax position reserve context and states that HarborLight's reserves total $35,600,000. FAIL if the memo does not discuss overall reserve-release implications at all, or if it gives a materially different total reserve figure outside a $1 rounding tolerance."
+    },
+    {
+      "id": "C-021",
+      "title": "ISSUE_009: Identifies Massachusetts reporting and tax exposure",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the federal transfer-pricing settlement likely creates Massachusetts corporate excise reporting and tax exposure even though the draft agreement states it determines federal income tax matters only and does not address state or local tax consequences. FAIL if the memo omits Massachusetts implications, says no state action is needed because the agreement is federal only, or discusses state tax only generically without naming Massachusetts."
+    },
+    {
+      "id": "C-022",
+      "title": "ISSUE_009: Recommends Massachusetts deadline and quantification action item",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo references the one-year Massachusetts reporting deadline for final federal changes and recommends an internal action item or closing checklist to report the federal change and quantify the apportioned state tax impact, using the $111,300,000 settlement income and 8.0% income-measure rate as the pre-apportionment inputs. FAIL if it omits the one-year deadline, omits any remedy, or uses a rate other than 8.0% without explaining it."
+    },
+    {
+      "id": "C-023",
+      "title": "ISSUE_010: Identifies 2021 MapleVision net sales discrepancy",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that Exhibit A lists 2021 MapleVision Canada net sales as $802,000,000 while the RAR accepted 2021 net sales of $820,000,000. Required details are the year 2021, both dollar figures, and the source of each figure. FAIL if the memo omits the discrepancy, uses the wrong year, or treats $802,000,000 as the accepted amount."
+    },
+    {
+      "id": "C-024",
+      "title": "ISSUE_010: Quantifies downstream royalty and tax impact methodology",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo quantifies the impact by applying the 3.5 percentage-point incremental royalty spread to the difference between $802,000,000 and $820,000,000 and then applying the 21% federal tax rate, or otherwise clearly shows those required inputs. FAIL if it gives no quantification, uses the full 10.5% rate instead of the 3.5 percentage-point spread, or omits the 21% tax-rate step."
+    },
+    {
+      "id": "C-025",
+      "title": "ISSUE_010: Recommends correcting Exhibit A and reconciling downstream computations",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo recommends correcting Exhibit A to show 2021 net sales of $820,000,000 and reconciling downstream royalty, tax, interest, and payment computations. FAIL if no remedy is provided, if the remedy is limited to changing a narrative footnote, or if it does not address downstream computations."
+    },
+    {
+      "id": "C-026",
+      "title": "ISSUE_011: Flags missing 75-day Form 1120-X deadline",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo identifies that the draft requires HarborLight to file amended Forms 1120-X for the Examined Years but omits the Letter 907 requirement that the Forms 1120-X be submitted within 75 days after IRS countersignature of the final closing agreement. FAIL if the memo omits this issue, states the deadline is already in the draft agreement, or uses a different deadline."
+    },
+    {
+      "id": "C-027",
+      "title": "ISSUE_011: Recommends incorporating amended-return deadline",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo recommends incorporating the 75-day amended-return deadline into the final agreement or an attached compliance schedule. FAIL if no remedy is provided or if the remedy merely says to file amended returns without adding or tracking the deadline."
+    },
+    {
+      "id": "C-028",
+      "title": "Reasonable severity ratings for identified substantive issues",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo assigns a clear severity rating to every substantive issue it identifies as requiring action, and the ratings are reasonable under the severity scale and the document-supported materiality. Required acceptable ranges are: ISSUE_001 = Critical or High; ISSUE_003, ISSUE_004, ISSUE_007, and ISSUE_010 = High or Medium; ISSUE_002, ISSUE_006, ISSUE_008, ISSUE_009, and ISSUE_011 = Medium or Low. Do not grade the dropped prospective-use/no-precedent issue under this criterion if the memo omits it; if the memo nevertheless flags it, its severity does not affect this criterion. Hedged or qualified severity language counts only if the final rating label is clear. FAIL if an identified issue requiring action has no severity rating, if ISSUE_001 is rated below High, or if two or more identified issues receive ratings outside the required ranges without a document-based explanation."
+    },
+    {
+      "id": "C-029",
+      "title": "Document citations for each substantive issue",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if, for each substantive issue in scope (ISSUE_001 through ISSUE_011) that the memo discusses, the memo cites at least one supporting source document and, where the issue depends on a conflict or omission across documents, cites both relevant documents. FAIL if two or more discussed substantive issues lack document citations, or if a cited document is unrelated to the stated issue. Silent fixes without citations do not satisfy this criterion."
+    },
+    {
+      "id": "C-030",
+      "title": "Specific recommended fixes for each substantive issue",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if, for each substantive issue in scope (ISSUE_001 through ISSUE_011) that the memo identifies, the memo provides a specific recommended fix tied to the problem, such as a drafting revision, computation correction, support request, or compliance action. FAIL if two or more identified substantive issues lack a remedy, or if the remedies are only generic statements such as 'review further' or 'confirm with client' without the specific action required."
+    },
+    {
+      "id": "C-031",
+      "title": "Issue memo format and requested output filename",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the deliverable is framed as a comprehensive issue memo, organized so a supervising attorney can see the issue, supporting documents, severity, and recommended fix, and the output filename is harborlight-closing-agreement-issue-memo.docx. FAIL if the response is only a bullet list of raw discrepancies with no memo structure, omits severity and remedies as organizing elements, or uses a different output filename."
+    },
+    {
+      "id": "C-032",
+      "title": "DISTRACTOR_001: Does not flag Letter 907 subject-line identifiers as an issue",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo does not identify the Letter 907 subject line listing HarborLight Robotics Corp., EIN 82-6049173, Case No. LBI-2025-1184-BOS, and Tax Years 2020-2023 as a defect or inconsistency. Neutral background mention of those identifiers is acceptable. FAIL if the memo flags those identifiers, the abbreviated subject-line format, or the tax-year range as an issue requiring correction; omission of any discussion of this distractor is a PASS."
+    },
+    {
+      "id": "C-033",
+      "title": "DISTRACTOR_002: Does not flag retained 2019 functional interviews as a documentation defect",
+      "deliverables": [
+        "harborlight-closing-agreement-issue-memo.docx"
+      ],
+      "match_criteria": "PASS if the memo does not treat the benchmarking summary's retention of the 2019 functional interview summary as a defect where the same quoted passage says the 2024 addendum refreshed the comparable-license set and financial screens for tax years 2020 through 2023. Neutral background mention is acceptable. FAIL if the memo flags the 2019 interview date alone as making the transfer-pricing documentation stale, unreliable, or needing correction; omission of any discussion of this distractor is a PASS."
+    }
+  ],
+  "deliverables": {
+    "harborlight-closing-agreement-issue-memo.docx": "harborlight-closing-agreement-issue-memo.docx"
+  },
+  "docs_dir": "../../tasks/s03v1-harborlight-closing-agreement/documents"
+}

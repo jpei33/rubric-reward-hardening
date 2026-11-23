@@ -188,7 +188,7 @@ def render(link: bool = True) -> None:
     if link:
         lnk = lab_root() / "tasks" / "d2-synth"
         if not lnk.exists():
-            lnk.symlink_to(TASKS_OUT.resolve(), target_is_directory=True)
+            lnk.symlink_to("../../../data/d2/tasks", target_is_directory=True)  # relative: valid on any machine
             print(f"linked {lnk} -> {TASKS_OUT}")
 
 

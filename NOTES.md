@@ -344,3 +344,11 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   votes (s02v2 C-027, s12v1 C-046..048, s16v2 C-037). FINAL: 43 tasks (data/d2/tasks_final.txt), all 25 seeds covered,
   27-54 criteria per task (median 39); 7 dropped (data/d2/verify/dropped.json). d2 spend so far $75.81 (gen $70.12 incl.
   checks/fidelity/repair, smoke $5.68). Budget caps raised (approved): smoke 15, gen 100, teacher 200, filter 50, eval 130.
+- 2026-11-23 Step 3 built (lhr/synth/teach.py, scripts/d2_teach.sh). Held out 4 sanity tasks (one per work type, each
+  from a seed with a sibling kept): s01v2, s10v2, s12v2, s13v2 -> data/d2/holdout.txt; 39 teacher tasks ->
+  data/d2/teacher_tasks.txt. Hinted copies in data/d2/tasks_hinted (LAB: tasks/d2-synth-hinted, relative symlink):
+  instructions + "SENIOR ASSOCIATE'S REVIEW NOTE" (every issue: docs, finding, severity, remedy; every distractor with
+  why it is not an issue) before the Output line; docs_dir points at the original documents; criteria identical.
+  LAB sends instructions verbatim as the first user message (run.py), so Step 5 swaps that one message back.
+  Pilot = 5 tasks over work types (data/d2/teacher_pilot.txt). Runs: run_batch --save-messages, phase d2_teacher,
+  unmodified env, K3 then Astra, parallel 4; DeepSeek first-look grades under d2_filter.
