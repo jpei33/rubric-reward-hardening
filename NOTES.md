@@ -317,3 +317,13 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   threshold; tasks kept only where both teachers pass. Disputed criterion = judge split on BOTH of a task's runs.
   v2 arm D now needs extra K3 runs. Re-estimated v1 total ~$300 (likely $255-270 with Astra/Tinker caching):
   teachers ~$122, filter ~$29, eval ~$85, generation ~$45-50, rest ~$30. docs/d2_plan.html updated.
+- 2026-11-22 Full generation done: 48 specs + 274 docs + 48 rubrics, 0 failed; d2_gen actual: generate $42.53,
+  LLM check $7.07 (GLM over-reasons: 32-48K output tokens on long tasks; 2 GLM votes failed -> 3 votes on 2 tasks).
+  Matter size median 42K tokens (23K-69K). d2_gen cap 50 -> 60 (fidelity step stopped at $49.60).
+  Programmatic: 22/50 pass; only 2 tasks miss a planted quote (both xlsx); 26 fail only on criterion figures absent
+  from the docs (100 figures: many are computed totals/interest, some legal citations/years) -> triage with LLM check.
+  Leakage: distinctive-token rule restricted to names (numbers gave 4 false drops: table amounts / date codes shared by
+  coincidence, cosine 0.09-0.15) -> 50/50 clean, max 2 shared names with any dev/test task.
+  LLM check: 39/50 flagged (any of 4 votes on any criterion). Flagged criteria by agreeing votes: 1:90, 2:48, 3:20,
+  4:25. Themes: unplanted document inconsistencies (wrong section refs, duplicate request numbers, conflicting entity
+  details), severity criteria with no severity scale in the instructions, computed figures.

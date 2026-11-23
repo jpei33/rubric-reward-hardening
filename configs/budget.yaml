@@ -10,8 +10,8 @@ d1oos_grade: 20  # ... grading original vs rewritten criteria on those answers (
 # Direction 2 (synthetic tasks + SFT), plan docs/d2_plan.html, v1 ~= $280 (2026-11-21). Tinker spend (step 0, train,
 # eval sampling ~= $29) is outside the ledger; logged in NOTES.
 d2_smoke: 10     # Step 0 / Gate 0 Tinker smoke runs (ledgered via costs.yaml tinker-* rows)
-d2_gen: 50       # generation (pilot 2026-11-22: ~$0.9/task batch -> 50 ~ $45 before the length cap) + verification votes
-                 # + fidelity discriminators; raised from 30 on 2026-11-22 (approved)
+d2_gen: 60       # generation (pilot 2026-11-22: ~$0.9/task batch -> 50 ~ $45 before the length cap) + verification votes
+                 # + fidelity discriminators; 30 -> 50 -> 60 on 2026-11-22 (actual: gen ~$45, LLM check ~$4.6)
 d2_teacher: 160  # K3 + Astra pilot (~$23) and full rollouts (~$130); re-set at Gate 1
 d2_filter: 45    # Sonnet x2 + DeepSeek x1 filter grading (~$36) + disputed-criteria fix (~$5)
 d2_eval: 35      # DeepSeek + GLM grading of 160 eval runs (~$29); raise by ~$15 if a 2nd eval rollout is approved

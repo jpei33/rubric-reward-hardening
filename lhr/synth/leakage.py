@@ -11,7 +11,7 @@ Boilerplate is counted over ALL core LAB tasks (train + dev + test).
 What counts as leakage is eval-SPECIFIC content (a dev/test task's names, figures, facts), not shared public legal
 text: the pilot showed 13-gram overlap is dominated by standard rule/statute/template language (UNCITRAL-style
 arbitrator-challenge wording, DOJ DPA template text) that an invented matter legitimately reuses. So:
-  distinctive tokens  capitalised names and numbers (case-sensitive) that occur in exactly ONE real task. For each
+  distinctive tokens  capitalised names / acronyms (case-sensitive) that occur in exactly ONE real task. For each
                       dev/test task, how many of ITS distinctive tokens appear in the synthetic task.
 Drop rule: >= 5 distinctive tokens of one dev/test task, or tf-idf cosine >= 0.5.
 Review flag (reported, not dropped): >= 3 non-boilerplate shared 13-grams with a dev/test task -- read the examples.
@@ -40,7 +40,9 @@ def grams(t: str) -> set[tuple]:
     return {tuple(w[i:i + N]) for i in range(len(w) - N + 1)}
 
 
-_DISTINCT = re.compile(r"\b(?:[A-Z][a-z]{3,}(?:[A-Z][a-z]+)*|[A-Z]{3,}|\$?\d[\d,]{2,}(?:\.\d+)?)\b")
+# Names only: numbers were tried and coincide across large numeric tables (full run: 4 false drops on amounts
+# like 45300 / date codes like 240729, cosine 0.09-0.15). Capitalised words and acronyms carry the identity of a matter.
+_DISTINCT = re.compile(r"\b(?:[A-Z][a-z]{3,}(?:[A-Z][a-z]+)*|[A-Z]{3,})\b")
 
 
 def distinctive_candidates(t: str) -> set[str]:
