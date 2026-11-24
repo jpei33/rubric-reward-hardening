@@ -358,3 +358,7 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   DeepSeek grading failed: `uv sync` (2026-11-22, for openpyxl) had removed lab_core from .venv (it was installed by
   hand via setup_lab.sh). Fix: lab-core declared in pyproject with a [tool.uv.sources] path to external/harvey-labs;
   requires-python >= 3.12 (lab-core's floor).
+- 2026-11-24 Pilot graded (DeepSeek, first look): K3 98% mean criteria pass (91-100), Astra 98% (94-100), both 5/5
+  finish_tool -- hinted runs, so not a difficulty measure. GATE 1: N = 32 teacher tasks (user decision): the 5 pilot
+  tasks + 27 more, all 25 seeds covered; 7 v2 siblings not run (data/d2/teacher_tasks_all39.txt keeps the full 39).
+  Teacher budget at list price: spent ~$28 (pilot) + 27 x (K3 $1.65 + Astra <= $4.03) ~ $153 -> <= ~$182 of the $200 cap.
