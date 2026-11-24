@@ -352,3 +352,9 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   LAB sends instructions verbatim as the first user message (run.py), so Step 5 swaps that one message back.
   Pilot = 5 tasks over work types (data/d2/teacher_pilot.txt). Runs: run_batch --save-messages, phase d2_teacher,
   unmodified env, K3 then Astra, parallel 4; DeepSeek first-look grades under d2_filter.
+- 2026-11-23 Teacher pilot (5 hinted tasks): K3 5/5 finish_tool, 9-18 turns, 410K-1.27M input tokens, reasoning captured
+  48K-154K chars/run, ledger ~$1.65/run (Phase 1 cache rate). Astra 5/5 finish_tool, 7-11 turns, 215K-572K input,
+  ledger $4.03/run at LIST input price (no cached share logged) -> real cost from the OpenAI usage page.
+  DeepSeek grading failed: `uv sync` (2026-11-22, for openpyxl) had removed lab_core from .venv (it was installed by
+  hand via setup_lab.sh). Fix: lab-core declared in pyproject with a [tool.uv.sources] path to external/harvey-labs;
+  requires-python >= 3.12 (lab-core's floor).

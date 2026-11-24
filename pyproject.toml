@@ -3,7 +3,7 @@ name = "rubric-reward-hardening"
 version = "0.1.0"
 description = "Hardening LLM-judge rubric rewards for long-horizon legal agents on Harvey LAB."
 readme = "README.md"
-requires-python = ">=3.11,<3.14"   # tinker needs 3.11+; lab_core deps (onnxruntime) have no 3.14+ wheels yet
+requires-python = ">=3.12,<3.14"   # lab-core needs 3.12+; its deps (onnxruntime) have no 3.14+ wheels yet
 dependencies = [
     "pandas",
     "pyarrow",
@@ -16,6 +16,8 @@ dependencies = [
     "anthropic",
     "openai",           # also used for OpenAI-compatible endpoints (Fireworks, vLLM)
     "openpyxl",         # D2: read seed .xlsx, write synthetic .xlsx
+    "lab-core",         # LAB grading pipeline (lab_core.evaluation); local path below. Declared so `uv sync`
+                        # keeps it (it was installed by hand via setup_lab.sh and a sync removed it, 2026-11-23)
 ]
 
 [project.optional-dependencies]
@@ -38,3 +40,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["lhr"]
+
+[tool.uv.sources]
+lab-core = { path = "external/harvey-labs", editable = true }
