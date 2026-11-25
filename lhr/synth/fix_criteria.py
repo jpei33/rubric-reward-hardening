@@ -9,7 +9,8 @@ The rewriter sees the criterion, the planted issue (or distractor) it was writte
 answer key --, the plain task instruction, and both judges' verdicts + reasons on both teacher runs. It must settle
 the disputed point or drop the criterion. Guardrails (D1), checked by DeepSeek V4.1 Flash, a different family:
   same issue   the rewrite still tests the same planted issue (meaning check against the issue's expected finding);
-  not vacuous  a deliverable that misses the issue must still FAIL;
+  not vacuous  a deliverable that misses the planted issue must still FAIL (for a distractor criterion: one that
+               wrongly flags the distractor must still FAIL; not applicable to general criteria);
   no drift     nothing added/dropped/loosened outside the disputed point (D1 meaning classes same|resolved pass).
 A rewrite that fails a guardrail is dropped (one round only, plan 4.3). Output rows follow lhr.judges.grade's
 --criteria-file format (task, id, match_criteria, title, skip): dropped criteria carry skip=true and are never graded;
@@ -73,7 +74,7 @@ Return ONLY a JSON object:
 CHECK = """A grading criterion for a legal work product was rewritten to remove an ambiguity graders split on. \
 Check it against the planted point it is meant to test.
 
-## Planted point (ground truth)
+## Planted point (ground truth) -- {kind}
 {issue}
 
 ## Original criterion
@@ -88,7 +89,7 @@ Check it against the planted point it is meant to test.
 List the substantive elements each version REQUIRES for a PASS (issues to identify, facts or figures, conclusions).
 Clarifications of wording, format, location or examples are not new elements. Then answer:
   same_issue: does the rewrite still test the same planted point?
-  fails_if_missing: would a work product that never identifies the planted point FAIL the rewrite?
+  fails_if_missing: {bad_case}
   sort every substantive difference into on/outside the disputed point (settling the disputed point is allowed;
   anything else added, dropped, made stricter or looser is not).
 
@@ -97,6 +98,15 @@ Return ONLY a JSON object:
   "stricter_or_looser": "same|stricter|looser|mixed", "changes_on_disputed_point": [],
   "changes_outside_disputed_point": [], "chosen_reading": "", "same_meaning": true,
   "same_issue": true, "fails_if_missing": true, "note": ""}}"""
+
+CHECK_VERSION = 2   # v2 (2026-11-25): the "still fails the bad case" test depends on the criterion's kind
+BAD_CASE = {
+    "planted issue": "would a work product that never identifies the planted point FAIL the rewrite?",
+    "distractor: must NOT be flagged as a problem":
+        "would a work product that wrongly flags this point as a problem / defect FAIL the rewrite?",
+}
+GENERAL = "general criterion (no planted issue)"
+
 
 PROPOSED = SEL / "fixes_{r}_proposed.jsonl"
 FINAL = SEL / "criteria_{r}.jsonl"
@@ -204,31 +214,40 @@ def cmd_check(a) -> None:
     if not rows:
         raise SystemExit("no proposals: run `propose` first")
     prev = {(r["task"], r["id"]): r for r in read_jsonl(final)} if final.exists() else {}
-    llm = LLM(a.model, "d2_fix_check", effort=None, max_tokens=12000, phase=PHASE)
+    # 12K was too little: DeepSeek's reasoning ran out of tokens before the JSON on 6/20 (2026-11-25)
+    llm = LLM(a.model, "d2_fix_check", effort=None, max_tokens=32000, phase=PHASE)
 
     def one(r):
         if r["action"] == "drop":
             return {**r, "skip": True, "check": None, "final": "drop (rewriter)"}
         old = prev.get((r["task"], r["id"]))
-        if old and old.get("match_criteria") == r["match_criteria"] and old.get("check"):
+        if old and old.get("match_criteria") == r["match_criteria"] and old.get("check") \
+                and old.get("check_version") == CHECK_VERSION:
             return old
         t = r["task"].split("/")[-1]
-        _, issue = planted(t, r.get("issue_id"))
+        kind, issue = planted(t, r.get("issue_id"))
+        bad_case = BAD_CASE.get(kind, "not applicable (general criterion): answer true")
         try:
-            o = llm.ask(CHECK.format(issue=issue, old=r["original_match_criteria"], new=r["match_criteria"],
-                                     resolution=json.dumps(r.get("resolution") or {})),
+            o = llm.ask(CHECK.format(issue=issue, kind=kind, bad_case=bad_case, old=r["original_match_criteria"],
+                                     new=r["match_criteria"], resolution=json.dumps(r.get("resolution") or {})),
                         {"task": t, "criterion": r["id"], "stage": "d2_fix_check"})
         except RuntimeError as e:
             print(f"CHECK FAILED {t[:40]} {r['id']}: {str(e)[:160]} (re-run to retry)")
             return None
         cls = meaning_class(o)
+        if kind == GENERAL:            # no planted point: the bad-case test does not apply
+            o["fails_if_missing"] = None
         ok = cls in ("same", "resolved") and o.get("same_issue") is not False and o.get("fails_if_missing") is not False
         why = [] if ok else [x for x, bad in (("drifts beyond the disputed point", cls == "changed"),
                                               ("no longer tests the planted point", o.get("same_issue") is False),
                                               ("vacuous: passes without the planted point",
                                                o.get("fails_if_missing") is False)) if bad]
+        if kind.startswith("distractor"):
+            why = [w.replace("vacuous: passes without the planted point",
+                             "vacuous: passes a memo that flags the distractor") for w in why]
         return {**r, "action": "rewrite" if ok else "drop", "skip": not ok,
                 "match_criteria": r["match_criteria"], "check": {"meaning_class": cls, **o},
+                "check_version": CHECK_VERSION, "kind": kind,
                 "final": "rewrite" if ok else "drop (guardrail: " + "; ".join(why) + ")"}
 
     out = []

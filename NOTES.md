@@ -412,3 +412,24 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   d2-synth/<task>/<model>/d2_teacher_plain-a<k>, lists results/runs_d2_teacher_plain_<model>.txt; configs/d2.yaml arms
   now point there. d2_filter cap 50 -> 75 (DeepSeek on 64 more runs). The 64 hinted runs stay: hinted vs plain pass on
   the same tasks = how much the hint helped (task difficulty without help). Expect lower pass + fewer kept tasks.
+- 2026-11-25 Plain teacher runs (no hint): 32/32 K3 + 32/32 Astra, all finish_tool. DeepSeek mean pass K3 87%, Astra 87%
+  (hinted: 95-99%) -> the hint was worth ~10 points; range 65-98%. Ledger: K3 $1.75/run ($56), Astra $6.31/run ($202, no
+  cached input assumed). Free checks: 64/64 pass, read-before-claim 0 misses, no hint text anywhere.
+  FINDING (fidelity bug): generator vocabulary leaked into 5 synthetic workbooks: s01v1 "Planted text control", s14v1
+  "before planted adjustments", s16v1 "Planted source line", s19v1 "Planted note", s20v2 "final planted exhibit sequence
+  check". K3 also guesses it is being tested in ~7 runs ("a planted discrepancy for reviewers to catch") -- its own
+  reasoning, left as is. Fix pending: strip the words from the workbooks + the same replacement in transcripts (Step 5).
+- 2026-11-25 STEP 4 DONE. Sonnet 4.6 x2 (s11/s12, T=1, batch) on 64 runs = $22.23 (est. $47 at 80% cache; real cache
+  share higher). Disputed criteria (split on BOTH runs of a task): 20 of ~1,300 (1.5%), 14 tasks, none over the 15% cap.
+  Fix round r1 (GPT-5.5 propose, DeepSeek guardrails): 8 rewritten, 12 dropped -- GPT-5.5 usually settled the dispute
+  AND added/loosened something else (e.g. a CV-refresh remedy, "+/-$1,000 tolerance"), which the no-drift guardrail
+  rejects. Guardrail fixes during the run: (1) the checker needed max_tokens 32K (12K: 6/20 ran out before the JSON);
+  (2) the "still fails the bad case" test now depends on the criterion kind (distractor: must fail a memo that FLAGS
+  it; general: not applicable) -- v1 wrongly dropped 2 distractor + 2 general criteria as "vacuous". Note: s20v1 C-019
+  went drop -> rewrite between check runs (DeepSeek at T=0.2): the drift call is somewhat noisy.
+  Reliability (kappa over 2,588 criterion verdicts): Sonnet vs DeepSeek 0.675 -> 0.737 after the fix (Phase 1 real LAB:
+  0.73-0.77 -> fidelity target met); Sonnet s11 vs s12 0.888 -> 0.920.
+  SELECTION (threshold 0.80, both arms required): 27/32 tasks kept -> 27 K3 + 27 Astra trajectories
+  (data/d2/selection.jsonl). Sonnet score median K3 0.921, Astra 0.907. Dropped: s14v1 (both <0.8), s23v2 (both),
+  s05v1 (Astra 0.787), s06v2 (Astra 0.794), s19v2 (K3 0.758). Yield by threshold: 0.75 -> 31, 0.80 -> 27,
+  0.85 -> 20, 0.90 -> 14. d2_filter spent ~$47 of $75.
