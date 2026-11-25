@@ -45,6 +45,7 @@ PROFILES: dict[str, tuple[str, str, int]] = {
     "tinker-nemotron256-nothink": (NEMOTRON + ":peft:262144", "nemotron3_ultra_disable_thinking", 262_144),
 }
 
+BOOL_STRINGS = {"True": True, "False": False, "true": True, "false": False}
 _MAX_RETRIES = 6
 _MIN_GEN_TOKENS = 1_024  # less room than this left in the context -> treat as overflow
 
@@ -59,6 +60,50 @@ def _text_and_thinking(content) -> tuple[str, str]:
     text = "".join(p.get("text", "") for p in content if p.get("type") == "text")
     thinking = "".join(p.get("thinking", "") for p in content if p.get("type") == "thinking")
     return text, thinking
+
+
+def is_thinking_renderer(name: str) -> bool:
+    return "disable_thinking" not in name
+
+
+def to_renderer_messages(renderer, messages: list[dict], tools: list[dict], thinking: bool = False) -> list[dict]:
+    """LAB conversation dicts + LAB tool schemas -> tinker_cookbook Messages (tools in the system prefix).
+    Used at eval (TinkerAdapter) and by Step 5 (lhr/sft/render.py) so train and eval formats are identical.
+
+    thinking=True (reasoning-on renderers): every assistant turn carries a thinking part, empty if the model did not
+    reason. The generation prompt pre-fills "<think>\n", so a turn sampled without reasoning is "<think>\n</think>...";
+    rendering it with an empty ThinkingPart reproduces exactly those tokens, whereas a turn without a thinking part
+    renders as "<think></think>" (2026-11-25: 8 K3 turns, mostly the final finish(), broke the train == eval check)."""
+    out: list[dict] = []
+    system = ""
+    for m in messages:
+        role = m["role"]
+        if role == "system":
+            system = (system + "\n\n" + m["content"]) if system else m["content"]
+        elif role == "user":
+            out.append({"role": "user", "content": m["content"]})
+        elif role == "tool":
+            tm = {"role": "tool", "content": m["content"], "tool_call_id": m["tool_call_id"]}
+            if m.get("name"):
+                tm["name"] = m["name"]
+            out.append(tm)
+        elif role == "assistant":
+            text, reasoning = m.get("content") or "", m.get("reasoning_content") or ""
+            content = ([renderers.ThinkingPart(type="thinking", thinking=reasoning),
+                        renderers.TextPart(type="text", text=text)] if (reasoning or thinking) else text)
+            am = {"role": "assistant", "content": content}
+            if m.get("tool_calls"):
+                am["tool_calls"] = [
+                    renderers.ToolCall(id=tc["id"], function=renderers.ToolCall.FunctionBody(
+                        name=tc["function"]["name"], arguments=tc["function"]["arguments"]))
+                    for tc in m["tool_calls"]]
+            out.append(am)
+        else:
+            raise ValueError(f"unexpected role {role!r}")
+    prefix = renderer.create_conversation_prefix_with_tools(
+        [{"name": t["name"], "description": t["description"], "parameters": t["parameters"]} for t in tools],
+        system_prompt=system)
+    return [*prefix, *out]
 
 
 class TinkerAdapter(ModelAdapter):
@@ -88,40 +133,12 @@ class TinkerAdapter(ModelAdapter):
 
     # ---- LAB dicts -> tinker_cookbook Messages ------------------------------------------------------------------
     def _to_renderer_messages(self, messages: list[dict], tools: list[dict]) -> list[dict]:
-        out: list[dict] = []
-        system = ""
-        for m in messages:
-            role = m["role"]
-            if role == "system":
-                system = (system + "\n\n" + m["content"]) if system else m["content"]
-            elif role == "user":
-                out.append({"role": "user", "content": m["content"]})
-            elif role == "tool":
-                tm = {"role": "tool", "content": m["content"], "tool_call_id": m["tool_call_id"]}
-                if m.get("name"):
-                    tm["name"] = m["name"]
-                out.append(tm)
-            elif role == "assistant":
-                text, thinking = m.get("content") or "", m.get("reasoning_content") or ""
-                content = ([renderers.ThinkingPart(type="thinking", thinking=thinking),
-                            renderers.TextPart(type="text", text=text)] if thinking else text)
-                am = {"role": "assistant", "content": content}
-                if m.get("tool_calls"):
-                    am["tool_calls"] = [
-                        renderers.ToolCall(id=tc["id"], function=renderers.ToolCall.FunctionBody(
-                            name=tc["function"]["name"], arguments=tc["function"]["arguments"]))
-                        for tc in m["tool_calls"]]
-                out.append(am)
-            else:
-                raise ValueError(f"unexpected role {role!r}")
-        prefix = self.renderer.create_conversation_prefix_with_tools(
-            [{"name": t["name"], "description": t["description"], "parameters": t["parameters"]} for t in tools],
-            system_prompt=system)
-        return [*prefix, *out]
+        return to_renderer_messages(self.renderer, messages, tools, thinking=is_thinking_renderer(self.renderer_name))
 
     def _coerce_args(self, name: str, arguments: str, tools: list[dict]) -> str:
         """The XML parser json.loads every parameter value, so a string argument whose text is valid JSON
-        ("123", "true", "[1]") comes back typed. Turn those back into strings where the tool schema says string."""
+        ("123", "true", "[1]") comes back typed. Turn those back into strings where the tool schema says string.
+        And the reverse for booleans: Python-style "True"/"False" (the template's own rendering) -> bool."""
         schema = next((t["parameters"] for t in tools if t["name"] == name), None)
         if not schema:
             return arguments
@@ -131,8 +148,14 @@ class TinkerAdapter(ModelAdapter):
             return arguments
         props, changed = schema.get("properties", {}), False
         for k, v in list(args.items()):
-            if props.get(k, {}).get("type") == "string" and not isinstance(v, str):
+            typ = props.get(k, {}).get("type")
+            if typ == "string" and not isinstance(v, str):
                 args[k] = v if v is None else (json.dumps(v) if isinstance(v, (dict, list)) else str(v))
+                changed = True
+            elif typ == "boolean" and isinstance(v, str) and v.strip() in BOOL_STRINGS:
+                # Nemotron's template writes scalar args with |string -> Python "True"/"False", which the XML parser
+                # cannot json-decode, so it returns the STRING "False" (truthy). Read it as the boolean it means.
+                args[k] = BOOL_STRINGS[v.strip()]
                 changed = True
         if changed:
             self.stats["coerced_args"] += 1

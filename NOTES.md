@@ -433,3 +433,32 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   (data/d2/selection.jsonl). Sonnet score median K3 0.921, Astra 0.907. Dropped: s14v1 (both <0.8), s23v2 (both),
   s05v1 (Astra 0.787), s06v2 (Astra 0.794), s19v2 (K3 0.758). Yield by threshold: 0.75 -> 31, 0.80 -> 27,
   0.85 -> 20, 0.90 -> 14. d2_filter spent ~$47 of $75.
+- 2026-11-25 Step 5 built. (1) Workbook fix: the 5 leaked "planted" cells edited (lhr.sft.build_dataset patch-docs;
+  no formulas in those files; text diff vs HEAD = only that cell changed); no task document contains "planted" now.
+  Transcripts get the same replacements (case-insensitive: K3 quoted one cell in lower case). K3's own guesses
+  ("a planted discrepancy for reviewers") left in 5 A examples, by decision. (2) lhr/sft/build_dataset.py build:
+  data/d2/selection.jsonl -> data/d2/sft/{A,C}.jsonl, one example per kept run (27 per arm, same 27 tasks). Example =
+  LAB dicts: teacher's LAB system prompt + AUTONOMY_ADDENDUM (eval env), plain task as the only user message, assistant
+  turns (+ K3 reasoning for A; none for C), tool results; trailing messages after the last assistant dropped; every
+  example ends with finish(). Totals: A 357 assistant turns / 442 tool calls / 2.51M reasoning chars; C 357 turns / 500
+  tool calls. (3) lhr/rl/policy_adapter.py: message conversion moved to module-level to_renderer_messages() (no
+  behaviour change) so Step 5 renders with the exact eval code. (4) lhr/sft/render.py (LAB venv, scripts/d2_sft.sh
+  render): adds LAB's get_all_tool_definitions(enable_finish=True), renders with nemotron3_ultra (A) /
+  nemotron3_ultra_disable_thinking (C), loss on assistant tokens only; checks per assistant turn that the training
+  context == build_generation_prompt at eval, that the turn parses back to the same tool calls, and <= 262,144 tokens.
+- 2026-11-25 STEP 5 DONE (scripts/d2_sft.sh render, LAB venv): 54/54 examples ok -- every assistant turn's training
+  context == build_generation_prompt at eval, every turn parses back to the same tool calls, all fit 256K.
+  A (nemotron3_ultra): 27 ex, 2,386,248 tokens, 1,135,632 trained (48%), max 116,962/example.
+  C (nemotron3_ultra_disable_thinking): 27 ex, 1,705,884 tokens, 339,090 trained (20%), max 104,157.
+  Arms matched on examples/tasks, not tokens: A trains on 3.3x the tokens (K3 reasoning) -- state in the write-up.
+  Fixes found by the checks (both in the shared lhr/rl/policy_adapter.py, so they apply at eval too):
+  (1) booleans: Nemotron's template renders scalar args Python-style (|string -> "False"); the XML parser returns the
+  STRING "False" (truthy). _coerce_args now maps "True"/"False" -> bool where the schema says boolean (21 Astra
+  edit(replace_all=false) calls). Base runs before this fix could have sent replace_all="False" to LAB's edit tool.
+  (2) empty reasoning: with thinking on, the prompt pre-fills "<think>\n", but an assistant turn with no reasoning was
+  rendered "<think></think>" (8 K3 turns, mostly the final finish()) -> train/eval mismatch. to_renderer_messages(...,
+  thinking=True) now gives every assistant turn a thinking part (empty if none) -> "<think>\n</think>", the tokens the
+  model actually samples; eval history of the student's own empty-thinking turns is rendered the same way.
+  Whitespace-only arg diffs (XML params drop a leading/trailing newline of file content) are counted, not failed.
+  The cookbook's "extension property" warning is generic: the per-turn prefix check is the real test and passes.
+  Training cost estimate (Tinker 256K train $0.80/1M): ~$1.9/epoch A, ~$1.4/epoch C.

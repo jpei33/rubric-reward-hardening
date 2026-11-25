@@ -129,3 +129,23 @@ def test_select_end_to_end(tmp_path, monkeypatch):
     assert rows["d2-synth-hinted/t2/astra/a1"]["drop_reasons"] == ["score<0.8"]
     assert rows["d2-synth-hinted/t2/k3/a1"]["keep_run"] and not rows["d2-synth-hinted/t2/k3/a1"]["keep"]
     assert rows["d2-synth-hinted/t2/k3/a1"]["drop_reasons"] == ["other_arm_dropped"]
+
+
+def test_sft_text_patch_and_lab_dicts():
+    from lhr.sft import build_dataset as B
+    assert B.patch_text('see "Planted source line" and the "planted source line" row') == \
+        'see "Source line" and the "source line" row'
+    assert B.patch_text("Preliminary funded debt before planted adjustments") == \
+        "Preliminary funded debt before adjustments"
+    assert B.patch_text("a planted discrepancy for reviewers") == "a planted discrepancy for reviewers"  # own words kept
+    d = B.to_lab_dicts([
+        {"role": "system", "content": "s"}, {"role": "user", "content": "u"},
+        {"role": "assistant", "output": [{"type": "reasoning", "encrypted_content": "x"},
+                                         {"type": "function_call", "call_id": "k1", "name": "read",
+                                          "arguments": '{"file_path": "a"}'}]},
+        {"type": "function_call_output", "call_id": "k1", "output": "doc"},
+        {"role": "assistant", "content": None, "reasoning_content": "r",
+         "tool_calls": [{"id": "c2", "function": {"name": "finish", "arguments": "{}"}}]}])
+    assert [m["role"] for m in d] == ["system", "user", "assistant", "tool", "assistant"]
+    assert d[2]["tool_calls"][0]["id"] == "k1" and "reasoning_content" not in d[2] and d[3]["tool_call_id"] == "k1"
+    assert d[4]["reasoning_content"] == "r" and d[4]["content"] == ""
