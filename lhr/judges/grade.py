@@ -246,6 +246,7 @@ def cmd_submit(a) -> None:
         return
     path = submit_batch(spec["model"], rec.pending, a.phase, reasoning_effort=spec.get("reasoning_effort"),
                         params=_batch_params(spec), sample_idx=a.sample_idx, temperature=a.temperature,
+                        est_cache_share=a.est_cache_share,
                         meta={"runs": [str(r) for r in runs], "sample": a.sample, "disagree": a.disagree})
     m = json.loads(path.read_text())
     print(f"submitted {m['n']} criteria to {m['provider']} batch {m['batch_id']} (est ${m['est_usd']:.2f})\n"
@@ -310,6 +311,8 @@ def main(argv=None) -> None:
         s.add_argument("--tag", default=None, help="score-file tag for rewritten criteria, e.g. r1")
         s.add_argument("--criteria-variant", type=int, default=None,
                        help="with a best-of-N criteria file: grade variant k only")
+    sub.choices["submit"].add_argument("--est-cache-share", type=float, default=0.0,
+                                       help="budget estimate only: share of input priced as cached (Sonnet ~0.8)")
     sub.choices["write"].add_argument("--from-cache", action="store_true",
                                       help="write every criterion this judge has a cached verdict for (ignores selection)")
     sub.add_parser("collect")

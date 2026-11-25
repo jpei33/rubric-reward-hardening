@@ -368,3 +368,47 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   results/runs/ (K3 in git; Astra gitignored -> moved privately as ../d2_astra_runs_2026-11-24.zip, unzip at repo root).
   run_batch skips any task whose exported run exists, so re-running `scripts/d2_teach.sh full` only does the missing ones.
   Continuing on the Windows PC (WSL): see the handoff doc for setup (LAB tasks symlinks, .env TINKER_API_KEY, uv sync).
+- 2026-11-25 PC (WSL) setup notes: external/harvey-labs is a symlink to LAB_ROOT (lab-core path dependency); the Windows
+  checkout had CRLF working copies of the .sh files (core.autocrlf) -> `git config core.autocrlf false` + checkout;
+  rootless podman needed cgroup delegation (/etc/systemd/system/user@.service.d/delegate.conf: Delegate=cpu cpuset io
+  memory pids, then wsl.exe --shutdown) -- before that every sandbox failed with "cgroup controller cpu is not available".
+- 2026-11-25 Step 3 DONE: 32/32 K3 + 32/32 Astra (new runs are d2_teacher-a2: a1 dirs were the failed attempts).
+  DeepSeek first look on the 22 new runs: K3 99% mean pass, all finish_tool; Astra 95% (90-100), 2 runs ended with a
+  closing message instead of finish() (s19v2, s25v1; both wrote a valid deliverable). d2_teacher ledger $210 vs $200 cap
+  (Astra priced with NO cached input: real OpenAI cost lower -- check the usage page).
+- 2026-11-25 Step 4 built: lhr/sft/select.py (checks | runs | disputes | select | report), lhr/sft/trajectory.py (one
+  parser for K3 chat-format and Astra Responses-format lhr_messages), lhr/synth/fix_criteria.py (GPT-5.5 rewrite/drop +
+  DeepSeek guardrails), scripts/d2_select.sh (stage order), configs/d2.yaml (`select` block), tests/d2.
+  Decisions: (1) a run that ends without finish() is accepted if its deliverable is valid (user, 2026-11-25).
+  (2) grounding is RECORD-ONLY: the figure check (direct match, or sum/difference/ratio of two document figures at the
+  precision written) flags 18 K3 + 23 Astra runs, but most flags are correct multi-step computations that BOTH teachers
+  produce independently (s01v1 $182.0M, s04v1 $232,852.26, ...); a looser tolerance accepted 200/200 random numbers.
+  Quote misses are case law (Twombly) and the teacher's own proposed drafting language. Dropping on it would remove
+  ~2/3 of good runs; figure accuracy is judged by the rubric instead. (3) Sonnet x2 = samples s11/s12 at T=1 (no T=0).
+  (4) `grade submit --est-cache-share 0.8` for the pre-submit budget estimate: past Sonnet batches cached 84% of input
+  (phase1 17.3M/20.6M, d1 41.7M/45.4M tokens); the no-cache estimate (~$53/sample) would refuse a ~$13/sample batch.
+  Free-check results (64 runs): all pass. Read-before-claim: 0 misses (the check works: cutting each run right after
+  its first document read gives 6-14 misses per run). Hint in deliverable: 0 (two "review notes" hits were legal text).
+  FINDING: all 32 K3 runs cite the hint in their visible reasoning, 28-180 times each ("verify against the senior
+  associate's note: ISSUE_001 [Critical]", "I'll follow the note's ratings"). The plan's rule (drop K3 trajectories
+  that mention the hint) would empty arm A. Config hint_leak_reasoning = record until decided (re-run K3 unhinted /
+  scrub the reasoning / train A without reasoning).
+- 2026-11-25 Arm A keeps its CoT, with the hint scrubbed out (user: "filter out the info we aren't supposed to see").
+  lhr/sft/scrub.py: K3 (the teacher itself; not an eval judge) rewrites only the reasoning paragraphs that cite the note
+  (1,166 of K3's paragraphs, ~916K of 2.7M reasoning chars, in 95 messages); the rest is untouched. Guards per paragraph:
+  no strong marker left (ISSUE_/DISTRACTOR_ ids, "senior associate", "review note", "planted"), no figure that was not in
+  the original paragraph, not longer than 1.2x + 150 chars; one retry with feedback, else the run is incomplete and
+  dropped. Weak residue ("the note says ...") is counted for review: lowercase "the note" is the hint in ~all K3 uses,
+  but can be a document's note ("the note below the table"); capitalised "Note" (promissory Note) is never flagged.
+  Stored per run as lhr_reasoning_scrubbed.json.gz (raw messages untouched; Step 5 applies it). select:
+  hint_leak_reasoning = scrubbed. Ledger phase d2_scrub, cap $10 (pending approval). Caveat for the write-up: the
+  scrubbed CoT still goes straight to the right issues (it knew them), like Astra's actions; read-before-claim (0
+  misses) is the defence that the evidence was actually read.
+- 2026-11-25 DECISION (user): re-run BOTH teachers on the plain tasks, no hint -- teachers should work as the student
+  will (find the issues themselves), and both arms stay under the same condition so A vs C differs only in the CoT.
+  (K3-only re-run would confound: hinted Astra knew where the issues were.) Supersedes the scrub plan (lhr/sft/scrub.py
+  kept, unused: hint_leak_reasoning = record). scripts/d2_teach.sh plain -> data/d2/teacher_tasks_plain.txt
+  (d2-synth/<task>, same 32 tasks), phase d2_teacher_plain (cap $250: K3 ~$60 + Astra ~$160 list), run ids
+  d2-synth/<task>/<model>/d2_teacher_plain-a<k>, lists results/runs_d2_teacher_plain_<model>.txt; configs/d2.yaml arms
+  now point there. d2_filter cap 50 -> 75 (DeepSeek on 64 more runs). The 64 hinted runs stay: hinted vs plain pass on
+  the same tasks = how much the hint helped (task difficulty without help). Expect lower pass + fewer kept tasks.

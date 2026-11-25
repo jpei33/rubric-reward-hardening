@@ -310,8 +310,10 @@ def is_openai(model: str) -> bool:
 class LLM:
     """Fireworks models via chat.completions; OpenAI models (gpt-*) via the Responses API. Both log to the ledger."""
 
-    def __init__(self, model: str, kind: str, client=None, max_tokens: int = 8000, effort: str | None = "low"):
+    def __init__(self, model: str, kind: str, client=None, max_tokens: int = 8000, effort: str | None = "low",
+                 phase: str = PHASE):
         self.model, self.kind, self.max_tokens, self.effort, self.ledger = model, kind, max_tokens, effort, Ledger()
+        self.phase = phase  # cost-ledger phase (D2 Step 4 reuses this class under d2_filter)
         self.openai = is_openai(model)
         if client is None:
             import openai
@@ -325,11 +327,11 @@ class LLM:
                                             **kw)
         u = resp.usage
         cached = getattr(getattr(u, "input_tokens_details", None), "cached_tokens", 0) or 0
-        self.ledger.log(PHASE, self.model, u.input_tokens, cached, u.output_tokens, kind=self.kind, meta=meta)
+        self.ledger.log(self.phase, self.model, u.input_tokens, cached, u.output_tokens, kind=self.kind, meta=meta)
         return resp.output_text or ""
 
     def ask(self, prompt: str, meta: dict, retries: int = 3) -> dict:
-        self.ledger.check(PHASE, self.ledger.price(self.model, len(prompt) // 4, 0, 4000 if self.openai else 2500))
+        self.ledger.check(self.phase, self.ledger.price(self.model, len(prompt) // 4, 0, 4000 if self.openai else 2500))
         last = None
         for attempt in range(retries):
             if self.openai:
@@ -357,7 +359,7 @@ class LLM:
                 continue
             u = resp.usage
             cached = getattr(getattr(u, "prompt_tokens_details", None), "cached_tokens", 0) or 0
-            self.ledger.log(PHASE, self.model, u.prompt_tokens, cached, u.completion_tokens, kind=self.kind, meta=meta)
+            self.ledger.log(self.phase, self.model, u.prompt_tokens, cached, u.completion_tokens, kind=self.kind, meta=meta)
             text = resp.choices[0].message.content or ""
             try:
                 return parse_json(text)
