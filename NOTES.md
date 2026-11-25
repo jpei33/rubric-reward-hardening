@@ -362,3 +362,9 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   finish_tool -- hinted runs, so not a difficulty measure. GATE 1: N = 32 teacher tasks (user decision): the 5 pilot
   tasks + 27 more, all 25 seeds covered; 7 v2 siblings not run (data/d2/teacher_tasks_all39.txt keeps the full 39).
   Teacher budget at list price: spent ~$28 (pilot) + 27 x (K3 $1.65 + Astra <= $4.03) ~ $153 -> <= ~$182 of the $200 cap.
+- 2026-11-24 Full teacher run (Mac) interrupted: the Mac lost network (DNS failures 17:45/18:46/19:03) -> 9 K3 runs failed
+  (s20v1, s21v1, s22v1, s22v2, s23v1, s23v2, s24v2, s25v1, s25v2); Astra stalled after 19 runs (laptop asleep/offline).
+  Done: K3 23/32, Astra 19/32; d2_teacher ledger ~$129 (Astra at list price). All finished runs exported to
+  results/runs/ (K3 in git; Astra gitignored -> moved privately as ../d2_astra_runs_2026-11-24.zip, unzip at repo root).
+  run_batch skips any task whose exported run exists, so re-running `scripts/d2_teach.sh full` only does the missing ones.
+  Continuing on the Windows PC (WSL): see the handoff doc for setup (LAB tasks symlinks, .env TINKER_API_KEY, uv sync).
