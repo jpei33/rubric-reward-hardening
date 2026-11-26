@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import logging
 import sys
 from pathlib import Path
 
@@ -30,6 +31,17 @@ from tinker_cookbook.renderers import TrainOnWhat
 from tinker_cookbook.tokenizer_utils import get_tokenizer
 
 from lab_core.harness.tools import get_all_tool_definitions
+
+
+class _QuietExtensionWarning(logging.Filter):
+    """The cookbook warns once per example that Nemotron's renderer lacks the 'extension property'. That is about
+    reasoning stripped before the LAST USER message; our episodes have one user message, so nothing is stripped, and
+    lhr/sft/render.py checks per turn that the training context == the eval prompt (54/54 pass, 2026-11-25)."""
+    def filter(self, record: logging.LogRecord) -> bool:
+        return "does not satisfy the extension property" not in record.getMessage()
+
+
+logging.getLogger("tinker_cookbook.renderers.base").addFilter(_QuietExtensionWarning())
 
 CONTEXT = 262_144
 

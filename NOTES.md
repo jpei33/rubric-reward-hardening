@@ -462,3 +462,13 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   Whitespace-only arg diffs (XML params drop a leading/trailing newline of file content) are counted, not failed.
   The cookbook's "extension property" warning is generic: the per-turn prefix check is the real test and passes.
   Training cost estimate (Tinker 256K train $0.80/1M): ~$1.9/epoch A, ~$1.4/epoch C.
+- 2026-11-25 STEP 6 TRAINED (lhr/sft/train.py via scripts/d2_train.sh; tinker_cookbook supervised.train). Same config
+  both arms: base ...-BF16:peft:262144, LoRA rank 32, lr 6.9e-4 (get_lr), linear decay, 3 epochs x 4 batches (8,8,8,3)
+  = 12 steps, seed 0, ALL_ASSISTANT_MESSAGES, per-example mean reduction; final checkpoint only.
+  A: train NLL 0.931 -> 0.648 (epoch means 0.87 / 0.76 / 0.69), 2.39M tok/epoch, Tinker ~$5.73.
+     sampler tinker://f561ac73-958f-5d98-a131-f1278f71fcb2:train:0/sampler_weights/final
+  C: train NLL 1.688 -> 1.391 (epoch means 1.66 / 1.42 / 1.33), 1.71M tok/epoch, Tinker ~$4.09, 248 s.
+     sampler tinker://913ed865-98ed-53ab-aade-70c804d43829:train:0/sampler_weights/final
+  Tinker training total ~$9.82 (cookbook cost/cumulative_usd; NOT in the cost ledger -- check the Tinker console).
+  Last step of each epoch is a 3-example batch -> noisier NLL. NLL levels are not comparable across arms (A includes
+  K3 reasoning tokens; Astra's style is less Nemotron-like). Run cards: results/d2/train/{A,C}/model.json.
