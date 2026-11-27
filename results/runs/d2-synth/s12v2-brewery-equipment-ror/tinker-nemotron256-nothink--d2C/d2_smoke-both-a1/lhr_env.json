@@ -1,0 +1,36 @@
+{
+ "skip_cgroup": [],
+ "prompt_addendum": true,
+ "nudge_budget": 2,
+ "tinker_adapter": "/mnt/c/Users/justi/research/rubric-reward-hardening/lhr/rl/policy_adapter.py",
+ "save_messages": false,
+ "nudges_used": 2,
+ "nudges": [
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=bash>\n<parameter=command>\ncat <<'EOF' > /workspace/documents/northern-shield-ror-letter.docx\nNorthern Shield Indemnity Company\n\n77 Wellington Street West, Suite 2100\nToronto, Ontario M5K 1G8\n\n6 May 2025\n\nTelex: NORSHIELD TOR 5100   Telex no.: 042018   Cable: NORTHSHIELD\nEmail: claims@northernshieldindemnity.ca\n\nRe: Reservation of Rights \u2014 Larkspur Process Systems Inc.\n    Ontario Superior Court, Toronto Region\n    Court File No. CV-25-00347261-0000\n    Policy No. NSI-CGL-O",
+   "input_tokens": 34117,
+   "output_tokens": 16384
+  },
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=edit>\n<parameter=file_path>\n/workspace/documents/northern-shield-ror-letter.docx\n</parameter>\n<parameter=old_string>\nThe reasons in those by be.\nreserve: reasons the issue and not.\nThe.\n.\n.\n.\n.\nreserve a now aligned controlled and, by.\n4.1\n.\n.\n.\nEast.\n.\n.\n.\nreserve this.\n. 6 G.\ncurled and c of a.\nThe to be.\n.\n.\nnot. have.\n.\n.\n.\n.\nwill.\n\n.\n.\nThe exclusively no.\n.\n.\n\n.\n.\nthe to.\n.\n\n.\n.\n.\n\n.\n\n523.\n.\n.\n\nWest we cannot.\n.\n.\n.\n\n.\nfrom.\n.\n.\n.\n.\n.\n.\nEast.\n.\nEast complete and to.\nE",
+   "input_tokens": 50618,
+   "output_tokens": 16384
+  }
+ ],
+ "tinker": {
+  "base_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144",
+  "renderer": "nemotron3_ultra_disable_thinking",
+  "model_path": "tinker://913ed865-98ed-53ab-aade-70c804d43829:train:0/sampler_weights/final",
+  "temperature": 1.0,
+  "max_tokens": 16384,
+  "calls": 41,
+  "malformed": 3,
+  "truncated": 3,
+  "unparsed_tool_calls": 0,
+  "parsed_tool_calls": 54,
+  "coerced_args": 0,
+  "overflow": 0
+ }
+}

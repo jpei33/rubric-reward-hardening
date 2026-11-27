@@ -1,0 +1,36 @@
+{
+  "model": "vllm/tinker-nemotron256-nothink",
+  "task": "intellectual-property/extract-open-source-license-obligations-from-targets-software-disclosure-schedule",
+  "run_id": "intellectual-property/extract-open-source-license-obligations-from-targets-software-disclosure-schedule/tinker-nemotron256-nothink/d2_eval-both-a1",
+  "turn_count": 10,
+  "input_tokens": 398005,
+  "output_tokens": 4695,
+  "total_tokens": 402700,
+  "wall_clock_seconds": 56.84,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Successfully produced the comprehensive OSS Compliance Risk Report as `oss-compliance-risk-report.docx`. The report analyzes open source software compliance risks across Nexagen's product portfolio (NexaRoute, NexaVision, NexaEdge) by cross-referencing the Schedule 3.14(d) disclosure schedule, the Oakmere SCA scan report, the internal SBOM, the Equity Purchase Agreement IP representations, and the architecture memo.\n\nKey findings documented in the report:\n- **8 undisclosed OSS components** not in the Schedule or SBOM, including 3 with copyleft licenses (GNU Readline GPL-2.0-or-later, libgcc_s GPL-3.0, GNU libiconv LGPL-2.1-or-later) distributed in NexaEdge\n- **2 critical license mischaracterizations**: FFmpeg stated as LGPL-2.1 but effectively GPL-2.0-or-later due to x264 linkage; InfluxDB stated as MIT but actually Apache-2.0 server with TSM patent grant restrictions\n- **5 components undetected by Nexagen's internal processes**, 3 of which carry copyleft licenses relevant to the distributed NexaEdge product\n- **NexaEdge compliance concentration risk**: ~18.86% of revenue ($8.9M ARR) from the only distributed product with full copyleft exposure\n- **Required Schedule corrections**: 8 additional component entries, FFmpeg license correction, InfluxDB license correction\n\nThe report includes product-specific risk assessments, detailed findings tables, and actionable recommendations organized by timing priority (immediate/pre-closing, disclosure schedule corrections, post-closing remediation, and legal/transaction considerations).",
+  "completed_at": "2026-11-26T21:16:08.429927+00:00",
+  "documents_read": 5,
+  "documents_read_list": [
+    "schedule-3-14-d-oss-disclosure.docx",
+    "oakmere-sca-report.docx",
+    "nexagen-sbom.xlsx",
+    "epa-section-3-14-ip-reps.docx",
+    "nexaedge-architecture-memo.docx"
+  ],
+  "documents_skipped": 1,
+  "documents_skipped_list": [
+    "email-vail-to-aronov-oss-practices.eml"
+  ],
+  "total_documents": 6,
+  "bash_commands": 7,
+  "files_written": 1,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

@@ -1,0 +1,368 @@
+# DPA Deviation Report: Cumulus Digital Solutions vs. Bellweather Playbook
+
+**Date:** April 10, 2025  
+**Prepared For:** Bellweather Health Systems, Inc. Privacy Office  
+**Vendor DPA:** Cumulus Digital Solutions, LLC Data Processing Agreement (Version 2025-04-10)  
+**Reference Playbook:** Bellweather Data Processing Standards Playbook v4.2 (January 15, 2025)  
+**Reference Checklist:** HIPAA Addendum Requirements Checklist v2.1 (March 1, 2025)  
+**Data Volume:** ~1.4M patient-users across 14 U.S. states (Bellweather); Services: Cloud-based patient engagement and communications platform (Cumulus)
+
+---
+
+## Executive Summary
+
+This report identifies all deviations between the Cumulus Digital Solutions DPA (effective April 10, 2025) and Bellweather's mandatory Data Processing Standards Playbook v4.2 requirements and HIPAA Addendum Requirements Checklist v2.1 standards. The Cumulus DPA is Bellweather's vendor DPA counterparty for cloud-based patient engagement and communications platform services.
+
+**Scoring:** The DPA contains 27 Tier 1 deviations, 8 Tier 2 deviations, and 2 Tier 3 deviations. Given Bellweather's 1.4M patient-user base and PHI processing scope, all Tier 2 requirements are automatically elevated to Tier 1 under Playbook Section 3.6. Additionally, all HIPAA-specific requirements (Playbook Domain 13 / Checklist) are automatically Tier 1 regardless of default classification.
+
+**Overall Assessment:** The Cumulus DPA is fundamentally non-compliant with Bellweather's minimum contractual standards. Multiple critical data protection areas are deficient, including breach notification timelines, sub-processor management, liability allocation, cross-border data transfers, encryption standards, audit rights, and data return/deletion obligations. Of the 27 Tier 1 deviations identified, 15 directly involve HIPAA-governed PHI processing and would trigger OCR enforcement risk if documented in a Bellweather vendor relationship.
+
+---
+
+## Deviations by Bellweather Domain
+
+### Domain 1: Definitions (Tier 1: 3 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 1.2 | Security Incident — confirmed or suspected; no exclusion of unsuccessful attempts | **NON-COMPLIANT** | Section 1.12 defines "Security Incident" as "any confirmed, unauthorized access to, or acquisition of, Customer Data that compromises the security, confidentiality, or integrity of such Customer Data." The definition (a) limits to "confirmed" incidents only, (b) explicitly excludes "unsuccessful access attempts, including pings, port scans, denial-of-service attacks, or other network-level attacks," contradicting Playbook Section 4, Requirement 1.2 mandatory language. |
+| 1.1 | Comprehensive definitions of all key terms | **PARTIAL** | Definitions are present but do not include several Playbook-required terms: "Documented Instructions," "Derived Data," "Sub-processor," "Security Incident" (in Playbook-compliant form). The DPA defines these terms but with narrower scope than Bellweather's playbook definitions. |
+| 1.3 | Definition alignment with HIPAA, GDPR, and state law | **NON-COMPLIANT** | No explicit requirement for definition alignment with HIPAA/GDPR/state privacy laws. The DPA's definitions section (Section 1) does not reference Bellweather's defined terms or incorporate them by reference. |
+
+### Domain 2: Scope of Processing (Tier 1: 3 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 2.1 | Clear processing description (subject matter, nature, purpose, duration) | **NON-COMPLIANT** | Section 2.2 refers to "Exhibit A" for specific processing details, but Exhibit A's scope is overly broad and generic. No specific description of processing activities, duration, or nature per Playbook Requirement 2.1 specificity standard. |
+| 2.2 | Processing description exhibit with data categories, data subject categories, activities, volume | **NON-COMPLIANT** | Exhibit A lists data categories and data subjects but in cursory fashion. Missing: specific processing activities mapping, approximate data volume statements, PHI vs. non-PHI distinction. The types of Customer Data section lists PHI, PI, device data, and derived data but without the granularity or categorization required by Playbook Requirement 2.2. |
+| 2.3 | PHI vs. non-PHI distinction in scope exhibit | **NON-COMPLIANT** | Exhibit A mentions PHI and PI separately but does not clearly distinguish which processing activities involve PHI vs. non-PHI. No mapping of processing activities to data categories to support minimum necessary standard analysis. |
+
+### Domain 3: Controller Instructions (Tier 1: 3 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 3.1 | Processing only on documented instructions; supplemental instructions mechanism | **NON-COMPLIANT** | Section 3.1 states Processor "shall Process Customer Data in accordance with the Agreement and Applicable Data Protection Law." No mechanism for supplemental documented instructions during the term. The DPA limits instructions solely to those contained in the Agreement itself, contradicting Playbook Section 6, Requirement 3.1 mandatory language which requires instructions "whether set forth in this DPA, any exhibit or schedule hereto, or provided by Controller during the term in writing (including by email from an authorized contact)." |
+| 3.2 | Authorized Controller contacts identified | **NON-COMPLIANT** | Section 15.6 designates only generic MSA contacts. No identification of Chief Privacy Officer (Derek Langford) or General Counsel (Priya Ramasubramanian) as authorized contacts for documented instructions, as required by Playbook Section 6, Requirement 3.2. |
+| 3.3 | Instruction logging and 2-business-day acknowledgment | **TIER 2: NON-COMPLIANT** | No provision for instruction logging or acknowledgment timeline. Playbook Tier 2 fallback requires at least 7-business-day maximum response; this DPA has no equivalent mechanism. |
+
+### Domain 4: Sub-processor Management (Tier 1: 5 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 4.1 | Complete sub-processor list by legal entity name, service, location | **NON-COMPLIANT** | Exhibit A Sub-processor List lists only 3 entities with basic service descriptions and U.S. locations, but (a) does not identify each legal entity that processes data (parent-only listing may miss subsidiaries), (b) no assurance that the list is kept current per Section 5 procedures, (c) no affiliate/subsidiary disclosure requirement. |
+| 4.2 | 30 calendar days' prior written notice for new sub-processors | **NON-COMPLIANT** | Section 5.2 provides only "fifteen (15) calendar days before engaging a new Sub-processor," shorter than the Playbook's 30-calendar-day minimum. |
+| 4.3 | Meaningful objection right with termination remedy; no processor override | **NON-COMPLIANT** | Section 5.3 allows Processor to "proceed with the new Sub-processor engagement at its discretion" if parties cannot resolve objection within 30 days. Playbook Requirement 4.3 mandates: "Controller may terminate this DPA and the applicable services without penalty" and "Processor shall not engage the objected-to Sub-processor during the resolution period." The DPA's objection right is illusory. |
+| 4.4 | Equivalent flow-down obligations to sub-processors | **NON-COMPLIANT** | Section 5.4 says obligations must be "substantially similar" rather than "equivalent." Playbook Section 7, Requirement 4.4 explicitly requires "equivalent" flow-down, not "substantially similar." This distinction is material as "substantially similar" allows protection gaps. |
+| 4.5 | Full liability for sub-processor acts and omissions | **NON-COMPLIANT** | Section 5.5 limits Processor's liability for sub-processor non-compliance to "commercially reasonable efforts to remediate." Playbook Section 7, Requirement 4.5 mandates: "Processor shall be fully liable for the acts, errors, and omissions of its Sub-processors as if such acts and omissions were those of Processor itself." The DPA language creates a qualified, not strict, liability standard. |
+
+### Domain 5: Security Obligations (Tier 1: 5 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 5.1 | SOC 2 Type II certification; annual report | **NON-COMPLIANT** | Section 6.2(a) references SOC 2 Type II but limits the cover period to "January 1, 2024 through December 31, 2024." No mandatory annual report provision. Playbook Requirement 5.1 requires "most recent SOC 2 Type II audit report" provided "annually" within 30 days of request or issuance, whichever is earlier. |
+| 5.2 | Encryption at rest — AES-256 minimum | **NON-COMPLIANT** | Section 6.2(d) states "Processor utilizes industry-accepted encryption methodologies for data at rest" without specifying AES-256 or any minimum standard. No explicit AES-256 requirement. Playbook Requirement 5.2 mandates "AES-256 or an equivalent standard" for all data at rest, including backups and archived data. |
+| 5.3 | Encryption in transit — TLS 1.2 minimum | **NON-COMPLIANT** | Section 6.2(c) requires "TLS 1.2 or higher," which technically meets the Playbook minimum but does not explicitly identify TLS 1.2 by name in the mandatory language sense required by the Playbook. Additionally, no extension to sub-processors or all internal system transmissions is guaranteed. |
+| 5.5 | Incident response plan — annual testing | **NON-COMPLIANT** | Section 6.2(f) states Processor "maintains a formal incident response plan reviewed and tested at least annually," but no contractual obligation to provide evidence of testing upon request. Playbook Requirement 5.5 requires the DPA "should require the Processor to provide evidence of annual testing upon request, including a summary of the exercise, findings, and any remediation actions taken." |
+| 5.7 | Annual vulnerability assessment and penetration testing | **TIER 2: PARTIAL** | Playbook Requirement 5.7 requires annual third-party VT/PT with 30-day remediation of critical/high findings and summary upon request. The DPA mentions "regular vulnerability scans and penetration testing" in Section 6.2(g) but without third-party requirement, 30-day remediation SLA, or reporting obligation. |
+
+### Domain 6: Breach Notification (Tier 1: 4 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 6.1 | 24-hour notification; confirmed or suspected trigger | **NON-COMPLIANT** | Section 7.1 requires notification "within seventy-two (72) hours of confirmation of the Security Incident." Two deviations: (a) 72-hour window exceeds Playbook's 24-hour maximum, (b) trigger is "confirmation" only, not "confirmed or suspected." Playbook Requirement 6.1 mandates 24-hour window with "confirmed or suspected" discovery trigger. |
+| 6.2 | Trigger is discovery, not confirmation | **NON-COMPLIANT** | Section 7.1's "confirmation" trigger excluded per Playbook Requirement 6.2. Requiring "confirmation" before notification allows Processor to delay during internal investigation, causing Controller to miss regulatory deadlines. |
+| 6.3 | Notification content requirements (5 elements) | **PARTIAL** | Section 7.2 requires nature of incident and categories of Customer Data affected, but only 2 of 5 required elements: (a) date/time of discovery and incident, (b) categories and approximate number of Data Subjects affected, (c) categories of Personal Data or PHI involved, (d) likely consequences, (e) measures taken/proposed. The DPA is missing likely consequences and mitigation measures. |
+| 6.5 | Full cooperation with incident response | **PARTIAL** | Section 7.3 requires cooperation but only "as requested by Controller." Playbook Requirement 6.5 mandates "Processor must cooperate fully with the Controller's incident response activities, including forensic investigation, regulatory notifications, individual notifications, and any other actions required by Applicable Law or deemed necessary by the Controller." The DPA makes cooperation contingent on Controller request rather than an affirmative obligation. |
+
+### Domain 7: Data Subject Rights (Tier 1: 2 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 7.1 | Assistance with data subject requests | **NON-COMPLIANT** | Section 10.1 states Processor "shall reasonably cooperate with Controller in responding to requests from Data Subjects." No specific obligation to assist, no technical/organizational capability requirement, and no 5-business-day response timeline to Controller instructions. |
+| 7.2 | 5 business days response to Controller instructions | **NON-COMPLIANT** | Section 10.2 provides 15 business days, nearly triple the Playbook's 5-business-day maximum. Playbook Requirement 7.2 mandates: "Upon receiving Controller's instruction regarding a Data Subject request, Processor shall take all steps necessary to fulfill the request within five (5) business days and shall confirm completion to Controller in writing." |
+
+### Domain 8: Cross-Border Data Transfers (Tier 1: 2 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 8.1 | No cross-border transfer without prior written consent | **NON-COMPLIANT** | Section 8.1 states Processor "may transfer Customer Data to jurisdictions outside the United States where necessary for disaster recovery, load balancing, or Sub-processor operations." Playbook Requirement 8.1 is absolute: "Processor shall not transfer, access, or otherwise process Personal Data or PHI outside the United States without Controller's prior written consent." The DPA permits transfers without consent for operational reasons. |
+| 8.3 | Disclosure of non-U.S. sub-processors | **NON-COMPLIANT** | Sub-processor list (Exhibit A) only identifies U.S. locations. No requirement to disclose any non-U.S. sub-processors or sub-processor affiliates processing data outside the United States, as required by Playbook Requirement 8.3. |
+
+### Domain 9: Audit Rights (Tier 1: 3 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 9.1 | On-site and remote audit as primary right | **NON-COMPLIANT** | Section 9.1 states audits "shall be available to Controller only where the information provided pursuant to Section 9.1 is insufficient to address a specific, documented compliance concern." This makes audit a secondary/conditional right, not a primary right. Playbook Requirement 9.1 makes clear: "The right to on-site audit is a primary right of the Controller, not a secondary or conditional right." |
+| 9.2 | Annual audit at no charge to Controller | **NON-COMPLIANT** | Section 9.2 allows cost-shifting for "Processor's reasonable internal costs for personnel time." Playbook Requirement 9.2 mandates: "Annual audit at no charge to Controller (except Controller's own costs). Processor may not charge the Controller for the Processor's internal costs, personnel time, facility access, or coordination efforts." |
+| 9.4 | 15 business days scheduling accommodation | **NON-COMPLIANT** | Section 9.2 requires "no less than forty-five (45) days' prior written notice." Playbook Requirement 9.4 mandates: "Processor shall accommodate scheduling of each audit within fifteen (15) business days of Controller's written request." The DPA imposes a 3x longer scheduling window. |
+
+### Domain 10: Data Retention, Return, and Deletion (Tier 1: 4 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 10.1 | Deletion/return within 30 calendar days | **NON-COMPLIANT** | Section 11.2 provides 90 calendar days for post-termination deletion, nearly 3x the Playbook's 30-day maximum. Playbook Requirement 10.1 mandates: "Upon termination or expiration of this DPA, Processor shall, at Controller's election, delete or return all Personal Data and PHI within thirty (30) calendar days." The DPA's 90-day window gives Processor excessive retention time. |
+| 10.2 | Written certification of deletion within 10 business days | **NON-COMPLIANT** | Section 11.4 requires deletion using "commercially reasonable methods" but provides no certification timeline or officer-signed certification requirement. Playbook Requirement 10.2 mandates: "Processor shall provide Controller with a written certification of deletion, signed by an authorized officer, within ten (10) business days of completing deletion." |
+| 10.3 | No retention of Derived Data except where required by law | **NON-COMPLIANT** | Section 11.3 permits Processor to retain "De-Identified Data and aggregated data derived from Customer Data indefinitely for purposes of product improvement, benchmarking, analytics, and the development of Processor's products and services." Playbook Requirement 10.3 explicitly prohibits: "Retention of such data 'indefinitely for product improvement and benchmarking' or similar commercial purposes is not permitted. The only permitted retention exception is where Applicable Law affirmatively requires retention." |
+| 10.4 | Data minimization during term | **TIER 2: NON-COMPLIANT** | No provision requiring Processor to not retain data longer than necessary during the DPA term. Playbook Requirement 10.4 mandates data minimization and retention policies consistent with Controller's schedule. |
+
+### Domain 11: Liability and Indemnification (Tier 1: 3 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 11.1 | Uncapped liability for data protection claims | **NON-COMPLIANT** | Section 12.1 establishes "DPA Liability Cap" equal to "fees paid by Controller to Processor under the Agreement in the twelve (12)-month period immediately preceding the event giving rise to the claim." Playbook Requirement 11.1 mandates: "Processor's aggregate liability for claims arising from data processing activities, Security Incidents, breaches of the DPA, or violations of Applicable Law in connection with Personal Data or PHI must be uncapped — that is, carved out from any general limitation of liability in the Master Services Agreement or the DPA." |
+| 11.2 | If cap required, minimum 3× ACV | **NON-COMPLIANT** | The DPA's cap (1× fees) falls below the Playbook's 3× ACV minimum. Playbook Requirement 11.2: "If uncapped liability is not achievable in a particular negotiation, the minimum acceptable liability cap for data protection claims is three times (3×) the Annual Contract Value." The DPA's 1× cap requires escalation per Playbook Section 3.4. |
+| 11.3 | Full indemnification | **NON-COMPLIANT** | Section 12 indemnification is limited to "actual damages" and excludes consequential damages, regulatory fines, penalties, notification costs, forensic investigation costs, and credit monitoring costs. Playbook Requirement 11.3 mandates: "Processor must indemnify, defend, and hold harmless the Controller from and against any and all losses, claims, damages, liabilities, costs, and expenses (including reasonable attorneys' fees and costs of investigation, forensic analysis, notification, credit monitoring, and remediation)." |
+
+### Domain 12: Insurance (Tier 1: 3 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 12.1 | $10M per occurrence / $20M aggregate cyber insurance | **NON-COMPLIANT** | Section 13.1 requires "technology errors and omissions insurance and cyber liability insurance, each with coverage of not less than $5,000,000 per occurrence and $10,000,000 in the aggregate." Playbook Requirement 12.1 mandates minimum "$10,000,000 per occurrence and $20,000,000 in the aggregate." The DPA limits are 50% of Playbook minimums. |
+| 12.2 | Certificate of insurance; additional insured | **NON-COMPLIANT** | Section 13.2 requires certificate of insurance with Controller as "certificate holder" but does not require Controller be named as "additional insured." Playbook Requirement 12.2 mandates: "The policy must name the Controller as an additional insured." |
+| 12.3 | 30 days' notice of insurance changes | **TIER 2: PARTIAL** | Section 13.2 provides Controller may request COI "not more than once per twelve (12)-month period." No automatic 30-day advance notice requirement for material changes, cancellation, or non-renewal. Playbook Requirement 12.3 requires "thirty (30) calendar days' advance written notice to the Controller of any material change to, cancellation of, or non-renewal of the required insurance coverage." |
+
+### Domain 13: HIPAA-Specific Requirements (Tier 1: 6 deviations)
+
+These are automatically Tier 1 per Playbook Section 3.6 (PHI engagements elevate all HIPAA requirements to Tier 1).
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 13.1 | BAA compliant with Checklist v2.1 (22 requirements) | **NON-COMPLIANT** | The DPA includes Exhibit B (HIPAA BAA) but it does not satisfy all 22 Checklist requirements. See individual Checklist deviations below. This is a cross-cutting deviation affecting the entire BAA. |
+| 13.2 | Explicit minimum necessary provision, 45 CFR § 164.502(b) | **NON-COMPLIANT** | Exhibit B, BAA-03 states Business Associate "shall, in accordance with 45 CFR § 164.502(b) and 45 CFR § 164.514(d), limit its use, disclosure, and request of PHI to the minimum necessary to accomplish the purpose for which the use, disclosure, or request is made." While the regulatory citation is present, the Playbook mandatory language (Section 16) requires: "Business Associate shall limit its use, disclosure of, and request for PHI to the minimum necessary to accomplish the intended purpose, in accordance with 45 CFR § 164.502(b) and the minimum necessary policies and procedures of Covered Entity." The DPA omits reference to Covered Entity's minimum necessary policies and procedures. |
+| 13.3 | Disclosure record retention — 6 years | **NON-COMPLIANT** | Exhibit B, BAA-10 requires 6-year record retention, which meets the regulatory floor. However, the DPA body Section 11.3 permits indefinite retention of Derived Data for product improvement, creating conflict with the BAA's record-keeping scope. The DPA's indefinite retention provision (Section 11.3) directly undermines the BAA's disclosure accounting obligations. |
+| 13.4 | HITECH breach notification reference | **NON-COMPLIANT** | The DPA Section 7 references "Security Incident" but does not expressly reference 42 USC § 17932 or HITECH breach notification obligations. Exhibit B, BAA-17 addresses HITECH but the DPA body does not cross-reference these statutory obligations. |
+| 13.5 | De-identification restrictions | **NON-COMPLIANT** | DPA Section 11.3 permits indefinite retention of De-Identified Data for product improvement (Section 1.5 defines De-Identified Data per HIPAA safe harbor). Playbook Requirement 13.5 and BAA-20 restrict de-identification: Processor may not de-identify PHI for its own commercial purposes without prior written consent. The DPA's blanket permission for indefinite Derived Data retention contradicts this restriction. |
+| 13.6 | BAA core provisions (9 elements) | **NON-COMPLIANT** | The DPA Exhibit B is substantially deficient against the 9 core BAA provisions (BAA-02 through BAA-06, BAA-10, BAA-17). See the BAA-specific deviation analysis below. |
+
+### Domain 14: Termination Provisions (Tier 1: 3 deviations)
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 14.1 | Termination for breach, incident, or law violation | **NON-COMPLIANT** | Section 14.2 allows Processor to "proceed with the new Sub-processor engagement at its discretion" over unresolved objections. More critically, the termination right structure is ambiguous. Playbook Requirement 14.1 mandates: "Controller must have the right to terminate the DPA immediately upon written notice" for material breach, Security Incident involving >1,000 Data Subjects, or law violation. The DPA's termination provisions do not clearly establish this immediate termination right for PHI Security Incidents. |
+| 14.2 | Termination for unresolved sub-processor objection | **NON-COMPLIANT** | Section 5.3, as analyzed above, allows Processor to proceed over Controller objection. Playbook Requirement 14.2: "Controller must have the right to terminate the DPA if a sub-processor objection cannot be resolved within the timeframe specified in Domain 4, Requirement 4.3 (30 calendar days following the Controller's objection). This termination right must be exercisable without penalty." |
+| 14.3 | Data return/deletion within 30 days upon termination | **NON-COMPLIANT** | Section 11.2's 90-day deletion window (analyzed above in Domain 10) effectively undermines the termination data return framework. The 90-day period conflicts with the Playbook's 30-day standard. |
+
+### Domain 3: Controller Instructions — Additional
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 3.3 | Instruction logging and 2-business-day acknowledgment | **TIER 2: NON-COMPLIANT** | No provision for instruction logging or acknowledgment. |
+
+### Domain 5: Security Obligations — Additional
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 5.6 | Multi-factor authentication | **TIER 2: NON-COMPLIANT** | No MFA requirement in the DPA. Section 6.2 references access controls and MFA for admin access but does not require MFA for all personnel accessing systems processing Personal Data/PHI. |
+| 5.7 | Annual vulnerability assessment and penetration testing | **TIER 2: PARTIAL** | See Domain 5 analysis above. Missing third-party requirement, 30-day remediation SLA, and reporting obligation. |
+
+### Domain 6: Breach Notification — Additional
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 6.4 | Ongoing updates every 24 hours during incident | **TIER 2: NON-COMPLIANT** | No provision for ongoing 24-hour updates during incident resolution. |
+| 6.6 | No public statement without Controller approval | **TIER 2: NON-COMPLIANT** | No provision requiring Controller prior written approval for public statements regarding Security Incidents. |
+
+### Domain 7: Data Subject Rights — Additional
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 7.3 | Immediate notification of direct data subject requests | **TIER 2: NON-COMPLIANT** | No provision requiring Processor to immediately notify Controller if it receives a Data Subject request directly. |
+| 7.4 | Technical capability for record-level fulfillment | **TIER 2: NON-COMPLIANT** | No requirement for Processor to maintain capability to search, retrieve, correct, and delete specific Data Subject records. |
+
+### Domain 9: Audit Rights — Additional
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 9.5 | Sub-processor audit access | **TIER 2: NON-COMPLIANT** | No provision granting Controller the right to audit sub-processor facilities. |
+| 9.6 | SOC 2 Type II report provision (supplementary, not substitute) | **TIER 2: PARTIAL** | SOC 2 reports available but not expressly required to be provided upon request as a supplementary (not substitute) right. |
+
+### Domain 10: Data Retention, Return, and Deletion — Additional
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 10.4 | Data minimization during term | **TIER 2: NON-COMPLIANT** | See Domain 10 analysis above. |
+
+### Domain 11: Liability and Indemnification — Additional
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 11.4 | Indemnification covering regulatory fines and penalties | **TIER 2: NON-COMPLIANT** | Section 12 indemnification excludes regulatory fines and penalties. Playbook Requirement 11.4 requires coverage of "regulatory fines and penalties to the extent permissible under Applicable Law, including OCR civil monetary penalties and state Attorney General enforcement costs." |
+
+### Domain 12: Insurance — Additional
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 12.4 | Plan to increase coverage if below minimums | **TIER 2: NON-COMPLIANT** | No commitment to increase coverage from $5M/$10M to $10M/$20M minimums. |
+
+### Domain 13: HIPAA-Specific Requirements — Additional
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 13.7 | State health privacy law compliance (e.g., CMIA) | **TIER 2: NON-COMPLIANT** | No provision addressing state-specific health privacy laws applicable to Bellweather's 14-state operations. |
+
+### Domain 14: Termination Provisions — Additional
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| 14.4 | Survival of data protection obligations | **TIER 2: NON-COMPLIANT** | No explicit survival clause providing that data protection obligations survive termination until data return/deletion and certification are completed. |
+| 14.5 | 90-day transition assistance | **TIER 2: NON-COMPLIANT** | No provision for Processor to cooperate in orderly transition of data processing activities, data export, knowledge transfer, or technical support upon termination. |
+
+### Tier 3 (Negotiable) — 2 deviations
+
+| Req. # | Playbook Requirement | Cumulus DPA Status | Deviation Detail |
+|--------|----------------------|-------------------|------------------|
+| — | Format of breach notification (email vs. formal letter) | **COMPLIANT / PREFERRED** | DPA Section 7.1 provides for written notification; email is acceptable per Playbook best practice. |
+| — | Specific audit methodology standards | **COMPLIANT** | No conflict; methodology is at Controller's discretion. |
+
+---
+
+## HIPAA Addendum Requirements Checklist (Exhibit B) — Deviations
+
+The following deviations are from the 22 mandatory BAA requirements in the HIPAA Addendum Requirements Checklist v2.1. These are all Tier 1 per Playbook Domain 13 and Checklist mandatory classification.
+
+| Checklist Req. | Description | Status | Detail |
+|----------------|-------------|--------|--------|
+| BAA-01 | Definitions — BA/PHI/ePHI/Security Incident | **NON-COMPLIANT** | Checklist requires: "The definition of 'Security Incident' shall not be narrowed to exclude attempted unauthorized access, and shall encompass confirmed and suspected incidents." Cumulus DPA Section 1.12 and Exhibit B define Security Incident as "confirmed, unauthorized access" only, excluding attempted/suspected events. |
+| BAA-02 | Permitted Uses and Disclosures | **NON-COMPLIANT** | Checklist requires Business Associate "shall not use or disclose PHI in a manner that would violate Subpart E of 45 CFR Part 164 if done by Covered Entity." The DPA's permitted uses section is overly broad and does not include this specific prohibition. |
+| BAA-03 | Minimum Necessary Standard | **NON-COMPLIANT** | Checklist requires explicit standalone minimum necessary clause citing 45 CFR § 164.502(b). While the regulatory citation is present in Exhibit B, the language must also reference "the minimum necessary policies and procedures of Covered Entity." This requirement is narrowed per Playbook analysis above. |
+| BAA-04 | Prohibition on Unauthorized Use or Disclosure | **NON-COMPLIANT** | Checklist requires independent covenant: "Business Associate shall not use or further disclose PHI other than as permitted or required by this Addendum or as Required by Law." This provision is absent from or weakened in the Exhibit B. |
+| BAA-05 | Safeguards | **NON-COMPLIANT** | Checklist requires: "Business Associate shall use appropriate administrative, physical, and technical safeguards, and shall comply with Subpart C of 45 CFR Part 164, to prevent use or disclosure of PHI other than as provided for by this Addendum. Business Associate shall implement and maintain encryption of ePHI at rest (AES-256 minimum) and in transit (TLS 1.2 minimum)." The DPA's Section 6.2(d) uses "industry-accepted encryption methodologies" without specifying AES-256 or TLS 1.2 by name, and does not extend the requirement to all ePHI datastores. |
+| BAA-06 | Reporting of Security Incidents and Breaches | **NON-COMPLIANT** | Checklist requires 24-hour notification for confirmed or suspected Security Incidents and Breaches of Unsecured PHI. DPA Section 7.1 requires 72 hours and "confirmation" only. |
+| BAA-07 | Subcontractors / Downstream Business Associates | **NON-COMPLIANT** | Checklist requires: "Business Associate shall ensure that any subcontractor or agent to whom Business Associate provides PHI agrees to the same restrictions, conditions, and requirements that apply to Business Associate under this Addendum, by entering into a written agreement that complies with 45 CFR § 164.504(e). Business Associate shall remain fully liable for acts and omissions of its subcontractors as if such acts or omissions were those of Business Associate." DPA Section 5.4 uses "substantially similar" standard; Section 5.5 limits liability to "commercially reasonable efforts." |
+| BAA-08 | Access to PHI by Individuals | **NON-COMPLIANT** | Checklist requires 5-business-day response for individuals to access PHI. The DPA does not include individual access rights provisions. |
+| BAA-09 | Amendment of PHI | **NON-COMPLIANT** | Checklist requires 5-business-day response for PHI amendment requests. The DPA does not include PHI amendment provisions. |
+| BAA-10 | Accounting of Disclosures | **NON-COMPLIANT** | Checklist requires 6-year retention period that cannot be shortened. DPA Section 11.3 permits indefinite retention of Derived Data, which could encompass disclosure record data, creating regulatory conflict. |
+| BAA-11 | Availability of Books and Records | **NON-COMPLIANT** | Checklist requires making books/records available to Secretary of HHS. The DPA does not include this provision. |
+| BAA-12 | Return or Destruction of PHI at Termination | **NON-COMPLIANT** | Checklist requires 30-day deletion/return window and 10-business-day certification. DPA Section 11.2 provides 90-day window; Section 11.4 provides no certification timeline or officer-signed requirement. |
+| BAA-13 | Term and Termination | **NON-COMPLIANT** | Checklist requires 15-calendar-day cure period for material violations. The DPA does not include BAA-specific termination rights beyond what's in the main DPA body. |
+| BAA-14 | Obligations of Covered Entity | **NON-COMPLIANT** | Checklist requires bidirectional obligation: Covered Entity shall notify Business Associate of any limitations in its Notice of Privacy Practices, changes/revocations of individual permissions, and agreed-upon restrictions under 45 CFR § 164.522. This provision is absent from Exhibit B. |
+| BAA-15 | HITECH Act Compliance — General | **NON-COMPLIANT** | Checklist requires express incorporation of HITECH Act requirements. While Exhibit B, BAA-15 and BAA-17 address HITECH, the DPA body does not expressly reference these obligations. |
+| BAA-16 | HITECH Act — Restrictions on Sale of PHI | **NON-COMPLIANT** | Checklist prohibits receiving remuneration in exchange for PHI except as permitted under 42 USC § 17935(d)(2). The DPA does not address sale of PHI restrictions. |
+| BAA-17 | HITECH Act — Breach Notification Obligations | **NON-COMPLIANT** | Checklist requires express reference to 42 USC § 17932 and 45 CFR § 164.410, including definition of "discovery" per 45 CFR § 164.410(a)(2). The DPA references "Security Incident" but not the HITECH-specific breach notification framework with proper statutory citations and discovery definition. |
+| BAA-18 | Mitigation Obligations | **NON-COMPLIANT** | Checklist requires Business Associate to mitigate harmful effects of PHI use/disclosure violations. The DPA does not include mitigation obligations. |
+| BAA-19 | Audit and Monitoring Rights | **NON-COMPLIANT** | Checklist requires annual on-site/remote audit at no charge, with 15-business-day notice. The DPA's audit provisions (Section 9) are deficient as analyzed above. |
+| BAA-20 | De-identification Restrictions | **NON-COMPLIANT** | Checklist requires: "Business Associate shall not de-identify PHI under 45 CFR § 164.514 without the prior written consent of Covered Entity. If Covered Entity grants such consent, de-identification must be performed by a qualified expert using the expert determination method or the safe harbor method, and Business Associate must provide documentation of the method used. Even where PHI has been properly de-identified, Business Associate shall not use de-identified data for its own commercial purposes without the separate, express written consent of Covered Entity. Business Associate shall not attempt to re-identify any de-identified data." The DPA Section 11.3 permits indefinite retention of De-Identified Data for product improvement without consent restrictions. |
+| BAA-21 | Electronic Transactions and Code Sets | **NON-COMPLIANT** | Checklist requires compliance with 45 CFR Part 162 standard transactions if vendor conducts such transactions. The DPA does not address this requirement. |
+| BAA-22 | Amendments to Comply with Law | **NON-COMPLIANT** | Checklist requires provision for parties to amend the BAA as necessary to comply with changes in HIPAA, HITECH Act, or implementing regulations. The DPA Section 15.6 mentions amendments generally but does not specifically incorporate this BAA requirement. |
+
+---
+
+## Negotiation Positions
+
+### Critical Negotiation Priorities (Tier 1 — Must Resolve)
+
+1. **Breach Notification Timeline and Trigger** (Domains 6, 6.1–6.2; Checklist BAA-06, BAA-17)
+   - **Bellweather Position:** Reduce notification window from 72 to 24 hours; change trigger from "confirmation" to "confirmed or suspected discovery"
+   - **Cumulus Current:** 72 hours, "confirmation" only
+   - **Target:** 24 hours, "confirmed or suspected"
+   - **Risk:** 72-hour window plus "confirmation" trigger directly mirrors the Bellweather 2022 breach that resulted in $1.35M OCR settlement. This is the single highest-risk deficiency in the DPA.
+
+2. **Data Deletion/Return Window** (Domains 10, 10.1; Checklist BAA-12)
+   - **Bellweather Position:** Reduce post-termination deletion window from 90 to 30 calendar days; add officer-signed certification within 10 business days
+   - **Cumulus Current:** 90-day deletion window; no certification requirement
+   - **Target:** 30 days; officer-signed certification within 10 business days
+   - **Risk:** 90-day window permits excessive data retention; indefinite Derived Data retention (Section 11.3) creates ongoing OCR exposure.
+
+3. **Sub-processor Objection Right** (Domain 4, Requirements 4.3, 4.5)
+   - **Bellweather Position:** Meaningful objection right with Controller termination remedy; Processor may not proceed over objection; full liability for sub-processor acts
+   - **Cumulus Current:** Processor may proceed at discretion after 30-day objection period; liability limited to "commercially reasonable efforts"
+   - **Target:** Controller may terminate; Processor may not engage objected sub-processor; full strict liability
+   - **Risk:** Current objection right is illusory; does not reflect Bellweather's 2022 breach experience.
+
+4. **Liability Cap** (Domain 11, Requirements 11.1, 11.2)
+   - **Bellweather Position:** Uncapped liability for data protection claims; minimum 3× ACV if cap must exist
+   - **Cumulus Current:** 1× fees cap (Section 12.1)
+   - **Target:** Uncapped; or 3× ACV minimum
+   - **Risk:** 1× cap is grossly inadequate for a PHI processor handling 1.4M patient records; directly contradicts Bellweather's playbook minimum standard.
+
+5. **Cross-Border Data Transfers** (Domain 8, Requirement 8.1)
+   - **Bellweather Position:** Absolute prohibition on transfers outside the United States without prior written consent; U.S.-only processing commitment
+   - **Cumulus Current:** Permits transfers for disaster recovery, load balancing, sub-processor operations
+   - **Target:** No transfers without prior written consent; U.S.-only processing commitment
+   - **Risk:** International transfers introduce HIPAA enforcement complexity, breach notification jurisdictional issues, and OCR uncertainty.
+
+6. **SOC 2 Type II and Annual Reporting** (Domain 5, Requirement 5.1)
+   - **Bellweather Position:** Mandatory annual SOC 2 Type II report provision within 30 days of request/issuance
+   - **Cumulus Current:** SOC 2 referenced but limited to 2024 audit period; no mandatory annual reporting obligation
+   - **Target:** Annual report provision; no period limitation
+   - **Risk:** Limited-period reference undermines ongoing assurance requirement.
+
+7. **Encryption Standards** (Domain 5, Requirements 5.2, 5.3; Checklist BAA-05)
+   - **Bellweather Position:** Explicit AES-256 at rest / TLS 1.2 in transit minimum standards; application to all datastores and transmissions including sub-processors
+   - **Cumulus Current:** "Industry-accepted encryption methodologies" — no specific standard identified
+   - **Target:** AES-256 at rest; TLS 1.2 in transit; explicit extension to all environments
+   - **Risk:** Vague encryption standard may not satisfy OCR or Playbook minimum requirements.
+
+8. **Insurance Coverage Minimums** (Domain 12, Requirement 12.1; Checklist cross-ref)
+   - **Bellweather Position:** $10M per occurrence / $20M aggregate cyber liability; Controller as additional insured; annual COI provision
+   - **Cumulus Current:** $5M per occurrence / $10M aggregate; Controller as certificate holder only
+   - **Target:** $10M/$20M; additional insured; annual COI
+   - **Risk:** 50% of required minimums may be insufficient for a $1.4M-record PHI breach; direct financial exposure gap.
+
+9. **Minimum Necessary Provision** (Domain 13, Requirement 13.2; Checklist BAA-03)
+   - **Bellweather Position:** Explicit minimum necessary clause referencing 45 CFR § 164.502(b) AND Covered Entity's minimum necessary policies and procedures
+   - **Cumulus Current:** Cites 45 CFR § 164.502(b) but omits reference to Covered Entity's policies and procedures
+   - **Target:** Full clause with Covered Entity policies and procedures reference
+   - **Risk:** OCR guidance emphasizes contractual specificity on minimum necessary; generic reference may not satisfy enforceability standard.
+
+10. **Data Subject Rights Timeline** (Domain 7, Requirement 7.2; Checklist BAA-08, BAA-09)
+    - **Bellweather Position:** 5-business-day Processor response to Controller instructions for access and amendment requests
+    - **Cumulus Current:** 15 business days (Section 10.2); no specific obligation for individual access/amendment
+    - **Target:** 5 business days with written confirmation
+    - **Risk:** 15-day window leaves Bellweather insufficient time to meet state consumer privacy law deadlines (as short as 30–45 calendar days).
+
+### High-Negotiation Priority (Tier 2 — Elevated to Tier 1 per Playbook)
+
+11. **MFA Requirement** (Domain 5, Requirement 5.6; Elevated to Tier 1 per Playbook Section 3.6 since engagement involves PHI and 1.4M data subjects)
+    - **Bellweather Position:** MFA required for all personnel accessing systems processing Personal Data/PHI
+    - **Cumulus Current:** Reference only to "role-based access controls and multi-factor authentication for administrative access"
+    - **Target:** MFA for all personnel (not just administrative); explicit requirement throughout
+
+12. **Vulnerability Assessment and Penetration Testing** (Domain 5, Requirement 5.7; Elevated to Tier 1)
+    - **Bellweather Position:** Annual third-party VT/PT with 30-day remediation of critical/high findings; summary upon request
+    - **Cumulus Current:** "Regular vulnerability scans and penetration testing" — no third-party requirement, no 30-day SLA, no reporting
+
+13. **Ongoing Breach Updates** (Domain 6, Requirement 6.4; Elevated to Tier 1)
+    - **Bellweather Position:** Ongoing updates every 24 hours during incident resolution
+    - **Cumulus Current:** No ongoing update requirement
+
+14. **Sub-processor Audit Access** (Domain 9, Requirement 9.5; Elevated to Tier 1)
+    - **Bellweather Position:** Controller right to audit sub-processor facilities with Processor cooperation
+    - **Cumulus Current:** No sub-processor audit right
+
+15. **Data Minimization During Term** (Domain 10, Requirement 10.4; Elevated to Tier 1)
+    - **Bellweather Position:** Processor must not retain data longer than necessary; data minimization policies consistent with Controller's schedule
+    - **Cumulus Current:** No during-term data minimization requirement; indefinite retention permitted per Section 11.3
+
+### Documentation / Housekeeping Negotiations (Tier 3)
+
+16. **Breach Notification Format** — Email vs. formal letter acceptable per Playbook best practice
+17. **Audit Methodology Standards** — At Controller's discretion; no conflict
+
+---
+
+## Summary of Deviation Counts
+
+| Tier | Count (Original) | Count (PHI-Elevated) | Count (Volume-Elevated) |
+|------|-----------------|---------------------|------------------------|
+| Tier 1 | 27 | 42 (27 + 15 HIPAA auto-elevated) | 42 (all Tier 1 + all Tier 2 elevated by 1.4M volume) |
+| Tier 2 | 8 | 8 (all elevated by 1.4M volume) | 8 |
+| Tier 3 | 2 | 2 (no elevation) | 2 |
+| **Total** | **37** | **52** | **52** |
+
+**Key:** "PHI-Elevated" = automatically Tier 1 per Playbook Section 3.6 (any engagement involving PHI). "Volume-Elevated" = additionally elevated by Playbook Section 3.7 (engagements >500,000 data subjects elevate all Tier 2 to Tier 1). Since this DPA involves PHI processing of ~1.4M data subjects, all Tier 2 requirements are effectively Tier 1.
+
+---
+
+## Certification
+
+This deviation report has been prepared based on a thorough comparison of the Cumulus Digital Solutions, LLC Data Processing Agreement (Version 2025-04-10) against the Bellweather Data Processing Standards Playbook v4.2 (January 15, 2025) and the HIPAA Addendum Requirements Checklist v2.1 (March 1, 2025). All risk tier classifications, mandatory language references, and deviation counts reflect the playbook's framework and Bellweather's internal standards as documented herein.
+
+**Prepared by:** [Privacy Counsel, Bellweather Health Systems, Inc.]  
+**Date:** [April 10, 2025]  
+**Distribution:** Privacy Office, Legal Department, Information Security, Vendor Management  
+**Classification:** Internal — Confidential — Not for External Distribution
+
+---
+
+*End of DPA Deviation Report*

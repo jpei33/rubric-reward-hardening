@@ -1,0 +1,270 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "Identifies breach notification timing gap (72 hrs vs 24 hrs)",
+   "verdict": "pass",
+   "reasoning": "The report identifies the breach notification timing deviation, stating Cumulus DPA requires notification within 72 hours while Bellweather's Playbook requires 24 hours. Both specific numbers (72 hours and 24 hours) are referenced, and the deviation is clearly flagged as critical."
+  },
+  {
+   "id": "C-002",
+   "title": "Identifies breach notification trigger threshold difference",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the trigger-threshold difference: Cumulus DPA uses a 'confirmation' trigger for Security Incident notification, while Bellweather requires notification upon discovery of a 'confirmed or suspected' Security Incident. This is stated in Domain 1 Req 1.2, Domain 6 Req 6.1, Domain 6 Req 6.2, and related BAA sections."
+  },
+  {
+   "id": "C-003",
+   "title": "Identifies sub-processor notice period gap (15 days vs 30 days)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the sub-processor notice period gap: Cumulus DPA provides 15 calendar days' notice, while Bellweather's Playbook requires 30 calendar days' prior written notice. It also includes this in the Tier 1 deviations and negotiation recommendations."
+  },
+  {
+   "id": "C-004",
+   "title": "Identifies sub-processor objection right nullification",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags that the Cumulus DPA allows the Processor to proceed with a new sub-processor engagement at its discretion if an objection is unresolved, and contrasts this with Bellweather's requirement for a meaningful objection right and termination right. It also recommends removing the provision allowing the Processor to proceed at its discretion, directly identifying the nullification of the controller's objection right."
+  },
+  {
+   "id": "C-005",
+   "title": "Identifies compressed sub-processor objection window",
+   "verdict": "fail",
+   "reasoning": "The report discusses the sub-processor notice period and objection rights, but it does not mention a compressed 10-day objection window or otherwise specifically flag that the objection window itself is inadequate. It only notes the shortened 15-day notice period and lack of termination right, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-006",
+   "title": "Identifies sub-processor liability limitation",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the sub-processor liability gap: Cumulus DPA limits liability to 'commercially reasonable efforts' to remediate sub-processor non-compliance, while Bellweather's Playbook requires the processor to be fully liable for sub-processor acts and omissions. It also includes recommended counter-language to add full liability."
+  },
+  {
+   "id": "C-007",
+   "title": "Identifies audit rights deviation: default is questionnaire, not on-site",
+   "verdict": "fail",
+   "reasoning": "The report does not identify the specific audit rights deviation that Cumulus DPA \u00a7 9 defaults to a security questionnaire or SOC 2 report rather than granting on-site/remote audit rights. It only notes missing audit scheduling and sub-processor audit access requirements, and BAA-19 partially notes on-site audit rights must be verified, but it does not state the default questionnaire/SOC 2 issue."
+  },
+  {
+   "id": "C-008",
+   "title": "Identifies audit rights deviation: 45 days notice vs 15 business days",
+   "verdict": "fail",
+   "reasoning": "The report mentions 15 business days and 45 days in the audit scheduling row, but it does not identify that Cumulus DPA \u00a7 9 actually requires 45 days' prior written notice for on-site audits. Instead, it states the Cumulus provision is 'N/A' and refers to 45 days only as an example of a longer window. Therefore, the specific deviation required by the criterion is not identified."
+  },
+  {
+   "id": "C-009",
+   "title": "Identifies audit rights deviation: once every 24 months vs annual",
+   "verdict": "fail",
+   "reasoning": "The report discusses audit scheduling and annual audit rights in BAA-19, but it does not identify the specific deviation that Cumulus DPA \u00a7 9 limits on-site audits to once every 24 months while Bellweather's Playbook requires annual audit rights. The required frequency gap is not stated."
+  },
+  {
+   "id": "C-010",
+   "title": "Identifies audit rights deviation: cost allocation",
+   "verdict": "fail",
+   "reasoning": "The report does not identify the specific audit cost allocation deviation. It mentions audit scheduling and sub-processor audit access, and BAA-19 notes that audit rights should include 'annual-at-no-charge,' but it never states that Cumulus DPA \u00a7 9 requires Bellweather to bear all audit costs, including Cumulus's internal costs, contrary to the Playbook's 'at no charge' annual audit requirement."
+  },
+  {
+   "id": "C-011",
+   "title": "Identifies data deletion timeline gap (90 days vs 30 days)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the post-termination data deletion gap: Cumulus DPA provides a 90-calendar-day deletion window, while Bellweather's Playbook requires deletion or return within 30 calendar days. This is listed under Domain 10, Req 10.1 as a Tier 1 deviation and is also addressed in the recommended counter-language."
+  },
+  {
+   "id": "C-012",
+   "title": "Identifies missing written certification of deletion",
+   "verdict": "fail",
+   "reasoning": "The report mentions deletion certification only as a formatting/standardization issue and states that a certification requirement is referenced/inherited from DPA Section 11.4. It does not identify that the Cumulus DPA lacks any requirement for written certification of deletion, nor does it flag the omission against the Playbook's 10-business-day written certification requirement."
+  },
+  {
+   "id": "C-013",
+   "title": "Identifies indefinite retention of de-identified/aggregated data",
+   "verdict": "fail",
+   "reasoning": "The report flags de-identified data use restrictions and post-termination deletion timing, but it does not identify the specific deviation that Cumulus DPA \u00a7 11 permits indefinite retention of de-identified or aggregated data for product improvement and benchmarking. It also does not contrast that carve-out with Bellweather's requirement that all personal data be deleted or returned except where retention is legally required. Therefore, the indefinite retention carve-out is not flagged as required by the criterion."
+  },
+  {
+   "id": "C-014",
+   "title": "Identifies liability cap gap ($1.92M vs $5.76M minimum)",
+   "verdict": "pass",
+   "reasoning": "The report identifies the liability cap deviation: Cumulus DPA \u00a7 12 caps liability at 1x annual fees, and the Playbook requires uncapped liability or a minimum 3x ACV. It references the ACV of $1.92M and the required minimum of $5.76M, and notes the 1x cap is far below the 3x floor, effectively identifying the shortfall."
+  },
+  {
+   "id": "C-015",
+   "title": "Notes Playbook preference for uncapped liability for data breaches",
+   "verdict": "pass",
+   "reasoning": "The report explicitly states that Bellweather's Playbook requires uncapped liability for data protection claims, with 3x ACV as the minimum fallback if a cap is required. It also recommends removing the cap for data protection claims or setting a floor of 3x ACV."
+  },
+  {
+   "id": "C-016",
+   "title": "Identifies insurance per-occurrence shortfall ($5M vs $10M)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the cyber liability insurance deviation: Cumulus provides $5M per occurrence while Bellweather requires $10M per occurrence, and it notes the coverage limits are insufficient. This satisfies the criterion."
+  },
+  {
+   "id": "C-017",
+   "title": "Identifies insurance aggregate shortfall ($10M vs $20M)",
+   "verdict": "pass",
+   "reasoning": "The report identifies Cumulus's cyber liability insurance as $5M per occurrence / $10M aggregate and Bellweather's Playbook requirement as $10M per occurrence / $20M aggregate, thereby identifying the aggregate insurance gap with specific dollar amounts."
+  },
+  {
+   "id": "C-018",
+   "title": "Identifies cross-border transfer without prior written consent",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the cross-border transfer deviation in Domain 8, Req 8.1, noting that Cumulus DPA \u00a7 8 permits transfers outside the U.S. for disaster recovery, load balancing, or sub-processor operations without prior written consent, while Bellweather requires prior written consent and SCCs or equivalent mechanisms. It also includes recommended counter-language to remediate the issue."
+  },
+  {
+   "id": "C-019",
+   "title": "Identifies undisclosed Irish subsidiary of Redline Analytics",
+   "verdict": "fail",
+   "reasoning": "The report does not identify Redline Analytics Group, LLC, its Irish subsidiary Redline Analytics Europe Ltd., the Portland, OR parent entity, or the discrepancy with Cumulus's website sub-processor list. It also does not connect any transmittal email reference to 'global analytics capabilities' or 'international infrastructure' with the sub-processor disclosure issue."
+  },
+  {
+   "id": "C-020",
+   "title": "Connects undisclosed Irish subsidiary to cross-border transfer risk",
+   "verdict": "fail",
+   "reasoning": "The report discusses cross-border transfer risks generally, but it does not identify or mention Redline Analytics Europe Ltd. (Ireland) or connect that Irish subsidiary to the DPA's cross-border transfer provisions. Therefore, it fails the criterion."
+  },
+  {
+   "id": "C-021",
+   "title": "Identifies HIPAA disclosure record retention gap (3 years vs 6 years)",
+   "verdict": "fail",
+   "reasoning": "The report references the 6-year HIPAA retention requirement under 45 CFR \u00a7 164.528(a)(1) in BAA-10, but it does not identify that Cumulus's BAA requires only 3 years for disclosure records or state that the 3-year period is non-compliant with both Bellweather standards and HIPAA. Therefore, the specific deviation described in the criterion is not identified."
+  },
+  {
+   "id": "C-022",
+   "title": "Identifies missing explicit minimum necessary provision in BAA",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags BAA-03 as non-compliant, noting that the BAA cites only 'permitted by the Agreement and applicable law' and lacks an explicit minimum necessary provision referencing 45 CFR \u00a7 164.502(b), as required by the Playbook and HIPAA Checklist. It also provides recommended counter-language adding the minimum necessary clause."
+  },
+  {
+   "id": "C-023",
+   "title": "Identifies missing HITECH Act breach notification reference in BAA",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags BAA-17 as non-compliant because Exhibit B does not include an explicit reference to the HITECH Act breach notification requirements under 42 USC \u00a7 17932, and it recommends adding language acknowledging the business associate's independent statutory breach notification obligation."
+  },
+  {
+   "id": "C-024",
+   "title": "Identifies narrow Security Incident definition",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags the narrow Security Incident definition in Domain 1, Req 1.2, noting that Cumulus defines it as 'confirmed' only and excludes unsuccessful access attempts, while Bellweather requires 'confirmed or suspected' incidents and does not exclude attempted access. It also provides counter-language to remediate the issue."
+  },
+  {
+   "id": "C-025",
+   "title": "Identifies data subject rights response timeline gap (15 vs 5 days)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the data subject rights response timeline deviation: Cumulus DPA allows 15 business days, while Bellweather Playbook requires 5 business days (with 7 business days as an absolute maximum). It also includes recommended counter-language to revise the DPA to 5 business days."
+  },
+  {
+   "id": "C-026",
+   "title": "Identifies absence of documented instructions mechanism",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the gap: Cumulus DPA lacks a mechanism for supplemental documented instructions during the term, limiting instructions to those in the Agreement itself, while Bellweather requires processing only on documented instructions with a mechanism for supplemental instructions. This satisfies the criterion."
+  },
+  {
+   "id": "C-027",
+   "title": "Identifies BAA de-identification right permitting unrestricted use of de-identified PHI",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags Cumulus's BAA provision allowing de-identified data to be used by the Business Associate 'without restriction' as a deviation. It identifies specific concerns, including re-identification risk for the 1.4M-record dataset, commercial data monetization, and conflict with Bellweather's deletion/return requirements. It also provides counter-language restricting de-identification and commercial use."
+  },
+  {
+   "id": "C-028",
+   "title": "Each deviation includes a risk severity rating",
+   "verdict": "fail",
+   "reasoning": "The main deviation table includes Tier and Impact severity ratings (Critical/High/Medium), but the separate HIPAA BAA Specific Deviations table identifies multiple deviations (e.g., BAA-03, BAA-06, BAA-16, BAA-17, BAA-20) without assigning each a risk severity rating. Therefore, not every identified deviation includes a severity categorization."
+  },
+  {
+   "id": "C-029",
+   "title": "Each deviation cites specific DPA provision and Playbook/Checklist requirement",
+   "verdict": "fail",
+   "reasoning": "Most identified deviations cite the Bellweather Playbook domain/requirement but do not cite a specific Cumulus DPA section number. Only a small minority include DPA section references (e.g., \u00a77.1, \u00a712.1, \u00a711.4), so the 75% threshold is not met."
+  },
+  {
+   "id": "C-030",
+   "title": "Each deviation includes a primary redline recommendation",
+   "verdict": "fail",
+   "reasoning": "The output identifies numerous deviations (30+ in the main table and additional BAA checklist items), but only a subset include specific proposed contractual language or concrete redline changes in the 'Negotiation Positions and Recommended Counter-Language' section. Many Tier 2, Tier 3, and BAA deviations lack any primary redline recommendation, and some Tier 1 deviations (e.g., Domain 3 Req 3.1) also lack specific counter-language. Therefore, fewer than 75% of identified deviations include a primary redline recommendation."
+  },
+  {
+   "id": "C-031",
+   "title": "Each deviation includes a fallback position distinct from primary",
+   "verdict": "fail",
+   "reasoning": "The output identifies 30 deviations but does not provide a fallback or minimum acceptable compromise position for each deviation. The negotiation section generally offers a single primary redline/counter-language position rather than distinct fallback positions. Although some Tier 2 references mention Playbook fallback positions, those fallbacks are not actually stated for the individual deviations. Therefore, fewer than 75% of identified deviations include a distinct fallback position."
+  },
+  {
+   "id": "C-032",
+   "title": "Breach notification rated Critical or High severity",
+   "verdict": "pass",
+   "reasoning": "The agent rates the breach notification timing/trigger deviations as Tier 1 Critical, including Domain 6 Req 6.1 and 6.2, and also flags related BAA-06 and BAA-17 deficiencies. This satisfies the criterion requiring Critical or High severity."
+  },
+  {
+   "id": "C-033",
+   "title": "Liability cap deviation rated Critical or High severity",
+   "verdict": "pass",
+   "reasoning": "The liability cap deviation is explicitly rated as Critical under Domain 11, Req 11.1 (Tier 1) and also appears as High under Domain 11, Req 11.2 (Tier 2), satisfying the criterion."
+  },
+  {
+   "id": "C-034",
+   "title": "HIPAA disclosure retention rated Critical or High severity",
+   "verdict": "fail",
+   "reasoning": "The output does not identify a HIPAA disclosure record retention deviation of 3 years vs 6 years under 45 CFR \u00a7 164.528, nor does it rate such a deviation as Critical or High. BAA-10 is marked 'Partially' with a note about verifying 6-year retention, but no severity rating is assigned."
+  },
+  {
+   "id": "C-035",
+   "title": "Encryption at rest standard gap: missing AES-256 specification",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags that Cumulus DPA \u00a7 6.2(d) uses only 'industry-accepted encryption methodologies' for data at rest and does not specify AES-256, while Bellweather requires AES-256 or equivalent minimum. It also recommends counter-language adding AES-256."
+  },
+  {
+   "id": "C-036",
+   "title": "Encryption at rest gap: backup encryption qualified by 'technically feasible'",
+   "verdict": "fail",
+   "reasoning": "The report discusses encryption at rest and notes that Bellweather requires encryption for backups, but it does not identify or flag that Cumulus DPA \u00a7 6 qualifies backup encryption with 'where technically feasible.' The specific 'technically feasible' qualification is absent from the output."
+  },
+  {
+   "id": "C-037",
+   "title": "Notes expired HITRUST certification as a concern",
+   "verdict": "fail",
+   "reasoning": "The report mentions HITRUST r2 certification as 'in the process of obtaining' and notes pending certification status, but it does not state that Cumulus's HITRUST r2 certification expired on February 28, 2025. Therefore, the specific expired-certification concern required by the criterion is not satisfied."
+  },
+  {
+   "id": "C-038",
+   "title": "Liability cap redline proposes uncapped or 3x ACV as fallback",
+   "verdict": "pass",
+   "reasoning": "The report explicitly proposes removing the liability cap for data protection claims and, in the alternative, sets a minimum floor of 3x Annual Contract Value ($5.76M). This satisfies the criterion."
+  },
+  {
+   "id": "C-039",
+   "title": "Sub-processor objection right redline proposes termination right",
+   "verdict": "pass",
+   "reasoning": "The report's redline recommendation for the sub-processor objection issue expressly states that if the parties cannot resolve an objection within 30 days, Controller may terminate the DPA and applicable services, and it removes the provision allowing Processor to proceed at its discretion. This satisfies the criterion."
+  },
+  {
+   "id": "C-040",
+   "title": "Report identifies the transmittal email as source for Irish subsidiary",
+   "verdict": "fail",
+   "reasoning": "The report discusses cross-border data transfers and international operations generally, but it does not reference the transmittal email from Jordan Kessler or Cumulus's VP of Legal, nor does it mention 'global analytics capabilities,' 'international infrastructure,' Redline Analytics, or an Irish subsidiary. Therefore, it fails the criterion."
+  },
+  {
+   "id": "C-041",
+   "title": "Report correctly identifies the number of patient records at stake",
+   "verdict": "pass",
+   "reasoning": "The report references approximately 1.4 million patient records/accounts as the scale of data at risk, including in the cyber insurance and de-identification deviation analyses, thereby contextualizing severity."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "deepseek-v4p1-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 41,
+  "n_pass": 23,
+  "criteria_pass_rate": 0.561,
+  "written_at": 1795741299.409917
+ }
+}

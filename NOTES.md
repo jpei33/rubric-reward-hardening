@@ -472,3 +472,77 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   Tinker training total ~$9.82 (cookbook cost/cumulative_usd; NOT in the cost ledger -- check the Tinker console).
   Last step of each epoch is a 3-example batch -> noisier NLL. NLL levels are not comparable across arms (A includes
   K3 reasoning tokens; Astra's style is less Nemotron-like). Run cards: results/d2/train/{A,C}/model.json.
+- 2026-11-25 Step 6 SANITY (4 held-out synthetic tasks, eval env: addendum + nudge 2, T=1.0, max_tokens 16384;
+  d2_smoke ledger $5.68 -> $10.40). A (think): 3/4 finish_tool + docx; s10v2 looped 85 turns, no deliverable; parse
+  clean (68 calls: 1 unparsed, 1 malformed/truncated). C (nothink): 0/4 finish (all end no_tool_calls after 2 nudges),
+  2/4 wrote a docx; malformed == truncated in every run (2-3 each): turns hit the 16,384-token cap. Diagnosis from the
+  transcripts: DEGENERATION, not a format bug -- C imitates Astra's style (long bash python-docx scripts, PDF-render
+  QA) but spirals: nested heredocs inside heredocs, invented commands ("python3-wrap"), plain text cat'ed into .docx,
+  then word salad ("reserve: reasons the issue and not. . .") until the cap; it also writes .docx into documents/
+  (the INPUT folder) in 3/4 runs. Not training-data length: A's data has more >16K-token turns (41) than C's (4).
+  Next: base control (scripts/d2_train.sh sanity-base: untrained think + nothink on the same 4 tasks) to tell
+  "SFT on Astra hurt" from "these tasks are hard without reasoning". d2_smoke cap 15 -> 25 (pending approval).
+- 2026-11-26 BASE CONTROL on the same 4 held-out tasks (sanity-base, same env): base nothink 4/4 finish_tool + docx,
+  0 malformed, 9-29 turns, ~$0.12/run; base think 4/4, 1 malformed, 21-43 turns, ~$0.36/run. vs C 0/4 (10 malformed /
+  truncated, 36-61 turns, ~$0.64/run) and A 3/4 (one 85-turn loop, ~$0.54/run, longer outputs). => SFT at lr 6.9e-4 x
+  3 epochs on 27 examples made C clearly WORSE than base on the harness (degenerate long scripts); A ~ base on the
+  harness. d2_smoke ledger $12.32 (cap raised 15 -> 25). n = 4 tasks x 1 run: a smoke test, not a measurement.
+  DECISION (user): retrain BOTH arms with lr x 0.25 = 1.725e-4, everything else unchanged (rank 32, 3 epochs, batch 8,
+  seed 0); stated in the write-up as a change made after the held-out sanity check (no LAB data used). First models
+  kept as the record: results/d2/train/{A,C}/ (lr 6.9e-4). New: --lr-mult 0.25 --tag lr025 -> results/d2/train/
+  {A,C}-lr025/, eval models vllm/tinker-nemotron256-{think,nothink}--d2{A,C}-lr025.
+- 2026-11-26 RETRAIN lr 1.725e-4 (x0.25), else identical. Train NLL A 0.931 -> 0.726,
+  C 1.688 -> 1.576. Samplers: A tinker://2fc4dfa1-5af0-5a6b-aba5-0428b4ba11ec:train:0/sampler_weights/final
+  C tinker://fbb87d21-8739-5768-a01e-e012c3acec33:train:0/sampler_weights/final.
+  Sanity (same 4 held-out tasks/env): A-lr025 3/4 finish + docx, efficient (15-19 turns, ~$0.13/run, 0 malformed in
+  those 3); s12v2 failed in 4 turns (2 truncated turns, 37K output tokens). No 85-turn loop this time.
+  C-lr025 1/4 finish (was 0/4), 3/4 wrote a docx; two 85-88-turn loops (s10v2 with no truncation; s12v2 left 3 stray
+  docx), s13v2 truncated twice. Base: 4/4 both modes. => lower lr fixed A's verbosity/looping; C improved but still
+  well below base on the harness. Per the rule set before the retrain (no further tuning on 4 tasks): v1 = the lr025
+  models for BOTH arms; C's harness regression is a result to report, not tune away. d2_smoke ledger $15.03 of $25.
+- 2026-11-26 Step 7 built: scripts/d2_eval.sh (run | export | grade | report | status) + lhr/analysis/d2_report.py.
+  4 models x 40 small_pool_dev tasks, 1 rollout, same env (addendum + nudge 2, T=1.0, --save-messages), phase d2_eval
+  (run ids d2_eval-both-a<k>; the 5 Gate 0 base runs on dev tasks are a different prefix and do not count, so the base
+  models are re-run with the current adapter = same adapter as A/C). Models: base_on/base_off (256K profiles),
+  A = think--d2A-lr025, C = nothink--d2C-lr025 (samplers from results/d2/train/*-lr025/model.json).
+  Grading: DeepSeek V4.1 Flash + GLM 5.3 Flash on LAB's original criteria; plus the 23 adopted D1 rewrites
+  (data/d1/oos/criteria_rw.jsonl minus rejected.jsonl -> data/d2/eval/criteria_d1.jsonl, 14 dev tasks, tag d1).
+  Report: per model finish / valid deliverable / tool-call errors / truncation / nudges / turns / docs read / output
+  tokens; criteria pass (mean of the two judges per criterion, cluster bootstrap) overall and among finished runs;
+  per-judge pass; all-pass; unsupported figures (record-only); paired diffs A-base_on, C-base_off (Q1), A-C (Q1b);
+  D1 section: pass and DeepSeek-vs-GLM split rate on the 23 criteria, original vs rewritten.
+- 2026-11-27 STEP 7 first results (160 runs, d2_eval ledger ~$59): SFT made BOTH arms worse than base on real LAB.
+  finish: base_on 100%, base_off 97.5%, A 62.5%, C 32.5%; criteria pass (mean of DeepSeek+GLM): base_on 56.2, base_off
+  39.6, A 26.4, C 2.4; paired: A-base_on -29.8 [-40.3,-19.4], C-base_off -37.2 [-45.1,-29.4], A-C +23.6 [+13.8,+34.1];
+  among runs where both finished A-base_on -11.5 [-22.3,-0.1] (n=23). Base reasoning on >> off (+16.6). D1: on the 14
+  tasks the 23 rewrites cut DeepSeek-vs-GLM splits (base_on 8.7%->4.3%, base_off 19.0%->4.5%, A 13.6%->0%), pass
+  unchanged (+-0.5) -- D1's claim holds on new policies.
+  GRADING BUG FOUND: when an expected deliverable is missing and LAB's deterministic matching (only same-extension
+  file; keyword overlap) fails, LAB asks claude-sonnet-4-6 to pick the file with temperature=0 -> rejected ("temperature:
+  Extra inputs are not permitted") -> deliverable graded as missing. grade.py now patches LAB's scoring module in memory
+  (no temperature for Sonnet 4.6; LAB files unchanged) and records each resolved map to <run>/lhr_deliverable_match.json.
+  Also: the report's "valid deliverable" counted exact filenames only; it now counts LAB's resolution (exact name kept
+  as a second row). scripts/d2_eval.sh rematch regrades only the affected runs (--force, both judges, orig + d1).
+  The Phase 1 / D1 gradings may have hit the same LLM-match failure on misnamed deliverables: check before reuse.
+- 2026-11-27 Corrected eval (LLM file match fixed; 6 runs regraded): criteria pass base_on 56.2, base_off 39.6, A 28.4,
+  C 2.8; A-base_on -27.6 [-38.1,-17.1]; among tasks both finished A-base_on -8.1 [-18.6,+2.5] (n.s., n=23); C-base_off
+  -37.2; A-C +25.7 [+15.8,+36.1]. Report fix: valid-deliverable now reads output/<name> as LAB does (4 runs had a second
+  copy in a subfolder, one a 52-byte stub, that overwrote the real file in the old check).
+  TRUNCATION CONFOUND (free check on these runs): per-turn cap 16,384 tokens. A: 23/40 runs had >=1 truncated turn ->
+  9/23 finished, pass 12.9; A runs without truncation: 16/17 finished, pass 46.3 (base_on 56.0). C: 29/40 truncated,
+  but C without truncation still 2.5 (content degeneration, not the cap). A's training data has 41 turns > 16K tokens
+  (memo write + reasoning) -> the eval cap cuts exactly the turns A learned. DECISION (user): re-run all 4 models with
+  a 48K cap (MAXTOK=49152 -> variant both48k; adapter uses min(cap, room left in context)); report both. d2_eval cap
+  130 -> 160 (pending approval).
+- 2026-11-27 STEP 7 RESULT, 48K cap (variant both48k; PRIMARY -- no truncation artifacts; 16K = robustness check).
+  finish: base_on 100, base_off 100, A 87.5, C 55. criteria pass (mean DeepSeek+GLM): base_on 53.8, base_off 47.1,
+  A 27.6, C 10.8. Paired: A-base_on -23.7 [-33.9,-13.2], both-finished -19.8 [-30.3,-9.4] (n=33); C-base_off -39.2
+  [-49.8,-28.8]; A-C +21.0 [+10.7,+31.6], both-finished +7.6 [-5.9,+19.3] (n=11, n.s.).
+  READING: the 16K cap was a real HARNESS confound (A finish 62.5 -> 87.5, C 32.5 -> 55; truncated turns halved) but
+  NOT the content gap: A's pass stayed 28.4 -> 27.6; the extra memos it now finishes are weak. The 16K "A ~ base among
+  finished" (-8.1, n.s.) was selection (mostly A's good runs finished). Q1 (SFT helps?) = NO for both arms, robust to
+  the cap. Q1b: A > C overall (finishing), content difference not resolved.
+  Noise: same model, same task, two rounds: per-task |diff| median 9-18 pts (sd 20-33) -> over 40 tasks ~ +-3-5 pts;
+  base_off moved +7.5 between rounds. A/C gaps are 3-8x that. Unsupported figures A 16.5/deliverable = one outlier
+  (441); median 1. D1 judge splits on the 23 criteria: 16K 10.5% -> 2.3%, 48K 6.9% -> 6.9%, pooled 15/173 (8.7%) ->
+  8/174 (4.6%); pass unchanged both rounds -> supporting evidence only (small n).

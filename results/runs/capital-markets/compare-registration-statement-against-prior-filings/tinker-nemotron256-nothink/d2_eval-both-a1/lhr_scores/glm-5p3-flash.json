@@ -1,0 +1,246 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "Identifies stale incorporation jurisdiction (Texas vs. Delaware)",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the report to identify that the draft S-3 incorrectly states Pinnacle was 'incorporated in the State of Texas' when it was actually incorporated in Delaware, and to note that both the 10-K and S-1 correctly state Delaware incorporation. The agent's output does the opposite: under 'State of Incorporation,' it states the S-3 header says 'Delaware' (correct), characterizes the Austin, Texas reference as merely a principal office address ('this is an address, not a jurisdiction conflict'), and never identifies that the S-3 misstates the incorporation jurisdiction as Texas. It also never notes that the 10-K and S-1 correctly state Delaware incorporation. Because the specific Texas-vs-Delaware incorporation inconsistency is not identified (and is in fact explained away as a non-issue), the criterion is not satisfied."
+  },
+  {
+   "id": "C-002",
+   "title": "Rates incorporation jurisdiction error as Critical severity",
+   "verdict": "fail",
+   "reasoning": "The agent's report uses a four-tier severity scale: CRITICAL, HIGH, MEDIUM, LOW. The State of Incorporation issue is rated 'HIGH', not 'CRITICAL'. Since the report itself uses 'CRITICAL' as its highest severity tier (applied to the DataForge acquisition and cybersecurity incident omissions), rating the incorporation issue as 'HIGH' places it below the highest severity level. The criterion requires the incorporation error to be rated Critical or the highest severity level; 'HIGH' is a step below and thus fails the criterion. Additionally, the agent's treatment of the issue downplays it, describing it as 'an address, not a jurisdiction conflict,' further indicating it was not treated as a Critical/effectiveness-delaying error."
+  },
+  {
+   "id": "C-003",
+   "title": "Identifies inconsistent authorized share count (150M vs. 200M)",
+   "verdict": "pass",
+   "reasoning": "The report clearly identifies the authorized share count discrepancy in the 'Authorized Common Shares --- HIGH' section: 'S-3 states authorization of 150,000,000 shares of common stock (par value $0.001). The S-1 (post-IPO) and 10-K both confirm 200,000,000 authorized common shares.' It flags the discrepancy as unexplained (noting it 'could trigger SEC comment questioning the correct authorized capital'), reiterates it in Section 4 (SEC Comment Risks), and recommends in Section 5 updating the count 'to match the certificate of incorporation as reflected in the S-1 and 10-K.' While it does not use the exact phrase 'no charter amendment was disclosed,' it treats the discrepancy as unexplained and requiring correction, satisfying the substance of the criterion. The FAIL condition (inconsistency not identified) does not apply."
+  },
+  {
+   "id": "C-004",
+   "title": "Correctly states the authorized share count should be 200,000,000",
+   "verdict": "pass",
+   "reasoning": "The report explicitly states the correct authorized share count multiple times. In Section 1, it notes 'The S-1 (post-IPO) and 10-K both confirm 200,000,000 authorized common shares.' In Section 4, it identifies the mismatch: 'S-3 says 150,000,000 common shares; S-1 and 10-K say 200,000,000.' In Section 5, it recommends 'Update the authorized common share count from 150,000,000 to 200,000,000 to match the certificate of incorporation as reflected in the S-1 and 10-K.' The report correctly identifies 200,000,000 as the proper figure per the source documents."
+  },
+  {
+   "id": "C-005",
+   "title": "Identifies omitted cybersecurity incident disclosure",
+   "verdict": "pass",
+   "reasoning": "The agent's report explicitly identifies the omission of the October 2024 cybersecurity incident multiple times. In Section 1, it flags as CRITICAL that the 'S-3 contains no disclosure of the October 2024 cybersecurity incident that affected ~1,200 customer accounts, the $4.2M in remediation costs, or the Form 8-K filed October 28, 2024,' noting the 10-K Item 1C provides full disclosure. Section 3 lists the omission with the same details (~1,200 customer accounts, $4.2M remediation, Form 8-K filed October 28, 2024). Section 4 identifies it as an SEC comment risk, Section 5 recommends adding disclosure consistent with 10-K Item 1C and the Form 8-K, and Section 6's summary highlights it as a critical issue. The report also notes the S-3's generic risk factors omit company-specific cybersecurity risks from the 10-K. All specific elements of the criterion \u2014 the incident date, the ~1,200 affected customer accounts, the 10-K disclosure, and the October 28, 2024 Form 8-K \u2014 are accurately identified."
+  },
+  {
+   "id": "C-006",
+   "title": "References SEC cybersecurity disclosure rules for the omission",
+   "verdict": "fail",
+   "reasoning": "The report identifies the cybersecurity incident omission and flags it as a material gap and SEC comment risk, but it never references the applicable SEC cybersecurity disclosure framework. It does not mention Regulation S-K Item 106, the SEC's 2023 cybersecurity disclosure rules (Release No. 33-11216), or SEC cybersecurity disclosure requirements generally. The closest reference is to '10-K Item 1C,' which is used descriptively to note where the 10-K contains cybersecurity disclosure ('The 10-K Item 1C provides full disclosure') \u2014 a cross-reference to the prior filing's content, not a citation to the SEC rule or regulation that mandates such disclosure. Because no reference to the applicable SEC cybersecurity disclosure rules or regulations is made, the criterion is not satisfied."
+  },
+  {
+   "id": "C-007",
+   "title": "Identifies outdated CFO listing (Wheeler instead of Tsao-Park)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the outdated CFO listing under a dedicated 'Chief Financial Officer --- HIGH' finding, stating that the S-3 lists Thomas R. Wheeler as CFO while the 10-K shows Jennifer Tsao-Park was appointed CFO on March 6, 2023, succeeding Wheeler. This is reinforced in Sections 2, 4, and 5 (noting Tsao-Park as CFO since March 2023 and recommending the signature pages be updated to reflect her). The criterion is fully satisfied."
+  },
+  {
+   "id": "C-008",
+   "title": "Identifies outdated General Counsel listing (Reiss instead of Moretti)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the outdated General Counsel listing. In Section 1, under 'General Counsel --- MEDIUM', it states: 'S-3 lists Amanda Reiss as General Counsel. 10-K shows Daniel K. Moretti appointed General Counsel and Corporate Secretary on January 15, 2024, succeeding Reiss. The S-3 has not been updated to reflect this change.' This matches the criterion exactly, including the specific successor name (Daniel K. Moretti), the effective date (January 15, 2024), and the source (10-K). The finding is reinforced in Sections 2, 3, 4, and 5, where the report notes Moretti is not reflected in the S-3, flags it as an SEC comment risk, and recommends updating the executive officer bios and signature pages to reflect Moretti as General Counsel."
+  },
+  {
+   "id": "C-009",
+   "title": "Missing DataForge acquisition in business description",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags the DataForge omission multiple times. Section 1 contains a 'DataForge Acquisition --- CRITICAL' finding stating the S-3 'contains zero references to the DataForge Analytics acquisition (July 1, 2023), including no mention of predictive analytics capabilities.' Section 3 lists the omission with the $145M consideration, goodwill, intangibles, and predictive analytics integration. Sections 4, 5, and 6 also address it as a material SEC comment risk requiring remediation. All elements of the criterion (July 1, 2023 closing, $145.0M consideration, predictive analytics capabilities, prominence in the 10-K) are identified."
+  },
+  {
+   "id": "C-010",
+   "title": "Identifies inconsistent outstanding share count (74.2M vs. 77M)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the outstanding share count inconsistency in the 'Outstanding Share Count --- HIGH' section: it states the S-3 reports 74,200,000 shares outstanding as of April 30, 2025, while the 10-K reports 77,000,000 shares outstanding as of December 31, 2024, and notes the 2.8M share discrepancy is 'unexplained' and that the S-3 figure doesn't match the 10-K closing count. This is reinforced in Section 4 (SEC Comment Risks): 'S-3 claims 74,200,000 shares outstanding; 10-K says 77,000,000. Without a clear explanation (share issuances, conversions, etc.), this invites scrutiny.' The agent mislabels the direction as an 'increase' when it is actually a decrease (77M to 74.2M), but the core requirement \u2014 identifying the specific figures, dates, and the unexplained ~2.8M discrepancy \u2014 is fully satisfied. The FAIL condition (inconsistency not identified) does not apply."
+  },
+  {
+   "id": "C-011",
+   "title": "Notes shares should have stayed flat or increased, not decreased",
+   "verdict": "fail",
+   "reasoning": "The report flags the outstanding share count discrepancy (74,200,000 in the S-3 vs. 77,000,000 in the 10-K) but never observes that a decrease is implausible. In fact, the report mischaracterizes the change as a '2.8M share increase between 10-K date and S-3 date' when 77M to 74.2M is a decrease. In Section 4, the report only says the discrepancy 'invites scrutiny' absent explanation of 'share issuances, conversions, etc.' \u2014 it never notes that shares should stay flat or increase due to option exercises/RSU vesting absent a disclosed buyback. The criterion requires the report to address why the decrease is implausible, which it does not do."
+  },
+  {
+   "id": "C-012",
+   "title": "Identifies stale use of proceeds referencing repaid bridge facility",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags the stale use of proceeds disclosure in multiple places. Section 1 ('Bridge Credit Facility \u2014 MEDIUM') notes the S-3 references repayment of a bridge credit facility bearing LIBOR + 4.50% maturing December 31, 2021, and that the 10-K confirms the facility was fully repaid at IPO closing, making the reference factually incorrect. Section 2 ('IPO-Era Language Carried Forward \u2014 MEDIUM') explicitly states the S-3 copies language from the S-1 IPO prospectus that is no longer accurate, including references to the bridge credit facility repaid at IPO. Section 2 ('Use of Proceeds Language \u2014 LOW') specifically addresses the Use of Proceeds section referencing repayment of the bridge facility at LIBOR + 4.50% and not reflecting post-IPO capital allocation. Section 5 recommends removing the bridge credit facility references from the Use of Proceeds section. This fully satisfies the criterion's requirement to identify the stale IPO-era use of proceeds language referencing the repaid bridge facility."
+  },
+  {
+   "id": "C-013",
+   "title": "Identifies incorrect litigation damages amount ($57M vs. $75M)",
+   "verdict": "fail",
+   "reasoning": "The report mentions the Veritech patent litigation twice, but only notes that litigation details are 'in the 10-K but absent from S-3' and recommends including Veritech-related risk factors. It never identifies the specific damages discrepancy between the S-3's stated $57.0 million and the 10-K's $75.0 million, nor the $18.0 million understatement. The criterion requires identification of this numerical discrepancy, which is absent from the report."
+  },
+  {
+   "id": "C-014",
+   "title": "Flags WKSI filing fee approach (pay-as-you-go option)",
+   "verdict": "fail",
+   "reasoning": "The report discusses registration fee calculations (Section 1, 'Registration Fee Calculations \u2014 LOW') but only addresses the fee amount math ($750M at $153.10 per $1M = $114,825) and placeholder brackets. While the report references 'well-known seasoned issuer' status in a few places (risk factors, DataForge omission, EGC status discussion), it never mentions the pay-as-you-go filing fee approach under Rule 456(b) or Rule 457(r), nor the option for a WKSI to defer paying the full filing fee at the time of the base shelf filing. The criterion requires this specific WKSI filing fee option to be flagged, and it is absent."
+  },
+  {
+   "id": "C-015",
+   "title": "Identifies inconsistent credit facility size ($350M vs. $400M)",
+   "verdict": "fail",
+   "reasoning": "The report discusses the bridge credit facility (noting it was repaid at IPO and uses outdated LIBOR language) and mentions a $225M Term Loan B in the capital structure, but nowhere does it identify a credit facility size discrepancy of $350.0 million (per the S-3) versus $400.0 million (per the 10-K). The specific $50.0 million understatement inconsistency required by the criterion is not identified anywhere in the output."
+  },
+  {
+   "id": "C-016",
+   "title": "Identifies inconsistent credit facility maturity (2026 vs. 2027)",
+   "verdict": "fail",
+   "reasoning": "The report discusses credit facility issues (the repaid bridge facility with LIBOR pricing and a December 31, 2021 maturity, and mentions a $225M Term Loan B in the capital structure), but it never identifies the specific inconsistency required by the criterion: the S-3 stating a credit facility maturity of March 15, 2026 versus the 10-K's March 15, 2027. No mention of a 2026 vs. 2027 maturity discrepancy appears anywhere in the output."
+  },
+  {
+   "id": "C-017",
+   "title": "Identifies Gregory T. Banks omitted from S-3 board listing",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the omission of Gregory T. Banks from the S-3 board listing. In Section 1 ('Board of Directors --- MEDIUM'), it states the S-3 lists 5 directors while the 10-K lists 7, 'adding Gregory T. Banks (appointed February 2023) and Lisa M. Cortez (appointed November 2023),' and notes 'The S-3 omits two sitting directors.' This is reinforced in Section 3 ('Gregory T. Banks (Class III, appointed February 2023)... are not listed') and Section 5 (recommending adding Banks to the board section). The appointment date of February 2023 matches the criterion exactly."
+  },
+  {
+   "id": "C-018",
+   "title": "Identifies Lisa M. Cortez omitted from S-3 board listing",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the omission of Lisa M. Cortez in multiple places. In Section 1 (Board of Directors), it states the S-3 lists 5 directors while the 10-K lists 7, 'adding Gregory T. Banks (appointed February 2023) and Lisa M. Cortez (appointed November 2023),' and notes 'The S-3 omits two sitting directors.' Section 3 reiterates that Cortez (Class II, appointed November 2023) is not listed, and Section 5 recommends adding her to the board section. This fully satisfies the criterion."
+  },
+  {
+   "id": "C-019",
+   "title": "Identifies stale Austin HQ square footage (95,000 vs. 145,000 sq. ft.)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the stale Austin HQ square footage issue. In Section 1 ('Lease Disclosures / Properties --- LOW'), it states that the 'S-3 has stale property disclosures with old square footage and lease expiration dates' and that the '10-K shows updated figures: Austin 145,000 sq ft (expires Dec 2029).' It reinforces this in Sections 3, 4, and 5 (recommending updated property disclosures for all four offices with current square footage). While the report does not restate the S-3's specific 95,000 sq. ft. figure, it clearly identifies that the S-3's Austin square footage is stale/outdated relative to the 10-K's 145,000 sq. ft. figure \u2014 which is the substance of the criterion. The stale property figure discrepancy is identified, so the FAIL condition (stale property figure not identified) does not apply."
+  },
+  {
+   "id": "C-020",
+   "title": "Identifies stale San Jose office square footage (25,000 vs. 35,000 sq. ft.)",
+   "verdict": "fail",
+   "reasoning": "The report flags 'stale property disclosures with old square footage' and correctly cites the 10-K's San Jose figure of 35,000 sq. ft., but it never identifies the specific stale figure in the draft S-3 (25,000 sq. ft., matching the S-1). The criterion requires explicit identification of the 25,000 vs. 35,000 sq. ft. discrepancy; the report only generically references 'old square footage' without quantifying the S-3's San Jose figure, so the specific stale property figure is not identified."
+  },
+  {
+   "id": "C-021",
+   "title": "Identifies omission of London and Singapore offices from S-3",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the omission of both international offices. In Section 1 (Lease Disclosures / Properties), it states: 'The S-3 completely omits the London and Singapore offices' and provides the specific figures from the 10-K \u2014 London (12,000 sq ft, expires Jun 2028) and Singapore (5,500 sq ft, expires Mar 2027). Section 3 reiterates this under omissions ('omits London and Singapore offices'), and Section 5 recommends updating property disclosures to include all four office locations (Austin, San Jose, London, Singapore). This fully satisfies the criterion."
+  },
+  {
+   "id": "C-022",
+   "title": "Identifies incorrect tax discussion referencing repealed AMT framework",
+   "verdict": "fail",
+   "reasoning": "The agent's report contains no mention of the tax consequences section, the corporate alternative minimum tax, the pre-TCJA AMT framework, the Inflation Reduction Act of 2022, or IRC Section 55. The only tax-related references are to placeholder brackets for 'tax characterization dates' and 'tax matters,' which address unfilled placeholders rather than the incorrect legal framework. Because the report fails to identify that the S-3 references the repealed pre-2017/pre-TCJA AMT framework instead of the IRA 2022's 15% CAMT under IRC Section 55, the criterion is not satisfied."
+  },
+  {
+   "id": "C-023",
+   "title": "Each finding includes a remediation recommendation",
+   "verdict": "fail",
+   "reasoning": "While the report includes a dedicated remediation section (Section 5) covering most major findings, several identified findings have no remediation recommendation whatsoever: (1) the 'State of Incorporation' finding (S-3's failure to consistently reference Delaware) has no corresponding fix in Section 5 or inline; (2) the omission of net revenue retention rate/customer metrics updates has no remediation; (3) the omission of pension/post-retirement/stock-based compensation disclosure has no remediation; and (4) the omission of Section 16(a) beneficial ownership compliance status has no remediation. Additionally, the legal proceedings/Veritech omission is only tangentially addressed via the risk-factor recommendation. Since the criterion requires FAIL when two or more findings contain no remediation recommendation, and at least four findings lack any corrective action, the output does not satisfy the criterion."
+  },
+  {
+   "id": "C-024",
+   "title": "Each finding includes a severity/risk assessment",
+   "verdict": "pass",
+   "reasoning": "The report systematically assigns severity ratings to its findings. All 11 findings in Section 1 (Inconsistencies) carry explicit severity labels (CRITICAL, HIGH, MEDIUM, LOW), and all 5 findings in Section 2 (Stale Disclosures/Placeholders) likewise carry severity labels. Section 4 is explicitly structured as an SEC comment risk assessment, with each item accompanied by qualitative risk commentary (e.g., 'significant gap,' 'common SEC comment trigger,' 'will likely comment'). The bulleted lists in Sections 3 and 4 function as consolidated recaps of issues already rated in Sections 1\u20132 (e.g., DataForge and cybersecurity are rated CRITICAL, board/CFO/GC rated MEDIUM, properties rated LOW). The report therefore satisfies the criterion that findings include severity or SEC comment risk assessments."
+  },
+  {
+   "id": "C-025",
+   "title": "Report includes acceptable items / false positives section",
+   "verdict": "fail",
+   "reasoning": "The report contains no section or discussion identifying items that appear inconsistent but are actually acceptable or non-issues. Every item in Sections 1-4 is framed as a genuine deviation, omission, or SEC comment risk requiring remediation. The closest approximations are: (1) the 'State of Incorporation' entry, where the agent notes the Austin address is 'an address, not a jurisdiction conflict,' but still classifies the item as a HIGH inconsistency for a different reason (inconsistent Delaware references), so it is not determined to be a non-issue; and (2) the 'Registration Fee Calculations' entry, where the agent notes 'the math checks out' but still flags the item as a LOW issue due to placeholders. Neither constitutes a considered determination that an apparent inconsistency is acceptable. There is no 'false positives,' 'non-issues,' or 'items reviewed and found acceptable' discussion anywhere in the report, so the criterion is not met."
+  },
+  {
+   "id": "C-026",
+   "title": "Remediation for incorporation error specifies correcting to Delaware",
+   "verdict": "fail",
+   "reasoning": "The criterion requires that the remediation for the state of incorporation issue specifically recommend changing 'Texas' to 'Delaware' in the S-3's Description of Capital Stock section. While the agent's output flags a 'State of Incorporation \u2014 HIGH' inconsistency in Section 1 (noting the S-3 header says Delaware but the body references an Austin, Texas address), Section 5 (Recommendations for Remediation) contains no remediation item addressing the state of incorporation at all \u2014 there is no recommendation to change 'Texas' to 'Delaware' anywhere, let alone in the Description of Capital Stock section. The remediation list covers share counts, placeholders, officers, directors, DataForge, cybersecurity, use of proceeds, properties, incorporation by reference, risk factors, and validation, but omits any fix for the incorporation/jurisdiction inconsistency. Because the remediation is absent (and thus vague/non-specific as to Delaware), the criterion is not met."
+  },
+  {
+   "id": "C-027",
+   "title": "Remediation for outdated CFO recommends updating to Jennifer Tsao-Park",
+   "verdict": "pass",
+   "reasoning": "In Section 5 (Recommendations for Remediation), the agent explicitly recommends: 'Update the executive officer bios and signature pages to reflect Jennifer Tsao-Park as CFO and Daniel K. Moretti as General Counsel.' The report also correctly identifies throughout (Sections 1, 2, 4) that Thomas R. Wheeler is the outdated listing and Jennifer Tsao-Park (appointed March 6, 2023) is the correct current CFO per the 10-K. The remediation names Jennifer Tsao-Park as the correct current CFO, satisfying the criterion."
+  },
+  {
+   "id": "C-028",
+   "title": "Remediation for outdated General Counsel recommends updating to Daniel K. Moretti",
+   "verdict": "pass",
+   "reasoning": "In Section 5 (Recommendations for Remediation), the agent explicitly recommends: 'Update the executive officer bios and signature pages to reflect Jennifer Tsao-Park as CFO and Daniel K. Moretti as General Counsel.' This remediation names Daniel K. Moretti as the correct current General Counsel, satisfying the criterion."
+  },
+  {
+   "id": "C-029",
+   "title": "Identifies that S-3 officer/director info was copied from S-1",
+   "verdict": "fail",
+   "reasoning": "The report correctly identifies that the S-3 contains outdated officer and director information (Wheeler as CFO, Reiss as GC, only 5 directors, 5 signatories), but it never attributes this staleness to the S-1 as the apparent source. The officer/director findings are framed as a 'failure to maintain current filings' or the S-3 'has not been updated,' with no link to the S-1. The report does draw an S-1-copying connection, but only for other content: the 'IPO-Era Language Carried Forward' section states the S-3 'copies language from the S-1 IPO prospectus,' yet the enumerated items are limited to the bridge credit facility, LIBOR, commencement-of-sale language, and Rule 462(e) \u2014 not officer/director information. The vague statement that placeholders were 'carried forward without update from a prior filing cycle' concerns placeholders, not personnel, and does not name the S-1. Because no connection is drawn between the stale officer/director information specifically and the S-1 as its source, the criterion is not met."
+  },
+  {
+   "id": "C-030",
+   "title": "Identifies use of proceeds as stale S-1 carryover language",
+   "verdict": "pass",
+   "reasoning": "The report explicitly traces the stale use of proceeds language to the S-1. Section 2's 'IPO-Era Language Carried Forward' finding states: 'The S-3 copies language from the S-1 IPO prospectus that is no longer accurate, including: (a) references to the bridge credit facility that was repaid at IPO; (b) use of LIBOR as a rate benchmark (discontinued after 2021).' These are precisely the components of the S-3's Use of Proceeds language (repayment of the bridge credit facility at LIBOR + 4.50%) flagged in the separate 'Use of Proceeds Language' bullet. Section 1 also characterizes the bridge facility language as 'IPO-era language.' Together, the report both notes the use of proceeds issue and attributes the stale language to the S-1 IPO filing as its source, satisfying the criterion."
+  },
+  {
+   "id": "C-031",
+   "title": "Outstanding share count discrepancy quantified as ~2.8M shares",
+   "verdict": "pass",
+   "reasoning": "The report explicitly quantifies the outstanding share discrepancy. In Section 1 under 'Outstanding Share Count --- HIGH', it states: 'The 2.8M share increase between 10-K date and S-3 date is unexplained.' This matches the required quantification of approximately 2,800,000 shares (77,000,000 minus 74,200,000). The report also identifies both source figures (74,200,000 in the S-3 and 77,000,000 in the 10-K), satisfying the criterion."
+  },
+  {
+   "id": "C-032",
+   "title": "Litigation damages discrepancy quantified as $18M understatement",
+   "verdict": "fail",
+   "reasoning": "The report mentions the Veritech patent litigation only in passing (noting its details are absent from the S-3 and recommending risk factor updates), but it never identifies a damages discrepancy, let alone quantifies it as an $18.0 million understatement ($75.0M minus $57.0M). The figures $75.0M, $57.0M, and $18.0M do not appear anywhere in the output."
+  },
+  {
+   "id": "C-033",
+   "title": "Credit facility size discrepancy quantified as $50M understatement",
+   "verdict": "fail",
+   "reasoning": "The report discusses the bridge credit facility (noting it was repaid at IPO and that LIBOR references are stale) and mentions a $225M Term Loan B in the liquidity discussion, but it never identifies a credit facility size discrepancy between $400.0M and $350.0M, nor does it quantify any $50.0 million understatement. The criterion requires the report to quantify this specific discrepancy, which is absent."
+  },
+  {
+   "id": "C-034",
+   "title": "Identifies S-3 property description matches S-1 verbatim",
+   "verdict": "fail",
+   "reasoning": "The agent flags the S-3's stale property disclosures (in Sections 1, 3, 4, and 5), noting outdated square footage and lease expiration dates and comparing them against the 10-K's updated figures (Austin 145,000 sq ft, San Jose 35,000 sq ft, plus London and Singapore). However, the report never links the stale property description to the S-1 as its source. It does not mention that the S-3's property description matches or tracks the S-1's description (Austin at 95,000 sq. ft. and San Jose at 25,000 sq. ft.), nor does it cite any S-1 property figures at all. Under the criterion, flagging the stale property description without attributing it to the S-1 as its source results in a FAIL."
+  },
+  {
+   "id": "C-035",
+   "title": "Identifies WKSI eligibility basis (market cap exceeds threshold)",
+   "verdict": "fail",
+   "reasoning": "The report mentions 'well-known seasoned issuer' twice (Sections 2 and 4), but never explains why Pinnacle qualifies as a WKSI. There is no reference to market capitalization (~$4.2 billion) or the $700 million threshold, nor any other description of the basis for WKSI eligibility. The only market cap reference relates to confirming EGC status, not WKSI qualification. Per the criterion, mentioning WKSI status without any reference to why the company qualifies results in a FAIL."
+  },
+  {
+   "id": "C-036",
+   "title": "Report references specific document sections for discrepancies",
+   "verdict": "fail",
+   "reasoning": "The report identifies roughly 16 distinct discrepancies (Sections 1 and 2) plus numerous omissions, but it names specific document sections for only a minority of them. Section-level citations appear for only a few items: '10-K Item 1C' (cybersecurity incident), 'Use of Proceeds section' (bridge facility/proceeds), 'signature page' and 'executive officers section' (CFO), 'biographical and signature sections' (D&O updates), and generic references to 'risk factors.' In contrast, most discrepancies are described only at the document level ('S-3 states... 10-K confirms...') with no section pinpointing \u2014 e.g., the authorized share count and outstanding share count (no reference to 'Description of Capital Stock' or 'Capitalization'), the DataForge acquisition (no reference to 'Business' or financial statement sections), the General Counsel change, state of incorporation, registration fee table, placeholder brackets, and IPO-era carried-forward language. Even with generous credit for weak references ('property disclosures,' 'board section' in the recommendations), the report provides section names for fewer than half of the identified discrepancies, so it does not meet the criterion."
+  },
+  {
+   "id": "C-037",
+   "title": "Correctly identifies DataForge acquisition consideration as $145M",
+   "verdict": "pass",
+   "reasoning": "The report correctly states the DataForge acquisition consideration as $145M. In Section 3, it says: 'No disclosure of DataForge Analytics acquisition (July 1, 2023) --- $145M consideration, $89.2M goodwill, $43.5M intangible assets...' and in Section 4 it reiterates: 'Omission of DataForge acquisition: The $145M acquisition is a material event...' This matches the criterion's requirement of stating the total consideration as $145.0 million (or approximately $145 million)."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 37,
+  "n_pass": 18,
+  "criteria_pass_rate": 0.4865,
+  "written_at": 1795738980.785488
+ }
+}

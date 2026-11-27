@@ -1,0 +1,36 @@
+{
+ "skip_cgroup": [],
+ "prompt_addendum": true,
+ "nudge_budget": 2,
+ "tinker_adapter": "/mnt/c/Users/justi/research/rubric-reward-hardening/lhr/rl/policy_adapter.py",
+ "save_messages": true,
+ "nudges_used": 2,
+ "nudges": [
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=bash>\n<parameter=command>\ncd documents && python3 << 'PYEOF'\nimport json, re\n\nwith open('sbom_components.json', 'r') as f:\n    sbom = json.load(f)\n\nwith open('schedule_summary.json', 'r') as f:\n    schedule = json.load(f)\n\n# Extract all SBOM component line items with a known license declaration\nfor name, info in sbom.items():\n    print(f\"{name}\\tb:{info['modified']}\")\n\n# Find SBOM components with \"MIT\" key=value (not BSD-3 or 2,etc)\n# Sanity verification various assertions",
+   "input_tokens": 45893,
+   "output_tokens": 16384
+  },
+  {
+   "kind": "format",
+   "reply_preview": "<think>\n\n<tool_call>\n<function=bash>\n<parameter=command>\ncd documents && python3 << 'PYEOF'\nimport json\nwith open('/workspace/output/sbom_components.json', 'r') as f:\n    sbom = json.load(f)\nprint(\"List SBOM License owners ownership\")\nimport re; print( '\\n'.join(reversed(list(sbom.keys()))))\nprint(repr)\n)\n6 chinoise library image``0\n3.\n    4 ` . .):  . .\n. .\nlibrary  . ..2.\n ```\n\nPlanning copyright l count? (.\n  \\ ;\n  .  \\ ;  .   . ````\n\n .0 \\ . \\ .. J, . ,%\\.\\   ``\\ client  ,. .0 . `` client ~ ",
+   "input_tokens": 66322,
+   "output_tokens": 16384
+  }
+ ],
+ "tinker": {
+  "base_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144",
+  "renderer": "nemotron3_ultra_disable_thinking",
+  "model_path": "tinker://fbb87d21-8739-5768-a01e-e012c3acec33:train:0/sampler_weights/final",
+  "temperature": 1.0,
+  "max_tokens": 16384,
+  "calls": 29,
+  "malformed": 3,
+  "truncated": 3,
+  "unparsed_tool_calls": 0,
+  "parsed_tool_calls": 26,
+  "coerced_args": 0,
+  "overflow": 0
+ }
+}

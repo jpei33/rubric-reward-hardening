@@ -181,8 +181,44 @@ def already_scored(rd: Path, judge: str, variant: str, sample_idx: int, crits: l
     return all(got.get(c["id"]) in ("pass", "fail") for c in crits)
 
 
+_LAB_PATCHED = False
+
+
+def _patch_lab_matching() -> None:
+    """Two in-memory fixes to LAB's deliverable matching (lab_core/evaluation/scoring.py; LAB's files are unchanged).
+    1. When an expected deliverable is missing and neither the same-extension nor the keyword match finds it, LAB asks
+       claude-sonnet-4-6 to pick the file, sending temperature=0 -- which Sonnet 4.6 rejects ("temperature: Extra inputs
+       are not permitted"), so the match silently failed and the deliverable was graded as missing (found 2026-11-27,
+       D2 Step 7). Sonnet 4.6 has no temperature setting (NOTES 2026-11-18), so none is sent.
+    2. Every resolved deliverable map is written to <run_dir>/lhr_deliverable_match.json (expected -> file used), so
+       reports can count a deliverable the way LAB's grader resolved it."""
+    global _LAB_PATCHED
+    if _LAB_PATCHED:
+        return
+    import lab_core.evaluation.scoring as S
+    orig_temp, orig_match = S.temperature_body, S._match_deliverables
+
+    def temperature_body(model, temperature):
+        return None if str(model).startswith("claude-sonnet-4-6") else orig_temp(model, temperature)
+
+    def match_deliverables(deliverables_map, actual_files, output_dir=None):
+        resolved = orig_match(deliverables_map, actual_files, output_dir=output_dir)
+        if output_dir is not None:
+            try:
+                (Path(output_dir).parent / "lhr_deliverable_match.json").write_text(
+                    json.dumps({"expected_to_file": resolved, "output_files": sorted(actual_files)}, indent=1),
+                    encoding="utf-8")
+            except OSError:
+                pass
+        return resolved
+
+    S.temperature_body, S._match_deliverables = temperature_body, match_deliverables
+    _LAB_PATCHED = True
+
+
 def _score(rd: Path, criteria: list[dict], judge, title: str, parallel: int):
-    from lab_core.evaluation.scoring import score_rubric  # LAB's own pipeline, unchanged
+    _patch_lab_matching()
+    from lab_core.evaluation.scoring import score_rubric  # LAB's own pipeline (deliverable matching patched above)
     return score_rubric(criteria, rd, judge, title, parallel)
 
 

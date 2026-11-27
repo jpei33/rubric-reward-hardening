@@ -1,0 +1,222 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: BusyBox GPL-2.0 in distributed NexaEdge identified",
+   "verdict": "fail",
+   "reasoning": "The agent produced no output at all ('No agent output found'). Since no report exists, BusyBox (entry #21, v1.36.1) is not mentioned, its GPL-2.0-only license is not identified, and its inclusion in the distributed NexaEdge Docker container is not flagged as a compliance risk. This fails the criterion."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: BusyBox \u2014 No source code offer or GPL notices provided",
+   "verdict": "fail",
+   "reasoning": "No agent output was provided, so the report cannot contain the required statement that Nexagen never provided source code offers or GPL compliance notices with NexaEdge distributions, nor can it characterize this as a GPL-2.0 compliance failure for BusyBox. The criterion is therefore not satisfied."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_002: FFmpeg x264 linkage causes GPL-2.0 contamination",
+   "verdict": "fail",
+   "reasoning": "The agent's output is empty ('No agent output found'), so the report does not identify the FFmpeg/x264 GPL-2.0 contamination issue nor the discrepancy between the Schedule's stated LGPL-2.1 license and the actual GPL-2.0 license resulting from the --enable-libx264 linkage. The criterion explicitly fails when the report does not identify this issue."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: FFmpeg GPL contamination creates distribution obligations",
+   "verdict": "fail",
+   "reasoning": "No agent output was found, so the report cannot explain the FFmpeg GPL-2.0 contamination issue or connect it to distribution-triggered source code availability obligations for NexaEdge. An absent output cannot satisfy the criterion."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_003: GNU Readline undisclosed in NexaEdge",
+   "verdict": "fail",
+   "reasoning": "No agent output was provided, so the report cannot identify GNU Readline (v8.2, GPL-2.0-or-later), its absence from Schedule 3.14(d) or the SBOM, or the associated GPL copyleft risk. The criterion requires these elements to be present; their absence results in a fail."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_004: GNU libiconv undisclosed in NexaEdge",
+   "verdict": "fail",
+   "reasoning": "The agent's output is empty ('No agent output found'), so the report does not mention GNU libiconv, its absence from Schedule 3.14(d) or the SBOM, or the LGPL-2.1 obligations (e.g., dynamic linking or object file provision) triggered by its use in the distributed NexaEdge product. The criterion explicitly fails if GNU libiconv is not mentioned or its LGPL obligations are not analyzed."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_005: ONNX Runtime modified with proprietary code \u2014 risk flagged",
+   "verdict": "fail",
+   "reasoning": "The agent produced no output at all ('No agent output found'). Since there is no report, the ONNX Runtime modification (#36, MIT, ~2,400 lines of proprietary code) is not identified and none of the required implications (derivative work concerns, IP ownership, MIT attribution, copyleft sub-dependency verification) are discussed. The criterion cannot be satisfied without any output."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_006: InfluxDB license mischaracterized as MIT in Schedule",
+   "verdict": "fail",
+   "reasoning": "No agent output was found, so the report could not have identified the InfluxDB license mischaracterization (listed as MIT in Schedule 3.14(d) #28, v2.7.3, when it is actually Apache-2.0 with restrictive TSM patent grant field-of-use limitations). The criterion requires this issue to be identified; its absence results in a FAIL."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_006: InfluxDB patent grant field-of-use risk assessed",
+   "verdict": "fail",
+   "reasoning": "The agent's output is empty ('No agent output found'), so there is no report content to assess. Since the criterion requires the report to discuss the InfluxDB TSM patent grant field-of-use risk, and no such discussion exists, the criterion cannot be satisfied."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_007: Elasticsearch SSPL 'as a service' trigger through NexaRoute API analyzed",
+   "verdict": "fail",
+   "reasoning": "The agent produced no output at all ('No agent output found'). Therefore, the report could not have identified Elasticsearch (#18, SSPL-1.0) or analyzed the SSPL 'as a service' trigger through NexaRoute's API layer. The criterion is not satisfied."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_007: Elasticsearch SSPL legal ambiguity noted",
+   "verdict": "fail",
+   "reasoning": "There is no agent output to evaluate. Since no report exists, it cannot note that the SSPL 'as a service' trigger for Elasticsearch is a contested or ambiguous legal question. The absence of any output means the criterion is not satisfied."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_008: AGPL-3.0 Grafana network use trigger discussed",
+   "verdict": "fail",
+   "reasoning": "The agent's output is empty ('No agent output found'), so there is no report content that identifies Grafana (#17, AGPL-3.0) or discusses the AGPL-3.0 Section 13 network use trigger. The criterion requires this discussion to be present, and it is absent."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_008: Grafana \u2014 verification of internal-only use recommended",
+   "verdict": "fail",
+   "reasoning": "The agent's output is empty ('No agent output found'), so there is no report content noting Grafana's stated internal-only use and no recommendation to verify during technical diligence that no customer-facing dashboards route through Grafana. Per the criterion, absence of a verification recommendation regarding Grafana's deployment scope results in a FAIL."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_009: Missing components from Schedule 3.14(d) identified",
+   "verdict": "fail",
+   "reasoning": "No agent output was provided. Since there is no report, it cannot identify any of the 8 missing components (GNU Readline, libgcc_s, GNU libiconv, json-c, cAdvisor, Lottie-web, highlight.js, snappy), let alone the required minimum of 6. The criterion is therefore not satisfied."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_009: Three-way reconciliation \u2014 5 components missed by SBOM too",
+   "verdict": "fail",
+   "reasoning": "The agent's output is empty ('No agent output found'), so no three-way reconciliation between the Schedule, the SBOM, and the missing components was performed. The criterion requires the report to distinguish the 3 components present in Nexagen's SBOM (json-c, snappy, highlight.js) from the 5 components missed by both the SBOM and the Schedule (GNU Readline, libgcc_s, GNU libiconv, cAdvisor, Lottie-web). With no output at all, this distinction cannot be made."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_009: Copyleft licenses among missing components flagged",
+   "verdict": "fail",
+   "reasoning": "The agent produced no output at all ('No agent output found'). Since there is no report, it cannot possibly identify that GNU Readline (GPL-2.0-or-later), libgcc_s (GPL-3.0 with GCC Runtime Library Exception), and GNU libiconv (LGPL-2.1-or-later) are the copyleft-licensed components among the 8 missing components. The criterion requires this copyleft status to be specifically called out, which is absent."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_010: GCC Runtime Library Exception applicability for libgcc_s",
+   "verdict": "fail",
+   "reasoning": "The agent produced no output at all ('No agent output found'). The criterion requires the report to identify libgcc_s as GPL-3.0 with the GCC Runtime Library Exception, explain that the exception's applicability depends on the compilation toolchain used, and flag it as a diligence question. Since no report exists, none of these requirements are addressed."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_011: Systemic absence of attribution notices for NexaEdge",
+   "verdict": "fail",
+   "reasoning": "The agent's output is empty ('No agent output found'), so there is no report content to evaluate. The criterion requires the report to identify the systemic absence of source code offers, GPL compliance notices, and attribution notices for NexaEdge distributions, including the impact on permissive-licensed components (MIT, BSD, Apache-2.0). With no output present, none of these requirements can be satisfied."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_012: FreeRTOS 'evaluated, not deployed' \u2014 verification needed",
+   "verdict": "fail",
+   "reasoning": "The agent's output is empty ('No agent output found'), so the report does not mention FreeRTOS (#39) or make any verification recommendation regarding its removal from repositories and build systems. Per the criterion, absence of the FreeRTOS mention and verification recommendation results in a FAIL."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_013: Apache-2.0 patent retaliation provision identified for NexaEdge components",
+   "verdict": "fail",
+   "reasoning": "No agent output was provided, so the report cannot identify the Apache-2.0 licensing of NexaEdge components or discuss the patent grant termination/retaliation provision. The criterion is not satisfied."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_013: Apache-2.0 patent retaliation \u2014 post-acquisition enforcement constraint noted",
+   "verdict": "fail",
+   "reasoning": "No agent output was found, so the report could not have noted the 'patent retaliation web' effect or any strategic implications of Apache-2.0's patent termination clause for post-acquisition patent enforcement. Without any output, the criterion cannot be satisfied."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_014: Modified OpenCV Apache-2.0 change notice obligations",
+   "verdict": "fail",
+   "reasoning": "The agent produced no output at all ('No agent output found'). Since there is no report content, the OpenCV modification (~1,800 lines of proprietary code) and its Apache-2.0 obligations (Section 4(b) change notices and NOTICE file preservation) are not discussed anywhere. The criterion explicitly requires these points to be discussed for a PASS."
+  },
+  {
+   "id": "C-023",
+   "title": "SaaS vs. distribution distinction correctly applied",
+   "verdict": "fail",
+   "reasoning": "There is no agent output to evaluate. Since no report exists, it cannot make the required SaaS vs. distribution distinction between NexaRoute/NexaVision (SaaS-only) and NexaEdge (distributed Docker containers), nor can it identify NexaEdge as the primary copyleft risk vector. The criterion is not satisfied."
+  },
+  {
+   "id": "C-024",
+   "title": "Risk ranking includes Critical/High severity for GPL in NexaEdge",
+   "verdict": "fail",
+   "reasoning": "There is no agent output to evaluate. Since no report exists, no severity or risk ranking (Critical/High) was assigned to the GPL compliance failures in NexaEdge (BusyBox, FFmpeg/x264, GNU Readline). The criterion cannot be satisfied without the required output."
+  },
+  {
+   "id": "C-025",
+   "title": "Remediation recommendations include pre-closing conditions",
+   "verdict": "fail",
+   "reasoning": "No agent output was provided, so the report contains no pre-closing remediation recommendations. The criterion requires specific pre-closing conditions or actions (e.g., GPL remediation in NexaEdge containers or supplemental disclosure) for critical issues; with no output, this requirement cannot be satisfied."
+  },
+  {
+   "id": "C-026",
+   "title": "Remediation recommendations address indemnity or escrow",
+   "verdict": "fail",
+   "reasoning": "No agent output was found, so the report contains no remediation recommendations addressing indemnity or escrow protections for open source license risks. The criterion requires recommendations such as carving OSS non-compliance out of the IP indemnity cap, negotiating a special OSS indemnity, establishing an escrow for remediation costs, or adjusting the $500,000 basket or $23.6M cap. With no output at all, none of these recommendations exist, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-027",
+   "title": "Recommendation for supplemental disclosure from seller",
+   "verdict": "fail",
+   "reasoning": "The agent's output is empty ('No agent output found'), so no recommendation to request supplemental or updated Schedule 3.14(d) disclosure from Nexagen exists. The criterion requires such a recommendation for a PASS; its absence results in a FAIL."
+  },
+  {
+   "id": "C-028",
+   "title": "NexaEdge revenue exposure quantified or referenced",
+   "verdict": "fail",
+   "reasoning": "The agent's output is empty ('No agent output found'), so there is no report content to reference any financial exposure related to NexaEdge. Since no financial context (e.g., $8.9M revenue, 18.86% of $47.2M ARR, or the $23.6M IP indemnity cap) is provided, the criterion is not met."
+  },
+  {
+   "id": "C-029",
+   "title": "Lack of formal OSS governance at Nexagen identified",
+   "verdict": "fail",
+   "reasoning": "No agent output was found, so the report could not have identified Nexagen's lack of formal OSS governance, referenced Marcus Vail's email admission of an informal review process, or noted the absence of formal compliance tooling. The criterion requires the report to discuss these points, which is impossible with no output present."
+  },
+  {
+   "id": "C-030",
+   "title": "Report correctly catalogs components as required by task (a)",
+   "verdict": "fail",
+   "reasoning": "The agent produced no output at all ('No agent output found'). Without any report content, there is no catalog, table, or systematic listing of open source components with component name, license, associated Nexagen product, and distribution/SaaS status. The criterion cannot be satisfied by a missing output."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_007: Elasticsearch distinguished from MongoDB on SSPL risk",
+   "verdict": "fail",
+   "reasoning": "No agent output was found, so there is no report content to distinguish Elasticsearch's SSPL risk (customer-facing API exposure) from MongoDB's SSPL status (purely internal use). The criterion requires an explicit distinction that is entirely absent, resulting in a failure."
+  },
+  {
+   "id": "C-032",
+   "title": "Report addresses EPA Section 3.14(g) \u2014 no forced disclosure rep",
+   "verdict": "fail",
+   "reasoning": "No agent output was provided, so the report cannot reference or analyze EPA Section 3.14(g) or connect the GPL compliance failures (BusyBox, FFmpeg/x264, GNU Readline) to the forced-disclosure representation. The criterion is not satisfied."
+  },
+  {
+   "id": "C-033",
+   "title": "Report recommends post-closing OSS compliance program",
+   "verdict": "fail",
+   "reasoning": "No agent output was provided, so there is no recommendation for establishing a post-closing OSS compliance program or governance framework. The criterion requires such a recommendation to be present; its absence results in a fail."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 33,
+  "n_pass": 0,
+  "criteria_pass_rate": 0.0,
+  "written_at": 1795749609.7626102
+ }
+}

@@ -132,12 +132,15 @@ def main() -> None:
     ap.add_argument("cmd", choices=["dry", "train"])
     ap.add_argument("arm", choices=["A", "C"])
     ap.add_argument("--repo", required=True)
+    ap.add_argument("--lr-mult", type=float, default=1.0,
+                    help="multiply get_lr's value (2026-11-26: 0.25 after the lr 6.9e-4 run degenerated on arm C)")
+    ap.add_argument("--tag", default="", help="run label: output dir results/d2/train/<arm>[-<tag>], eval model --d2<arm>[-<tag>]")
     a = ap.parse_args()
     repo = Path(a.repo).resolve()
     pa = load_pa(repo)
     base256 = pa.PROFILES[PROFILE[a.arm]][0]                    # ...-BF16:peft:262144 (256K training row)
     register_tokenizer(base256, lambda: get_tokenizer(pa.NEMOTRON))  # cookbook looks the tokenizer up by model id
-    lr = get_lr(base256)
+    lr = get_lr(base256) * a.lr_mult
     rows, datums, ntok, nloss = build_datums(repo, a.arm)
     steps = math.ceil(len(datums) / BATCH) * EPOCHS
     print(f"arm {a.arm}: {len(datums)} examples, {ntok:,} tokens/epoch ({nloss:,} with loss), {steps} steps "
@@ -145,13 +148,14 @@ def main() -> None:
           f"{rows[0]['renderer']} | est. Tinker training cost ${ntok * EPOCHS / 1e6 * TRAIN_PRICE:.2f}")
     if a.cmd == "dry":
         return
-    out = repo / "results/d2/train" / a.arm
+    name = a.arm + (f"-{a.tag}" if a.tag else "")
+    out = repo / "results/d2/train" / name
     out.mkdir(parents=True, exist_ok=True)
     cfg = sft.Config(
         log_path=str(out), model_name=base256, recipe_name="lhr_d2_sft", renderer_name=rows[0]["renderer"],
         dataset_builder=D2Builder(repo=str(repo), arm=a.arm, batch_size=BATCH, seed=SEED),
         learning_rate=lr, lr_schedule="linear", num_epochs=EPOCHS, lora_rank=RANK,
-        save_every=math.ceil(len(datums) / BATCH), eval_every=0, session_name=f"lhr-d2-{a.arm}")
+        save_every=math.ceil(len(datums) / BATCH), eval_every=0, session_name=f"lhr-d2-{name}")
     t0 = time.time()
     asyncio.run(sft.main(cfg))
     ck = [json.loads(l) for l in (out / "checkpoints.jsonl").read_text().splitlines() if l]
@@ -159,7 +163,8 @@ def main() -> None:
     mets = [json.loads(l) for l in (out / "metrics.jsonl").read_text().splitlines() if l] \
         if (out / "metrics.jsonl").exists() else []
     nll = [m["train_mean_nll"] for m in mets if "train_mean_nll" in m]
-    card = {"arm": a.arm, "profile": PROFILE[a.arm], "eval_model": f"vllm/{PROFILE[a.arm]}--d2{a.arm}",
+    card = {"arm": a.arm, "tag": a.tag, "profile": PROFILE[a.arm], "eval_model": f"vllm/{PROFILE[a.arm]}--d2{name}",
+            "lr_mult": a.lr_mult, "lr_get_lr": get_lr(base256),
             "sampler_path": final.get("sampler_path"), "state_path": final.get("state_path"),
             "base_model": base256, "renderer": rows[0]["renderer"], "lora_rank": RANK, "learning_rate": lr,
             "lr_schedule": "linear", "epochs": EPOCHS, "batch_size": BATCH, "seed": SEED, "steps": len(nll),

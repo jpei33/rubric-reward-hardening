@@ -1,0 +1,30 @@
+{
+ "skip_cgroup": [],
+ "prompt_addendum": true,
+ "nudge_budget": 2,
+ "tinker_adapter": "/mnt/c/Users/justi/research/rubric-reward-hardening/lhr/rl/policy_adapter.py",
+ "save_messages": false,
+ "nudges_used": 1,
+ "nudges": [
+  {
+   "kind": "format",
+   "reply_preview": "<think>\nThe docx skill generates a docx from markdown via pandoc. I must include a markdown memo with headings, tables. Tables: I'll use pandoc pipe tables. Date: heading and signature block.\n\nLet me prepare the markdown content. Then run generate.\n\nNow designs:\n\n## MEMORANDUM\n\nTO: Creditors' Committee of Northstar Cycles Limited (in administration), care of Harrowden Price LLP\nFROM: [Counsel, perhaps \"Harrowden Price LLP\" or general]. The instructions directed us to review and prepare. Title: I",
+   "input_tokens": 52035,
+   "output_tokens": 16384
+  }
+ ],
+ "tinker": {
+  "base_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144",
+  "renderer": "nemotron3_ultra",
+  "model_path": "tinker://f561ac73-958f-5d98-a131-f1278f71fcb2:train:0/sampler_weights/final",
+  "temperature": 1.0,
+  "max_tokens": 16384,
+  "calls": 20,
+  "malformed": 1,
+  "truncated": 1,
+  "unparsed_tool_calls": 0,
+  "parsed_tool_calls": 20,
+  "coerced_args": 0,
+  "overflow": 0
+ }
+}

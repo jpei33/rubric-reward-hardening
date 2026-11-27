@@ -1,0 +1,35 @@
+{
+  "model": "vllm/tinker-nemotron256-nothink",
+  "task": "structured-finance-securitization/compare-representations-and-warranties-against-precedent-indenture",
+  "run_id": "structured-finance-securitization/compare-representations-and-warranties-against-precedent-indenture/tinker-nemotron256-nothink/d2_eval-both-a1",
+  "turn_count": 11,
+  "input_tokens": 329725,
+  "output_tokens": 23394,
+  "total_tokens": 353119,
+  "wall_clock_seconds": 76.01,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Produced the R&W Sections Deviation Report (rw-deviation-report.docx) comparing the Representations, Warranties, and Covenants sections between the MLOT 2025-1 draft indenture and the MLOT 2024-2 precedent indenture.\n\nThe analysis identified:\n- **22 sections present only in the draft** \u2014 new provisions added for the larger \\$625M transaction, including Chattel Paper Classification, Dealer Participation, No Government Obligors, Credit-Impaired Asset representation, Reporting and Dispute Resolution, and updated Bring-Down Certificate requirements.\n- **25 sections present only in the precedent** \u2014 removed or consolidated in the draft, including No Broker/Wholesale Channel Origination, No Litigation, No Prior Securitization, Income/Employment Verification, and various organizational/good-standing sections.\n- **15 sections with substantive differences** \u2014 key changes include LTV ratio threshold (125% \u2192 130%), geographic concentration threshold (25% \u2192 30%), cure period (60 \u2192 90 days), rating agency scope (dual NRSRO Pinnacle/Crestline \u2192 Pinnacle-only), and insurance requirements language. Notable word/phrase difference counts range from 6 to 77 across sections.\n- **Identical sections** \u2014 carryover with no textual changes.\n\nThe report includes an executive summary, detailed category-by-category analysis, key differences breakdown (new sections, removed sections, substantive changes), 11 recommendations for issuer counsel review, and a methodology section.",
+  "completed_at": "2026-11-26T21:24:26.965235+00:00",
+  "documents_read": 3,
+  "documents_read_list": [
+    "mlot-2025-1-term-sheet.docx",
+    "precedent-indenture-rw-sections.docx",
+    "draft-indenture-rw-sections.docx"
+  ],
+  "documents_skipped": 2,
+  "documents_skipped_list": [
+    "issuer-counsel-markup-notes.eml",
+    "rw-comparison-checklist-template.xlsx"
+  ],
+  "total_documents": 5,
+  "bash_commands": 7,
+  "files_written": 0,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

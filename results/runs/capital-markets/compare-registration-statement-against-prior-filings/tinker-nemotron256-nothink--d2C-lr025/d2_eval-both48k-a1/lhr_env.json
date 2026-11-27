@@ -1,0 +1,36 @@
+{
+ "skip_cgroup": [],
+ "prompt_addendum": true,
+ "nudge_budget": 2,
+ "tinker_adapter": "/mnt/c/Users/justi/research/rubric-reward-hardening/lhr/rl/policy_adapter.py",
+ "save_messages": true,
+ "nudges_used": 2,
+ "nudges": [
+  {
+   "kind": "format",
+   "reply_preview": "<think>\n\n<tool_call>\n<function=bash>\n<parameter=command>\npython3 << 'PYEOF'\n# Comprehensive comparison script\n\n# S-3 key data\ns3_data = {\n    \"filing_date\": \"April 30, 2025\",  # implied from \"As of April 30, 2025, 74,200,000 shares...were outstanding\"\n    \"shares_outstanding\": \"74,200,000\",\n    \"ipo_date\": \"September 17, 2021\",\n    \"current_ipo_price\": \"$28.00\",\n    \"current_shares_post_ipo\": \"63,000,000\",\n    \"authorized_common\": \"150,000,000\",\n    \"authorized_preferred\": \"10,000,000\",\n    \"ter",
+   "input_tokens": 103501,
+   "output_tokens": 49152
+  },
+  {
+   "kind": "format",
+   "reply_preview": "PYEOF\n</parameter>\n</function>\n</tool_call>\n",
+   "input_tokens": 168188,
+   "output_tokens": 1501
+  }
+ ],
+ "tinker": {
+  "base_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144",
+  "renderer": "nemotron3_ultra_disable_thinking",
+  "model_path": "tinker://fbb87d21-8739-5768-a01e-e012c3acec33:train:0/sampler_weights/final",
+  "temperature": 1.0,
+  "max_tokens": 49152,
+  "calls": 41,
+  "malformed": 1,
+  "truncated": 1,
+  "unparsed_tool_calls": 0,
+  "parsed_tool_calls": 38,
+  "coerced_args": 0,
+  "overflow": 0
+ }
+}

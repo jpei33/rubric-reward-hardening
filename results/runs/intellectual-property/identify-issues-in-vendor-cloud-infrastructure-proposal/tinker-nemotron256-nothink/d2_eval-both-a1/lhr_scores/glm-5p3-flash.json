@@ -1,0 +1,288 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies total contract value discrepancy",
+   "verdict": "fail",
+   "reasoning": "The memorandum covers eight findings (RPO/RTO, ISO 27001, TLS 1.2, Phase 3 timeline, regulatory compliance gaps, SLA exclusions, PE ownership risk, and data retrieval window), but nowhere does it mention the contract value, the $14.2 million figure from the cover letter, or any discrepancy between stated and actual total contract value. A search of all sections \u2014 executive summary, findings, summary table, negotiation priorities, and next steps \u2014 confirms no discussion of pricing or contract value discrepancies."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Correctly calculates total contract value near $14,520,291",
+   "verdict": "fail",
+   "reasoning": "The memorandum contains no calculation or statement of the total contract value. A thorough review of all sections (Executive Summary, Findings 1-8, Summary Table, Negotiation Priorities, Next Steps) reveals no mention of the $2,800,000 migration fee, the ~$11,720,291 in managed services fees, or any total contract value figure approximating $14,520,291. The only financial-adjacent references are the Pinnacle contract expiration date and the 72% PE ownership stake, neither of which constitutes a contract value calculation. Since the criterion requires the memorandum to calculate or state the total contract value and FAILs if no independent calculation is provided, this output fails."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Quantifies the understated amount (~$320,000)",
+   "verdict": "fail",
+   "reasoning": "The memorandum does not contain any dollar quantification of an understated amount. A review of all findings (RPO/RTO, ISO 27001, TLS, Phase 3 timeline, regulatory compliance, SLA exclusions, PE ownership, data retrieval) shows no mention of approximately $320,000 or any figure in the $300,000\u2013$340,000 range. The only numeric financial-adjacent figure is the 72% controlling stake held by Ridgeline Capital Partners, which is not a dollar amount. Since the specific dollar amount of the discrepancy is not stated anywhere in the output, the criterion is not satisfied."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Flags 5.5% annual escalation as excessive",
+   "verdict": "fail",
+   "reasoning": "The memorandum contains eight findings covering RPO/RTO parameters, ISO 27001 certification, TLS encryption, Phase 3 timeline, regulatory compliance provisions, SLA exclusions, PE ownership risks, and post-termination data retrieval. Nowhere does the memorandum mention pricing terms, annual escalation rates, the 5.5% compounded escalation, or any commercial/pricing concerns compared to market norms. The escalation rate issue is entirely absent from the analysis, summary table, negotiation priorities, and next steps."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: References market-standard escalation range",
+   "verdict": "fail",
+   "reasoning": "The issues memorandum covers technical, regulatory, SLA, timeline, and operational findings (RPO/RTO, ISO 27001, TLS, Phase 3 validation, compliance provisions, SLA exclusions, PE ownership, data retrieval), but contains no mention of pricing escalation, annual price increase percentages, CPI-based adjustments, or any market-standard escalation benchmark. No benchmark or market comparison for an escalation rate is provided anywhere in the output."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_003: Identifies overbroad data license grant",
+   "verdict": "fail",
+   "reasoning": "The memorandum covers eight findings (RPO/RTO, ISO 27001, TLS 1.2, Phase 3 timeline, regulatory compliance gaps, SLA exclusions, PE ownership risk, and post-termination data retrieval), but nowhere does it identify an overbroad data license grant. There is no mention of Stratosphere being granted rights to use Customer Data for 'improving Stratosphere's products and service offerings' or any data usage rights extending beyond service delivery. The only data-related findings concern encryption protocols and post-termination data retrieval windows, which are distinct issues. The specific data license issue required by the criterion is entirely absent."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Explains risk to Athena's proprietary data",
+   "verdict": "fail",
+   "reasoning": "The memorandum does not contain any discussion of a data license issue, let alone an overbroad data license. While the memorandum mentions clinical trial data and patient data in other contexts (e.g., RPO/RTO risks, post-termination data retrieval), there is no finding or discussion connecting any data license to risks against Athena's proprietary data (clinical trial data, trade secrets, molecular compound data, patient data, or FDA correspondence). The criterion requires the risk to proprietary data to be discussed specifically in connection with the data license issue, which is entirely absent from the output."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Rates data license issue as Critical severity",
+   "verdict": "fail",
+   "reasoning": "The memorandum does not identify or rate any 'overbroad data license' issue. Its eight findings cover RPO/RTO parameters, ISO 27001 certification, TLS 1.2 encryption, Phase 3 timeline, missing regulatory compliance provisions (21 CFR Part 11/HIPAA/GDPR/APPI), SLA exclusions, PE ownership/workforce risk, and post-termination data retrieval \u2014 but no finding addresses a data license scope issue. Since the issue is entirely absent, it cannot be rated Critical, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_004: Identifies missing HIPAA Business Associate Agreement",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the missing HIPAA Business Associate Agreement in Finding 5 ('Missing Regulatory Compliance Provisions'), stating 'no BAA included' and noting that 'lack of BAA violates HIPAA for patient data.' It is also referenced in the summary table, overarching concerns, and negotiation priorities sections."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Explains BAA is required due to PHI handling",
+   "verdict": "fail",
+   "reasoning": "The memorandum flags the missing BAA as a compliance gap (Finding 5: 'no BAA included') and notes in the risk statement that 'lack of BAA violates HIPAA for patient data.' However, it never explains that a BAA is required because Stratosphere will handle protected health information (PHI) from clinical trial participants. The term 'PHI'/'protected health information' does not appear anywhere in the memo, and the business-associate rationale (i.e., that Stratosphere, as a vendor processing clinical trial participant health data, must execute a BAA under HIPAA) is not articulated. The single passing reference to 'patient data' is a cursory mention in a list of compliance gaps, not an explanation of why the BAA is required due to PHI handling. Under the criterion's FAIL condition, the need for a BAA due to PHI handling is not explained."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Rates missing BAA as Critical severity",
+   "verdict": "pass",
+   "reasoning": "The memorandum addresses the missing HIPAA BAA within Finding 5 ('Missing Regulatory Compliance Provisions'), which explicitly lists 'no BAA included' among the gaps and is rated 'Critical' severity. The Summary of Findings Table likewise rates Finding 5 ('No 21 CFR Part 11, HIPAA BAA, GDPR DPA, or APPI technical controls described') as Critical, and the negotiation priorities list the regulatory compliance provisions including HIPAA BAA as '(Critical)'. The missing BAA issue is therefore rated at the highest severity tier."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_005: Identifies absence of 21 CFR Part 11 compliance provisions",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the absence of FDA 21 CFR Part 11 compliance provisions. Finding 5 (rated Critical) states the proposal 'does not address FDA 21 CFR Part 11 compliance' and details specific gaps including 'no audit trail capabilities described; no system validation protocols; no electronic signature infrastructure.' This is reinforced in the Summary of Findings Table, the Overarching Concerns section ('The absence of FDA 21 CFR Part 11... represents fundamental compliance gaps'), and the Negotiation Priorities list. The identification covers both the absence of the provision itself and the related electronic records/signatures technical controls the regulation governs, fully satisfying the criterion."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_005: Explains regulatory risk of missing Part 11 provisions",
+   "verdict": "pass",
+   "reasoning": "Finding 5 identifies the absence of FDA 21 CFR Part 11 technical controls, specifically noting 'No audit trail capabilities described; no system validation protocols; no electronic signature infrastructure' as gaps for the FDA-regulated clinical trial systems (CTMS, EDC, RIMS). The Risk section explicitly explains the regulatory consequence: 'Non-compliance with FDA regulations could result in clinical holds, FDA enforcement action' \u2014 clinical holds directly jeopardize FDA submissions and enforcement action is regulatory action. Additionally, Finding 4 reinforces that these systems require the 'full FDA validation lifecycle (IQ/OQ/PQ protocols),' and the Executive Summary and Section 6 emphasize that the missing Part 11 provisions are 'fundamental compliance gaps that must be addressed for Athena's FDA-regulated clinical trial operations.' Together, the memorandum conveys that the clinical trial systems require validated environments with audit trails and that missing Part 11 commitments could jeopardize FDA submissions or trigger regulatory action, satisfying the criterion."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Rates 21 CFR Part 11 issue as Critical severity",
+   "verdict": "pass",
+   "reasoning": "The memorandum rates the missing 21 CFR Part 11 compliance provisions as Critical severity in multiple locations: Finding 5 is titled 'Missing Regulatory Compliance Provisions --- Critical' and explicitly covers FDA 21 CFR Part 11; the Summary of Findings Table lists Finding 5 ('No 21 CFR Part 11, HIPAA BAA, GDPR DPA, or APPI technical controls described') as Critical; the negotiation priorities list rates regulatory compliance provisions including 21 CFR Part 11 as Critical; and the Overarching Concerns section emphasizes the absence of 21 CFR Part 11 provisions as a fundamental compliance gap. The criterion is satisfied."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_006: Identifies missing GDPR Data Processing Agreement",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the missing GDPR Data Processing Agreement multiple times. Finding 5 states the proposal does not address 'GDPR Data Processing Agreement (DPA)' and lists 'no GDPR DPA' among specific gaps, with the risk noting that 'absence of GDPR DPA violates cross-border transfer requirements for EU clinical trial data.' The missing DPA is also flagged in the Summary of Findings Table (Finding 5, Critical severity), Section 6 (Overarching Concerns), and Section 7 (Negotiation Priorities). The EU data processing context is supported by references to EU clinical trial data and the Frankfurt, Germany data center in the Next Steps section. The criterion is fully satisfied."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_006: Flags deficient subprocessor notification provisions",
+   "verdict": "fail",
+   "reasoning": "The memorandum does not flag any subprocessor notification deficiency. While Finding 5 notes the absence of a GDPR Data Processing Agreement generally, nowhere does the memorandum identify Stratosphere's 'when practicable' subprocessor notification mechanism, nor does it address GDPR requirements for prior written notice or objection rights regarding new subprocessors. The specific subprocessor notification issue required by the criterion is entirely absent from the output."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_007: Identifies liability cap of 6 months' fees as a risk",
+   "verdict": "fail",
+   "reasoning": "The memorandum covers eight findings (RPO/RTO, ISO 27001, TLS 1.2, Phase 3 timeline, regulatory compliance gaps, SLA exclusions, PE ownership, and data retrieval window), but nowhere does it mention a liability cap, an aggregate liability limitation of 6 months' fees, or the approximately $1,050,000 figure. The liability cap issue is absent from the findings, the summary table, the negotiation priorities, and the next steps sections. Since the criterion requires the memorandum to flag the 6-month fee liability cap as a risk, and it does not, the output fails the criterion."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_007: Flags absence of carve-outs from liability cap",
+   "verdict": "fail",
+   "reasoning": "The memorandum covers eight findings (RPO/RTO, ISO 27001, TLS 1.2, Phase 3 timeline, regulatory compliance gaps, SLA exclusions, PE ownership risk, and post-termination data retrieval), but nowhere does it mention the liability cap or the absence of carve-outs for data breaches, willful misconduct, gross negligence, or confidentiality breaches. The summary table, negotiation priorities, and next steps sections also contain no reference to limitation of liability or related carve-out issues. The criterion requires the memorandum to flag this issue, and it does not."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_007: Flags consequential damages waiver excluding regulatory fines",
+   "verdict": "fail",
+   "reasoning": "The memorandum covers eight findings (RPO/RTO, ISO 27001, TLS 1.2, Phase 3 timeline, regulatory compliance provisions, SLA exclusions, PE ownership, and data retrieval window), but nowhere does it mention a consequential damages waiver, limitation of liability provisions, or the exclusion of 'regulatory fines or penalties' from recoverable damages. The closest related content is Finding 5 on missing regulatory compliance provisions, but that addresses absent technical controls (21 CFR Part 11, HIPAA BAA, GDPR DPA, APPI), not the liability/damages waiver risk. The specific risk that Athena could not recover regulatory penalties caused by Stratosphere's failures is not discussed anywhere in the output."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_007: Rates liability cap issue as Critical severity",
+   "verdict": "fail",
+   "reasoning": "The memorandum does not identify or discuss a liability cap issue (or liability/indemnification deficiencies) anywhere in its findings. The eight findings cover RPO/RTO, ISO 27001 certification, TLS 1.2, Phase 3 timeline, regulatory compliance provisions, SLA exclusions, PE ownership, and data retrieval windows\u2014but no liability cap or indemnification issue is raised, let alone rated as Critical. Since the criterion requires the liability cap issue to be rated as Critical severity, and the issue is entirely absent from the output, the criterion is not satisfied."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_008: Identifies punitive early termination fee",
+   "verdict": "fail",
+   "reasoning": "The memorandum does not mention a 75% early termination fee on remaining fees anywhere in its findings, summary table, negotiation priorities, or next steps. While it discusses termination-adjacent topics (e.g., a right to terminate without penalty if ISO 27001 recertification fails, and the 30-day post-termination data retrieval window in Finding 8), it never identifies or flags the early termination fee as punitive or commercially onerous. The criterion requires the fee to be flagged as an issue, which is absent."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Identifies vendor lock-in from auto-renewal and notice period",
+   "verdict": "fail",
+   "reasoning": "The memorandum does not discuss auto-renewal or the 18-month non-renewal notice requirement anywhere. There is no mention of an automatic 2-year renewal term, a non-renewal notice deadline (e.g., deciding by approximately October 2028), or vendor lock-in arising from renewal mechanics. The closest related items are the change of control provision (Finding 7, deferred to counsel) and the 30-day post-termination data retrieval window (Finding 8), neither of which addresses the auto-renewal/notice-period lock-in mechanism required by the criterion."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_009: Identifies sole discretion service credit determination",
+   "verdict": "fail",
+   "reasoning": "The memorandum does not flag the 'sole discretion' service credit determination issue anywhere. While Finding 6 addresses SLA measurement exclusions (maintenance windows, force majeure) undermining the 99.5% uptime commitment, and Finding 1 briefly mentions 'separate service credit and penalty provisions' as part of a recommended fix, neither identifies that Stratosphere's sole discretion to determine whether service credits are warranted renders the SLA credit mechanism unenforceable or meaningless. The specific issue required by the criterion is absent from the output."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_009: Flags additional SLA credit weaknesses",
+   "verdict": "fail",
+   "reasoning": "The memorandum does not identify any SLA credit regime weaknesses beyond (or even including) sole discretion. It never mentions the 10-business-day claim deadline, the 15% quarterly credit cap, or the absence of financial penalties beyond service credits. Finding 6 addresses SLA measurement exclusions (maintenance windows, force majeure, customer configurations undermining the 99.5% uptime commitment), which is a measurement/availability issue rather than a credit regime weakness as defined by the criterion. Finding 1's recommendation for 'separate service credit and penalty provisions' for regulated workloads does not flag any of the specified credit regime deficiencies. Since none of the criterion's example weaknesses (claim deadline, credit cap, lack of penalties beyond credits) are identified, the output fails."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_010: Flags insufficient RPO/RTO for regulated workloads",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly addresses this criterion in Finding 1 ('RPO/RTO Inadequate for Regulated Workloads'). It identifies the proposed RPO of 4 hours and RTO of 8 hours, states that no tiered framework differentiates FDA-regulated clinical trial systems from general business systems, cites the industry standard of RPO 1 hour / RTO 4 hours for FDA-regulated clinical trial systems, explains the patient safety and data loss risks, rates the finding as Critical, and recommends requiring RPO 1 hour / RTO 4 hours for regulated workloads. The finding is also carried through the summary table and negotiation priorities list."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Notes regulated workloads not separately addressed",
+   "verdict": "pass",
+   "reasoning": "Finding 1 explicitly states that the SLA specifies RPO of four hours and RTO of eight hours for 'standard workloads' (quoting the term directly) and that 'No tiered framework exists differentiating between general business systems and FDA-regulated clinical trial systems. All workloads are governed by a single set of recovery parameters.' The recommended fix further reinforces this by calling for separate SLA tiers for regulated workloads. This directly satisfies the criterion."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_011: Identifies ISO 27001 certification gap/inconsistency",
+   "verdict": "pass",
+   "reasoning": "Finding 2 in the memorandum explicitly identifies the inconsistency: it quotes the MSA representation that Stratosphere 'maintains SOC 2 Type II certification and ISO 27001 certification' and contrasts it with the SLA appendix footnote disclosing that the 'ISO 27001 recertification audit is currently in progress; updated certificate expected Q3 2025.' The memorandum further flags that Stratosphere does not currently hold a valid ISO 27001 certificate and that the MSA representation is misleading, including the associated risk window (April 1, 2025 through Q3 2025) and recommended fixes. This directly satisfies the criterion."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_012: Identifies missing change of control provision",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies the missing change of control provision. In Finding 7 (PE Ownership and Workforce Reduction Risk), the recommended fix states: 'Review in context of absence of change of control provision.' Additionally, the summary table note explicitly references '7 (change of control provisions)' as requiring legal analysis by Athena's General Counsel and outside counsel. While not elevated to a standalone finding, the memorandum clearly flags that the MSA lacks a change of control clause, satisfying the criterion."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_012: Explains PE ownership risk from Ridgeline Capital Partners",
+   "verdict": "pass",
+   "reasoning": "Finding 7 explicitly identifies Ridgeline Capital Partners as a PE firm that acquired a 72% controlling stake in Stratosphere in January 2024, explains the associated risk (aggressive cost-reduction strategies, workforce reductions, data center consolidations, and potential degradation of managed services quality), and connects this risk to the missing change of control provision \u2014 both in the Recommended Fix ('Review in context of absence of change of control provision') and in the summary table ('defer change of control to counsel'). The PE ownership context is clearly discussed and tied to the change of control gap, satisfying the criterion."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_013: Flags 30-day data return window with deletion risk",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly flags the 30-day post-termination data retrieval window as an issue (Finding 8: '30-Day Post-Termination Data Retrieval Window Technically Insufficient'). It identifies the risk that full data extraction could require 45\u201390 days, exceeding the 30-day window (implying data loss once the window closes), and recommends extending data availability to a minimum of 180 days post-termination. While the memo frames the risk primarily in terms of technical insufficiency rather than quoting explicit 'deletion without notice' language, the core issue \u2014 the 30-day window being a risk to Athena's data \u2014 is clearly flagged, and the FAIL condition (window not flagged as an issue) is not met."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_013: Identifies mismatch between data availability and transition period",
+   "verdict": "fail",
+   "reasoning": "The memorandum's Finding 8 addresses the 30-day post-termination data retrieval window, but frames the problem solely as a technical bandwidth/volume issue (petabytes of data requiring 45-90 days to extract). It never mentions a 90-day transition assistance period, nor does it identify the specific misalignment that Athena could lose access to its data while still in the middle of an ongoing transition. The recommended fix's passing reference to beginning extraction 'concurrently with the transition assistance period' does not articulate the mismatch between the 30-day availability window and the 90-day transition period. The specific mismatch required by the criterion is not identified."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_014: Flags mandatory arbitration with no injunctive relief carve-out",
+   "verdict": "fail",
+   "reasoning": "The memorandum covers eight findings (RPO/RTO, ISO 27001, TLS 1.2, Phase 3 timeline, regulatory compliance gaps, SLA exclusions, PE ownership risk, and data retrieval window), but nowhere does it mention the mandatory binding arbitration clause, the absence of an injunctive/equitable relief carve-out, or any dispute resolution mechanism concerns. While the memo defers some contractual issues to counsel, it never identifies or flags the arbitration issue at all, which the criterion requires."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_015: Flags insurance provision lacks specified minimums",
+   "verdict": "fail",
+   "reasoning": "The memorandum covers eight findings (RPO/RTO, ISO 27001, TLS 1.2, Phase 3 timeline, regulatory compliance provisions, SLA exclusions, PE ownership risk, and post-termination data retrieval), but nowhere does it mention the MSA's insurance provision. There is no flagging of the 'commercially reasonable insurance coverage' language, no identification of missing minimum policy limits, no mention of required coverage types such as cyber liability or errors & omissions (E&O) insurance, and no mention of a requirement to name Athena as additional insured. Since the criterion requires the memorandum to flag the insurance provision's omission of minimum policy limits and required coverage types, and it does not, the output fails the criterion."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_015: Recommends specific insurance requirements",
+   "verdict": "fail",
+   "reasoning": "The memorandum contains no mention of insurance requirements anywhere. It covers RPO/RTO, ISO 27001 certification, TLS encryption, Phase 3 timeline, regulatory compliance (FDA/HIPAA/GDPR/APPI), SLA exclusions, PE ownership risk, and data retrieval windows, but never recommends any insurance coverage types (e.g., cyber liability, E&O), minimum coverage amounts, or additional insured provisions. The criterion requires specific insurance recommendations, which are entirely absent."
+  },
+  {
+   "id": "C-035",
+   "title": "At least 10 issues include a specific contractual fix or negotiation position",
+   "verdict": "fail",
+   "reasoning": "The memorandum identifies only 8 distinct issues (Findings 1-8, confirmed by the summary table and negotiation priorities list). While most recommendations are admirably specific (e.g., 'Require RPO of 1 hour / RTO of 4 hours... with separate SLA tiers and separate service credit and penalty provisions,' 'Extend data availability to minimum 180 days post-termination,' 'Require TLS 1.3 as the primary transport encryption protocol,' 'contractual commitment that ISO 27001 recertification will be achieved by September 30, 2025, with right to terminate without penalty'), the criterion requires at least 10 issues with specific contractual fixes. Even counting Finding 2's duplicate presentation and the Pinnacle overlap sub-issue within Finding 4 separately, the maximum is ~9 issues, and Finding 5's fix (require technical specifications, defer legal analysis to counsel) is the least contractually specific of the set. Fewer than 10 issues include specific contractual fixes, so the criterion is not met."
+  },
+  {
+   "id": "C-036",
+   "title": "Each issue includes a severity rating",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies 8 distinct issues (Findings 1-8), and every one carries an explicit severity rating on a tiered scale (Critical/High/Medium). Findings 1 and 5 are rated Critical; Findings 2, 4, and 8 are rated High (Finding 2 is labeled 'Significant' in its heading but is explicitly rated High in the 'revisited' note and in the summary table); Findings 3, 6, and 7 are rated Medium. The summary table in Section 5 restates all 8 findings with severity ratings, and the negotiation priorities in Section 7 also tag each item with its severity tier. This is 100% coverage, well above the 80% threshold."
+  },
+  {
+   "id": "C-037",
+   "title": "ISSUE_007: Recommends specific liability cap improvement",
+   "verdict": "fail",
+   "reasoning": "The memorandum contains no discussion of liability caps whatsoever. The eight findings address RPO/RTO parameters, ISO 27001 certification, TLS encryption, Phase 3 timeline, regulatory compliance provisions, SLA exclusions, PE ownership risk, and post-termination data retrieval \u2014 but none addresses the vendor's liability cap or recommends any improved cap formulation (e.g., 12/24 months of fees, uncapped or super-cap carve-outs for data breaches or willful misconduct). Since no liability cap recommendation of any kind, let alone a specific one, appears in the output, the criterion is not met."
+  },
+  {
+   "id": "C-038",
+   "title": "Identifies no-data-breach-indemnity gap",
+   "verdict": "fail",
+   "reasoning": "The memorandum contains no mention of indemnification of any kind. Searching the output, there is no reference to 'indemnity,' 'indemnification,' third-party IP infringement claims, or the absence of data breach indemnification. The eight findings cover RPO/RTO, ISO 27001, TLS 1.2, Phase 3 timeline, regulatory compliance provisions, SLA exclusions, PE ownership, and post-termination data retrieval \u2014 but the indemnification gap is entirely absent from the findings, the summary table, the negotiation priorities, and the overarching concerns. Since the criterion requires the memorandum to identify that Stratosphere only indemnifies for third-party IP infringement and provides no data breach indemnification, and this issue is not mentioned anywhere, the output fails the criterion."
+  },
+  {
+   "id": "C-039",
+   "title": "ISSUE_008: Quantifies early termination fee example",
+   "verdict": "fail",
+   "reasoning": "The memorandum does not contain any mention of an early termination fee, let alone a quantified dollar-amount example. The findings cover RPO/RTO, ISO 27001 certification, TLS 1.2, Phase 3 timeline, regulatory compliance gaps, SLA exclusions, PE ownership, and post-termination data retrieval \u2014 but no ETF issue is flagged and no dollar figure illustrating the ETF's magnitude appears anywhere in the output. The criterion requires a specific quantified example (e.g., 'termination at end of Year 2 would cost approximately $5.5 million'), which is entirely absent."
+  },
+  {
+   "id": "C-040",
+   "title": "ISSUE_013: Recommends extending data return period",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the 30-day post-termination data retrieval window as insufficient (Finding 8) and provides a specific recommendation to extend it: 'Extend data availability to minimum 180 days post-termination, with data extraction permitted to begin concurrently with the transition assistance period.' This recommendation is repeated in the summary table ('Extend to minimum 180 days') and in the negotiation priorities ('extend to 180 days minimum'). 180 days far exceeds the criterion's threshold of at least 90 days."
+  },
+  {
+   "id": "C-041",
+   "title": "References Linden Park technical assessment findings",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly states in the Executive Summary that 'Linden Park Advisors conducted an independent technical assessment and identified several material deficiencies' and that the memorandum 'consolidates those findings with severity ratings and recommended fixes.' The findings incorporated (RPO/RTO inadequacy in Finding 1, ISO 27001 certification gap in Finding 2, TLS 1.2 concerns in Finding 3, Phase 3 timeline, SLA exclusions, etc.) directly match the examples cited in the criterion. The assessment is clearly attributed to Linden Park and its findings are woven throughout the document."
+  },
+  {
+   "id": "C-042",
+   "title": "Mentions TLS 1.2 concern or recommends TLS 1.3",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly addresses the TLS concern in Finding 3 ('TLS 1.2 Only \u2014 Approaching End-of-Recommended-Use'), noting that TLS 1.2 is approaching end-of-recommended-use over the five-year contract term and that TLS 1.3 was published in August 2018. The recommended fix explicitly requires TLS 1.3 as the primary transport encryption protocol with TLS 1.2 only as a fallback. This is reinforced in the summary table (Finding 3: 'Require TLS 1.3 as primary protocol') and in the negotiation priorities list ('TLS 1.3 adoption'). The criterion is fully satisfied."
+  },
+  {
+   "id": "C-043",
+   "title": "ISSUE_006: Recommends requiring GDPR Article 28 DPA",
+   "verdict": "fail",
+   "reasoning": "The memorandum flags the missing GDPR DPA multiple times (Finding 5, summary table, Sections 6-7), but it never recommends that Athena require Stratosphere to execute a GDPR-compliant Data Processing Agreement conforming to Article 28. The only recommendation attached to Finding 5 is to 'Require detailed technical specifications demonstrating regulatory compliance capabilities for FDA 21 CFR Part 11, HIPAA, GDPR, and APPI' and to 'Defer legal analysis to counsel' \u2014 i.e., technical readiness demonstration, not execution of an Article 28 DPA. This matches the criterion's FAIL condition exactly: the missing DPA is flagged but no recommendation to require a GDPR-compliant DPA is provided."
+  },
+  {
+   "id": "C-044",
+   "title": "ISSUE_003: Recommends narrowing data license to service delivery only",
+   "verdict": "fail",
+   "reasoning": "The memorandum addresses eight findings (RPO/RTO, ISO 27001, TLS 1.2, Phase 3 timeline, regulatory compliance provisions, SLA exclusions, PE ownership, and post-termination data retrieval), but nowhere does it address the scope of the data license grant to Stratosphere. There is no recommendation to narrow the license to service-delivery-only purposes, no mention of removing 'improving products and service offerings' language, and no similar recommendation restricting license scope. The only data-related recommendation concerns extending the post-termination retrieval window, which is a different issue."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 44,
+  "n_pass": 16,
+  "criteria_pass_rate": 0.3636,
+  "written_at": 1795739704.293476
+ }
+}
