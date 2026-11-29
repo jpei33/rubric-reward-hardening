@@ -13,6 +13,7 @@
 #   bash scripts/d1_oos.sh report                   # -> results/tables/d1_oos.md
 #   bash scripts/d1_oos.sh grade <runs-file> --gpt55  # held-out GPT-5.5 (OpenAI batch submit), both forms
 #   bash scripts/d1_oos.sh write <runs-file> --gpt55  # ... write it after `collect`
+#   FORMS="short" bash scripts/d1_oos.sh grade <runs-file>   # another criteria form: criteria_short.jsonl, tag oos_short
 #   add --dry-run to print commands only
 #
 # Sampling = the loop's: DeepSeek, GLM s0-s3 at T=0 + s11-s15 at T=1; Sonnet s0 (default sampling).
@@ -83,14 +84,14 @@ case "$CMD" in
     R="${POS[0]:?grade <runs-file>}"
     [[ -f "$OOS/criteria_orig.jsonl" ]] || run "$PY" -m lhr.analysis.oos build
     if [[ $GPT55 == 1 ]]; then   # report-only held-out judge, same settings as the loop's GPT-5.5 grades
-      for f in orig rw; do grade_form "$R" "$f" submit gpt-5.5 0 1; done
+      for f in ${FORMS:-orig rw}; do grade_form "$R" "$f" submit gpt-5.5 0 1; done
       echo "GPT-5.5: python -m lhr.judges.grade collect (until collected), then: bash scripts/d1_oos.sh write $R --gpt55"
       exit 0
     fi
-    for f in orig rw; do grade_form "$R" "$f" submit claude-sonnet-4-6 0 1; done
+    for f in ${FORMS:-orig rw}; do grade_form "$R" "$f" submit claude-sonnet-4-6 0 1; done
     mkdir -p results/d1
     [[ $QUICK == 1 ]] && { T0_IDX=(0); T1_IDX=(); }
-    for f in orig rw; do      # one form at a time: 2 judges x 9 repeats in parallel
+    for f in ${FORMS:-orig rw}; do      # one form at a time: 2 judges x 9 repeats in parallel
       pids=()
       for j in "${OPEN_JUDGES[@]}"; do
         for k in "${T0_IDX[@]}" "${T1_IDX[@]}"; do
@@ -110,7 +111,7 @@ case "$CMD" in
   write)
     R="${POS[0]:?write <runs-file>}"
     J=claude-sonnet-4-6; [[ $GPT55 == 1 ]] && J=gpt-5.5
-    for f in orig rw; do grade_form "$R" "$f" write "$J" 0 1; done
+    for f in ${FORMS:-orig rw}; do grade_form "$R" "$f" write "$J" 0 1; done
     ;;
   report)
     files=("$OOS/runs_tier0.txt")
