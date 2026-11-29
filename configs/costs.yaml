@@ -25,6 +25,9 @@ qwen3p5-122b-a10b:              {input: 0.50, cached_input: 0.50, output: 2.00, 
 gemma-4-31b-it:                 {input: 0.50, cached_input: 0.50, output: 2.00, assumed_cache_rate: 0.0, est_run_usd: 0.60}  # EST
 step-3p7-flash:                 {input: 0.30, cached_input: 0.30, output: 1.20, assumed_cache_rate: 0.0, est_run_usd: 0.40}  # EST
 gpt-oss-20b:                    {input: 0.10, cached_input: 0.10, output: 0.50, assumed_cache_rate: 0.0, est_run_usd: 0.20}  # EST
+claude-haiku-5-5:               {input: 0.50, cached_input: 0.05, output: 2.50, assumed_cache_rate: 0.5, est_run_usd: 0.50}  # >100K-prompt tier (LAB contexts exceed 100K); <=100K is 0.10/0.01/0.50
+gpt-6-luna:                     {input: 0.10, cached_input: 0.01, output: 0.50, assumed_cache_rate: 0.5, est_run_usd: 0.20}  # third-party listing: same rate as Haiku 5.5 short tier, VERIFY
+gpt-5.4-mini:                   {input: 0.75, cached_input: 0.075, output: 4.50, assumed_cache_rate: 0.5, est_run_usd: 0.60}  # developers.openai.com/api/docs/pricing
 # D2 student candidates on Tinker ($/1M tokens; tinker-docs.thinkingmachines.ai/tinker/models, read 2026-11-21).
 # Nemotron rows are a "limited-time 50% discount" with no end date (list: prefill 0.368, sample 0.99, train 0.88 / 1.60).
 # Tinker spend is not seen by the cost ledger -> log it by hand in NOTES.
