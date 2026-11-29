@@ -546,3 +546,6 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   base_off moved +7.5 between rounds. A/C gaps are 3-8x that. Unsupported figures A 16.5/deliverable = one outlier
   (441); median 1. D1 judge splits on the 23 criteria: 16K 10.5% -> 2.3%, 48K 6.9% -> 6.9%, pooled 15/173 (8.7%) ->
   8/174 (4.6%); pass unchanged both rounds -> supporting evidence only (small n).
+
+## 2026-11-28 - D2 diagnostics set up: why did SFT hurt both students?
+- scripts/d2_diag.sh + lhr/sft/probe.py. (1) forgetting probe: NLL of base's own successful 48K eval runs (15/mode) under base vs A/C epoch 1/2/final. (2) epoch-1/2 checkpoints on the 4 held-out tasks (T=1.0, same env as Step 6 sanity). (3) A, C, base on/off at T=0.6. New ledger phase d2_diag: 25 (pending approval). Epoch checkpoints expire ~2026-12-03.
