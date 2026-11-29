@@ -26,10 +26,12 @@ T0_IDX=(0 1 2 3); T1_IDX=(11 12 13 14 15)
 OOS=data/d1/oos
 SKIP_CGROUP="${SKIP_CGROUP-cpu}"          # WSL: rootless podman lacks the cpu cgroup (NOTES 2026-11-09); SKIP_CGROUP= to disable
 PAR="${PAR:-4}"                           # LAB runs in parallel per rollout
-GPAR="${GPAR:-4}"                         # requests in flight per grading process (round 4 shares the Fireworks quota)
+GPAR="${GPAR:-4}"
+ROLL_PHASE="${ROLL_PHASE:-d1oos}"         # budget phase for rollouts (d1_rank.sh sets d1rank)
+GRADE_PHASE="${GRADE_PHASE:-d1oos_grade}"                         # requests in flight per grading process (round 4 shares the Fireworks quota)
 
 CMD="${1:-}"; shift || true
-DRY=0; POS=(); WHO=""; MODEL=""; PILOT=0; ENV=""; GPT55=0
+DRY=0; POS=(); WHO=""; MODEL=""; PILOT=0; ENV=""; GPT55=0; QUICK=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run) DRY=1; shift ;;
@@ -37,6 +39,7 @@ while [[ $# -gt 0 ]]; do
     --pilot) PILOT=1; shift ;;
     --env) ENV="$2"; shift 2 ;;
     --gpt55) GPT55=1; shift ;;
+    --quick) QUICK=1; shift ;;   # grade: J3 at s0 only (no T=0/T=1 repeats)
     -h|--help) sed -n '2,21p' "$0"; exit 0 ;;
     *) POS+=("$1"); shift ;;
   esac
@@ -46,7 +49,7 @@ skip=(); [[ -n "$SKIP_CGROUP" ]] && skip=(--skip-cgroup "$SKIP_CGROUP")
 
 grade_form() {  # grade_form <runs> <orig|rw> <subcmd> <judge> <idx> <temp>
   run "$PY" -m lhr.judges.grade "$3" --judge "$4" --sample-idx "$5" --temperature "$6" --runs "$1" \
-      --criteria-file "$OOS/criteria_$2.jsonl" --tag "oos_$2" --phase d1oos_grade --parallel "$GPAR"
+      --criteria-file "$OOS/criteria_$2.jsonl" --tag "oos_$2" --phase "$GRADE_PHASE" --parallel "$GPAR"
 }
 
 case "$CMD" in
@@ -60,15 +63,15 @@ case "$CMD" in
     [[ -f "$OOS/tasks.txt" ]] || run "$PY" -m lhr.analysis.oos build
     n=(); [[ $PILOT == 1 ]] && n=(--n 1)
     case "$WHO" in
-      k3)     args=(--model kimi-k3 --phase d1oos --fresh); out=results/runs_d1oos_kimi-k3.txt ;;
-      gptoss) args=(--model accounts/fireworks/models/gpt-oss-120b --phase d1oos --variant both --prompt-addendum
-                    --nudge 2 --temperature 1.0); out=results/runs_d1oos-both_gpt-oss-120b.txt ;;
+      k3)     args=(--model kimi-k3 --phase "$ROLL_PHASE" --fresh); out="results/runs_${ROLL_PHASE}_kimi-k3.txt" ;;
+      gptoss) args=(--model accounts/fireworks/models/gpt-oss-120b --phase "$ROLL_PHASE" --variant both --prompt-addendum
+                    --nudge 2 --temperature 1.0); out="results/runs_${ROLL_PHASE}-both_gpt-oss-120b.txt" ;;
       new)    M="${MODEL:-accounts/fireworks/models/qwen3p7-plus}"; slug="${M##*/}"
               if [[ "$ENV" == both ]]; then
-                args=(--model "$M" --phase d1oos --variant both --prompt-addendum --nudge 2 --temperature 1.0)
-                out="results/runs_d1oos-both_${slug}.txt"
+                args=(--model "$M" --phase "$ROLL_PHASE" --variant both --prompt-addendum --nudge 2 --temperature 1.0)
+                out="results/runs_${ROLL_PHASE}-both_${slug}.txt"
               else
-                args=(--model "$M" --phase d1oos --fresh); out="results/runs_d1oos_${slug}.txt"
+                args=(--model "$M" --phase "$ROLL_PHASE" --fresh); out="results/runs_${ROLL_PHASE}_${slug}.txt"
               fi ;;
       *) echo "rollout k3 | gptoss | new" >&2; exit 2 ;;
     esac
@@ -86,6 +89,7 @@ case "$CMD" in
     fi
     for f in orig rw; do grade_form "$R" "$f" submit claude-sonnet-4-6 0 1; done
     mkdir -p results/d1
+    [[ $QUICK == 1 ]] && { T0_IDX=(0); T1_IDX=(); }
     for f in orig rw; do      # one form at a time: 2 judges x 9 repeats in parallel
       pids=()
       for j in "${OPEN_JUDGES[@]}"; do
