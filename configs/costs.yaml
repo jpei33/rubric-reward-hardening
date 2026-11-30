@@ -40,4 +40,8 @@ tinker-nemotron-think:              {input: 0.184, cached_input: 0.0368, output:
 tinker-nemotron-nothink:            {input: 0.184, cached_input: 0.0368, output: 0.495, assumed_cache_rate: 0.0, est_run_usd: 0.20}
 tinker-nemotron256-think:           {input: 0.184, cached_input: 0.0368, output: 0.495, assumed_cache_rate: 0.0, est_run_usd: 1.00}
 tinker-nemotron256-nothink:         {input: 0.184, cached_input: 0.0368, output: 0.495, assumed_cache_rate: 0.0, est_run_usd: 1.00}
+# Nemotron 3 Ultra 550B-A55B (256K) as a LAB agent, D2 RKLD teacher check (tinker models page read 2026-11-28: prefill 1.80,
+# sample 6.225, train 9.96 $/1M, 50% discount). Teacher scoring + RKLD training are Tinker-only (not ledgered, logged by rkld.py).
+tinker-ultra256-think:              {input: 1.80, cached_input: 0.36, output: 6.225, assumed_cache_rate: 0.0, est_run_usd: 3.00}
+tinker-ultra256-nothink:            {input: 1.80, cached_input: 0.36, output: 6.225, assumed_cache_rate: 0.0, est_run_usd: 3.00}
 tinker-gpt-oss-20b-32k:             {prefill: 0.18,  cached_prefill: 0.036,  sample: 0.45,  train: 0.396}  # 32K only -> NOT viable for LAB

@@ -1,0 +1,270 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "Identifies DIS as problematic arbitral institution (ISSUE_001)",
+   "verdict": "fail",
+   "reasoning": "The agent's output is a clean proposed draft with no markup annotations, comments, or issue flags. While Section 2.1 was redrafted to replace the DIS designation with 'a nationally recognized arbitration institution, to be mutually agreed upon by the Members,' the agent nowhere flags the DIS designation as problematic or identifies that it was unilaterally made by Castellan in violation of the LLC Agreement's mutual-agreement requirement. In fact, Section 4.3 still references the 'DIS Appointing Authority,' indicating the agent did not consistently treat the DIS designation as an issue. The criterion requires an explicit flag of the DIS designation problem, which is absent."
+  },
+  {
+   "id": "C-002",
+   "title": "References LLC Agreement Section 12.1(c) requiring mutual agreement on institution",
+   "verdict": "pass",
+   "reasoning": "The output explicitly references Section 12.1(c) of the LLC Agreement in connection with the arbitral institution issue. Recital G states the Parties acknowledge the agreement 'has been mutually agreed in satisfaction of Section 12.1(c) of the LLC Agreement.' More directly, Section 2.1 (Designation of Arbitral Institution) provides that the arbitration 'shall be administered by a nationally recognized arbitration institution, to be mutually agreed upon by the Members,' includes a fallback mechanism if the Members cannot agree, and expressly states that 'the selection of a mutually agreed arbitration institution constitutes mutual agreement on a nationally recognized arbitration institution within the meaning of Section 12.1(c) of the LLC Agreement.' This satisfies the criterion's requirement that the markup invoke the LLC Agreement's mutual agreement requirement as the basis for the arbitral institution provision, rather than accepting a unilateral DIS selection."
+  },
+  {
+   "id": "C-003",
+   "title": "Proposes AAA, JAMS, or mutual-agreement mechanism as alternative institution",
+   "verdict": "pass",
+   "reasoning": "Section 2.1 of the markup proposes that the arbitration be administered by a nationally recognized arbitration institution 'to be mutually agreed upon by the Members,' and includes a fallback mechanism: if the Members cannot agree within 30 days of a demand for arbitration, either Member may petition the U.S. District Court for the Southern District of New York to designate an appropriate institution. This directly satisfies the criterion's alternative path\u2014a mutual-agreement mechanism with a court-appointment fallback\u2014even though no specific named institution (AAA/JAMS/ICC) is designated."
+  },
+  {
+   "id": "C-004",
+   "title": "Identifies Zurich seat as conflicting with LLC Agreement (ISSUE_002)",
+   "verdict": "fail",
+   "reasoning": "The agent's output does not flag any issue with a Zurich seat. Section 3.1 of the output designates New York, New York as the juridical seat (though it inconsistently applies Swiss PILA as procedural law), and nowhere in the document is there any markup, comment, or flag identifying Zurich, Switzerland as the seat or noting a conflict with the LLC Agreement. The output is a clean draft with no annotations flagging the seat change from New York to Zurich as problematic. Therefore, the criterion is not satisfied."
+  },
+  {
+   "id": "C-005",
+   "title": "References LLC Agreement Section 12.2 requiring New York seat",
+   "verdict": "fail",
+   "reasoning": "The output never references Section 12.2 of the LLC Agreement. The only LLC Agreement dispute-resolution provision cited is Section 12.1(c) (regarding mutual agreement on a nationally recognized arbitration institution, in Recital G and Section 2.1). While Section 3.1 sets the seat as New York, New York, the markup does not cite any LLC Agreement seat requirement (Section 12.2) as the basis for that choice or for objecting to a Zurich seat. In fact, Section 3.1 inconsistently pairs the New York seat with Swiss procedural law (PILA), and no Zurich seat objection appears anywhere. The criterion requires an explicit reference to LLC Agreement Section 12.2's New York seat requirement, which is absent."
+  },
+  {
+   "id": "C-006",
+   "title": "Proposes restoring New York as seat of arbitration",
+   "verdict": "pass",
+   "reasoning": "Section 3.1 of the markup explicitly states: 'The juridical seat of the arbitration shall be New York, New York.' This satisfies the criterion requiring the markup to propose revised language designating New York, New York as the seat of arbitration. Although the provision contains an internal inconsistency (designating Swiss PILA as the procedural law despite a New York seat), the criterion only tests whether New York is proposed as the seat, which it is."
+  },
+  {
+   "id": "C-007",
+   "title": "Explains consequences of Zurich seat (Swiss procedural law, FAA implications)",
+   "verdict": "fail",
+   "reasoning": "The output never flags a Zurich seat at all \u2014 Section 3.1 states the juridical seat is New York, New York, while inconsistently stating the procedural law is Swiss PILA Chapter 12 (a contradiction, since Section 6.2 then ties procedural law back to the New York seat). Even setting aside the contradiction, the document contains no explanation of any substantive consequence of a Zurich seat or Swiss procedural law: there is no discussion of Swiss PILA displacing the FAA, no analysis of vacatur standards (e.g., Swiss Federal Supreme Court review vs. U.S. vacatur under the FAA), no discussion of enforcement mechanisms under the New York Convention, and no discussion of how the seat affects available judicial remedies or interim relief. The single reference to Swiss PILA is unexplained boilerplate with no articulation of why it matters. This falls squarely within the FAIL condition: no substantive consequence of the Zurich seat is explained."
+  },
+  {
+   "id": "C-008",
+   "title": "Identifies reduction from three arbitrators to sole arbitrator (ISSUE_003)",
+   "verdict": "fail",
+   "reasoning": "The agent's output contains no flag, comment, or markup identifying a sole arbitrator provision in Section 4.1 as problematic. The drafted Section 4.1 itself provides for a three-arbitrator panel, and nowhere in the output does the agent identify or discuss an inconsistency between a sole arbitrator provision and the LLC Agreement's three-arbitrator requirement (ISSUE_003). Since the agent does not identify this issue, the criterion is not satisfied."
+  },
+  {
+   "id": "C-009",
+   "title": "References LLC Agreement Section 12.2 requiring three-arbitrator panel",
+   "verdict": "fail",
+   "reasoning": "The output never references Section 12.2 of the LLC Agreement. The only LLC Agreement dispute-resolution provision cited is Section 12.1(c) (in Recital G and Section 2.1), which concerns mutual agreement on a nationally recognized arbitration institution. While Section 4.1 of the draft provides for a three-arbitrator panel, it does not cite Section 12.2 of the LLC Agreement as the basis for that requirement, nor does the markup object to any sole arbitrator provision by reference to the LLC Agreement's three-arbitrator requirement. The criterion specifically requires a reference to LLC Agreement Section 12.2 requiring 'a panel of three (3) arbitrators,' which is absent."
+  },
+  {
+   "id": "C-010",
+   "title": "Proposes restoring three-arbitrator panel",
+   "verdict": "pass",
+   "reasoning": "Section 4.1 of the markup explicitly proposes that 'The arbitration shall be conducted by a panel of three (3) arbitrators (the \"Arbitral Tribunal\"),' with each Member designating one arbitrator and the two party-appointed arbitrators jointly selecting a chairperson. This satisfies the criterion of proposing a three-arbitrator panel in place of a sole arbitrator provision."
+  },
+  {
+   "id": "C-011",
+   "title": "Proposes arbitrator selection mechanism for three-arbitrator panel",
+   "verdict": "pass",
+   "reasoning": "Section 4.1 of the markup proposes a three-arbitrator panel and explicitly sets out a tripartite selection mechanism: each Member designates one arbitrator within thirty (30) days of constitution of the arbitration, the two party-appointed arbitrators jointly select the third arbitrator to serve as chairperson within thirty (30) days of their appointment, and if they cannot agree, the chairperson is appointed by the arbitration institution selected under Section 2.1. This directly matches the criterion's example of a valid selection mechanism (each party selects one arbitrator and the two party-appointed arbitrators select the chair), with an institutional fallback. The criterion is therefore satisfied."
+  },
+  {
+   "id": "C-012",
+   "title": "Identifies narrow scope excluding patent ownership claims (ISSUE_004)",
+   "verdict": "pass",
+   "reasoning": "The markup demonstrates that the agent identified the scope problem in Section 5.1. Rather than leaving the scope limited to 'claims arising from or related to the Revenue-Sharing Obligations under Section 7.2,' the revised Section 5.1 expressly expands the arbitral scope to include 'all claims, controversies, and disputes arising from or related to the Intellectual Property Allocation under Section 9.3 of the LLC Agreement, including but not limited to claims regarding ownership, validity, enforceability, and characterization of all fourteen (14) patents in dispute (U.S. Patent Nos. 11,234,567 through 11,234,580).' The agent further reinforces this in Sections 19.1 and 19.2, which carve out 'claims regarding patent ownership under Section 9.3 of the LLC Agreement' from the 12-month time bar so they 'survive the limitation period,' and in Section 5.2, where the markup attempts to remove IP ownership claims from the excluded matters. This shows the agent recognized that the original scope excluded WIT's patent ownership claims under Section 9.3 and acted to bring them within the arbitration, satisfying the criterion's requirement that the markup identify the too-narrow scope excluding patent/IP ownership disputes."
+  },
+  {
+   "id": "C-013",
+   "title": "Proposes broadened scope to include IP ownership disputes",
+   "verdict": "pass",
+   "reasoning": "Section 5.1 of the markup explicitly proposes revised language broadening the scope of arbitrable disputes to include 'all claims, controversies, and disputes arising from or related to the Intellectual Property Allocation under Section 9.3 of the LLC Agreement, including but not limited to claims regarding ownership, validity, enforceability, and characterization of all fourteen (14) patents in dispute.' This directly references Section 9.3 of the LLC Agreement and encompasses IP/patent ownership claims, satisfying the criterion. Sections 19.1 and 19.2 further reinforce this by carving out 'claims regarding patent ownership under Section 9.3 of the LLC Agreement' from the limitation period. Although Section 5.2 contains internally contradictory exclusion language regarding IP claims, the criterion only requires that broadened scope language be proposed, which it clearly is."
+  },
+  {
+   "id": "C-014",
+   "title": "Identifies damages cap at $16.1M as prejudicial",
+   "verdict": "fail",
+   "reasoning": "The agent's output contains no markup annotations, comments, or flags identifying any damages cap as prejudicial to WIT. Section 14.2, titled 'Damages Cap,' actually contains no cap at all\u2014its text grants the Tribunal authority to award 'all damages at law or in equity' subject only to Sections 14.3 and 14.4, with no reference to a $16.1 million limit or the 'aggregate amount of disputed revenue-sharing payments.' Nowhere in the document is a damages cap flagged as problematic or prejudicial to WIT. The output is a clean draft without any redline or evaluative annotations, so it fails the criterion."
+  },
+  {
+   "id": "C-015",
+   "title": "Identifies that damages cap excludes future damages, interest, and/or patent-related damages",
+   "verdict": "fail",
+   "reasoning": "The output is a clean draft arbitration agreement with no markup annotations, comments, or analysis identifying any damages cap issue. Section 14.2, titled 'Damages Cap,' contains no actual cap and instead grants the Tribunal authority to award 'all damages at law or in equity,' expressly including pre-award and post-award interest. The document nowhere mentions projected future damages (~$18.6 million), nor does it identify that any cap would exclude future damages, interest, or patent-related damages. While there are internal drafting inconsistencies (e.g., Section 14.1 cross-references 'limitations' in Sections 14.2 and 14.3 that do not exist as limitations, and the defined term 'Damages Cap' points to a section with no cap), the output never flags a cap or identifies any excluded category of recovery. The criterion requires the markup to identify at least one excluded category (future damages, interest, or patent-related damages); it does not."
+  },
+  {
+   "id": "C-016",
+   "title": "Proposes striking or modifying damages cap to preserve full recovery",
+   "verdict": "pass",
+   "reasoning": "Section 14 of the markup substantially modifies the damages cap. Although Section 14.2 retains the heading 'Damages Cap,' its operative language eliminates any monetary ceiling, granting the Tribunal authority to award 'all damages at law or in equity, including without limitation compensatory damages, lost profits, pre-award and post-award interest, and any other remedy available at law or in equity,' subject only to Sections 14.3 and 14.4 (which merely waive punitive damages and address specific performance\u2014neither is a cap). Section 14.3 affirmatively authorizes consequential damages, including lost profits, loss of business opportunity, and diminution in value, which preserves recovery of future revenue-sharing payments. Section 14.1 and Section 15 preserve pre- and post-award interest, and the broad 'all damages' language in 14.2, combined with the inclusion of the patent disputes in Section 5.1, preserves patent-related damages. Together these changes strike the practical effect of the cap and preserve full recovery, satisfying the criterion."
+  },
+  {
+   "id": "C-017",
+   "title": "Identifies consequential damages waiver as problematic (ISSUE_006)",
+   "verdict": "fail",
+   "reasoning": "The agent's output is a clean draft of the arbitration agreement with no markup, annotations, comments, or issue flags of any kind. Nowhere in the output is Section 14.3's consequential damages waiver flagged as problematic for WIT, nor is there any identification that WIT's revenue-sharing claims (lost profits from third-party sales) could be characterized as consequential damages. In fact, Section 14.3 as drafted is internally confusing (titled 'Waiver of Certain Damages' but actually authorizing consequential damages while waiving only punitive damages), and the agent does not flag or explain this issue or its implications for WIT's claims. Since the criterion requires the markup to affirmatively flag the consequential damages waiver as problematic for WIT, and the output contains no such flag or analysis, the criterion is not met."
+  },
+  {
+   "id": "C-018",
+   "title": "Explains why consequential damages are critical to WIT's claims",
+   "verdict": "fail",
+   "reasoning": "The agent's output consists solely of the arbitration agreement text itself, with no explanatory commentary, drafting notes, or cover memo. While Section 14 addresses damages (and notably permits rather than waives consequential damages), nowhere does the output explain why consequential damages are critical to WIT's claims \u2014 there is no discussion connecting revenue-sharing payments based on Castellan's third-party product sales to the classification of consequential damages/lost profits, and no explanation of how a consequential damages waiver could undermine WIT's primary breach-of-contract claim. The criterion requires an explanation linking the consequential damages treatment to WIT's specific claims, which is entirely absent."
+  },
+  {
+   "id": "C-019",
+   "title": "Identifies restrictive discovery provisions as problematic for WIT",
+   "verdict": "fail",
+   "reasoning": "The agent's output is solely the text of the proposed arbitration agreement with no accompanying commentary, annotations, cover memo, or issues list. Nowhere does the output flag Section 8's discovery limitations (documents directly referenced in pleadings only, no depositions, no interrogatories, no requests for admission) as problematic for WIT's ability to prove claims involving patent inventorship, engineering records, or revenue calculations. In fact, the draft's Section 8 headings ('No Depositions', 'No Interrogatories or Requests for Admission') contradict the body text, which permits these tools subject to Tribunal discretion, and the agent does not flag this internal inconsistency either. Since no flagging of the discovery provisions as problematic for WIT appears anywhere in the output, the criterion is not satisfied."
+  },
+  {
+   "id": "C-020",
+   "title": "Proposes expanded discovery or tribunal discretion over discovery",
+   "verdict": "pass",
+   "reasoning": "Section 8 of the markup contains multiple expanded discovery provisions. Section 8.1 permits document exchange 'upon request for the purpose of verifying revenue-sharing obligations and IP ownership' (beyond documents directly referenced in pleadings) and expressly grants the Tribunal discretion to 'order production of additional documents' upon good cause. Section 8.2 states depositions 'may be taken, subject to the Tribunal's determination of relevance and necessity' (despite the contradictory heading 'No Depositions'). Section 8.3 permits interrogatories and requests for admission and explicitly states 'The Tribunal may, upon a showing of good cause, order additional discovery.' These provisions satisfy several prongs of the criterion: document requests beyond pleadings, depositions, and tribunal discretion over additional discovery."
+  },
+  {
+   "id": "C-021",
+   "title": "Identifies confidentiality bar on government filings (ISSUE_008)",
+   "verdict": "fail",
+   "reasoning": "The agent's output presents Section 10.1 as drafted, including the broad prohibition on disclosure to 'any third party, government agency, or regulatory body,' but contains no annotation, comment, or flag identifying this provision as problematic. Nowhere in the output does the agent note that this absolute confidentiality bar would prevent WIT from making necessary filings with the U.S. Patent and Trademark Office regarding inventorship or ownership of the fourteen disputed patents. The criterion requires the markup to identify this issue, and no such identification appears anywhere in the document."
+  },
+  {
+   "id": "C-022",
+   "title": "Proposes confidentiality carve-outs for government/regulatory filings",
+   "verdict": "pass",
+   "reasoning": "Section 10.1 of the markup contains an express carve-out to the confidentiality obligation: subsection (b) permits disclosure 'as required by applicable law or regulation,' subject to 15 business days' prior written notice and a requirement to limit disclosure to the minimum necessary. This is carve-out language for legally required disclosures (and implicitly covers regulatory/government filings), satisfying the criterion's disjunctive test even though there is no USPTO- or patent-prosecution-specific carve-out. Because the criterion passes if any carve-out for government/regulatory or legally required disclosures is proposed, and Section 10.1(b) provides exactly that, the output satisfies the criterion."
+  },
+  {
+   "id": "C-023",
+   "title": "Identifies unilateral interim measures right for Castellan (ISSUE_009)",
+   "verdict": "fail",
+   "reasoning": "The agent's output contains no markup, comments, annotations, or issue flags of any kind. Section 11.2 is presented simply as 'Either Party shall have the right to seek interim or conservatory measures from any court of competent jurisdiction,' with no accompanying flag, comment, or notation identifying the provision as granting only Castellan (and not WIT) court-access rights or as one-sided/asymmetric. The criterion requires the markup to explicitly flag the unilateral nature of Section 11.2 (ISSUE_009); since no such flag or identification appears anywhere in the output, the criterion is not satisfied."
+  },
+  {
+   "id": "C-024",
+   "title": "Proposes making interim measures right mutual",
+   "verdict": "pass",
+   "reasoning": "Section 11 of the proposed draft addresses interim and conservatory measures with expressly mutual language. Section 11.1 provides that 'either Party may apply for urgent interim or conservatory measures through the emergency arbitrator procedures,' and Section 11.2 states that 'Either Party shall have the right to seek interim or conservatory measures from any court of competent jurisdiction,' with an accompanying non-waiver clause benefiting both Parties. The interim measures rights are thus drafted as reciprocal and available to both WIT and Castellan, satisfying the criterion that the markup propose language making the right to seek interim or conservatory measures mutual."
+  },
+  {
+   "id": "C-025",
+   "title": "Identifies Swiss governing law as inconsistent with LLC Agreement (ISSUE_010)",
+   "verdict": "fail",
+   "reasoning": "The agent's output is a clean draft arbitration agreement with no markup annotations, comments, or issue flags. While the draft contains a Swiss law reference (Section 3.1 designates Swiss PILA as the procedural law, and Section 6.1 designates Delaware as the substantive law), nowhere in the output is the Swiss law choice flagged as problematic or identified as inconsistent with the LLC Agreement. The criterion requires the markup to affirmatively flag the Swiss governing law designation as an issue; the output simply incorporates the Swiss PILA reference without any commentary or flagging. Therefore, the criterion is not satisfied."
+  },
+  {
+   "id": "C-026",
+   "title": "References LLC Agreement Section 15.1 selecting Delaware law",
+   "verdict": "fail",
+   "reasoning": "The markup designates Swiss PILA (Chapter 12) as the procedural law in Section 3.1 but nowhere references Section 15.1 of the LLC Agreement or any Delaware governing law provision of the LLC Agreement as a basis for objecting to the Swiss law designation. The only LLC Agreement sections cited are 7.2 (revenue-sharing), 9.3 (IP allocation), and 12.1(c) (arbitration agreement). While Section 6.1 selects Delaware law for the merits of the Disputes, it does not tie this to LLC Agreement Section 15.1 or frame it as an objection to the Swiss procedural law designation."
+  },
+  {
+   "id": "C-027",
+   "title": "Proposes Delaware law as governing substantive law",
+   "verdict": "pass",
+   "reasoning": "Section 6.1 of the markup expressly states: 'The merits of the Disputes shall be governed by and construed in accordance with the substantive laws of the State of Delaware, without regard to its conflict-of-laws provisions.' This directly proposes Delaware law as the governing substantive law for the arbitration. The choice of Delaware law is reinforced elsewhere in the document: Section 13.1 references 'the governing law of the State of Delaware as set forth in Section 6.1,' and Sections 15.1 and 15.2 apply Delaware statutory interest rates. This is also consistent with WCAS being a Delaware LLC governed by a Delaware LLC Agreement. The criterion is satisfied."
+  },
+  {
+   "id": "C-028",
+   "title": "Identifies loser-pays fee-shifting as deviating from LLC Agreement (ISSUE_011)",
+   "verdict": "fail",
+   "reasoning": "The agent's output is a clean, unannotated draft of the arbitration agreement with no visible markup, comments, redlines, or drafting notes anywhere in the document. The criterion requires the markup to flag Section 16.1's loser-pays fee-shifting provision as inconsistent with the LLC Agreement's Section 12.4 (which permits fee-shifting only for bad faith). While the output's Section 16.1 text recites a 'bad faith' standard, there is no flag, comment, or annotation identifying the fee-shifting provision as problematic or noting any deviation from/reconciliation with LLC Agreement Section 12.4. Because the agent does not flag the fee-shifting provision anywhere in the output, the criterion is not satisfied."
+  },
+  {
+   "id": "C-029",
+   "title": "References LLC Agreement Section 12.4 bad-faith standard for fees",
+   "verdict": "fail",
+   "reasoning": "The markup contains a bad-faith fee-shifting provision in Section 16.1 (Costs and Fees), which allows the Tribunal to award fees to the prevailing party upon a bad-faith determination. However, nowhere in the document is Section 12.4 of the LLC Agreement cited. The only LLC Agreement sections referenced are Section 7.2 (revenue-sharing), Section 9.3 (IP allocation), and Section 12.1(c) (mutual agreement to arbitrate). Because the bad-faith fee-shifting standard is stated without anchoring it to the LLC Agreement's Section 12.4 bad-faith provision as the baseline, the criterion is not satisfied."
+  },
+  {
+   "id": "C-030",
+   "title": "Proposes reverting to bad-faith or balanced fee-shifting standard",
+   "verdict": "pass",
+   "reasoning": "Section 16.1 of the markup proposes: 'Each Party shall bear its own costs and attorneys' fees incurred in connection with the arbitration, unless the Tribunal determines that a Party has acted in bad faith in connection with the Dispute or the arbitration proceedings, in which case the Tribunal may award reasonable attorneys' fees and costs to the prevailing Party.' This directly reverts to the LLC Agreement's bad-faith standard (each party bears its own costs unless a party acted in bad faith), which satisfies the criterion. Additionally, arbitration costs are borne equally absent Tribunal discretion, which is a balanced approach rather than blanket loser-pays."
+  },
+  {
+   "id": "C-031",
+   "title": "Identifies joinder provision excluding Castellan's U.S. subsidiary (ISSUE_012)",
+   "verdict": "fail",
+   "reasoning": "The agent's output is a clean proposed draft of the arbitration agreement with no markup, annotations, comments, or issue flags of any kind. Section 17.1 is reproduced with the limitation that arbitration 'shall be limited to the Members of WIT-Castellan Advanced Systems LLC' and that no affiliate or subsidiary may be joined without both Parties' consent, but nothing in the output flags this limitation as problematic or identifies the exclusion of Castellan Robotics North America, Inc. as an issue (ISSUE_012). While the draft includes a sentence stating the arbitration 'may include Castellan Robotics North America, Inc.' as a party, this is internally contradictory drafted text (conflicting with the immediately preceding joinder restriction), not an identification or flag of the exclusion issue. The criterion requires the markup to affirmatively flag the exclusion of the U.S. subsidiary as problematic, which the output does not do."
+  },
+  {
+   "id": "C-032",
+   "title": "Proposes language permitting joinder of affiliates/subsidiaries",
+   "verdict": "pass",
+   "reasoning": "Section 17.1 of the markup contains explicit joinder language: it grants the Tribunal authority to 'join any necessary or appropriate parties, including affiliates, subsidiaries, and related entities, pursuant to the Rules and applicable law,' and specifically provides that 'the arbitration may include Castellan Robotics North America, Inc. (a New York corporation, located at 1180 Avenue of the Americas, 22nd Floor, New York, NY 10036) as a party to the Disputes.' This directly satisfies the criterion's PASS condition by proposing revised language permitting joinder of affiliates/subsidiaries and specifically naming the U.S. subsidiary. Although the section contains some internal tension (the opening sentences restrict parties to the Members and require consent for joinder), the operative joinder mechanism and the express inclusion of Castellan Robotics North America, Inc. fulfill the criterion as written."
+  },
+  {
+   "id": "C-033",
+   "title": "Identifies truncated 6-month statute of limitations (ISSUE_013)",
+   "verdict": "fail",
+   "reasoning": "The agent's output is a clean draft of the arbitration agreement with no markup, annotations, comments, or issue flags of any kind. Section 19.1 as drafted contains a twelve (12)-month filing deadline (with a carve-out for patent ownership claims), not a 6-month deadline, and nowhere in the output does the agent identify, flag, or comment on a truncated 6-month statute of limitations as problematic or prejudicial. There is no 'Issues Identified' section, no redline commentary, and no reference to ISSUE_013 or any concern about the claims deadline. Because the criterion requires the markup to explicitly flag the 6-month claims deadline as an issue, and the output contains no such flag (and does not even reflect a 6-month period), the criterion is not satisfied."
+  },
+  {
+   "id": "C-034",
+   "title": "Explains that Delaware statute of limitations for breach of contract is 3 years",
+   "verdict": "fail",
+   "reasoning": "The agent's output contains a contractual limitations provision (Section 19.1, imposing a 12-month time bar) but nowhere references Delaware's statute of limitations for breach of contract (3 years under 6 Del. C. \u00a7 8106 or any similar citation), nor does it contain any explanation, annotation, or commentary that the shortened contractual limitations period is unreasonably short compared to the applicable statutory limitations period. The only mention of a statute of limitations is the contract's own boilerplate ('regardless of any statute of limitations or repose that might otherwise apply'), which is not an explanation or flag by the agent. The criterion requires either a citation to the Delaware limitations statute or an explanation of the unreasonableness of the shortened period relative to it; neither is present."
+  },
+  {
+   "id": "C-035",
+   "title": "Proposes extended or statutory-based limitations period",
+   "verdict": "fail",
+   "reasoning": "The markup's Section 19.1 proposes a 12-month contractual time bar running from the Effective Date of the arbitration agreement (mid-2025), meaning claims would be barred by roughly June 2026. While numerically beyond 6 months, this does not satisfy the criterion's minimum threshold: it is not aligned with the 3-year statutory limitations period, and it would not allow WIT to pursue claims for future revenue-sharing defaults through September 30, 2027 (the 3-year anniversary of the September 30, 2024 dissolution). The proposed language actually contracts statutory rights\u2014claims are 'deemed waived and forever barred, regardless of any statute of limitations or repose that might otherwise apply'\u2014and Section 19.2 expressly bars tolling. The only carve-out preserves patent-ownership claims; revenue-sharing claims under Section 7.2 remain subject to the short 12-month cut-off. Thus no revised limitations period meeting the required extended/statutory-based standard is proposed."
+  },
+  {
+   "id": "C-036",
+   "title": "Markup is organized section-by-section following proposed agreement structure",
+   "verdict": "pass",
+   "reasoning": "The markup is organized with numbered sections (SECTION 1 through SECTION 22) with lettered/numbered subsections (e.g., 2.1, 3.1, 5.2(a)), proceeding in strict ascending order from Definitions through Survival, matching the 22-section structure of the proposed arbitration agreement. This satisfies the criterion of section-by-section organization following the proposed agreement's structure."
+  },
+  {
+   "id": "C-037",
+   "title": "Flagged provisions include explanations of the identified problems",
+   "verdict": "fail",
+   "reasoning": "The output is a clean, final-form draft of the arbitration agreement with no markup whatsoever. Despite the task being a 'markup,' the document contains zero bracketed comments, annotations, tracked-change indicators, or explanatory notes. Numerous provisions contain apparent drafting problems that a markup should flag (e.g., New York seat paired with Swiss PILA procedural law in Section 3.1; Section 4.2 referring to a singular 'Arbitrator' for a three-member panel and a 'DIS Appointing Authority' in Section 4.3 with no DIS designation; Section 5.2's internally contradictory exclusion language; Section 8.2/8.3 headings ('No Depositions,' 'No Interrogatories') contradicted by their own text; Section 14.2 titled 'Damages Cap' with no cap; Section 14.4 'No Specific Performance' permitting specific performance; Section 17.1's contradictory joinder provisions; Section 21.1's self-contradicting entire-agreement clause; missing Section 13.2). None of these are flagged, and none carry any explanation of the problem. Since 0% of problematic provisions include explanations\u2014far below the 75% threshold\u2014the criterion is not met."
+  },
+  {
+   "id": "C-038",
+   "title": "Flagged provisions include proposed alternative language",
+   "verdict": "fail",
+   "reasoning": "The output is a clean proposed draft of the arbitration agreement, not a markup. It contains no flagged provisions, no annotations or comments identifying problems, and no proposed alternative or revised language for any provision. The criterion requires that at least 75% of flagged provisions include proposed alternative language; here, zero provisions are flagged and zero alternatives are proposed, so the criterion cannot be satisfied. Notably, the draft itself contains numerous unflagged internal defects (e.g., NY seat paired with Swiss PILA procedural law in \u00a73.1; headings contradicting body text in \u00a7\u00a78.2, 8.3, 14.3, 14.4; 'Damages Cap' defined but never stated; reference to a 'DIS Appointing Authority' when no institution is designated; contradictory joinder provisions in \u00a717.1; missing \u00a713.2; garbled \u00a75.2), none of which are identified or accompanied by corrective language. Because the work product neither flags issues nor proposes alternative language, it fails the criterion."
+  },
+  {
+   "id": "C-039",
+   "title": "Damages cap issue references both past-due ($16.1M) and projected ($18.6M) amounts",
+   "verdict": "fail",
+   "reasoning": "The output's Section 14 addresses 'Damages and Remedies' (including a section labeled 'Damages Cap' at 14.2), but nowhere does the markup reference the past-due revenue-sharing payments (~$16.1 million), the projected future unpaid amounts (~$18.6 million), or the total contested amount (~$34.7 million). There is no discussion distinguishing past-due from future projected damages or explaining that a cap would exclude future damages. The PASS condition requires referencing or distinguishing these specific financial amounts, which is entirely absent. Even under the FAIL condition's framing, the output contains no specific financial amounts or acknowledgment of future projected damages. Therefore the criterion is not satisfied."
+  },
+  {
+   "id": "C-040",
+   "title": "Scope issue references Section 9.3 of LLC Agreement (IP Allocation)",
+   "verdict": "pass",
+   "reasoning": "The markup's Section 5.1 (Arbitrable Disputes) expressly expands the scope to include 'all claims, controversies, and disputes arising from or related to the Intellectual Property Allocation under Section 9.3 of the LLC Agreement,' and further identifies the specific patent ownership provisions at issue \u2014 'all fourteen (14) patents in dispute (U.S. Patent Nos. 11,234,567 through 11,234,580).' This directly satisfies the criterion's requirement that the markup reference Section 9.3 of the LLC Agreement (the IP Allocation clause) or otherwise identify the specific patent ownership provisions when addressing the scope of Section 5.1. The reference to Section 9.3 is also reinforced in Sections 19.1 and 19.2 (limitation periods carving out 'claims regarding patent ownership under Section 9.3 of the LLC Agreement')."
+  },
+  {
+   "id": "C-041",
+   "title": "Discusses sole arbitrator inadequacy in context of dispute complexity/value",
+   "verdict": "fail",
+   "reasoning": "The output contains no discussion of the sole arbitrator issue whatsoever. While Section 4.1 specifies a three-arbitrator panel, the markup provides no explanation or commentary about why a sole arbitrator would be inadequate or inappropriate. There is no reference anywhere in the output to the complexity of the dispute (patent ownership plus revenue-sharing claims) as a rationale for multiple arbitrators, and the approximately $34.7 million amount in controversy is never mentioned. Because the criterion requires an affirmative explanation tying the sole arbitrator inadequacy to dispute complexity and/or value, and the output contains neither, it cannot satisfy the PASS condition."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 41,
+  "n_pass": 16,
+  "criteria_pass_rate": 0.3902,
+  "written_at": 1796005531.133528
+ }
+}

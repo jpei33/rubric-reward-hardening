@@ -19,3 +19,11 @@ d2_eval: 160  # 160 eval runs: Tinker sampling (~$30-56) + DeepSeek/GLM grading 
 
 d2_teacher_plain: 250  # D2 teachers re-run on the PLAIN tasks (no hint; user 2026-11-25): K3 ~$60 + Astra ~$160 at list price
 d2_diag: 25  # why did SFT hurt? epoch-1/2 checkpoints + temperature 0.6 sanity on the 4 held-out tasks (8 x ~$1-3) [added 2026-11-28, pending approval]; forgetting probe (prefill, ~$2) is Tinker-only, not ledgered
+d2_ultra: 60  # Nemotron 3 Ultra as a LAB agent on 10 eval tasks (~$30 sampling) + DeepSeek/GLM grading (~$3) [added 2026-11-28, pending approval]
+d2_rkld: 150  # RKLD student rollouts (ledger estimate ~$0.25/rollout); Ultra scoring + training are Tinker-only, capped by rkld.py --budget-usd [added 2026-11-28, pending approval]
+# D2 v2 SFT (2026-11-30; scripts/d2v2.sh, configs/d2v2.yaml) [added 2026-11-30, pending approval]. Pilot ~$20 of these.
+d2v2_self: 90     # base think x 8 samples x 39 synthetic tasks (~$0.23/run ledger estimate)
+d2v2_shaped: 80   # K3 with the WORKING METHOD note, 1 run x 39 tasks (~$1.75/run)
+d2v2_filter: 60   # Sonnet x1 batch on check-passing runs (~$0.15/run)
+d2v2_gate: 20     # held-out sanity: base once + ~3 candidate checkpoints per trained run (~$1 each)
+d2v2_eval: 45     # 40 small_pool_dev tasks x 1-2 gated checkpoints + DeepSeek/GLM grading (~$17-20 each)

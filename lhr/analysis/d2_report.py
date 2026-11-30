@@ -75,7 +75,12 @@ def verdicts(rd: Path, judge: str, tag: str | None = None) -> dict[str, str] | N
     p = score_path(rd, judge, tag=tag)
     if not p.exists():
         return None
-    return {c["id"]: c["verdict"] for c in json.loads(p.read_text(encoding="utf-8"))["criteria_results"]}
+    # An unreadable deliverable (corrupt .docx -> "deliverable read error") is the agent's failure, not a judge error:
+    # count it as fail (2026-11-29: once grade.py found deliverables saved one folder down, 6 such runs came back as
+    # all-"error" and dropped out of the means, inflating A and C).
+    return {c["id"]: ("fail" if c["verdict"] == "error" and "deliverable read error" in (c.get("reasoning") or "")
+                      else c["verdict"])
+            for c in json.loads(p.read_text(encoding="utf-8"))["criteria_results"]}
 
 
 def expected_files(task: dict) -> list[str]:

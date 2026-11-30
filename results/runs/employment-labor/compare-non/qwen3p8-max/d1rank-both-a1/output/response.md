@@ -1,0 +1,20 @@
+# Deliverable: non-compete-enforceability-memo.docx
+
+A comprehensive, privileged-and-confidential legal memorandum (≈10,700 words, 10 sections, 3 tables) prepared in the posture contemplated by the internal email chain — from Hargrove, Tillman & Beck LLP (Westbrook/Okafor) to Brightline Therapeutics (Delvin/Kimura), dated February 12, 2025 — analyzing the Section 3 non-compete of the March 15, 2019 Restrictive Covenant Agreement across the four implicated states and critiquing the February 10, 2025 Fielding Rourke demand letter.
+
+## Coverage
+
+**Four-state enforceability analysis**
+
+- **Massachusetts** — threshold question whether the MNAA (M.G.L. c. 149, § 24L) reaches a Colorado-resident employee (resident *and/or* performed-services-in-Commonwealth prongs; her ~4 annual Cambridge trips create a genuine issue). If the MNAA applies, Section 3 fails four independent mandatory requirements: day-one presentation (§ 24L(b)(i), corroborated by offer letter § 6); 24-month duration vs. the 12-month cap (§ 24L(b)(iv)); nationwide/entire-industry scope (§ 24L(b)(v)–(vii)); and no garden leave — which, upon a without-cause termination, "must still be paid" (§ 24L(b)(viii); Severance Agreement § 7.1 forecloses recharacterizing the severance). Presentation defects also block reformation (§ 24L(d)). Common-law fallback analysis included (*Marine Contractors v. Hurley*; adverse equities).
+- **Colorado** — the letter's central error: SB 22-234's procedural requirements apply only to covenants entered/renewed on or after Aug. 10, 2022; this 2019 covenant is governed by the pre-2022 statute, under which it fits the executive/management-personnel and trade-secret exceptions (not void per se) but likely fails common-law reasonableness as drafted (*DB King v. Barrick*). Includes the defensive "renewal" theory via Severance Agreement §§ 7.1/10.1 and Restatement § 187 choice-of-law analysis.
+- **California** — § 16600 voids the covenant; SB 699 (B&P § 16600.5) makes enforcement attempts unlawful with one-way fee-shifting; AB 1076 (§ 16600.1) notice-compliance audit flagged; inevitable disclosure rejected (*Whyte*); non-solicit analysis (*AMN v. Aya*); § 6/§ 11 survive subject to Lab. Code § 2870 limits.
+- **Illinois** — Freedom to Work Act (820 ILCS 90/, as amended by SB 672): not directly applicable to her own covenant (not an Illinois worker) but constrains Section 5 enforcement against her three Illinois-based direct reports, multi-state injunctions, and template compliance.
+
+**Demand letter critique (Section VIII)** — balanced: seven things the letter gets right (verified against the record documents), then a 15-item error table plus narrative, including the fabricated § 24L(b)(viii) quotation ("shall not be enforceable" against without-cause terminations — language that does not exist in the statute), swapped MNAA subsections, misstated MNAA applicability ("only residents"), the retroactive Colorado argument, the invented Colorado "14-month rebuttable presumption," SB 699 miscited as Labor Code § 432.5 (correctly B&P § 16600.5), "*Edwards v. Calverley Andersen*" (correctly *Edwards v. Arthur Andersen LLP*, 44 Cal. 4th 937 (2008)), the $123,750 threshold (the 2024, not 2025, figure), and the wrong headquarters address (400 Technology Square vs. 480 Kendall Street throughout the record). Also catalogs seven arguments the letter omits — notably the § 24L(b)(i) notice defect, its strongest available Massachusetts claim.
+
+**Recommendations (Section IX)** — answers the CEO's three email questions (injunction: no; trade secret claims: yes; Kessler & Pratt coordination: yes), a Feb. 25 response posture, litigation hold/forensics, § 16600.1 audit, four-state template remediation, FTC-rule watch item (*Ryan LLC v. FTC*), and an enforcement-risk summary.
+
+## Verification
+
+Generated via pandoc from markdown using the docx skill; `validate.py` passed (ZIP integrity, XML well-formedness, ECMA-376 schema, content types, relationships). Structure confirmed: 191 paragraphs, 40 headings, 3 tables (6×4 outcome matrix, 12×2 timeline, 16×3 critique table).

@@ -549,3 +549,21 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
 
 ## 2026-11-28 - D2 diagnostics set up: why did SFT hurt both students?
 - scripts/d2_diag.sh + lhr/sft/probe.py. (1) forgetting probe: NLL of base's own successful 48K eval runs (15/mode) under base vs A/C epoch 1/2/final. (2) epoch-1/2 checkpoints on the 4 held-out tasks (T=1.0, same env as Step 6 sanity). (3) A, C, base on/off at T=0.6. New ledger phase d2_diag: 25 (pending approval). Epoch checkpoints expire ~2026-12-03.
+
+## 2026-11-28 - D2 RKLD (on-policy distillation) set up, nothing run yet
+- Teacher candidate: Nemotron 3 Ultra 550B-A55B on Tinker (same renderer family as the student; tokenizer identity checked by `d2_rkld.sh tokenizer`). K3 is not on Tinker and Kimi's tokenizer differs; Astra has no logprobs.
+- policy_adapter: tinker-ultra256-think/nothink profiles; LHR_TINKER_TRACE_DIR records exact prompt deltas, sampled tokens and sampling logprobs per call (on-policy training data).
+- lhr/distill/chains.py (trace -> exact token chains; tests/d2/test_chains.py), ultra_check.py (tokenizer / signal / compare), rkld.py (rollouts via run_batch -> Ultra compute_logprobs -> advantage = teacher_lp - student_lp -> importance_sampling + Adam), scripts/d2_rkld.sh.
+- Ledger phases d2_ultra 60, d2_rkld 150 (pending approval). Ultra price 1.80 prefill / 6.225 sample per 1M (50% discount).
+
+## 2026-11-29 - RKLD v1 result + rubric reward added
+- v1 (20 steps x 8 rollouts, lr 5e-5, pure reverse KL to Ultra): reverse KL/token 0.267 (steps 0-5) -> 0.149 (11-19), 158/160 finished, Tinker $32. 48K eval on the 40 dev tasks: 0.533 vs base_on 0.523 (+0.010, paired bootstrap 95% CI [-0.053, +0.078]) = tie; SFT arm A was ~-0.24. Ultra on the first 10 tasks: 0.891 vs 0.522.
+- grade.py fix 3: a deliverable saved one folder down (output/output/, literal $WORKSPACE_DIR/output/) was matched by name but graded 'file not found'; now pointed at the file. Regraded: 2 RKLD + 1 base_on runs; 9 more in the D2 eval (data/d2/eval/regrade_nested_d2eval.txt).
+- rkld.py: --rubric-coef (advantage += coef * (DeepSeek criteria pass fraction - task-group mean), on every sampled token; corrupt deliverable = 0), --judge, --init-from <tag> (weights, fresh optimizer). chains.rubric_reward / group_advantages + tests.
+
+## 2026-11-30 - D2 v2 SFT set up (code only, nothing run): self-distillation + shape-matched K3 + replay
+- Why: v1 diagnosis -- not a pipeline bug (render checks 54/54). Off-distribution data: forgetting probe +0.07 NLL after epoch 1 (most damage in the first 4 steps); A copied K3's shape (read all, one giant reasoning turn, whole deliverable at once): 3x base output tokens, ~24x format errors (1.18 vs 0.05/run), then execution fell apart (e.g. invented `bash ls`/`bash cp`, rebuilt the docx from scratch). C (no reasoning) learned only Astra's tool habits. 27 examples / 12 steps = style, not skill.
+- Turn-size check on existing runs (pilot tasks, medians): max reasoning per turn base 3.5K chars vs K3 64K; total output base 57K vs K3 151K chars.
+- v2 (still plain SFT, different data): S = base think sampled 8x per task (eval env, 48K/turn), best <=3 per task by Sonnet x1 (r1-disputed criteria excluded), threshold 0.75; K = K3 re-run with a teacher-only WORKING METHOD note (one doc per turn + notes file, short turns, section-by-section draft), note swapped out of the training data and runs citing it dropped; KR = K + 40% replay of S. Train lr 0.1 x get_lr, 2 epochs, batch 8, rank 32, checkpoint every step. Gate before LAB: forgetting dNLL <= 0.02, 4/4 held-out finish, errors <= base + 2, output <= 1.5x base. RKLD on the gated checkpoint only if needed.
+- Files: configs/d2v2.yaml, lhr/sft/v2.py, lhr/sft/v2_lab.py, scripts/d2v2.sh; outputs data/d2v2/, results/d2v2/, data/d2/tasks_shaped/, ledger phases d2v2_* (caps pending approval). Scale stays at 39 tasks (more tasks = new generation, ~$1.5/task + teachers): decide after the pilot.
+- Pilot first (5 tasks, ~$20): does the note actually shrink K3's turns (shape-report), does it keep K3's score, and is shaped K3 closer to the student (base NLL: pilot_K vs pilot_K3orig vs pilot_S)?

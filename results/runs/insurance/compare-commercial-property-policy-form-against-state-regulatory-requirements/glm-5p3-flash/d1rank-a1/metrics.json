@@ -1,0 +1,33 @@
+{
+  "model": "accounts/fireworks/models/glm-5p3-flash",
+  "task": "insurance/compare-commercial-property-policy-form-against-state-regulatory-requirements",
+  "run_id": "insurance/compare-commercial-property-policy-form-against-state-regulatory-requirements/glm-5p3-flash/d1rank-a1",
+  "turn_count": 20,
+  "input_tokens": 1319668,
+  "output_tokens": 45634,
+  "total_tokens": 1365302,
+  "wall_clock_seconds": 279.24,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Produced a prioritized compliance gap analysis of Meridian's proprietary commercial property form MCP-2025-01 against Colorado regulatory requirements and the two prior Division of Insurance objection letters, delivered as output/compliance-gap-analysis.docx (17 pages, schema-validated).\n\nMethod: re-verified every checklist entry against the final January 2025 form text (full-text searches of the form, not the December 2024 draft the checklist partly relied on), then independently reviewed the form for Colorado requirements missing from the checklist.\n\nKey findings: 13 form gaps (2 Critical, 3 High, 6 Medium, 2 Low) plus 4 procedural items. Both prior objections recur \u2014 the form contains no wildfire disclosure at all (the word \"wildfire\" appears nowhere; repeat of MERI-2023-007 under C.R.S. \u00a7 10-4-110.5) and gives only 30 days' nonrenewal notice vs. the 45-day minimum (repeat of MERI-2021-003 under C.R.S. \u00a7 10-4-403(1)(b)). A new High-severity finding not flagged in the checklist: the final form omits the \u00a7 10-4-403(2) reason-statement requirement (checklist Entry 1.3 quoted language that doesn't exist in the final form). Other gaps: 30-day proof of loss vs. 60-day minimum, no affirmative replacement cost offer, \"regular mail\" vs. \"first-class mail,\" missing coinsurance numerical example, missing appraisal umpire fallback, incomplete TRIPRA disclosure, and a one-year suit limitation likely less favorable than the standard fire policy minimum. Readability testing (Reg. 4-2-13) is flagged as a filing blocker.\n\nThe document includes a severity count table up top, a summary register, detailed per-gap entries (form section, citation, deficiency, prior-objection flag, corrective action, timing), a dedicated repeat-objection analysis, procedural items, verified-compliant provisions, and a corrective action plan mapped to the Feb 7/14, Mar 1, and Apr 15 deadlines.",
+  "completed_at": "2026-11-30T04:05:12.601460+00:00",
+  "documents_read": 4,
+  "documents_read_list": [
+    "internal-cover-memo.eml",
+    "colorado-requirements-checklist.docx",
+    "policy-form-mcp-2025-01.docx",
+    "prior-objection-letters.docx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 4,
+  "bash_commands": 16,
+  "files_written": 1,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

@@ -204,6 +204,16 @@ def _patch_lab_matching() -> None:
     def match_deliverables(deliverables_map, actual_files, output_dir=None):
         resolved = orig_match(deliverables_map, actual_files, output_dir=output_dir)
         if output_dir is not None:
+            # 3. (2026-11-29) LAB lists output files recursively by name but reads <output_dir>/<name>, so a deliverable
+            #    the agent saved one folder down (output/output/x.docx, a literal "$WORKSPACE_DIR/output/" folder) was
+            #    matched yet graded "file not found" (1 base_on and 2 RKLD runs in the 48K eval). Point it at the file.
+            od = Path(output_dir)
+            for k, v in list(resolved.items()):
+                if v and not (od / v).exists():
+                    hits = sorted(od.rglob(Path(v).name), key=lambda q: len(q.parts))
+                    hits = [h for h in hits if h.is_file()]
+                    if hits:
+                        resolved[k] = str(hits[0].relative_to(od))
             try:
                 (Path(output_dir).parent / "lhr_deliverable_match.json").write_text(
                     json.dumps({"expected_to_file": resolved, "output_files": sorted(actual_files)}, indent=1),
