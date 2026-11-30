@@ -290,6 +290,30 @@ def cmd_submit(a) -> None:
     if not rec.pending:
         print("nothing to submit: all selected criteria already cached")
         return
+    # Requests already waiting in an open (not yet collected) batch are not sent again: two graders working on the
+    # same runs would otherwise pay twice (score files only appear after `write`). Open batches' estimates also count
+    # against the phase cap, because the ledger only logs a batch when it is collected.
+    open_keys, open_est = set(), 0.0
+    for mp in BATCH_DIR.glob("*.json"):
+        m = json.loads(mp.read_text())
+        if not m.get("collected"):
+            open_keys.update(m.get("keys") or [])
+            if m.get("phase") == a.phase:
+                open_est += float(m.get("est_usd") or 0)
+    dup = [k for k in rec.pending if k in open_keys]
+    for k in dup:
+        rec.pending.pop(k)
+    if dup:
+        print(f"skipping {len(dup)} requests already in an open batch (collect it first)")
+    if not rec.pending:
+        print("nothing to submit")
+        return
+    if open_est:
+        led = Ledger()
+        cap = led.cap(a.phase)
+        if cap is not None and led.spent(a.phase) + open_est > cap:
+            raise SystemExit(f"{a.phase}: spent ${led.spent(a.phase):.2f} + open batches ~${open_est:.2f} already exceed "
+                             f"the ${cap:.0f} cap: collect them before submitting more")
     path = submit_batch(spec["model"], rec.pending, a.phase, reasoning_effort=spec.get("reasoning_effort"),
                         params=_batch_params(spec), sample_idx=a.sample_idx, temperature=a.temperature,
                         est_cache_share=a.est_cache_share,
