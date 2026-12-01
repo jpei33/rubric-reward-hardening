@@ -324,8 +324,35 @@ def fig9():
     save(f, "fig9_same_answers_by_judge.png")
 
 
+# 10. hook: published held-out results (Vals AI HLAB v1.1 leaderboard, 120 held-out tasks, page updated 2026-11-19;
+#     only the 8 models whose criteria pass rate the page labels). Judges: GPT-5.5 + Claude Sonnet 4.6, averaged.
+VALS = [("Gemini 4 Argon", 0.963, 0.271), ("Wonder Full", 0.961, 0.233), ("Wonder", 0.960, 0.238),
+        ("Qwen 4 Max", 0.957, 0.213), ("Muse Ember", 0.955, 0.250), ("Gemini 4 Neon", 0.953, 0.196),
+        ("Gemini 4 Carbon", 0.948, 0.175), ("GPT-6.2 Astra", 0.946, 0.163)]
+
+
+def fig10():
+    rows = VALS[::-1]
+    f, ax = fig(8.4, 4.8)
+    y = np.arange(len(rows)); h = 0.38
+    ax.barh(y + h / 2 + 0.01, [c for _, c, _ in rows], h, color=ORIG, label="criteria passed")
+    ax.barh(y - h / 2 - 0.01, [t for *_, t in rows], h, color=RW, label="tasks passed (every criterion)")
+    for i, (_, c, t) in enumerate(rows):
+        ax.text(c + 0.01, i + h / 2, f"{c:.1%}", va="center", fontsize=8.5, color=INK2)
+        ax.text(t + 0.01, i - h / 2, f"{t:.1%}", va="center", fontsize=8.5, color=INK, fontweight="bold")
+    ax.set_yticks(y, [n for n, *_ in rows], fontsize=9.5, color=INK)
+    ax.set_xlim(0, 1.1)
+    ax.xaxis.set_major_formatter(pct)
+    ax.yaxis.grid(False); ax.xaxis.grid(True, color=GRID, lw=0.8)
+    ax.legend(frameon=False, fontsize=9, loc="upper center", bbox_to_anchor=(0.45, -0.07), ncol=2)
+    style(ax, "Frontier models pass ~95% of LAB criteria but ~16-27% of tasks",
+          "Vals AI Harvey LAB leaderboard (v1.1, 120 held-out tasks, as of 2026-11-19); judges GPT-5.5 + Claude Sonnet 4.6.\n"
+          "The 8 models whose criteria pass rate the leaderboard reports")
+    save(f, "fig10_vals_leaderboard.png")
+
+
 def main() -> None:
-    for fn in (fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9):
+    for fn in (fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9, fig10):
         fn()
 
 
