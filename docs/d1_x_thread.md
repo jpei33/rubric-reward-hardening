@@ -25,12 +25,11 @@ But it's clustered. On the 35 criteria (4.5%) where the 3 judges split, a judge 
 
 **4/13**
 
-Why there? In their reasoning, judges agree on what the deliverable says but not on what the criterion means:
+Why there? Judges agree on the deliverable but read the criterion differently:
 
-• "the $2.4M note": is the amount required?
-• "severity ratings": does "strongest ground" count?
-• "each entry": minor ones too?
-• "likely triggered": does "may" pass?
+• It names a $2.4M note. Is the amount required or an example?
+• It asks for "severity ratings". Does calling an issue "strongest ground" count?
+• It says "likely triggered". Does "may trigger" pass?
 
 **5/13** [fig9_same_answers_by_judge.png]
 
