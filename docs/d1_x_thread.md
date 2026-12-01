@@ -1,95 +1,92 @@
 # Direction 1: X thread (13 posts)
 
 Attach the figure named after a post (`results/figures/post/`). Previews: `results/figures/post/thread/`.
-Sources: Vals HLAB leaderboard (vals.ai/benchmarks/hlab, 2026-11-19); LAB size from Mercor's Harvey LAB page (1,749 public tasks, 100k+ criteria). Post 2-3 numbers: results/tables/d1_nearmiss.md.
+Sources: Vals HLAB leaderboard (vals.ai/benchmarks/hlab, v1.1, 120 held-out tasks, 2026-11-19); LAB size from Mercor's Harvey LAB page (1,749 tasks). Tables: results/tables/d1_{noise_budget,nearmiss,oos,t0,rank,short}.md.
 
-**1/13** [fig8_criteria_vs_tasks.png]
+**1/13** [fig10_vals_leaderboard.png]
 
-Harvey's LAB ranks frontier models on public leaderboards. It grades strictly: a task counts only if all of its ~57 criteria pass.
+Harvey's LAB is now on public leaderboards as frontier models ship. Grading is all-or-nothing: a task counts only if every rubric criterion passes (~60/task).
 
-On @ValsAI's board, Gemini 4 Argon passes 96.3% of criteria but 27.1% of tasks.
+On @ValsAI's leaderboard, the top model (Gemini 4 Argon) has a 96.3% criteria pass rate but just a 27.1% task score on a 120-task held-out set.
 
-How much of that gap is the model, and how much is the judge? 🧵
+How much of this gap is from models missing a few criteria, and how much is noise?
 
-**2/13** [fig9_same_answers_by_judge.png]
+**2/13**
 
-I ran 10 models on 14 LAB tasks and graded every answer with 3 judges.
+So I audited LAB myself: 20 tasks, 783 criteria, answers from 2 models, 3 LLM judges (DeepSeek V4.1 Flash, GLM 5.3 Flash, Claude Sonnet 4.6), each criterion re-graded 4x at T=0, 5x at T=1.
 
-On the 70 answers passing ≥90% of criteria (mean 95.7%, close to Argon), the task score is 14% with DeepSeek V4.1 Flash, 24% with Claude Sonnet 4.6, 31% with GLM 5.3 Flash.
+Do judges agree with each other? With themselves? Is the noise even or clustered?
 
-Same answers.
+**3/13** [fig2_noise_budget.png]
 
-**3/13**
+Even at T=0, a DeepSeek re-grade changes at least one of an answer's ~39 verdicts 37% of the time.
 
-Most of the gap is real: a failed answer misses a median of 4 criteria.
+But it's clustered. On the 35 criteria (4.5%) where the 3 judges split, a judge contradicts its own previous grade 13% of the time. On the other 748: 1%.
 
-But the margin is thin. Of those 70 strong answers, 16 pass, 19 miss by exactly one criterion and 14 by two. 8 fail only on criteria the judges split on: which judge you ask decides the task.
+**4/13**
 
-**4/13** [fig2_noise_budget.png]
+Why there? In their reasoning, judges agree on what the deliverable says but not on what the criterion means:
 
-Is it random noise? Mostly not: DeepSeek re-grading at T=0 (LAB's setting) changed 0 of 140 task verdicts.
+• "the $2.4M note": is the amount required?
+• "severity ratings": does "strongest ground" count?
+• "each entry": minor ones too?
+• "likely triggered": does "may" pass?
 
-It's judges disagreeing with each other, concentrated in 35 of 783 criteria (4.5%). There, a judge also contradicts itself 13% of the time vs 1% elsewhere.
+**5/13** [fig9_same_answers_by_judge.png]
 
-**5/13**
+Does it move task scores? I ran 10 models on 14 of the tasks. On the 70 answers passing ≥90% of criteria, the task score is 14% (DeepSeek), 24% (Sonnet), 31% (GLM). Same answers.
 
-I read the judges' reasons. They agree on what the answer says. They disagree on what the criterion means:
-
-• is the $2.4M figure required, or an example?
-• does "may trigger" satisfy "likely triggered"?
-• does a fix without flagging it count?
-• which entries does "each" cover?
+19 of them miss by one criterion, 14 by two. Same-judge re-grades at T=0 flip 0 of 140 tasks.
 
 **6/13**
 
-The fix: rewrite only the disputed criteria. GPT-6 Astra sees the judges' reasons and settles ONE point; a checker rejects broader changes; a rewrite is kept only if it holds on fresh re-grades.
+So the noise that decides tasks isn't sampling. It's under-specified criteria, which each judge resolves differently.
 
-Then I froze all 24 rewrites and tested on new models' answers and a held-out judge.
+Can rewriting just those criteria make grading close to deterministic, without changing what LAB measures? I built a loop that hill-climbs judge disagreement.
 
-**7/13** [fig4_out_of_sample.png]
+**7/13** [fig3_loop.png]
 
-On answers the loop never saw:
+GPT-6 Astra sees the criterion and the judges' reasons and settles ONE disputed point. A checker rejects anything broader.
+
+Kept only if splits and self-flips fall, unanimous verdicts and planted-error checks hold, and it passes fresh re-grades. 4 rounds: 60% → 18% in-sample.
+
+**8/13** [fig4_out_of_sample.png]
+
+In-sample is inflated by selection, so I froze all 24 rewrites and graded new answers (3 models, one new to the loop):
 
 • judges disagree 16.9% → 3.9% (−13.0 pts, 95% CI [−20.8, −5.2])
-• held-out GPT-5.5, never used to pick a rewrite, agrees with the panel 87% → 99%
-• its pass rate barely moves (61% → 60%): the rewrites didn't just make criteria easier
+• held-out GPT-5.5, one of Vals' two judges, agrees with the panel 87% → 99% (CI [+3.9, +19.5])
 
-**8/13** [fig7_t0_by_model.png]
+**9/13** [fig7_t0_by_model.png]
 
-Does it hold up across repeats? At T=0 over 10 models, a judge contradicting itself on a rewritten criterion: 7.4% → 3.0% (CI [−7.0, −1.8], 34 fixed vs 12 new, p = 0.002).
+Self-disagreement at T=0, 10 models, 501 units: 7.4% → 3.0% (CI [−7.0, −1.8]; 34 fixed vs 12 new, sign test p = 0.002).
 
-Better for 9 of 10 models. MiniMax M3 goes the other way (2.1% → 8.3%) on ~48 units.
+Better for 9 of 10 models; the 7 models new to the loop alone give p = 0.007. MiniMax M3 goes the other way (2.1% → 8.3%).
 
-**9/13** [fig5_ranking.png]
+**10/13** [fig5_ranking.png]
 
-Back to task scores. Task verdicts that depend on the judge: 13 → 8 of 140. The judge spread in task passes narrows from 10-22 to 10-18.
+Not just easier criteria: GPT-5.5's pass rate is flat (61% → 60%).
 
-And the leaderboard survives: 2 of 45 model pairs swap (τ = 0.91), the same as re-grading with one judge (2/45).
+Leaderboard preserved: 2 of 45 model pairs swap (τ = 0.91), the same as a re-grade with one judge (2/45).
 
-**10/13** [fig6_short_vs_full.png]
+Task verdicts that depend on the judge: 13 → 8 of 140 (p = 0.06, not yet significant).
 
-Why it works: rewrites write down the reading judges were guessing at. 0% → 54% list the near-misses that fail; 0% → 75% say which details are optional.
+**11/13** [fig6_short_vs_full.png]
 
-Ablation: 1-2 sentences settling only the disputed point get ~60% of the gain. The settled point does the work, not length.
+What the rewrites change: listing the near-misses that fail (0% → 54% of criteria), saying which details are optional (0% → 75%), accepting equivalent wording (8% → 88%).
 
-**11/13**
-
-Where it falls short:
-
-• agreement ≠ accuracy. Each rewrite picks a reading (6 against the judges' majority). Pick wrong and judges agree on a wrong verdict
-• some wording may be deliberate: "likely" vs "may" carries legal weight. A lawyer should pick the reading
+Ablation: 1-2 sentences settling only the disputed point get ~60% of the gain, at 40% of the length.
 
 **12/13**
 
-Also:
+Consistency is not accuracy. Each rewrite picks a reading, 6 against the judges' majority. Pick wrong and judges agree on a wrong verdict.
 
-• 20 tasks from a small-task pool (≤50 criteria), not LAB's full 1,700+
-• "out of sample" = new answers on the same tasks
-• only 24 criteria rewritten, so most of the judge spread remains: DeepSeek is still stricter overall
-• rewrites are 3.9x longer
+Some wording may be deliberate ("likely" vs "may" has legal weight). The loop finds which criteria need a ruling; lawyers should make it.
 
 **13/13**
 
-Next: a lawyer picks the reading inside the loop, scored vs expert labels; screen every LAB task for judge splits; hold out whole tasks; separate judge strictness from interpretation.
+Limits: 20 tasks from a small-task pool, not LAB's 1,700+; "out of sample" means new answers on the same tasks; the diffuse 1% noise is untouched.
 
-Code + every verdict (re-computes without API calls): github.com/jpei33/rubric-reward-hardening
+Next: lawyers in the loop, scored vs expert labels; screen every task; hold out whole tasks.
+
+github.com/jpei33/rubric-reward-hardening
