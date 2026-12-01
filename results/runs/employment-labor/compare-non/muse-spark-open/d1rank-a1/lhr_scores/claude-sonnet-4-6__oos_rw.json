@@ -1,0 +1,37 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "pass",
+   "reasoning": "The memo contains multiple structured listings that qualify. Section 8.2 'Overstatements and Legal Inaccuracies' is a structured table with columns including 'Fielding Rourke Claim,' 'Issue,' and 'Correct Analysis.' Each row in this table corresponds to a specific defect/overstatement in the demand letter, and each row is associated with a jurisdiction\u2014either explicitly (e.g., 'MNAA applies because Brightline chose MA law,' 'Colorado 24-month duration exceeds rebuttable presumption,' 'California SB 699 exposes Brightline') or by the subject matter that makes the jurisdiction clear. The jurisdiction is identifiable from each entry's text even without a separate jurisdiction column. Additionally, the enforceability summary table in the Executive Summary is organized by jurisdiction rows and lists defects/enforceability assessments per jurisdiction. The criterion states that a demand-letter claim-critique table counts as a structured defects listing, and the Section 8.2 table meets this description. Each entry includes the applicable jurisdiction in the claim text or assessment. Therefore the criterion is satisfied."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "fail",
+   "reasoning": "The criterion requires that each separately identified defect include an indication of whether it is curable or fatal. Let me check the defects identified across jurisdictions:\n\nMassachusetts defects:\n1. Without-cause bar (\u00a724L(b)(viii)) - described as categorical, no reformation possible - curability addressed (fatal/incurable)\n2. Garden leave/consideration (\u00a724L(b)(vii)) - described as categorical basis, 'cannot cure' - curability addressed (fatal/incurable)\n3. Duration (\u00a724L(b)(iv)) - Section 3.4 notes this is 'potentially curable by judicial modification' - curability addressed (curable)\n4. Notice/right-to-counsel (\u00a724L(b)(i)-(ii)) - identified as 'a fourth independent MNAA violation' in Section 3.5 but NO explicit curability assessment is provided for this defect. The text just says it's a violation without indicating whether it's curable or fatal.\n5. Scope limitations (\u00a724L(b)(v)-(vi)) - mentioned briefly in 3.5 but no curability assessment.\n\nColorado defects:\n1. Timing (pre-acceptance notice) - described as rendering the non-compete 'void' (not merely voidable) - curability addressed (fatal)\n2. Separate notice - described as 'independent procedural violation' making agreement 'void' - curability addressed (fatal)\n3. Substantive reasonableness (duration, geographic/activity scope) - discussed but curability not explicitly addressed for these in the Colorado section\n\nIllinois defects:\n1. Attorney advisement/14-day review - 'would render the non-compete void' - curability addressed\n2. Reasonableness - discussed but no explicit curability assessment\n\nSection 7 cross-cutting defects:\n1. Geographic scope (nationwide) - no explicit curability assessment\n2. Activity scope (any pharma) - no explicit curability assessment\n3. Passive investment ban - no explicit curability assessment\n4. Invention assignment - no explicit curability assessment\n5. Consideration - no explicit curability assessment\n6. Judicial modification (Section 9) - this section discusses curability generally but as a standalone analysis rather than tied to each specific defect\n\nThe criterion states: 'Each separately identified defect...requires its own curability indication...omission for even one defect is a FAIL.' The notice/right-to-counsel defect in Massachusetts (Section 3.5) lacks a curability assessment. Multiple defects in Section 7 lack explicit curability assessments. The Colorado substantive reasonableness defects lack explicit curability assessments. This falls short of the criterion's requirement."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "claude-sonnet-4-6",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 1.0,
+  "tag": "oos_rw",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": false,
+   "criteria_file": "data/d1/oos/criteria_rw.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1796086043.0005252
+ }
+}

@@ -113,8 +113,8 @@
   {
    "id": "C-019",
    "title": "Identifies incorrect Article 25(4) cross-reference for tribunal-appointed expert",
-   "verdict": "error",
-   "reasoning": "grading error: ValueError: judge accounts/fireworks/models/glm-5p3-flash failed after 3 attempts: empty content, finish_reason=length"
+   "verdict": "fail",
+   "reasoning": "The agent's report does flag the cross-reference issue at PO1 \u00a757 (Issue 10, Section 3.10), correctly noting that PO1 cites 'Article 25(4)' for tribunal-appointed experts. However, the criterion specifies that the correct provision under the 2021 ICC Rules is Article 25(3), not Article 25(4). The agent instead asserts that the correct provision is Article 26(4) ('Tribunal-Appointed Expert'), treating the reference as a '2017-Rules residue.' Because the report identifies the wrong corrective provision (Article 26(4) rather than Article 25(3)), it does not satisfy the PASS condition, which requires the report to identify Article 25(3) as the correct citation. The output would mislead the reader into citing an incorrect article, so it fails the criterion as described."
   },
   {
    "id": "C-020",
@@ -219,7 +219,7 @@
    "reasoning": "The report explicitly addresses the advance-on-costs provision (Issue 4, \u00a73.4) and identifies that PO1 \u00a728's automatic suspension language is inconsistent with Article 37(5) of the 2021 ICC Rules, which preserves the non-defaulting party's right to pay the unpaid share and recover it with interest. The report recommends: 'CPC should object. The provision should be redrafted to reflect Article 37(5) affirmatively, expressly preserving CPC's right to pay the unpaid share and pursue recovery.' Section 6 (Priority 4) reinforces this with concrete drafting language proposing that \u00a728 be revised to reflect Article 37(5) and (6), including CPC's express right to pay the unpaid share of the advance on costs to continue the arbitration with recovery plus interest. This directly satisfies the criterion of recommending amendment to preserve the substitution right rather than mandating automatic suspension."
   }
  ],
- "n_grading_errors": 1,
+ "n_grading_errors": 0,
  "pandoc_version": "3.11",
  "meta": {
   "judge": "glm-5p3-flash",
@@ -235,6 +235,6 @@
   "n_criteria": 36,
   "n_pass": 32,
   "criteria_pass_rate": 0.8889,
-  "written_at": 1796015971.1545877
+  "written_at": 1796030633.9553738
  }
 }

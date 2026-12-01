@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "pass",
+   "reasoning": "The memo contains multiple structured defects listings in which each entry carries a jurisdiction attribute. Part V.E ('Summary Table: Enforceability by Provision and State') is a jurisdiction-organized enforceability scorecard \u2014 explicitly recognized by the criterion as a qualifying structured defects listing \u2014 where every defect assessment (e.g., 'Void. Without-cause bar; garden leave; 12-mo. cap'; 'Void. \u00a7 16600; attempt to enforce is actionable under \u00a7 16600.5'; 'Limited by Lab. Code \u00a7 2870') is tied to a labeled jurisdiction (Massachusetts, Colorado, California, Illinois) via the column organization, and several cells also name the jurisdiction in the text. Part V.A's MNAA compliance table similarly lists defects (statutory violations) with each entry tied to Massachusetts through MNAA/M.G.L. c. 149 \u00a7 24L references. Part VIII's demand-letter claim-critique table also qualifies as a structured defects listing, with most entries identifying the applicable jurisdiction (MNAA/\u00a7 24L for Massachusetts rows, \u00a7 8-2-113 for Colorado rows, \u00a7 16600/SB 699/AB 1076 for California rows); a few purely factual rows (e.g., headquarters address, signatory title) lack an explicit jurisdiction, but the FAIL condition requires that every such listing omit jurisdiction from one or more entries, and the Part V.E scorecard and Part V.A table include jurisdiction for every entry. The PASS condition is therefore satisfied."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "fail",
+   "reasoning": "The output identifies defects in several tables/lists (the MNAA compliance table in V.A, the enforceability summary table in V.E, the demand-letter critique table in VIII, and the drafting-defect list in VI), but the entries do not consistently include a curable-vs-fatal (or equivalent) characterization. Many defect entries state only 'Violated,' 'Void,' 'overbroad,' 'Incorrect,' 'Unsupported,' or 'breadth risk' with no curability indication \u2014 e.g., the MNAA timing/notice, garden-leave, geography, and scope rows say only 'Violated'; the \u00a7 6 'breadth risk' and \u00a7 11 California 'notice missing' entries in the summary table give no curability assessment; and several demand-letter error rows (e.g., #5, #13, #20, #21) lack any curable/fatal characterization. The Colorado discussion offers only a general statement about possible narrowing/reformation, which the criterion expressly says does not suffice, and it is not applied defect-by-defect. Because curability is omitted for multiple separately identified defects, the criterion's 'omission for even one defect is a FAIL' standard is not met."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 3,
+  "temperature": 0.0,
+  "tag": "oos_rw",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/oos/criteria_rw.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1796103633.2387102
+ }
+}

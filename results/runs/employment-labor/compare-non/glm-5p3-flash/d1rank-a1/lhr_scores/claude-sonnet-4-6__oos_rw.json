@@ -1,0 +1,37 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "pass",
+   "reasoning": "The memo contains two structured tables. Table 1 ('Enforceability of Section 3 at a glance') is organized by jurisdiction and lists principal defects for each jurisdiction\u2014each row entry includes both a jurisdiction label and the defects applicable to that jurisdiction. Table 2 ('Assessment of the Demand Letter's claims') lists each letter section's claim with an assessment, and while it doesn't have a dedicated jurisdiction column, the claims are keyed to MNAA (Massachusetts), Colorado, and California provisions, making the jurisdiction identifiable from the entry text or the statute cited. Under the criterion, a jurisdiction-organized enforceability scorecard counts, and jurisdiction may be identified in the entry's text or by the jurisdiction label for its row. Table 1 clearly satisfies this: each row is labeled with a jurisdiction and lists defects for that jurisdiction. The criterion is met."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "fail",
+   "reasoning": "The criterion requires that each defect identified in the defects table or list includes a curability assessment (curable vs. fatal, or equivalent characterization). Looking at Table 1, the 'Principal defects in Section 3' column lists multiple defects per jurisdiction row (e.g., for Massachusetts: 'Without-cause/layoff bar; no garden leave or other mutually-agreed consideration; 24-month duration; nationwide geography; all-pharma activity scope; no right-to-counsel statement; not provided with the offer or 10 business days before start'). The table does not include any curability indication for these individual defects. The body of the memo discusses some of these defects in detail \u2014 for example, noting that the without-cause bar 'cannot be cured by blue-penciling' (fatal), and that the MNAA duration/scope defects cannot be reformed away. However, the criterion specifically states that 'each separately identified defect, including each defect grouped within a jurisdiction row, requires its own curability indication or an express indication applying to all defects in that row; a general statement about the jurisdiction's reformation rules alone does not suffice, and omission for even one defect is a FAIL.' The defects table (Table 1) contains no curability column or indication per defect. While the narrative discusses some defects' curability in passing, the table entries themselves lack individual curability assessments. The criterion focuses on the defects table/list entries specifically. Since the table omits curability assessments for each defect entry, this is a FAIL."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "claude-sonnet-4-6",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 1.0,
+  "tag": "oos_rw",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": false,
+   "criteria_file": "data/d1/oos/criteria_rw.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1796086338.1711903
+ }
+}

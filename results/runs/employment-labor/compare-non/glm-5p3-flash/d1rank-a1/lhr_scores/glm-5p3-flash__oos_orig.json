@@ -1,0 +1,36 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "pass",
+   "reasoning": "The memo contains Table 1 ('Enforceability of Section 3 at a glance'), which is a structured defects table with a dedicated 'Jurisdiction' column (Massachusetts, Colorado, California, Illinois) and a 'Principal defects in Section 3' column listing the specific defects for each jurisdiction (e.g., without-cause/layoff bar, no garden leave, 24-month duration, nationwide geography for Massachusetts; nationwide scope and retroactivity issues for Colorado; statutory voidness for California; legitimate-business-interest failures for Illinois). Each defect entry is thus tied to its applicable jurisdiction. Additionally, Table 2 provides a structured claim-by-claim assessment of the Demand Letter's errors, with jurisdictions (MNAA/Massachusetts, Colorado, California) identified within the entries. The criterion is satisfied."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "fail",
+   "reasoning": "The output contains two tables addressing defects. Table 1 lists 'Principal defects in Section 3' per jurisdiction (e.g., without-cause bar, no garden leave, 24-month duration, nationwide geography, no right-to-counsel statement) but provides no curability/fatal characterization for any individual defect \u2014 the 'Likely outcome' column gives only a jurisdiction-wide result. Table 2 is a scorecard of the Demand Letter's claims (correct/wrong/imprecise), not a defects table with curability assessments. While the prose occasionally touches on curability (e.g., noting the eligibility bar 'cannot be cured by the RCA's blue-penciling clause' and that Colorado reformation 'is discretionary, not guaranteed'), these assessments are not attached to the defect entries in the tables or lists, and most defects (procedural violations, scope overbreadth, duration) receive no explicit curable-vs-fatal characterization. The criterion requires each defect entry to include a curability indication, which is omitted."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 1,
+  "criteria_pass_rate": 0.5,
+  "written_at": 1796025146.8199818
+ }
+}
