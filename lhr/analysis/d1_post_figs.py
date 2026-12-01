@@ -279,8 +279,31 @@ def fig6():
     save(f, "fig6_short_vs_full.png")
 
 
+# 8. hook: criterion pass rate vs all-pass task score (results/d1/rank_scores.csv, original criteria, panel majority)
+def fig8():
+    rk = pd.read_csv(REPO_ROOT / "results" / "d1" / "rank_scores.csv")
+    g = rk.groupby("policy").agg(cp=("cp_Panel_orig", "mean"), ap=("ap_Panel_orig", "mean"), n=("task", "nunique"))
+    g.index = [p.split(" (")[0] for p in g.index]
+    g = g.sort_values("cp")
+    f, ax = fig(8.4, 5)
+    y = np.arange(len(g)); h = 0.38
+    ax.barh(y + h / 2 + 0.01, g.cp, h, color=ORIG, label="criteria passed")
+    ax.barh(y - h / 2 - 0.01, g.ap, h, color=RW, label="tasks passed (every criterion)")
+    for i, (c, a) in enumerate(zip(g.cp, g.ap)):
+        ax.text(c + 0.01, i + h / 2, f"{c:.0%}", va="center", fontsize=8.5, color=INK2)
+        ax.text(a + 0.01, i - h / 2, f"{a:.0%}", va="center", fontsize=8.5, color=INK)
+    ax.set_yticks(y, g.index, fontsize=9.5, color=INK)
+    ax.set_xlim(0, 1.08)
+    ax.xaxis.set_major_formatter(pct)
+    ax.yaxis.grid(False); ax.xaxis.grid(True, color=GRID, lw=0.8)
+    ax.legend(frameon=False, fontsize=9, loc="lower right")
+    style(ax, "Passing 95% of criteria is not passing the task",
+          "10 models on 14 LAB tasks (panel-majority verdicts). LAB credits a task only if all ~39-59 criteria pass")
+    save(f, "fig8_criteria_vs_tasks.png")
+
+
 def main() -> None:
-    for fn in (fig2, fig3, fig4, fig5, fig6, fig7):
+    for fn in (fig2, fig3, fig4, fig5, fig6, fig7, fig8):
         fn()
 
 
