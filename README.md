@@ -12,20 +12,20 @@ Full plan, scripts, checkpoint tests and eval points: [`docs/plan.html`](docs/pl
 
 ## Direction 1 result: LAB's grading noise lives in a few ambiguous criteria, and rewriting them removes most of it
 
-**Why it matters.** LAB gives a task credit only if *every* criterion passes (~59 per task). Per-criterion judge
-noise therefore compounds: if a judge wrongly fails a perfect answer on 2% of criteria, a 50-criterion task passes
-only 0.98^50 = 36% of the time. Measured on LAB (DeepSeek V4.1 Flash, T=0, LAB's setting), the median task's
-perfect-answer ceiling is 75%, and re-grading the same answer gives an identical task result only 63% of the time.
+**Why it matters.** LAB gives a task credit only if *every* criterion passes, so per-criterion judge noise
+compounds. Re-grading the same answers 4x with the same judge at T=0 (LAB's setting), on 20 tasks / 783 criteria:
+a DeepSeek V4.1 Flash re-grade changes at least one of an answer's ~39 verdicts 37% of the time (GLM 5.3 Flash 31%).
 
-![All-pass scoring compounds judge noise](results/figures/post/fig1_hook.png)
+**Finding 1: the noise is concentrated, but not all of it.** On the 35 criteria a 3-judge panel splits on (4.5% of
+criteria), a DeepSeek re-grade disagrees with the previous grade 13.3% of the time vs 0.96% on the other 748 (14x;
+GLM 3.7% vs 0.85%). A task with 3 such criteria flips a perfect answer's verdict on re-grade 1 - 0.867^3 = 35% of
+the time from those alone. They account for about half of DeepSeek's re-grade changes and a fifth of GLM's; the
+rest is diffuse ~1% noise spread over every criterion ([`results/tables/d1_noise_budget.md`](results/tables/d1_noise_budget.md);
+same result when the grading used to pick the 35 is excluded). Reading the judges' reasons, the disputed cases are
+about *what the criterion means* (is the $2.4M figure required or illustrative? does "may trigger" satisfy
+"likely triggered"?), not about what the answer says.
 
-**Finding 1: the noise is not spread evenly.** A judge flipping its own verdict on re-grade happens almost only
-where judges disagree with each other. On (criterion, answer) pairs where the three panel judges split (6.7% of
-pairs), a judge's re-grade is unstable 29.4% of the time vs 0.9% elsewhere (33x); those pairs hold ~70% of all
-self-flips. Reading the judges' reasons, the split is about *what the criterion means* (is the $2.4M figure
-required or illustrative? does "may trigger" satisfy "likely triggered"?), not about what the answer says.
-
-![Noise concentration](results/figures/post/fig2_concentration.png)
+![Noise budget](results/figures/post/fig2_noise_budget.png)
 
 **Finding 2: five kinds of ambiguity** ([`docs/d1_case_analysis.md`](docs/d1_case_analysis.md)):
 specificity (is this exact detail required?), near-miss (does a related point count?), scope (what is being
@@ -34,7 +34,7 @@ None of the 24 original criteria lists a failing near-miss; 54% of the rewrites 
 details are optional (0% of originals), 88% accept equivalent wording (8%).
 
 **Method.**
-1. *Measure* (D1.1): re-grade every criterion of 15 LAB tasks (603 criteria) 4x at T=0 and 5x at T=1 with a panel
+1. *Measure* (D1.1): re-grade every criterion of 20 LAB tasks (783 criteria) 4x at T=0 and 5x at T=1 with a panel
    of DeepSeek V4.1 Flash, GLM 5.3 Flash (both T=0) and Claude Sonnet 4.6. Target the 34 criteria the panel
    splits on (2 verified rubric errors excluded; 1 left for a lawyer).
 2. *Guarded rewrite loop* (4 rounds; rewriter GPT-6 Astra): the rewriter sees the criterion, the votes and the
@@ -75,6 +75,8 @@ rises on them; this is not self-preference (3 loosened criteria flipped unanimou
 
 ![Ranking](results/figures/post/fig5_ranking.png)
 
+![T=0 by model](results/figures/post/fig7_t0_by_model.png)
+
 **Does it need the length?** Rewrites are 3.9x longer (290 -> 1,136 characters; ~3% more judge tokens per call).
 A short version (one or two sentences settling the disputed point, 467 characters) gets ~60% of the gain:
 disagreement 16.9% -> 9.1% vs 3.9% for the full rewrite, with the same pass rate (59.8% vs 60.1%). The gap
@@ -83,12 +85,21 @@ concentrates in two scope/near-miss criteria that need the explicit FAIL cases.
 ![Short vs full](results/figures/post/fig6_short_vs_full.png)
 
 **Limitations.**
-- No rewrite is a pure clarification: each picks a reading, 6 against the judges' majority, and some change
-  difficulty. They need a rubric author's or lawyer's sign-off: [`docs/d1_signoff.md`](docs/d1_signoff.md).
-- Small n out of sample: ~3 answers per rewrite; 24 rewrites on 14 tasks of LAB's 1,251.
-- 1 of 24 rewrites (non-compete C-024) got worse out of sample and was reverted; the headline counts it.
-- Planted-error perturbations only covered 2 rewritten criteria (both kept their verdict).
-- Longer criteria cost more tokens and more maintenance; the short version is a cheaper middle ground.
+- *Agreement is not accuracy.* Each rewrite picks a reading (6 of 24 against the judges' majority, some change
+  difficulty). If the reading is wrong, judges now agree on a wrong verdict. Some original wording may also be
+  deliberate (e.g. "likely" vs "may" carries legal weight; vagueness can let several valid approaches pass). The
+  reading should be chosen by a lawyer or the rubric author inside the loop: [`docs/d1_signoff.md`](docs/d1_signoff.md).
+- *Not representative of LAB yet.* 20 of LAB's 1,251 tasks, drawn from a small-task pool (<= 50 criteria, one
+  deliverable; 39 criteria per task vs LAB's 59). Out of sample means new answers on the same 14 tasks, not new tasks.
+- *Only the concentrated half of the noise.* The diffuse ~1% per-criterion noise (half of DeepSeek's re-grade
+  changes) is untouched; it needs repeated / majority grading, not rubric edits.
+- Small n: ~3 new answers per rewrite; per-model T=0 numbers rest on ~48 units each. MiniMax M3 gets worse (2.1% ->
+  8.3%), 3 criteria get worse at T=0, and 1 of 24 rewrites was reverted (still counted in the headline).
+- Rewrites are 3.9x longer; the short version keeps ~60% of the gain.
+
+**Next.** (1) Lawyer-in-the-loop reading choice, scored for accuracy against expert labels rather than agreement;
+(2) run the cheap panel-split screen over all 1,251 tasks, including long ones, to size the problem; (3) hold out
+whole tasks; (4) cost/benefit of majority-of-k grading for the diffuse noise; (5) effect on a rubric RL reward.
 
 **Cost.** ~$350 in API calls: measurement + loop $110, out-of-sample rollouts + grading $51, 10-model ranking
 rollouts $90 and grading (incl. T=0 repeats) $100.
@@ -96,6 +107,7 @@ rollouts $90 and grading (incl. T=0 repeats) $100.
 **Reproduce** (WSL/Linux, after the Phase 1 setup below):
 ```bash
 python -m lhr.analysis.self_agreement --runs results/runs_phase1_kimi-k3.txt results/runs_phase1-both_gpt-oss-120b.txt
+python -m lhr.analysis.d1_noise_budget                     # -> results/tables/d1_noise_budget.md
 bash scripts/d1_best_of.sh --round 4                      # rounds 1-3: scripts/d1_loop.sh --arm astra
 bash scripts/d1_oos.sh rollout k3 && bash scripts/d1_oos.sh rollout gptoss
 bash scripts/d1_oos.sh grade <runs-file> [--gpt55]; python -m lhr.judges.grade collect; bash scripts/d1_oos.sh write <runs-file> [--gpt55]

@@ -94,29 +94,72 @@ def fig1():
     save(f, "fig1_hook.png")
 
 
-# 2. where the noise lives (results/tables/d1_self_agreement.md, section 3, T=1 pooled)
+# 2. where the noise lives (results/d1/noise_budget.csv, from lhr.analysis.d1_noise_budget)
 def fig2():
-    f, ax = fig(8.4, 4.6)
-    groups = [("answer where the 3 judges\nsplit (6.7% of pairs)", 0.294, "all other\npairs", 0.009),
-              ("one of the 35 most-disputed\ncriteria (4.6% of pairs)", 0.229, "all other\npairs", 0.018)]
-    x = 0
-    ticks, labels = [], []
-    for g, v1, h, v2 in groups:
-        ax.bar(x, v1, 0.7, color=RW)
-        ax.bar(x + 0.8, v2, 0.7, color=ORIG)
-        ax.text(x, v1 + 0.006, f"{v1:.1%}", ha="center", fontsize=9.5, color=INK)
-        ax.text(x + 0.8, v2 + 0.006, f"{v2:.1%}", ha="center", fontsize=9.5, color=INK2)
-        ax.text(x + 0.4, v1 + 0.04, f"{v1 / v2:.0f}x", ha="center", fontsize=12, color=INK, fontweight="bold")
-        ticks += [x, x + 0.8]
-        labels += [g, h]
-        x += 2.3
-    ax.set_xticks(ticks, labels, fontsize=8.5, color=INK)
-    ax.set_ylim(0, 0.38)
+    b = pd.read_csv(REPO_ROOT / "results" / "d1" / "noise_budget.csv")
+    keep = [("deepseek-v4p1-flash", "T0", "DeepSeek V4.1 Flash\nT=0"), ("glm-5p3-flash", "T0", "GLM 5.3 Flash\nT=0"),
+            ("claude-sonnet-4-6", "T1", "Sonnet 4.6\nT=1")]
+    rows = [b[(b.judge == j) & (b.cond == c)].iloc[0] for j, c, _ in keep]
+    names = [n for *_, n in keep]
+    f, axs = plt.subplots(1, 2, figsize=(12.5, 4.8), facecolor=SURF, gridspec_kw={"width_ratios": [1, 1]})
+    ax = axs[0]
+    x = np.arange(3); w = 0.36
+    d, o = [r.flip_disputed for r in rows], [r.flip_other for r in rows]
+    ax.bar(x - w / 2 - 0.01, d, w, color=RW, label="35 disputed criteria (4.5%)")
+    ax.bar(x + w / 2 + 0.01, o, w, color=ORIG, label="the other 748 criteria")
+    for i in range(3):
+        ax.text(x[i] - w / 2, d[i] + 0.003, f"{d[i]:.1%}", ha="center", fontsize=9.5, color=INK)
+        ax.text(x[i] + w / 2, o[i] + 0.003, f"{o[i]:.1%}", ha="center", fontsize=9.5, color=INK2)
+        ax.text(x[i], max(d[i], o[i]) + 0.018, f"{d[i] / o[i]:.0f}x", ha="center", fontsize=11, color=INK, fontweight="bold")
+    ax.set_xticks(x, names, fontsize=9.5, color=INK)
+    ax.set_ylim(0, 0.18)
+    ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.05))
     ax.yaxis.set_major_formatter(pct)
-    share = 0.067 * 0.294 / (0.067 * 0.294 + 0.933 * 0.009)
-    style(ax, "A judge flipping its own verdict is not random:\nit happens where judges disagree with each other",
-          f"share of (criterion, answer) pairs a judge grades inconsistently on re-grading.\nThe 6.7% of pairs where judges split hold {share:.0%} of all self-flips")
-    save(f, "fig2_concentration.png")
+    ax.legend(frameon=False, fontsize=9, loc="upper right")
+    style(ax, "Per criterion: how often a re-grade disagrees\nwith the previous grade of the same answer")
+    ax = axs[1]
+    a1, a2 = [r.run_differs_disputed for r in rows], [r.run_differs_only_other for r in rows]
+    ax.bar(x, a1, 0.6, color=RW, label="involves a disputed criterion")
+    ax.bar(x, a2, 0.6, bottom=a1, color=ORIG, label="only other criteria", edgecolor=SURF, linewidth=2)
+    for i in range(3):
+        ax.text(x[i], a1[i] / 2, f"{a1[i]:.0%}", ha="center", va="center", fontsize=9.5, color="white")
+        ax.text(x[i], a1[i] + a2[i] / 2, f"{a2[i]:.0%}", ha="center", va="center", fontsize=9.5, color=INK)
+        ax.text(x[i], a1[i] + a2[i] + 0.01, f"{a1[i] + a2[i]:.0%}", ha="center", fontsize=10, color=INK, fontweight="bold")
+    ax.set_xticks(x, names, fontsize=9.5, color=INK)
+    ax.set_ylim(0, 0.5)
+    ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.1))
+    ax.yaxis.set_major_formatter(pct)
+    ax.legend(frameon=False, fontsize=9, loc="upper right")
+    style(ax, "Per answer: how often a re-grade changes\nat least one of its ~39 verdicts")
+    f.text(0.01, -0.04, "39 answers (Kimi K3, gpt-oss-120b) on 20 LAB tasks, 783 criteria; 4 gradings per answer at T=0 (5 at T=1). "
+           "Disputed = the 35 criteria a 3-judge panel split on.", fontsize=8.5, color=INK2)
+    f.tight_layout()
+    save(f, "fig2_noise_budget.png")
+
+
+# 7. T=0 self-disagreement per model (results/tables/d1_t0.md)
+def fig7():
+    import re
+    s = (REPO_ROOT / "results" / "tables" / "d1_t0.md").read_text().split("## By policy")[1].split("## By criterion")[0]
+    rows = [(m, float(o), float(r)) for m, n, o, r in re.findall(r"\| (\S+) \((\S+)\) \| 4\d \| ([\d.]+)% \| ([\d.]+)% \|", s)]
+    rows.sort(key=lambda t: t[1])
+    f, ax = fig(8.4, 5)
+    for i, (m, o, r) in enumerate(rows):
+        c = RW if r < o else SERIES[1]
+        ax.plot([o, r], [i, i], color=c, lw=2.2, zorder=2)
+        ax.plot([o], [i], "o", color=ORIG, ms=8, zorder=3)
+        ax.plot([r], [i], "o", color=c, ms=8, zorder=3)
+    ax.set_yticks(range(len(rows)), [m for m, *_ in rows], fontsize=9.5, color=INK)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(100, decimals=0))
+    ax.set_xlim(-0.5, 12)
+    ax.yaxis.grid(False); ax.xaxis.grid(True, color=GRID, lw=0.8)
+    ax.plot([], [], "o", color=ORIG, label="original criteria"); ax.plot([], [], "o", color=RW, label="rewritten (improved)")
+    ax.plot([], [], "o", color=SERIES[1], label="rewritten (worse)")
+    ax.legend(frameon=False, fontsize=9, loc="lower right")
+    ax.set_xlabel("share of (answer, criterion, judge) units where 4 grades at T=0 do not all agree", fontsize=9, color=INK2)
+    style(ax, "Same judge, same answer, T=0: self-disagreement falls for 9 of 10 models",
+          "DeepSeek + GLM, 24 rewritten criteria, ~48 units per model. Pooled: 7.4% -> 3.0%, 34 fixed vs 12 new, p = 0.002")
+    save(f, "fig7_t0_by_model.png")
 
 
 # 3. the loop, in-sample (results/d1/rewrite_curve.csv)
@@ -237,7 +280,7 @@ def fig6():
 
 
 def main() -> None:
-    for fn in (fig1, fig2, fig3, fig4, fig5, fig6):
+    for fn in (fig2, fig3, fig4, fig5, fig6, fig7):
         fn()
 
 

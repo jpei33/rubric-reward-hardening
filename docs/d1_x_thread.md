@@ -1,138 +1,96 @@
-# Direction 1: X thread
+# Direction 1: X thread (13 posts)
 
-Figures are in `results/figures/post/`. Each post is kept under 280 characters (checked by the snippet at the end).
+Rendered cards: one PNG per post (`post_01.png` ... `post_13.png`). Figures from `results/figures/post/`.
 
----
+**1/13** [fig2_noise_budget.png]
 
-**1/** [fig1_hook.png]
-Say an LLM judge wrongly fails a correct answer on just 2% of rubric criteria.
+Harvey's LAB benchmark gives a task credit only if every rubric criterion passes, so judge noise compounds.
 
-On a 50-criterion task, a perfect answer then passes only 36% of the time (0.98^50). It fails 64%.
+I re-graded the same answers 4x with the same judge at T=0 (LAB's setting). With DeepSeek V4.1 Flash, 37% of re-grades changed at least one verdict. 🧵
 
-That's how Harvey's LAB benchmark scores: a task counts only if every criterion passes 🧵
+**2/13**
 
-**2/**
-LAB tasks average 59 criteria, so small per-criterion noise compounds.
+The noise is concentrated. 35 of 783 criteria (4.5%) are ones a 3-judge panel splits on. There, a DeepSeek re-grade disagrees with itself 13% of the time; elsewhere, 1%.
 
-I measured it. With DeepSeek V4.1 Flash at T=0 (LAB's setting), the median task's perfect-answer ceiling is 75%, and re-grading the same answer gives the same task result only 63% of the time.
+A task with 3 of them: a perfect answer's verdict flips on re-grade 1 − 0.87³ ≈ 35% of the time.
 
-**3/** [fig2_concentration.png]
-So I audited where the noise comes from: 15 tasks, 603 criteria, a 3-judge panel (DeepSeek, GLM, Claude Sonnet), each criterion re-graded 4x at T=0 and 5x at T=1.
+**3/13**
 
-The noise is not spread evenly. It lives where judges disagree with each other.
+I read the judges' reasons. They agree on what the answer says. They disagree on what the criterion means:
 
-**4/**
-On the 6.7% of (criterion, answer) pairs where the panel splits, a judge's own re-grade is unstable 29% of the time, vs 0.9% everywhere else: 33x.
+• is the $2.4M figure required, or an example?
+• does "may trigger" satisfy "likely triggered"?
+• does a fix without flagging it count?
+• which entries does "each" cover?
 
-Those few pairs hold ~70% of all self-flips. Fix the disagreements and you fix most of the noise.
+**4/13**
 
-**5/**
-Then I read the judges' reasons on the split pairs.
+So I rewrote only the disputed criteria. GPT-6 Astra sees the votes and reasons and must settle the ONE disputed point.
 
-They rarely disagree about what the answer says. They disagree about what the criterion means.
+A rewrite is kept only if disagreement falls, stable verdicts and planted-error checks hold, and it passes again on fresh re-grades.
 
-Same memo, same facts, two readings of one sentence of rubric.
+**5/13**
 
-**6/**
-Five kinds of ambiguity:
-• specificity: is the $2.4M figure required, or an example?
-• near-miss: does fixing a clause without flagging it count?
-• scope: which entries does "each" cover?
-• strength: does "may trigger" satisfy "likely triggered"?
-• omission: can silence pass?
+In-sample gains are inflated by selection (60% → 18%), so I froze all 24 rewrites first, including one that later failed, then tested on:
 
-**7/**
-The near-miss type is the most common.
+• new answers from models the loop never saw
+• a held-out judge (GPT-5.5) never used to pick a rewrite
+• repeated grades, CIs, sign tests
 
-None of the original criteria say which near-misses fail. A judge has to guess whether "related but not quite" counts, and different judges (and the same judge on different samples) guess differently.
+**6/13** [fig4_out_of_sample.png]
 
-**8/**
-The fix: rewrite only the disputed criteria, with guardrails.
+On new answers:
 
-GPT-6 Astra sees the criterion, the votes and each judge's reasoning, and must settle the ONE disputed point. A separate checker rejects any rewrite that changes more than that point.
+• judges disagree 16.9% → 3.9% (−13.0 pts, 95% CI [−20.8, −5.2])
+• held-out GPT-5.5 agrees with the panel 87% → 99%
+• GPT-5.5's pass rate barely moves (61% → 60%), so the rewrites didn't just make criteria easier
 
-**9/**
-A rewrite is kept only if:
-• judge splits and self-flips both fall
-• stable unanimous verdicts keep their verdict
-• planted-error and paraphrase checks keep their expected verdict
-• a strong vs weak answer stays clearly separated
-• it passes again on fresh re-grades
+**7/13** [fig7_t0_by_model.png]
 
-**10/** [fig3_loop.png]
-In-sample, over 4 rounds, panel disagreement on the 34 targeted criteria fell 60% → 18%.
+Does it hold up across repeats? At T=0 over 10 models: self-disagreement 7.4% → 3.0% (CI [−7.0, −1.8], 34 fixed vs 12 new, p = 0.002).
 
-But these criteria were picked because judges split on these exact answers, so this number is inflated by selection. The real test is on answers the loop never saw.
+Better for 9 of 10 models; 13 criteria improve, 3 get worse. MiniMax M3 goes the other way (2.1% → 8.3%) on ~48 units.
 
-**11/** [fig4_out_of_sample.png]
-Out of sample, all 24 rewrites frozen before the test (including one I later reverted):
+**8/13** [fig5_ranking.png]
 
-judges disagree: 16.9% → 3.9% (−13.0 pts, 95% CI [−20.8, −5.2])
-same judge flips at T=1: 7.1% → 1.9%
-task pass/fail depends on which judge: 13/140 → 8/140
+Is the change bigger than noise? Rewriting swaps 2 of 45 model pairs (τ = 0.91). Re-grading the same answers with the same judge also swaps 2/45: the ranking moves no more than grading noise.
 
-**12/**
-Did the rewrites just overfit to my 3 judges?
+Judge-dependent task verdicts: 13 → 8 of 140 (p = 0.06, not yet significant).
 
-GPT-5.5 was held out: never used to pick, accept or confirm a rewrite. Its agreement with the panel went 87.0% → 98.7% (+11.7 pts, CI [+3.9, +19.5]), and its pass rate didn't move (61% → 60%).
+**9/13** [fig6_short_vs_full.png]
 
-**13/**
-Self-disagreement at T=0 is what LAB actually runs, so I tested it at scale: 10 models, 501 judge x answer x criterion units.
+Why it works: rewrites write down the reading judges were guessing at. 0% → 54% list the near-misses that fail; 0% → 75% say which details are optional.
 
-7.4% → 3.0% (−4.4 pts, CI [−7.0, −1.8]); 34 cases fixed vs 12 new, sign test p = 0.002.
-The 7 models the loop never saw alone: p = 0.007.
+Ablation: 1-2 sentences settling only the disputed point get ~60% of the gain. The settled point does the work, not length.
 
-**14/**
-One exception I won't hide: on MiniMax M3's answers, T=0 self-flips went up, 2.1% → 8.3%.
+**10/13**
 
-And one of the 24 rewrites (a non-compete criterion) got worse out of sample, so I reverted it. The headline numbers still count it.
+Falls short (1): agreement ≠ accuracy. Each rewrite picks a reading, 6 against the judges' majority. Pick wrong and judges agree on a wrong answer.
 
-**15/** [fig5_ranking.png]
-Does this scramble the leaderboard?
+Some wording may be deliberate: "likely" vs "may" can carry legal weight; vagueness can let several valid approaches pass.
 
-10 models x 14 tasks: rewriting swaps 2 of 45 model pairs (Kendall τ = 0.91), both near-ties.
+**11/13**
 
-For scale: the same judge re-grading the same answers also swaps 2/45. The rewrite moves the ranking no more than grading noise does.
+Falls short (2):
 
-**16/**
-What changed in the wording:
-• originals that list failing near-misses: 0% → 54%
-• say which details are optional: 0% → 75%
-• accept equivalent wording: 8% → 88%
-• rule on hedging ("may" vs "likely"): 4% → 42%
+• 20 of LAB's 1,251 tasks, from a small-task pool (≤50 criteria, 39 per task vs LAB's 59)
+• "out of sample" = new answers on the same tasks, not new tasks
+• the diffuse 1% noise on the other 748 criteria is untouched: half of DeepSeek's re-grade changes
 
-The rewrites write down the reading judges were guessing at.
+**12/13**
 
-**17/** [fig6_short_vs_full.png]
-Cost: rewrites are 3.9x longer (290 → 1,136 chars, ~3% more judge tokens).
+What I'd test next:
 
-Is the length needed? A short version, 1-2 sentences settling the disputed point (467 chars), gets ~60% of the gain: disagreement 16.9% → 9.1%, vs 3.9% for the full rewrite, same pass rate.
+1. a lawyer picks the reading in the loop; score accuracy vs expert labels, not agreement
+2. the cheap panel-split screen on all 1,251 tasks, incl. long ones
+3. hold out whole tasks
+4. majority-of-k grading for the diffuse noise
+5. effect as an RL reward
 
-**18/**
-Limits:
-• every rewrite picks a reading (6 against the judges' majority): a lawyer or the rubric author should sign off
-• small n: ~3 new answers per rewrite, 14 of LAB's 1,251 tasks
-• planted-error checks only covered 2 rewritten criteria
+**13/13**
 
-**19/**
-Takeaways for anyone building rubric rewards or all-pass benchmarks:
-1. measure per-criterion noise; all-pass scoring compounds it
-2. it concentrates where judges disagree, so audit those first
-3. the fix is usually in the rubric, not the judge
-4. validate on a held-out judge
+Code, every verdict, tables and figures (all re-compute without API calls): github.com/jpei33/rubric-reward-hardening
 
-**20/**
-Code, every verdict, tables and figures (everything re-computes without API calls): github.com/jpei33/rubric-reward-hardening
+~$350 of API calls, built on Harvey's public LAB.
 
-Total API cost ~$350. Built on Harvey's public LAB benchmark. Feedback welcome, especially from people who write legal rubrics.
-
----
-
-Check lengths:
-```bash
-python3 - <<'PY'
-import re; s=open('docs/d1_x_thread.md').read().split('---')[1]
-for m in re.finditer(r'\*\*(\d+)/\*\*(.*?)(?=\n\*\*\d+/\*\*|\Z)', s, re.S):
-    t=re.sub(r'\[fig\S+\]','',m.group(1)+'/'+m.group(2)).strip(); print(m.group(1), len(t))
-PY
-```
+If you write legal rubrics: I'd most like to know which of these readings you'd pick.
