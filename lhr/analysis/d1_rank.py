@@ -178,7 +178,7 @@ def boot_swaps(df: pd.DataFrame, ca: str, cb: str, n_boot: int = 2000, seed: int
 
 
 def cmd_report(a) -> None:
-    changed = {x["id"] for x in read_jsonl(OOS / "winners.jsonl")}
+    winners = read_jsonl(OOS / "winners.jsonl")
     tasks = set(read_list(OOS / "tasks.txt"))
     rows = [s for f in run_lists() for r in read_list(f) if task_of(r) in tasks
             for s in [run_scores(r, {x['id'] for x in read_jsonl(OOS / 'winners.jsonl') if x['task'] == task_of(r)})] if s]
@@ -195,7 +195,9 @@ def cmd_report(a) -> None:
         df = df[df.task.isin(common)]
         df.to_csv(out_csv, index=False)
         g = df.groupby("policy").mean(numeric_only=True)
-        L += [f"{len(g)} models, {len(common)} tasks every model completed ({len(changed)} rewritten criteria live on them).", "",
+        n_rw = sum(x["task"] in set(common) for x in winners)
+        L += [f"{len(g)} models, {len(common)} tasks every model completed ({n_rw} rewritten criteria live on them, all "
+              "pre-registered rewrites incl. the one reverted after the oos test).", "",
               "## Does rewriting reorder the models?", "",
               "| score | Kendall tau (original vs rewritten) | pairs that swap | 95% CI of swap share |", "|---|---|---|---|"]
         for col, name in [("changed", "pass rate on the rewritten criteria (panel)"),
@@ -221,6 +223,15 @@ def cmd_report(a) -> None:
             fo = (df[f"ap_{x}_orig"] != df[f"ap_{y}_orig"]).mean()
             fr = (df[f"ap_{x}_rw"] != df[f"ap_{y}_rw"]).mean()
             L.append(f"| {x} vs {y} | {fo:.1%} | {fr:.1%} |")
+        J = list(JUDGES)
+        uo = df[[f"ap_{j}_orig" for j in J]].nunique(axis=1) > 1
+        ur = df[[f"ap_{j}_rw" for j in J]].nunique(axis=1) > 1
+        fixed, new = int((uo & ~ur).sum()), int((~uo & ur).sum())
+        p_sign = min(1.0, 2 * sum(__import__("math").comb(fixed + new, k) for k in range(min(fixed, new) + 1)) / 2 ** (fixed + new)) if fixed + new else float("nan")
+        L.append(f"| all three judges unanimous? (not unanimous) | {uo.mean():.1%} ({int(uo.sum())}/{len(df)}) | "
+                 f"{ur.mean():.1%} ({int(ur.sum())}/{len(df)}) |")
+        L += ["", f"Model x task pairs whose task verdict stopped depending on the judge: {fixed}; started depending on it: "
+              f"{new} (two-sided sign test p = {p_sign:.3f}). Only the rewritten criteria differ between the columns."]
         L += ["", "## Per model", "",
               "| model | rewritten criteria, orig → rw | LAB-style criteria pass (panel), orig → rw | all-pass (panel), orig → rw |",
               "|---|---|---|---|"]
