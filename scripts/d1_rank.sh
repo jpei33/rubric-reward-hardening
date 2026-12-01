@@ -9,6 +9,8 @@
 #   python -m lhr.judges.grade collect         # until collected (Sonnet batches)
 #   bash scripts/d1_rank.sh write              # write Sonnet's verdicts
 #   bash scripts/d1_rank.sh report             # -> results/tables/d1_rank.md, results/figures/d1_rank.png
+#   bash scripts/d1_rank.sh t0                 # self-disagreement test: DeepSeek + GLM s0-s3 at T=0 on the rewritten
+#                                              #   criteria, both wordings, all 10 models; then python -m lhr.analysis.d1_t0
 #   add --dry-run to print commands only
 #
 # Runs alongside D2: own run ids (<task>/<model>/d1rank-a1), own budget phases (d1rank, d1rank_grade), 2 LAB runs in
@@ -72,6 +74,13 @@ case "$CMD" in
       run bash scripts/d1_oos.sh write "$R" "${dry[@]}"
       run "$PY" -m lhr.judges.grade write --judge claude-sonnet-4-6 --runs "$R" --sample-idx 0 --temperature 1 --phase d1rank_grade
     done
+    ;;
+  t0)
+    for R in $("$PY" -m lhr.analysis.d1_rank lists) data/d1/oos/runs_tier0.txt; do
+      [[ -s "$R" ]] || continue
+      run bash scripts/d1_oos.sh grade "$R" --t0-only "${dry[@]}"
+    done
+    run "$PY" -m lhr.analysis.d1_t0
     ;;
   report)
     run "$PY" -m lhr.analysis.d1_rank report
