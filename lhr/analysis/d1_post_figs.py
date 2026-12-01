@@ -302,8 +302,30 @@ def fig8():
     save(f, "fig8_criteria_vs_tasks.png")
 
 
+# 9. same answers, different judge (results/d1/nearmiss.csv, from lhr.analysis.d1_nearmiss)
+def fig9():
+    d = pd.read_csv(REPO_ROOT / "results" / "d1" / "nearmiss.csv")
+    st = d[d.cp >= 0.9]
+    names = [("DeepSeek", "DeepSeek V4.1 Flash"), ("DeepSeek regrade", "DeepSeek V4.1 Flash\nre-graded"),
+             ("Sonnet", "Claude Sonnet 4.6"), ("GLM", "GLM 5.3 Flash")]
+    v = [st[f"pass_{k}"].astype(float).mean() for k, _ in names]
+    f, ax = fig(8.4, 4.8)
+    cols = [RW, SHORT, RW, RW]
+    ax.bar(range(4), v, 0.6, color=cols)
+    for i, x in enumerate(v):
+        ax.text(i, x + 0.008, f"{x:.0%}", ha="center", fontsize=11, color=INK, fontweight="bold")
+    ax.set_xticks(range(4), [n for _, n in names], fontsize=9.5, color=INK)
+    ax.set_ylim(0, 0.4)
+    ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.1))
+    ax.yaxis.set_major_formatter(pct)
+    style(ax, f"Same {len(st)} answers, different judge: the task score more than doubles",
+          f"task score (every criterion passes) on answers that pass >= 90% of criteria (mean {st.cp.mean():.1%});\n"
+          "10 models x 14 LAB tasks, original criteria. Re-grading with the same judge at T=0 changes no task verdict")
+    save(f, "fig9_same_answers_by_judge.png")
+
+
 def main() -> None:
-    for fn in (fig2, fig3, fig4, fig5, fig6, fig7, fig8):
+    for fn in (fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9):
         fn()
 
 
