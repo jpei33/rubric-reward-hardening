@@ -1,14 +1,18 @@
 # rubric-reward-hardening
 
-**Claim.** Rubric rewards graded by an LLM judge (as used to train Harvey Tenet) can be exploited in specific,
-measurable ways. A hardened reward (LLM judge + programmatic checks + penalties) closes most of those exploits
-while keeping enough learning signal to train on.
+**How noisy is LLM-judge grading on Harvey's LAB, and can better-written criteria fix it?** LAB credits a task only
+if every rubric criterion passes, so small grading noise decides scores: on the Vals leaderboard the top model passes
+96.3% of criteria but 27.1% of tasks. Auditing 20 LAB tasks with 3 judges, I found the judge disagreement is
+concentrated in a few criteria (4.5%) that judges *read* differently. Rewriting just those criteria cut judge
+disagreement on new answers from 16.9% to 3.9% (95% CI for the drop: 5 to 21 points), raised a held-out judge's
+agreement from 87% to 99%, and left the model ranking intact. Every verdict is committed, so all numbers below
+re-compute without API calls.
 
-**Experiment.** Train the same small model twice on Harvey LAB, once with a naive judge reward and once with the
-hardened reward, then evaluate both on signals neither reward saw (cross-family eval judges + held-out
-programmatic check families, on a locked test split).
+![Out of sample](results/figures/post/fig4_out_of_sample.png)
 
-Full plan, scripts, checkpoint tests and eval points: [`docs/plan.html`](docs/plan.html). Running log: [`NOTES.md`](NOTES.md).
+Contents: [Direction 1 result](#direction-1-result-labs-grading-noise-lives-in-a-few-ambiguous-criteria-and-rewriting-them-removes-most-of-it)
+(complete) · [Roadmap](#roadmap) (original RL plan; Direction 2, in progress) · [Quickstart](#quickstart-phase-0) ·
+[Status](#status). Running log: [`NOTES.md`](NOTES.md).
 
 ## Direction 1 result: LAB's grading noise lives in a few ambiguous criteria, and rewriting them removes most of it
 
@@ -18,14 +22,22 @@ a DeepSeek V4.1 Flash re-grade changes at least one of an answer's ~39 verdicts 
 
 **Finding 1: the noise is concentrated, but not all of it.** On the 35 criteria a 3-judge panel splits on (4.5% of
 criteria), a DeepSeek re-grade disagrees with the previous grade 13.3% of the time vs 0.96% on the other 748 (14x;
-GLM 3.7% vs 0.85%). A task with 3 such criteria flips a perfect answer's verdict on re-grade 1 - 0.867^3 = 35% of
-the time from those alone. They account for about half of DeepSeek's re-grade changes and a fifth of GLM's; the
+GLM 3.7% vs 0.85%). They account for about half of DeepSeek's re-grade changes and a fifth of GLM's; the
 rest is diffuse ~1% noise spread over every criterion ([`results/tables/d1_noise_budget.md`](results/tables/d1_noise_budget.md);
 same result when the grading used to pick the 35 is excluded). Reading the judges' reasons, the disputed cases are
 about *what the criterion means* (is the $2.4M figure required or illustrative? does "may trigger" satisfy
 "likely triggered"?), not about what the answer says.
 
 ![Noise budget](results/figures/post/fig2_noise_budget.png)
+
+**What decides task scores is the judge's reading, not sampling.** Across 10 models x 14 tasks, the same judge
+re-grading at T=0 changed 0 of 140 task verdicts (most failed answers miss several criteria, median 4). But which
+judge grades matters: on the 70 answers passing >= 90% of criteria, the task score is 14% with DeepSeek, 24% with
+Sonnet and 31% with GLM ([`results/tables/d1_nearmiss.md`](results/tables/d1_nearmiss.md)); 19 of them miss by one
+criterion, 14 by two. Part of that spread is overall strictness, part is reading disputed criteria differently.
+
+![Same answers, different judge](results/figures/post/fig9_same_answers_by_judge.png)
+
 
 **Finding 2: five kinds of ambiguity** ([`docs/d1_case_analysis.md`](docs/d1_case_analysis.md)):
 specificity (is this exact detail required?), near-miss (does a related point count?), scope (what is being
@@ -120,6 +132,23 @@ All verdicts are committed under `results/runs/*/lhr_scores/`, so every table an
 calls. Tables: `results/tables/d1_{oos,rank,t0,short,perturb}.md`. Interview summary: [`docs/d1_onepager.md`](docs/d1_onepager.md).
 Thread version: [`docs/d1_x_thread.md`](docs/d1_x_thread.md).
 
+## Roadmap
+
+**Original plan (not started): hardened rubric rewards for RL.** Rubric rewards graded by an LLM judge (as used to train Harvey Tenet) can be exploited in specific,
+measurable ways. A hardened reward (LLM judge + programmatic checks + penalties) closes most of those exploits
+while keeping enough learning signal to train on.
+Planned experiment: train the same small model twice on Harvey LAB, once with a naive judge reward and once with the
+hardened reward, then evaluate both on signals neither reward saw (cross-family eval judges + held-out
+programmatic check families, on a locked test split).
+
+Full plan, scripts, checkpoint tests and eval points: [`docs/plan.html`](docs/plan.html). Running log: [`NOTES.md`](NOTES.md).
+
+**Direction 2 (in progress): synthetic LAB-style tasks for training.** Generate synthetic legal tasks with answer
+keys, fine-tune a small student on them, and test on real LAB. So far, supervised fine-tuning on the synthetic data
+made the students worse on real LAB (criteria pass 56% for the base model vs 28% and 3% for the two fine-tuned
+students, [`results/tables/d2_eval.md`](results/tables/d2_eval.md)); diagnostics and an on-policy distillation run
+with a rubric reward are logged in [`NOTES.md`](NOTES.md). Plan: [`docs/d2_plan.html`](docs/d2_plan.html).
+
 ## Quickstart (Phase 0)
 
 ```bash
@@ -161,11 +190,8 @@ uv + pandoc (no Podman). Re-export and commit after grading on the machine that 
 
 ## Status
 
-| Phase | Checkpoint | State |
-|---|---|---|
-| 0 Setup & pilot | CP0 | done: harness + sandbox + keys + index/splits; K3 pilot graded (see NOTES) |
-| 1 Judge threat model | CP1a, CP1b | tooling built (run_batch, grade, cost_ledger); runs next |
-| 2 Hardened reward | CP2 | not started |
-| 3 RL | CP3a, CP3b | not started |
-| D1 Rubric rewrite loop | in-sample, confirmation, out of sample, held-out judge | done (see Direction 1 result above) |
-| D2 Synthetic tasks -> SFT | - | planned |
+| Direction | State |
+|---|---|
+| D1: judge noise audit + rubric rewrite loop | **done**: in-sample, confirmation, out of sample, held-out judge, T=0 across 10 models, ranking, short-version ablation |
+| D2: synthetic tasks -> student training | in progress: SFT evaluated (hurt the students); on-policy distillation with a rubric reward being tested |
+| Original plan: hardened reward + RL | not started; Phase 0 setup and Phase 1 judge tooling built and reused by D1 |
