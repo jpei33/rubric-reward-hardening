@@ -1,0 +1,32 @@
+{
+  "model": "vllm/tinker-nemotron256-nothink",
+  "task": "intellectual-property/extract-filing-dates-from-patent-schedule",
+  "run_id": "intellectual-property/extract-filing-dates-from-patent-schedule/tinker-nemotron256-nothink/d2_eval-both-a1",
+  "turn_count": 46,
+  "input_tokens": 4449098,
+  "output_tokens": 74702,
+  "total_tokens": 4523800,
+  "wall_clock_seconds": 404.25,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Successfully produced the `patent-portfolio-summary-report.docx` file reconciling three source documents: (1) the Docx Patent Schedule (Exhibit A to the APA), (2) the IP Due Diligence Report by Thornbury Patent Group LLP, and (3) the Greenleaf Therapeutics Internal Patent Tracker.\n\nThe reconciliation identified 7 categories of discrepancies:\n1. **Total filing count**: Docx=60 vs IP Report/Tracker=61 (1-filing undercount in Docx Schedule)\n2. **Issued US patent numbers**: Differs for 6 families (GLT-PAT-002, 003, 006, 008, 009, 011) across sources\n3. **Granted foreign patents**: Docx=1 vs IP Report=2 vs Tracker=3 (includes US 11,267,810 for GLT-PAT-008)\n4. **Family title mismatches**: 8 families have completely different titles between Docx Schedule and Tracker (e.g., GLT-PAT-006: CDK4/6 scaffold vs JAK/STAT; GLT-PAT-012: immuno-combination vs transdermal patch)\n5. **PCT application count**: Docx/IP Report=13 vs Tracker=14 (1 additional PCT filed post-Docx freeze)\n6. **Expired provisional applications**: Docx includes in \"Filed\" category; Tracker explicitly tracks 17 expired\n7. **USPTO application number discrepancies**: Different filing numbers across sources for multiple families\n\nThe report includes:\n- Detailed analysis of each discrepancy category with resolutions\n- Verified portfolio summary tables comparing all three sources\n- 6 critical discrepancies requiring resolution before APA closing\n- 9 recommendations for the transaction team\n- Conclusion emphasizing Docx Schedule as contractual scope reference with all discrepancies documented\n\nOutput: `/workspace/output/patent-portfolio-summary-report.docx`",
+  "completed_at": "2026-11-26T21:21:21.957231+00:00",
+  "documents_read": 3,
+  "documents_read_list": [
+    "draft-apa-patent-schedule-exhibit-a.docx",
+    "ip-due-diligence-report.docx",
+    "greenleaf-internal-patent-tracker.xlsx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 3,
+  "bash_commands": 41,
+  "files_written": 1,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

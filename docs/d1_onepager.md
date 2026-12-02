@@ -1,47 +1,57 @@
 # Making LAB's grading judge-stable: one page
 
-**Question.** Harvey's LAB grades long legal deliverables with an LLM judge, criterion by criterion. If two good
-judges (or one judge twice) disagree on a criterion, the score and any reward built on it are noisy. Where does that
-noise come from, and can it be removed without changing what LAB measures?
+**Question.** Harvey's LAB grades long legal deliverables with an LLM judge, criterion by criterion, and credits a
+task only if every criterion passes (on the Vals leaderboard the top model passes 96.3% of criteria but 27.1% of
+tasks). If judges disagree on a criterion, the task score is noisy. Where does that noise come from, and can it be
+removed without changing what LAB measures?
 
-**Finding 1: the noise is wording, not sampling.** Re-grading every criterion 4x at temp 0 and 5x at temp 1:
-self-disagreement is small overall (DeepSeek 2.8%, GLM 1.9% at T=0), but concentrated. Answers the judges split on
-are 33x more unstable; 35 high-disagreement criteria are 12.5x more unstable. Reading them, each leaves one point
-open: is the exact figure required, does an implicit fix count, "likely" vs "may", what does a threshold count.
+**Audit.** 20 LAB tasks (783 criteria), answers from Kimi K3 and gpt-oss-120b, 3 judges (DeepSeek V4.1 Flash,
+GLM 5.3 Flash, Claude Sonnet 4.6), every criterion re-graded 4x at T=0 and 5x at T=1.
+- Even at T=0, a DeepSeek re-grade changes at least one of an answer's ~39 verdicts 37% of the time.
+- The noise is clustered: on the 35 criteria (4.5%) the panel splits on, a DeepSeek re-grade disagrees with itself
+  13.3% of the time vs 0.96% elsewhere (GLM 3.7% vs 0.85%). These criteria hold about half of DeepSeek's re-grade
+  changes; the other half is diffuse ~1% noise on every criterion.
+- Reading the judges' reasons, they agree on what the deliverable says and disagree on what the criterion means:
+  is a cited figure required or an example, does a related point count, what does "each" cover, does "may trigger"
+  satisfy "likely triggered", can an answer pass by never raising the issue.
+- What moves task scores is the reading, not sampling: the same judge re-grading at T=0 flipped 0 of 140 task
+  verdicts (10 models x 14 tasks), but on the 70 answers passing >= 90% of criteria the task score is 14%, 24% or 31%
+  depending on the judge.
 
-**Method: a guarded rewrite loop.** For 34 such criteria, GPT-6 Astra rewrites the criterion given the judges' votes
-and reasons and must settle the disputed point. A rewrite is kept only if (1) an independent checker finds it changes
-nothing except the disputed point, (2) splits and repeat-flips fall, (3) answers all judges agreed on keep their
-verdict, (4) planted-error / paraphrase perturbations keep their verdict, (5) a strong-vs-weak answer gap stays, and
-(6) it passes all of that again on fresh, independent re-grades. 4 rounds, best-of-3 in the last.
+**Method: a guarded rewrite loop.** For 34 disputed criteria, GPT-6 Astra rewrites the criterion given the judges'
+votes and reasons and must settle the one disputed point. A rewrite is kept only if (1) a checker finds it changes
+nothing else, (2) judge splits and self-flips fall, (3) unanimous verdicts keep their verdict, (4) planted-error and
+paraphrase perturbations keep their verdict, (5) a strong-vs-weak answer gap stays, and (6) it passes all of that
+again on fresh re-grades. 4 rounds; in-sample, judge splits fell 60% -> 18% (inflated by selection).
 
-**Result in-sample** (34 criteria): judges disagree 60% -> 18%; same-judge flips 16% -> 5% (T=0), 29% -> 10% (T=1);
-pass rates over all 603 criteria unchanged. Inflated by selection, so I didn't stop there.
+**Results on answers the loop never saw** (all 24 rewrites frozen first, including one later reverted):
+- judges disagree **16.9% -> 3.9%** (-13.0 pts, 95% CI [-20.8, -5.2]); 77 answer x criterion pairs, 3 models
+  (Kimi K3 and gpt-oss-120b new rollouts, MiniMax M3 new to the loop)
+- **held-out GPT-5.5** (never used in the loop; one of Vals' two LAB judges): agreement with the panel 87% -> 99%
+  (+11.7 pts, CI [+3.9, +19.5]); its pass rate flat (61% -> 60%), so the rewrites didn't just loosen criteria
+- **T=0 self-disagreement, 10 models, 501 units: 7.4% -> 3.0%** (CI [-7.0, -1.8]; 34 fixed vs 12 new, p = 0.002);
+  better for 9 of 10 models, the 7 models new to the loop alone p = 0.007; MiniMax M3 got worse (2.1% -> 8.3%)
+- ranking preserved: 2 of 45 model pairs swap (tau 0.91), the same as one judge re-grading (2/45); task verdicts
+  that depend on the judge 13 -> 8 of 140 (p = 0.06, not yet significant)
+- what the rewrites add: what does NOT count (0% -> 54% of criteria), which details are optional (0% -> 75%),
+  equivalent wording counts (8% -> 88%). A 1-2 sentence version gets ~60% of the gain at 40% of the length.
 
-**Result out of sample** (the number to quote): 51 new answers from 3 models (K3, gpt-oss-120b, MiniMax M3) the loop
-never saw, every rewrite graded in both wordings:
-- judges disagree **16.9% -> 3.9%** (-13.0 pts, 95% CI [-20.8, -5.2]); same-judge flips at T=1 7.1% -> 1.9%
-- model order unchanged (MiniMax > K3 > gpt-oss, Kendall tau 1.00); pass rate -3 pts (n.s.)
-- **held-out judge GPT-5.5**, never used anywhere in the loop: agrees with the panel 87% -> 99%; all four judges agree
-  79% -> 95%; its own pass rate flat. So the rewrites didn't just fit the wording to my three judges.
-
-**What I'd tell a rubric author.** 23 rewrites proposed, each picks a reading; 6 go against the judges' majority and
-some change difficulty a lot (e.g. "ISRA *likely* triggered" now required, not "may") - a lawyer should sign off
-(sheet: `docs/d1_signoff.md`). 1 rewrite failed out of sample and was reverted; I report the pre-registered
-24-rewrite numbers so that choice doesn't flatter the result. Rewrites are ~4x longer.
+**Consistency is not accuracy.** Each rewrite picks a reading, 6 against the judges' majority; a wrong reading makes
+judges agree on a wrong verdict, and some original wording may be deliberate ("likely" vs "may" has legal weight).
+The loop finds which criteria need a ruling and proposes one with evidence; a lawyer or rubric author should make
+it (sheet: `docs/d1_signoff.md`).
 
 **Why it matters for Harvey Data & Evals.**
-- *Eval quality*: the cheapest reliability gain is in a few dozen criteria, found by measuring disagreement, not by
+- *Eval quality*: much of the reliability gain is in a few dozen criteria, found by measuring disagreement, not by
   adding judges or samples.
-- *Rewards*: the same noise is reward noise if criteria are used to train (RL on rubric rewards); fixing wording
-  removes it at the source.
-- *Process*: a loop that proposes fixes with evidence (votes, guardrails, held-out checks) and leaves the reading to
-  a domain expert scales review instead of replacing it.
+- *Rewards*: the same noise is reward noise if criteria are used to train; fixing wording removes it at the source.
+- *Process*: a loop that proposes fixes with evidence and leaves the reading to a domain expert scales review
+  instead of replacing it.
 
-**Limits / next.** ~3 new answers per rewrite; T=0 self-consistency improves less clearly; one rewriter and one
-checker family. Next: run the loop over all of LAB's high-disagreement criteria with an expert in the loop; then
-Direction 2 - synthetic LAB-like tasks -> teacher rollouts -> ensemble-filtered SFT of a small open model (<= $300),
-graded with the hardened rubric.
+**Limits / next.** 20 tasks from a small-task pool (<= 50 criteria), not LAB's 1,700+; "out of sample" is new
+answers on the same tasks; ~3 new answers per rewrite; the diffuse 1% noise is untouched; one rewriter and one
+checker family. Next: lawyer-in-the-loop readings scored against expert labels; screen every LAB task for judge
+splits; hold out whole tasks; separate judge strictness from interpretation.
 
-**Numbers**: ~$170 API total. Code: `lhr/criteria/rewrite.py`, `lhr/analysis/{self_agreement,rewrite_eval,oos}.py`,
-`scripts/d1_*.sh`. Figure: `results/figures/d1_summary.png`.
+**Numbers**: ~$350 API total. Code: `lhr/criteria/rewrite.py`, `lhr/analysis/{self_agreement,d1_noise_budget,
+d1_nearmiss,oos,d1_rank,d1_t0,d1_short}.py`, `scripts/d1_*.sh`. Figures: `results/figures/post/`.

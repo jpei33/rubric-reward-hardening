@@ -1,0 +1,32 @@
+{
+  "model": "accounts/fireworks/models/qwen3p8-max",
+  "task": "corporate-ma/compare-closing-checklist-against-ma-agreement",
+  "run_id": "corporate-ma/compare-closing-checklist-against-ma-agreement/qwen3p8-max/d1rank-both-a1",
+  "turn_count": 21,
+  "input_tokens": 2347498,
+  "output_tokens": 96822,
+  "total_tokens": 2444320,
+  "wall_clock_seconds": 499.42,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Compared the Asset Purchase Agreement (March 14, 2025) against the Closing Checklist (April 28, 2025) and produced a categorized, severity-rated deviation report as closing-checklist-deviation-report.docx (32 pages, schema-validated, color-coded severity shading, repeating table headers, page-number fields). The report identifies 40 deviations \u2014 2 Critical (APA cover/signature-block/footer name \"Vanguard Industrial Holdings, Inc.\" vs. Preamble's \"Saxonbrook\"; Northwind Aerospace consent omitted despite being an express closing condition), 12 High (escrow $5.5M vs $5.25M, Closing Cash Payment $78.5M vs $78.75M with $250K funds-flow misallocation, escrow period 24 vs 18 months, indemnification cap $8.5M vs $8.75M, working-capital statement 90 vs 60 days, omitted $150K De Minimis Collar, missing estoppel/FIRPTA deliverables, TSA fee $50K vs $45K/month, non-compete 3 vs 4 years, Outside Date July 14 vs August 14), 11 Moderate, and 15 Low \u2014 plus 4 internal-APA observations (holdback timing tension, missing deed for Hillsboro real property, notice e-mail domain, TOC field). Structured in 12 parts: methodology, severity framework, executive summary, consolidated register, detailed findings by category A\u2013J (each with Checklist/APA text, risk, recommended action), economic-terms and key-dates comparison tables, citation-correction table, confirmed alignments, prioritized 5-phase action plan, and limitations with signature blocks. QA: validate.py passed; PDF render inspected for layout, shading, header-row repetition, and footers.",
+  "completed_at": "2026-11-30T03:19:31.025186+00:00",
+  "documents_read": 3,
+  "documents_read_list": [
+    "closing-checklist.docx",
+    "asset-purchase-agreement.docx",
+    "/workspace/output/closing-checklist-deviation-report.docx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 2,
+  "bash_commands": 13,
+  "files_written": 1,
+  "files_edited": 1,
+  "glob_searches": 1,
+  "grep_searches": 2,
+  "finish_called": true
+}

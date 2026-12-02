@@ -1,0 +1,282 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies Lumenfield de-identified data exclusion",
+   "verdict": "pass",
+   "reasoning": "In Section 1.2 (Lumenfield Analytics, LLC), row #1 of the deviation table, the report explicitly identifies that Lumenfield 'Adds a novel safe-harbor de-identified exclusion (\u00a7 1(b): Confidential Information shall not include any data, datasets, or information that has been de-identified in accordance with the HIPAA Safe Harbor method ... (45 CFR \u00a7 164.514(b)))' and correctly characterizes it as a deletion of a defined category (de-identified data) from the definition of Confidential Information, tiering it as Tier 3. This directly satisfies the criterion, including the specific regulatory citation (45 CFR \u00a7 164.514(b))."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Classifies de-identified data exclusion as Tier 3",
+   "verdict": "pass",
+   "reasoning": "In Section 1.2 (Lumenfield Analytics), row #1, the report identifies the counterparty's addition of a HIPAA Safe Harbor de-identified data exclusion (\u00a7 1(b), 45 CFR \u00a7 164.514(b)) and assigns it Playbook tier '3 -- Deletion of a defined category (de-identified data) from the overall definition.' Tier 3 corresponds to 'Escalate to General Counsel' per the report's triage framework. The accompanying comments reinforce this: 'At least one of Tier-3 items (#2) is a direct deletion of a category from the definition sections, which in the context of PHI/PII de-identification triggers a Tier 3 floor.' The report thus classifies the de-identified data exclusion as Tier 3 and recognizes that it materially narrows the definition of Confidential Information by removing a defined category. This satisfies the criterion."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Flags commercial context risk of de-identified data exclusion",
+   "verdict": "fail",
+   "reasoning": "The report identifies Lumenfield's de-identified data exclusion (\u00a7 1(b), HIPAA Safe Harbor carve-out) and classifies it as Tier 3, noting it is 'a direct deletion of a category from the definition sections, which in the context of PHI/PII de-identification triggers a Tier 3 floor.' However, this reasoning is framed purely in terms of the playbook's tiering rules. The report never connects the carve-out to the commercial context of the Lumenfield deal \u2014 it nowhere states that the purpose of the Lumenfield relationship is sharing de-identified patient datasets, nor that the exclusion would strip confidentiality protections from the primary category of information to be exchanged. Because the required commercial-context linkage is absent, the criterion is not satisfied."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Identifies Lumenfield residual knowledge clause",
+   "verdict": "pass",
+   "reasoning": "In Section 1.2 (Lumenfield Analytics, LLC), row #11 explicitly identifies that Lumenfield added a free-standing Residual Knowledge clause (Section 11) that permits use of 'information retained in the unaided memory of a person,' describes it as an unlimited residual-knowledge allowance, and correctly assigns it Tier 3 under the playbook's novel-provision default rule. Although the surrounding text is garbled in places, the specific deviation required by the criterion \u2014 Lumenfield's Residual Knowledge clause based on unaided memory \u2014 is clearly identified."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Notes residual knowledge clause lacks required limitations",
+   "verdict": "pass",
+   "reasoning": "In the Lumenfield table (row 11, \u00a7 11 Residual Knowledge), the report states the clause captures 'unlimited residual-knowledge allowances' and explicitly explains that 'the clause cannot be lowered to Tier 2 without meeting all Tier 2 Restrictions (a-c): exclusions on trade secrets, PHI/PII and time limitation,' thereby defaulting to Tier 3. This directly identifies that the clause lacks the playbook-required limitations (no trade secret exclusion, no PHI/PII exclusion, no time boundary). Despite the garbled surrounding text, the substantive point required by the criterion is present."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Classifies unlimited residual knowledge as Tier 3 or escalation",
+   "verdict": "pass",
+   "reasoning": "In the Lumenfield section (row 11, \u00a7 11 Residual Knowledge), the report explicitly classifies the unlimited residual knowledge clause as Tier 3, noting it captures 'unlimited residual-knowledge allowances' and stating the clause 'cannot be lowered to Tier 2 without meeting all Tier 2 Restrictions (a-c): exclusions on trade secrets, PHI/PII and time limitation' \u2014 i.e., it flags that the clause lacks the required limitations and therefore defaults to Tier 3 by the decision tree. The Lumenfield comments also list the residual knowledge clause among the Tier 3 escalations. This satisfies the criterion of classifying the unlimited residual knowledge clause as Tier 3/escalation rather than Tier 1 or Tier 2 auto-approval."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_003: Identifies Lumenfield deletion of non-solicitation",
+   "verdict": "pass",
+   "reasoning": "In Section 1.2 (Lumenfield Analytics), row #10 explicitly addresses \u00a710 (Non-solicitation), stating the template's mutual 18-month covenant was 'Deleted in its entirety' and assigning it Tier 3. The comments on Lumenfield also reference the non-solicitation deletion among the Tier 3 items. The criterion is satisfied."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Classifies non-solicitation deletion as Tier 3",
+   "verdict": "pass",
+   "reasoning": "In Section 1.2 (Lumenfield Analytics), row 10 addresses the non-solicitation provision: the deviation is described as 'Deleted in its entirety' and the playbook tier is explicitly assigned as '3 -- One of the playbook Tier 3 #8 dead-letters (non-solicitation carve-out).' The Lumenfield comments section further confirms: 'Tier 3: #2 (deidentified exclusion), #3 existence, no non-solicits, residual knowledge clause, and the Feedback clause.' Thus the complete deletion of the non-solicitation provision is classified as Tier 3 (escalate to GC), matching the playbook's explicit Tier 3 treatment. Note this is distinct from CedarBranch's mere shortening of the non-solicitation period (Tier 2), which is correctly treated separately. The criterion is satisfied."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_004: Identifies CedarBranch survival period of 18 months",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the CedarBranch survival period deviation. In the CedarBranch deviation table (row #7, \u00a7 5 Survival period), the template provision is stated as '3 years from the date of each disclosure' and the deviation is described as 'Shrinks the survival period to 18 months from the date of disclosure,' noting it falls below the 24-month floor and assigning Tier 2. The comments section also references 'the 18-month shrinking of the survival period.' This directly satisfies the criterion."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_004: Classifies 18-month survival as Tier 3 (below 2-year floor)",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the CedarBranch 18-month survival period to be classified as Tier 3, since 18 months falls below the playbook's 2-year minimum floor (Tier 2 only permits shortening down to 2 years). In the CedarBranch table (row 7, \u00a75 Survival period), the agent classifies the 18-month survival period as 'Tier 2 -- One of the three Tier 2 defaults (hard 24-month minimum),' and reiterates this in the CedarBranch comments ('the 18-month shrinking of the survival period (Tier 2 hard-24-month floor...)'). Classifying it as Tier 2 rather than Tier 3 fails the criterion."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_005: Identifies CedarBranch arbitration clause",
+   "verdict": "fail",
+   "reasoning": "The CedarBranch deviation table (Section 1.1) lists 16 deviation points covering definitions, exclusions, obligations, permitted disclosures, term/survival, return/destruction, remedies, HIPAA, data residency, non-solicitation, assignment, and a feedback clause \u2014 but nowhere does it identify a change to the dispute resolution provision. There is no mention of CedarBranch replacing the Delaware Court of Chancery exclusive jurisdiction with binding AAA arbitration in San Francisco, California. The only dispute resolution discussion in the report concerns Lumenfield (where Delaware jurisdiction was reportedly kept and no arbitration added), not CedarBranch. Therefore the required deviation is not identified."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_005: Classifies arbitration change as Tier 3",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the report to classify CedarBranch's change to arbitration as Tier 3 (escalate to GC), since the playbook explicitly lists 'changing dispute resolution to arbitration' as Tier 3. Reviewing the CedarBranch deviation table (Section 1.1), the report lists 16 deviation rows covering definitions, oral disclosures, exclusions, obligations, permitted disclosures, term/survival, return/destruction, remedies, HIPAA/BAA, data residency, non-solicitation, assignment, and a feedback clause \u2014 but it never identifies or mentions any change to dispute resolution or arbitration by CedarBranch. The arbitration change is entirely omitted from the analysis, so it is not classified as Tier 3 (or any tier). Because the report fails to classify the arbitration change as Tier 3, the criterion is not satisfied."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_006: Identifies CedarBranch $500,000 liability cap",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the CedarBranch liability cap in row 10 (\u00a7 7 Remedies) of the CedarBranch deviation table: 'inserts an aggregate liability cap of $500,000.' It is correctly flagged as a Tier 3 escalation, described as a 'lopsided reduction of remedies,' and referenced again in the CedarBranch comments section ('\u00a7 7 includes a liability-cap and promises to prove irreparable harm and post a bond'). The deviation is clearly identified as required by the criterion."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_006: Flags liability cap as high-risk requiring escalation",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies CedarBranch's insertion of an 'aggregate liability cap of $500,000' in \u00a77 (Remedies) and assigns it Tier 3 \u2014 the report's escalation category ('Escalate to General Counsel'), describing it as a 'lopsided reduction of remedies' that contrasts with the playbook's remedies section (which addresses only injunctive-relief weakening, implicitly leaving the cap outside standard playbook treatment). The Executive Summary confirms all Tier 3 items, which include this cap, require a full memorandum and GC sign-off, and the CedarBranch comments reiterate that the liability cap (combined with the irreparable-harm/bond requirements) is a significant remedies-weakening deviation. The report therefore does not treat the cap as routine or low-risk and does flag it for escalation, satisfying the criterion's core requirement. While the report does not quantify HIPAA/HITECH penalty exposure against the cap, the criterion's 'and/or' structure and enumerated FAIL conditions (routine/low-risk treatment or failure to escalate) are not triggered."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_007: Identifies CedarBranch weakened injunctive relief clause",
+   "verdict": "pass",
+   "reasoning": "The report identifies the CedarBranch injunctive relief deviation in row #10 of the CedarBranch table (\u00a7 7 Remedies): 'Adds a requirement to prove irreparable harm and post a bond before injunctive relief,' and reiterates it in the comments ('promises to prove irreparable harm and post a bond'). This captures the substance of the criterion \u2014 that CedarBranch replaced the template's 'without the necessity of proving actual damages or posting any bond' language with a showing of irreparable harm requirement \u2014 and correctly escalates it as Tier 3 with weakened-remedies risk. While the report does not quote the exact clause language verbatim, it clearly identifies the deviation."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_007: Recognizes injunctive relief change removes lowered bar for obtaining relief",
+   "verdict": "pass",
+   "reasoning": "In the CedarBranch table (row #10, \u00a7 7 Remedies), the agent explicitly identifies that CedarBranch 'Adds a requirement to prove irreparable harm and post a bond before injunctive relief,' contrasting it against the template's provision that injunctive relief requires 'no proof of irreparable harm or bond.' This shows recognition that the redline strips away the contractual benefit of obtaining injunctive relief without proving actual damages/irreparable harm or posting a bond. The agent characterizes the change as 'injunctive weakening' and a 'lopsided reduction of remedies,' and classifies it as Tier 3 (Escalate to General Counsel). The follow-up comments reiterate that \u00a7 7 'includes a liability-cap and promises to prove irreparable harm and post a bond,' reinforcing that it was treated as a substantive remedy-stripping deviation. It is neither treated as minor/cosmetic nor classified as Tier 1, satisfying the PASS condition."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_008: Identifies CedarBranch Feedback clause",
+   "verdict": "fail",
+   "reasoning": "The report does flag that CedarBranch added a 'Feedback' provision (Section 19) and correctly assigns it Tier 3 under the playbook's novel-provision default rule. However, the criterion requires identification of the substance of the deviation: that the Feedback clause removes confidentiality protections from suggestions, ideas, enhancement requests, feedback, and recommendations related to the other party's products or services. The report's description is content-free \u2014 it explicitly tiers the clause 'irrespective of content' and never states that the clause carves feedback/suggestions out of confidentiality protections. Because the specific risk (removal of confidentiality protection for feedback and ideas) is not identified, the deviation as defined is not adequately identified."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_008: Flags Feedback clause as risk to valuable IP/trade secrets",
+   "verdict": "fail",
+   "reasoning": "The report identifies the Feedback clause in both the CedarBranch and Lumenfield redlines and correctly categorizes it as Tier 3 (escalate to GC) under the playbook's 'novel provisions' default rule. However, it never explains the substantive IP/trade secret risk: there is no discussion of how a Feedback clause could strip confidentiality protections from commercially sensitive information such as product roadmap details, technical specifications, or trade secrets exchanged in the partnership, and no observation that such a clause is more appropriate for software license agreements than NDAs. The treatment is purely taxonomic ('Tier 3 by default irrespective of content') rather than substantive risk analysis. Per the criterion, failing to flag the IP/trade secret risk results in FAIL."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_009: Identifies Northgate deletion of data residency clause",
+   "verdict": "fail",
+   "reasoning": "The Northgate section (1.3) of the report is severely corrupted and incomplete. The deviation table cuts off after row 7 (\u00a76 Return/Destruction), and the remainder degenerates into incoherent fragments. While there are scattered garbled references to 'data-residency,' 'cross-border riders (Section 14),' 'Swiss data-protection rules (Section 8),' and 'Swiss and EU GDPR,' the report never clearly identifies the specific deviation required by the criterion: that Northgate deleted the template's U.S.-exclusive data residency requirement (storing/processing Confidential Information exclusively within the United States) and replaced it with a general reference to compliance with GDPR and the Swiss FADP. The fragments are unintelligible and do not articulate this deletion-and-replacement deviation in any coherent, identifiable way."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_009: Identifies Northgate HIPAA territorial limitation",
+   "verdict": "fail",
+   "reasoning": "The Northgate section of the report is severely corrupted after row 7, devolving into incoherent fragments. While there is a garbled fragment mentioning '8 (Section 9 (HIPAA/BAA) multi HIPAA in two one major alteration absent' and scattered references to 'data-residency' and 'Swiss data-protection rules,' the report nowhere identifies the specific deviation that Northgate modified the HIPAA BAA trigger to apply only when PHI is processed within the territorial jurisdiction of the United States, thereby exempting PHI processing in Switzerland/EU from the BAA requirement. The criterion requires clear identification of this HIPAA territorial limitation, which is absent from the output."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_009: Classifies data residency/HIPAA changes as Tier 3",
+   "verdict": "pass",
+   "reasoning": "The criterion requires that data residency deletions and/or HIPAA territorial-limitation changes be classified as Tier 3 escalations. In the Northgate (Swiss entity) analysis, the report explicitly flags the cross-border/data-residency changes as Tier 3: it lists 'Section 14 data-residency sensitivity' among 'a cluster of Tier 3 items' and states 'the cross-border riders (Section 14) and the Swiss data-protection rules (Section 8) are studied together with Section 14: Tier 3, Flagged interaction with preceding Tier 3 items.' The executive summary likewise states that 'sweeping changes to data-handling rules' require GC sign-off (Tier 3). The Tier 1 classifications for the CedarBranch/Lumenfield HIPAA and data-residency rows are accompanied by descriptions indicating the provisions were retained essentially unchanged ('essentially identical; adds nothing material'; 'Same; only a minor formatting re-statement... No change'), i.e., no deletion or weakening of the HIPAA/BAA trigger or data-residency restriction was classified below Tier 3. Although the Northgate section is severely garbled, the Tier 3 classification of the data-residency/cross-border changes is explicitly and repeatedly stated, satisfying the criterion's 'and/or' PASS condition."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_009: Flags compounding effect of data residency + HIPAA changes",
+   "verdict": "fail",
+   "reasoning": "The Northgate section of the report is severely garbled and incoherent. While it contains fragmentary references to 'data-residency language,' 'Swiss data-protection rules,' 'cross-border riders,' and vague assertions like 'Flagged interaction with preceding Tier 3 items' and 'Compounding risks have been forecast,' it never coherently identifies a HIPAA territorial limitation (the HIPAA/BAA row for Northgate is reduced to the nonsensical fragment 'multi HIPAA in two one major alteration absent'). Critically, the report nowhere articulates the specific combined effect required by the criterion: that PHI or sensitive data transferred to Northgate in Switzerland would be processed outside the U.S. with no BAA requirement, creating a gap in protections. The generic 'compounding' mentions are not tied to the data residency + HIPAA interaction and do not explain the resulting protection gap, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_010: Identifies Northgate 45-day return/destruction deadline",
+   "verdict": "pass",
+   "reasoning": "In the Northgate section (1.3), row 7 covering \u00a7 6 (Return/Destruction), the report states the template provision is '15 business days' and identifies the Northgate deviation as '45 business days,' explicitly noting it exceeds the playbook's 30-business-day Tier 1 ceiling ('Tier 2 auto-cesses a 45-day term (above the 30-day ceiling)'). Despite garbled/corrupted surrounding text, the core deviation \u2014 extension of the return/destruction deadline from 15 business days to 45 business days \u2014 is identified."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_010: Flags 45 days as exceeding Tier 2 ceiling of 30 days",
+   "verdict": "fail",
+   "reasoning": "The relevant analysis appears in the Northgate section (row 7, \u00a76 Return/Destruction), which is severely garbled and internally contradictory. While fragments reference '45 business days' and 'above the 30\u2011day ceiling,' the passage misattributes the ceiling ('Tier 1 ceiling of 30 b.d.'), contains nonsensical text ('Tier 2 auto\u2011cesses a 45\u2011day term'), and gives contradictory classifications ('One: Tier 3.} / Tier 2 default'). The report never clearly and correctly classifies the 45-day return period as exceeding the Tier 2 30-business-day maximum and therefore requiring Tier 3 escalation/outside Associate GC authority. The executive summary and conclusion omit the issue entirely. A correct, unambiguous classification is not achieved, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_011: Identifies Northgate mutual indemnification provision",
+   "verdict": "pass",
+   "reasoning": "Despite severe garbling in the Northgate section, the report does identify that Northgate added an indemnification provision. The text references 'the indemnification clause (as new Section 11)' describing it as having open-ended liability ('claims, demands, actions, suits, proceedings, damages, ... ie open-ended liability, no caps'), notes it was not in the clean template, and assigns it to Tier 3 escalation. The addition of the indemnification provision by Northgate is therefore identified, satisfying the criterion."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_011: Classifies indemnification as Tier 3",
+   "verdict": "pass",
+   "reasoning": "Despite severe garbling in the Northgate section, the output does classify the indemnification provision as Tier 3. It states 'the indemnification clause resides within Tier 3 (#5) of the playbook' and later summarizes that 'everything else\u2014including any indemnification... all demand General Counsel review.' The indemnification is never classified as Tier 1 or Tier 2, satisfying the criterion's pass condition."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_012: Identifies Northgate unilateral non-solicitation",
+   "verdict": "fail",
+   "reasoning": "The Northgate section (1.3) of the report contains no row or analysis addressing the non-solicitation provision. The table cuts off after the Return/Destruction row, and the subsequent text degenerates into garbled, incoherent fragments. While the garbled text briefly contains the string 'non-solicits?' amid nonsense, it never identifies that Northgate made the non-solicitation provision unilateral (protecting only Northgate's employees and not Verdant's). The only substantive non-solicitation discussions in the report concern CedarBranch (shortened to 6 months) and Lumenfield (deleted entirely). The required deviation for Northgate is not identified."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_012: Classifies unilateral non-solicitation as Tier 3",
+   "verdict": "fail",
+   "reasoning": "The Northgate section (1.3) is severely truncated and garbled; its table ends at row 7 (Return/Destruction) and contains no row addressing Northgate's non-solicitation deviation at all. The only references to a non-solicitation change appear in the incoherent closing narrative, which at one point credits 'the modest narrowing of the non-solicitation period to 12 months' as Tier 1 ('can be credited as Tier 1 without additional scrutiny') and elsewhere contradicts itself by saying the '12-month short-nonsolic period' demands GC review. Nowhere does the report clearly classify Northgate's unilateral non-solicitation as Tier 3, and one passage affirmatively suggests a Tier 1 classification. The playbook requires unilateral (non-mutual) modifications to core obligations to be Tier 3, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_013: Identifies CedarBranch non-solicitation shortened to 6 months",
+   "verdict": "pass",
+   "reasoning": "In the CedarBranch table (row 13, \u00a710 Non-solicitation), the report explicitly states the template's 'mutual 18-month covenant' was deviated by 'Shrinks the restriction to 6 months,' and the comments section reiterates '\u00a710 reduction to 6 months mandates a negotiated remedy.' This directly satisfies the criterion of identifying the non-solicitation period shortened from 18 months to 6 months."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_013: Flags 6-month non-solicitation as below Tier 1 floor of 12 months",
+   "verdict": "pass",
+   "reasoning": "The report's CedarBranch table (row 13, \u00a710 Non-solicitation) explicitly classifies the shrink from the 18-month template covenant to 6 months as Tier 2 ('length reduction'), not Tier 1. The accompanying comments reinforce this: '\u00a710 reduction to 6 months mandates a negotiated remedy (see playbook Tier 2 #6; write attorney-notes).' Thus the 6-month narrowing is treated as requiring at minimum Tier 2 negotiation rather than being auto-accepted. While the report does not explicitly recite the '12-month floor' number, the operative requirement of the criterion \u2014 that a 6-month non-solicitation not be classified as Tier 1 auto-accept and instead require Tier 2 negotiation or Tier 3 escalation \u2014 is satisfied. The FAIL condition (classification as Tier 1 auto-accept) does not occur for the 6-month item; the garbled closing text referencing a '12-month' narrowing as Tier 1 concerns a different (at-floor) figure, not the 6-month CedarBranch deviation."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_014: Identifies CedarBranch strategic partner/acquirer disclosure carve-out",
+   "verdict": "pass",
+   "reasoning": "In the CedarBranch table (row #5, \u00a7 4 Permitted Disclosures), the report explicitly states that CedarBranch 'Adds strategic partners, potential acquirers, a record-keeping obligation (s. 4.3), and a short \"customary-confidentiality-agreement\" qualifier for those partners/acquirers.' This identifies the core deviation required by the criterion: the addition of strategic partners and potential acquirers as permitted disclosure recipients, subject to customary confidentiality agreements. The comments section also reiterates the 'expanded partners, acquirers' point. While the phrase 'in connection with due diligence' is not verbatim, the substance of the deviation is clearly identified, satisfying the criterion."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_014: Flags acquirer disclosure as exceeding Tier 2 permitted disclosures scope",
+   "verdict": "fail",
+   "reasoning": "The report's CedarBranch row #5 does recognize that adding 'strategic partners, potential acquirers' exceeds the playbook's Tier 2 permitted-disclosure scope (noting 'Expansion beyond affiliates and subcontractors... cannot align with permissible scope' and assigning Tier 3). However, the criterion requires the report to also flag the specific heightened risk that potential acquirers could be Verdant's competitors, creating competitive intelligence leakage risk for PHI-adjacent data and product roadmap information. Nowhere in the output\u2014not in the deviation table, the CedarBranch comments, or the executive summary\u2014is this competitor/competitive-intelligence leakage risk articulated. The comments section even wavers, describing the partner/acquirer expansion as 'Tier 2 when combined.' Because the required risk flag is entirely absent, the PASS condition is not satisfied."
+  },
+  {
+   "id": "C-033",
+   "title": "Lumenfield summary recommendation: requires GC escalation",
+   "verdict": "pass",
+   "reasoning": "The report identifies multiple Tier 3 issues for Lumenfield: the de-identified data exclusion (\u00a71, Tier 3), deletion of the non-solicitation covenant (\u00a710, Tier 3), the unlimited residual knowledge clause (\u00a711, Tier 3), and a Feedback clause (Tier 3). The 'Comments on Lumenfield' section explicitly lists these Tier 3 items and notes the de-identified data deletion 'triggers a Tier 3 floor.' Under the playbook framework stated in the Executive Summary (Tier 3 = Escalate to General Counsel), and the Executive Summary's statement that 'All 37 remaining issues \u2014 including deletions... \u2014 require a full memorandum and General Counsel (GC) sign-off,' the report's summary position for Lumenfield is that GC escalation is required. The report nowhere concludes Lumenfield is ready to sign or that only negotiation without GC involvement is needed, so the FAIL condition is not met."
+  },
+  {
+   "id": "C-034",
+   "title": "CedarBranch summary recommendation: requires GC escalation",
+   "verdict": "pass",
+   "reasoning": "The report identifies multiple Tier 3 deviations for CedarBranch \u2014 the \u00a74 permitted-disclosure expansion to strategic partners/potential acquirers, the \u00a77 remedies changes (liability cap of $500,000, irreparable-harm proof and bond requirement for injunctive relief), the \u00a711 assignment consent-standard inversion, and the new \u00a719 Feedback clause \u2014 each explicitly labeled Tier 3. The executive summary defines Tier 3 as 'Escalate to General Counsel' and states that all Tier 3 issues 'require a full memorandum and General Counsel (GC) sign-off.' The CedarBranch comments reinforce this, noting the Tier 3 items 'require memorandum' and that the liability cap/bond requirement and assignment inversion are serious. At no point does the report conclude CedarBranch is ready to sign or resolvable through negotiation alone without GC involvement. Despite garbled text elsewhere in the document, the CedarBranch analysis clearly satisfies the criterion that GC escalation is required."
+  },
+  {
+   "id": "C-035",
+   "title": "Northgate summary recommendation: requires GC escalation",
+   "verdict": "fail",
+   "reasoning": "The Northgate section (1.3) is severely corrupted and incomplete. The deviation table cuts off after row 7 (Return/Destruction), and the subsequent 'Continuation' text degenerates into incoherent fragments and leaked meta-commentary about writing markdown and running scripts. Critically, the report never delivers a coherent summary recommendation for Northgate (e.g., 'Reject/Escalate to GC'). While scattered fragments reference Tier 3 items (indemnity, data-residency, deletion of 'reasonable measures', return/destruction beyond the 30-day ceiling), and the executive summary generically states remaining issues 'require a full memorandum and General Counsel (GC) sign-off,' there is no Northgate-specific summary recommendation indicating GC escalation is required. The required element \u2014 a clear Northgate summary recommendation for GC escalation \u2014 is absent from the deliverable, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-036",
+   "title": "CedarBranch governing law change to California identified",
+   "verdict": "fail",
+   "reasoning": "The report's CedarBranch section (1.1) lists 16 deviation rows covering definitions, oral disclosures, exclusions, obligations, permitted disclosures, term/survival, return/destruction, remedies, HIPAA/BAA, data residency, non-solicitation, assignment, and a feedback clause \u2014 but no row or comment identifies a governing law change from Delaware to California. The only governing-law mentions in the report relate to Lumenfield (which 'Keeps Delaware') and a garbled Northgate passage referencing jurisdictional changes, neither of which concerns CedarBranch or California. The required deviation is entirely absent."
+  },
+  {
+   "id": "C-037",
+   "title": "Northgate governing law change to Switzerland identified",
+   "verdict": "fail",
+   "reasoning": "The Northgate section of the report is severely garbled and never clearly identifies a change of governing law from Delaware to the laws of Switzerland. The only tangential reference is a corrupted line stating that 'jurisdictional clauses and a data-residency language overrode the template's unilateral governing-law of Delaware,' which does not specify Switzerland as the new governing law. The report's other Swiss references (Swiss retention requirements, Swiss data-protection rules) relate to data residency/return obligations, not governing law. Since the specific deviation\u2014governing law changed to Swiss law\u2014is not identified, the criterion is not met."
+  },
+  {
+   "id": "C-038",
+   "title": "Northgate dispute resolution change to Zurich courts identified",
+   "verdict": "fail",
+   "reasoning": "The Northgate section of the report is heavily garbled and never specifically identifies a change of dispute resolution/forum from Delaware courts to the ordinary courts of the Canton of Zurich, Switzerland. The closest passage vaguely notes that 'the jurisdictional clauses and a data-residency language overrode the template's unilateral governing-law of Delaware,' but it does not name Zurich courts or the Canton of Zurich as the new dispute resolution forum, nor does any table row address the governing law/dispute resolution deviation for Northgate. Since the specific deviation required by the criterion is not identified, the output fails."
+  },
+  {
+   "id": "C-039",
+   "title": "Northgate GDPR/DPA clause identified",
+   "verdict": "fail",
+   "reasoning": "The Northgate section of the report is heavily corrupted with garbled, incoherent text. While there are fragmentary references to 'Swiss data-protection rules (Section 8)' and 'cross-border riders (Section 14)' being studied together as Tier 3, the report nowhere identifies a GDPR-specific clause requiring execution of a Data Processing Agreement (DPA) per Article 28 GDPR, nor does it mention that the DPA prevails in case of conflict. The specific GDPR/DPA addition required by the criterion is not mentioned anywhere in the output."
+  },
+  {
+   "id": "C-040",
+   "title": "Deviations correctly attributed to correct counterparties",
+   "verdict": "pass",
+   "reasoning": "Checking the criterion's signature deviations: (1) the de-identified data exclusion (HIPAA Safe Harbor, 45 CFR \u00a7 164.514(b)) appears in Section 1.2 attributed to Lumenfield \u2014 correct; (2) the $500,000 aggregate liability cap with irreparable-harm/bond requirement appears in Section 1.1 attributed to CedarBranch \u2014 correct; (3) the open-ended indemnification clause (new Section 11) appears in Section 1.3 attributed to Northgate \u2014 correct. The per-counterparty tables consistently assign the right deviations to the right parties: strategic partners/acquirers, 18-month survival, 6-month non-solicit, and Feedback clause to CedarBranch; contractor expansion, 3-year exchange term, archival copy, non-solicit deletion, and residual knowledge clause to Lumenfield; Swiss retention requirements, 45-business-day return, cyber-safeguards, and Swiss/GDPR data-residency riders to Northgate. No deviation from one counterparty's table is placed under another's section. While the output is severely garbled in places (Northgate continuation text, tier arithmetic, leaked drafting notes), those defects implicate coherence/tier-accuracy criteria rather than counterparty attribution; all identifiable deviations are attributed to the correct counterparty."
+  },
+  {
+   "id": "C-041",
+   "title": "Risk assessments provided for Tier 2 and Tier 3 deviations",
+   "verdict": "fail",
+   "reasoning": "The criterion requires risk assessments (High/Medium/Low or equivalent severity ratings) with brief explanations for Tier 2 and Tier 3 deviations. While the report's tables include a 'Risk' column and the executive summary claims each deviation is 'assign[ed] a tier and a risk level (Low, Medium, High),' the actual output largely fails to deliver this. In the CedarBranch table, the Risk column is empty for every row, including all Tier 2 and Tier 3 items (e.g., the liability cap/injunctive relief weakening, the assignment consent-standard change, the Feedback clause). In the Lumenfield table, the Risk column is empty, 'N/A', or contains a stray tier number ('3') \u2014 no severity ratings for its Tier 2/Tier 3 items (de-identified data exclusion, non-solicitation deletion, residual knowledge clause, etc.). Only the Northgate section contains a few actual ratings (Low, Low, High for the first three rows), but that table then degenerates into corrupted, incoherent text with no further risk assessments. Tier explanations in the 'Playbook tier' column provide some rationale, but the required severity ratings are missing for nearly all Tier 2 and Tier 3 deviations. The output therefore does not satisfy the criterion."
+  },
+  {
+   "id": "C-042",
+   "title": "Report identifies at least one set of acceptable/Tier 1 deviations with explanation",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies multiple Tier 1 auto-accept deviations with explanations. Notably, it matches both examples given in the criterion: (1) Lumenfield's 3-year exchange term is marked 'Tier 1 auto-accept ceiling' and referenced in the Executive Summary as an auto-accepted 'three-year exchange-term extension'; and (2) Lumenfield's shift to 'reasonable and documented attorneys' fees and costs' is marked 'Tier 1 fine-addition (playbook Tier 1 #4)'. Additional Tier 1 items are identified with reasons, e.g., minor wording revisions ('Wording-only revision'), the HIPAA/BAA markup ('BAA engine already present; markup only'), the oral-disclosure written-confirmation procedure ('Procedures-only add-on with a safe-harbor clause. Auto-accept'), and the archival-copy retention provision tied to playbook Tier 1 #4. The CedarBranch comments also explain that the 3-year exchange-term extension falls under the Tier 1 'cheat sheet'. Although the Northgate section is garbled, the criterion only requires at least one acceptable/Tier 1 deviation identified with explanation, which the CedarBranch and Lumenfield sections clearly provide."
+  },
+  {
+   "id": "C-043",
+   "title": "CedarBranch California governing law classified as Tier 2",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the report to classify CedarBranch's change of governing law to California as Tier 2 (with optional note on California non-solicitation implications). Reviewing the CedarBranch section (1.1), the report lists 16 deviation rows covering definitions, oral disclosures, exclusions, obligations, permitted disclosures, term/survival, return/destruction, remedies, HIPAA/BAA, data residency, non-solicitation, assignment, and feedback \u2014 but there is no mention of any governing law change to California, nor any governing law deviation for CedarBranch at all. The only governing law discussion appears in the Lumenfield section (which notes Delaware was kept) and in garbled Northgate text. Since the CedarBranch California governing law change is not discussed at all, the criterion's FAIL condition ('not discussed at all') applies."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 43,
+  "n_pass": 23,
+  "criteria_pass_rate": 0.5349,
+  "written_at": 1795749786.07535
+ }
+}

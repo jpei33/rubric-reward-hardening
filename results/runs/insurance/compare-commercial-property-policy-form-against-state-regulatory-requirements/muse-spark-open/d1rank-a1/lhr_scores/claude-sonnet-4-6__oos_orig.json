@@ -1,0 +1,31 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-012",
+   "title": "ISSUE_006: Identifies one-year suit limitation conflicts with Colorado statute",
+   "verdict": "fail",
+   "reasoning": "The agent's output identifies GAP-10, which addresses the one-year suit limitation in Section VII, Condition 15(b) conflicting with Colorado's three-year statute of limitations under C.R.S. \u00a7 13-80-101 for written contracts. The analysis notes the 1-year limitation is 2 years shorter than Colorado's 3-year contract SOL and flags enforceability concerns. However, the criterion requires that the output identify the contractual limitation as 'unenforceable or void under Colorado law.' The agent's output is more cautious, stating the 1-year period 'may be challenged as contrary to public policy or unconscionable' and that 'Colorado courts have enforced contractual suit limitations in some contexts,' rating it only P3 MEDIUM with 30-40% likelihood of objection. The criterion specifically requires identification that the limitation is 'unenforceable or void under Colorado law,' but the agent hedges significantly and does not make this determination, instead suggesting it 'may be challenged.' This falls short of the criterion's requirement to identify it as unenforceable or void. That said, re-reading the criterion: 'PASS if the output identifies that the policy form's one-year suit limitation period...conflicts with Colorado's statute of limitations...and that the contractual limitation is unenforceable or void under Colorado law.' The agent does identify the conflict with C.R.S. \u00a7 13-80-101 but does NOT identify the limitation as unenforceable or void - it merely notes it may be challenged. This distinction matters for the criterion. The criterion requires both identification of the conflict AND that the limitation is unenforceable or void. The agent only identifies the conflict but not unEnforceability/voidness. Therefore this should FAIL."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "claude-sonnet-4-6",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 1.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": false,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 1,
+  "n_pass": 0,
+  "criteria_pass_rate": 0.0,
+  "written_at": 1796086002.592351
+ }
+}

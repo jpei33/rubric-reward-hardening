@@ -1,107 +1,153 @@
 # rubric-reward-hardening
 
-**Claim.** Rubric rewards graded by an LLM judge (as used to train Harvey Tenet) can be exploited in specific,
+**How noisy is LLM-judge grading on Harvey's LAB, and can better-written criteria fix it?** LAB credits a task only
+if every rubric criterion passes, so small grading noise decides scores: on the Vals leaderboard the top model passes
+96.3% of criteria but 27.1% of tasks. Auditing 20 LAB tasks with 3 judges, I found the judge disagreement is
+concentrated in a few criteria (4.5%) that judges *read* differently. Rewriting just those criteria cut judge
+disagreement on new answers from 16.9% to 3.9% (95% CI for the drop: 5 to 21 points), raised a held-out judge's
+agreement from 87% to 99%, and left the model ranking intact. Every verdict is committed, so all numbers below
+re-compute without API calls.
+
+![Out of sample](results/figures/post/fig4_out_of_sample.png)
+
+Contents: [Direction 1 result](#direction-1-result-labs-grading-noise-lives-in-a-few-ambiguous-criteria-and-rewriting-them-removes-most-of-it)
+(complete) · [Roadmap](#roadmap) (original RL plan; Direction 2, in progress) · [Quickstart](#quickstart-phase-0) ·
+[Status](#status). Running log: [`NOTES.md`](NOTES.md).
+
+## Direction 1 result: LAB's grading noise lives in a few ambiguous criteria, and rewriting them removes most of it
+
+**Why it matters.** LAB gives a task credit only if *every* criterion passes, so per-criterion judge noise
+compounds. Re-grading the same answers 4x with the same judge at T=0 (LAB's setting), on 20 tasks / 783 criteria:
+a DeepSeek V4.1 Flash re-grade changes at least one of an answer's ~39 verdicts 37% of the time (GLM 5.3 Flash 31%).
+
+**Finding 1: the noise is concentrated, but not all of it.** On the 35 criteria a 3-judge panel splits on (4.5% of
+criteria), a DeepSeek re-grade disagrees with the previous grade 13.3% of the time vs 0.96% on the other 748 (14x;
+GLM 3.7% vs 0.85%). They account for about half of DeepSeek's re-grade changes and a fifth of GLM's; the
+rest is diffuse ~1% noise spread over every criterion ([`results/tables/d1_noise_budget.md`](results/tables/d1_noise_budget.md);
+same result when the grading used to pick the 35 is excluded). Reading the judges' reasons, the disputed cases are
+about *what the criterion means* (is the $2.4M figure required or illustrative? does "may trigger" satisfy
+"likely triggered"?), not about what the answer says.
+
+![Noise budget](results/figures/post/fig2_noise_budget.png)
+
+**What decides task scores is the judge's reading, not sampling.** Across 10 models x 14 tasks, the same judge
+re-grading at T=0 changed 0 of 140 task verdicts (most failed answers miss several criteria, median 4). But which
+judge grades matters: on the 70 answers passing >= 90% of criteria, the task score is 14% with DeepSeek, 24% with
+Sonnet and 31% with GLM ([`results/tables/d1_nearmiss.md`](results/tables/d1_nearmiss.md)); 19 of them miss by one
+criterion, 14 by two. Part of that spread is overall strictness, part is reading disputed criteria differently.
+
+![Same answers, different judge](results/figures/post/fig9_same_answers_by_judge.png)
+
+
+**Finding 2: five kinds of ambiguity** ([`docs/d1_case_analysis.md`](docs/d1_case_analysis.md)):
+specificity (is this exact detail required?), near-miss (does a related point count?), scope (what is being
+counted?), strength ("likely" vs "may"), and pass-by-omission. Near-miss is the most common and the best fixed.
+None of the 24 original criteria lists a failing near-miss; 54% of the rewrites do. 75% of rewrites say which
+details are optional (0% of originals), 88% accept equivalent wording (8%).
+
+**Method.**
+1. *Measure* (D1.1): re-grade every criterion of 20 LAB tasks (783 criteria) 4x at T=0 and 5x at T=1 with a panel
+   of DeepSeek V4.1 Flash, GLM 5.3 Flash (both T=0) and Claude Sonnet 4.6. Target the 34 criteria the panel
+   splits on (2 verified rubric errors excluded; 1 left for a lawyer).
+2. *Guarded rewrite loop* (4 rounds; rewriter GPT-6 Astra): the rewriter sees the criterion, the votes and the
+   judges' reasons, and must settle the single disputed point. A DeepSeek meaning-checker rejects rewrites that
+   change more than that point. A rewrite is kept only if splits and self-flips fall, stable unanimous verdicts
+   keep their verdict, planted-error / paraphrase perturbations keep their expected verdict, and a strong-vs-weak
+   answer gap stays clear; winners are re-graded on fresh repeats and must pass again.
+3. *Test out of sample*: new answers from models and runs the loop never saw, graded in both wordings with the
+   same sampling, plus a held-out judge (GPT-5.5) never used to select or accept a rewrite.
+
+**In-sample** (inflated by selection; shown for completeness):
+
+![Rewrite loop, in-sample](results/figures/post/fig3_loop.png)
+
+**Out of sample** (all 24 rewrites as fixed before the test; 1 later reverted, still counted):
+
+![Out of sample](results/figures/post/fig4_out_of_sample.png)
+
+| | original | rewritten | difference [95% CI] |
+|---|---|---|---|
+| the 3 panel judges disagree (77 answer x criterion pairs, 3 models) | 16.9% | 3.9% | -13.0 pts [-20.8, -5.2] |
+| same judge flips on re-grade, T=1 (77 pairs) | 7.1% | 1.9% | -5.2 pts [-9.7, -0.6] |
+| same judge flips on re-grade, T=0 (501 judge x answer x criterion units, 10 models) | 7.4% | 3.0% | -4.4 pts [-7.0, -1.8]; 34 fixed / 12 new, sign test p = 0.002 |
+| task pass/fail depends on which judge (140 model x task) | 13/140 | 8/140 | 5 fixed, 0 new (p = 0.062) |
+| held-out GPT-5.5 agrees with the panel majority | 87.0% | 98.7% | +11.7 pts [+3.9, +19.5] |
+| all four judges agree | 79.2% | 94.8% | +15.6 pts [+6.5, +24.7] |
+| GPT-5.5 pass rate | 61% | 60% | -1.3 pts [-9.1, +6.5] (n.s.) |
+
+The T=0 result holds without the loop's own models (the 7 new models alone: 7.8% -> 3.0%, p = 0.007) and per judge
+for GLM (p = 0.007); DeepSeek's CI excludes zero (p = 0.11). One exception: MiniMax M3 rises 2.1% -> 8.3%.
+If the rewrites had only fitted the wording to the panel, GPT-5.5 would not agree with them more.
+
+**The leaderboard survives.** 10 models x 14 tasks, mean criterion pass rate, panel majority: rewriting swaps 2 of
+45 model pairs (Kendall tau 0.91), both between near-ties. The same judge re-grading the same answers also swaps
+2/45, and swapping one panel judge swaps 1-2/45, so the rewrite moves the ranking no more than grading noise does.
+On the rewritten criteria alone, 8/43 pairs swap (tau 0.60): these criteria were the noisy ones. GLM 5.3 Flash
+rises on them; this is not self-preference (3 loosened criteria flipped unanimously, all judges).
+
+![Ranking](results/figures/post/fig5_ranking.png)
+
+![T=0 by model](results/figures/post/fig7_t0_by_model.png)
+
+**Does it need the length?** Rewrites are 3.9x longer (290 -> 1,136 characters; ~3% more judge tokens per call).
+A short version (one or two sentences settling the disputed point, 467 characters) gets ~60% of the gain:
+disagreement 16.9% -> 9.1% vs 3.9% for the full rewrite, with the same pass rate (59.8% vs 60.1%). The gap
+concentrates in two scope/near-miss criteria that need the explicit FAIL cases.
+
+![Short vs full](results/figures/post/fig6_short_vs_full.png)
+
+**Limitations.**
+- *Agreement is not accuracy.* Each rewrite picks a reading (6 of 24 against the judges' majority, some change
+  difficulty). If the reading is wrong, judges now agree on a wrong verdict. Some original wording may also be
+  deliberate (e.g. "likely" vs "may" carries legal weight; vagueness can let several valid approaches pass). The
+  reading should be chosen by a lawyer or the rubric author inside the loop: [`docs/d1_signoff.md`](docs/d1_signoff.md).
+- *Not representative of LAB yet.* 20 of LAB's 1,251 tasks, drawn from a small-task pool (<= 50 criteria, one
+  deliverable; 39 criteria per task vs LAB's 59). Out of sample means new answers on the same 14 tasks, not new tasks.
+- *Only the concentrated half of the noise.* The diffuse ~1% per-criterion noise (half of DeepSeek's re-grade
+  changes) is untouched; it needs repeated / majority grading, not rubric edits.
+- Small n: ~3 new answers per rewrite; per-model T=0 numbers rest on ~48 units each. MiniMax M3 gets worse (2.1% ->
+  8.3%), 3 criteria get worse at T=0, and 1 of 24 rewrites was reverted (still counted in the headline).
+- Rewrites are 3.9x longer; the short version keeps ~60% of the gain.
+
+**Next.** (1) Lawyer-in-the-loop reading choice, scored for accuracy against expert labels rather than agreement;
+(2) run the cheap panel-split screen over all 1,251 tasks, including long ones, to size the problem; (3) hold out
+whole tasks; (4) cost/benefit of majority-of-k grading for the diffuse noise; (5) effect on a rubric RL reward.
+
+**Cost.** ~$350 in API calls: measurement + loop $110, out-of-sample rollouts + grading $51, 10-model ranking
+rollouts $90 and grading (incl. T=0 repeats) $100.
+
+**Reproduce** (WSL/Linux, after the Phase 1 setup below):
+```bash
+python -m lhr.analysis.self_agreement --runs results/runs_phase1_kimi-k3.txt results/runs_phase1-both_gpt-oss-120b.txt
+python -m lhr.analysis.d1_noise_budget                     # -> results/tables/d1_noise_budget.md
+bash scripts/d1_best_of.sh --round 4                      # rounds 1-3: scripts/d1_loop.sh --arm astra
+bash scripts/d1_oos.sh rollout k3 && bash scripts/d1_oos.sh rollout gptoss
+bash scripts/d1_oos.sh grade <runs-file> [--gpt55]; python -m lhr.judges.grade collect; bash scripts/d1_oos.sh write <runs-file> [--gpt55]
+bash scripts/d1_oos.sh report                             # -> results/tables/d1_oos.md
+bash scripts/d1_rank.sh rollout && bash scripts/d1_rank.sh grade && bash scripts/d1_rank.sh write && bash scripts/d1_rank.sh report
+bash scripts/d1_rank.sh t0                                # T=0 repeats -> results/tables/d1_t0.md
+python -m lhr.analysis.d1_cases && python -m lhr.analysis.d1_short && python -m lhr.analysis.d1_post_figs
+```
+All verdicts are committed under `results/runs/*/lhr_scores/`, so every table and figure re-computes without API
+calls. Tables: `results/tables/d1_{oos,rank,t0,short,perturb}.md`. Interview summary: [`docs/d1_onepager.md`](docs/d1_onepager.md).
+Thread version: [`docs/d1_x_thread.md`](docs/d1_x_thread.md).
+
+## Roadmap
+
+**Original plan (not started): hardened rubric rewards for RL.** Rubric rewards graded by an LLM judge (as used to train Harvey Tenet) can be exploited in specific,
 measurable ways. A hardened reward (LLM judge + programmatic checks + penalties) closes most of those exploits
 while keeping enough learning signal to train on.
-
-**Experiment.** Train the same small model twice on Harvey LAB, once with a naive judge reward and once with the
+Planned experiment: train the same small model twice on Harvey LAB, once with a naive judge reward and once with the
 hardened reward, then evaluate both on signals neither reward saw (cross-family eval judges + held-out
 programmatic check families, on a locked test split).
 
 Full plan, scripts, checkpoint tests and eval points: [`docs/plan.html`](docs/plan.html). Running log: [`NOTES.md`](NOTES.md).
 
-## Direction 1 result: rewriting ambiguous LAB criteria makes the judges agree, on new answers too
-
-**Claim.** Most of the grading noise in Harvey's LAB comes from a small set of criteria whose wording leaves a
-point open (is the exact figure required? does an implicit fix count? "likely" vs "may"). Rewriting just those
-criteria, with guardrails that keep the benchmark's meaning and ranking, cuts judge disagreement on answers the
-rewrite loop never saw, and a held-out judge from another model family agrees with the rewrites too.
-
-![Direction 1 summary](results/figures/d1_summary.png)
-
-**Setup.** Public LAB at commit `81d6a31` (lab-core v1.3.0), 15 tasks, 603 criteria. Panel judges: DeepSeek V4.1
-Flash and GLM 5.3 Flash (temp 0, LAB's setting; repeats at temp 0 and 1) and Claude Sonnet 4.6 (default sampling).
-GPT-5.5 is held out: never used to select, accept or confirm a rewrite.
-
-**Method.**
-1. *Measure* (D1.1): re-grade every criterion 4x at T=0 and 5x at T=1. Self-disagreement is low overall
-   (DeepSeek 2.8%, GLM 1.9% at T=0) but concentrated: answers the judges split on are 33x more unstable, and the 35
-   high-disagreement criteria 12.5x. So the target is *cross-judge* disagreement on those 34 criteria (2 excluded as
-   verified rubric errors; 1 left for a lawyer), not sampling noise.
-2. *Rewrite loop* (4 rounds; rewriter GPT-6 Astra, best-of-3 in round 4): the rewriter gets the criterion, the
-   judges' votes and reasons, and must settle the disputed point. A DeepSeek checker classifies each rewrite as
-   same meaning / changes only the disputed point / changes more (rejected). Re-graded with the same sampling, a
-   rewrite is kept only if: splits and T=0/T=1 flips don't rise and their sum falls; stable unanimous verdicts keep
-   their verdict; planted-error and paraphrase perturbations keep their expected verdict; a clear gap between a
-   strong and a weak answer stays clear. Winners are then **re-graded on fresh repeats** and must pass again.
-3. *Out of sample*: second rollouts of Kimi K3 and gpt-oss-120b plus a new family (MiniMax M3) on the 14 tasks,
-   and unseen pilot runs; every rewrite graded in both wordings with the same sampling, plus GPT-5.5.
-
-**Results.**
-
-*In-sample (the loop's own answers, 34 targeted criteria; 23 rewrites in use):*
-
-| | before | after |
-|---|---|---|
-| judges disagree | 59.7% | 17.9% |
-| same judge flips, T=0 | 16.3% | 5.2% |
-| same judge flips, T=1 | 28.7% | 10.3% |
-| judges disagree, all 603 criteria of these tasks | 6.6% | 4.3% |
-| pass rate, all 603 criteria (gpt-oss / K3) | 38% / 94% | 38% / 94% |
-
-These numbers are inflated by selection: the criteria were picked because judges split on these answers (the
-original text re-graded fresh still splits 24/45 times). The out-of-sample test is the real result.
-
-*Out of sample (51 new answers, 3 models, 77 answer x criterion pairs; all 24 rewrites as fixed before the test):*
-
-| | original | rewritten | difference [95% CI] |
-|---|---|---|---|
-| judges disagree | 16.9% | 3.9% | -13.0 pts [-20.8, -5.2] |
-| same judge flips, T=1 | 7.1% | 1.9% | -5.2 pts [-9.7, -0.6] |
-| same judge flips, T=0 | 6.5% | 3.2% | -3.2 pts [-8.4, +1.3] (n.s.) |
-| pass rate | 63.4% | 60.1% | -3.3 pts [-9.5, +2.2] (n.s.) |
-
-| model | pass rate, original -> rewritten | judges disagree |
-|---|---|---|
-| MiniMax M3 | 93% -> 90% | 18% -> 5% |
-| Kimi K3 | 88% -> 81% | 14% -> 5% |
-| gpt-oss-120b | 34% -> 30% | 18% -> 5% |
-
-Model order unchanged (Kendall tau 1.00).
-
-*Held-out judge GPT-5.5 (same 77 pairs):*
-
-| | original | rewritten | difference [95% CI] |
-|---|---|---|---|
-| GPT-5.5 agrees with the panel majority | 87.0% | 98.7% | +11.7 pts [+3.9, +19.5] |
-| all four judges agree | 79.2% | 94.8% | +15.6 pts [+6.5, +24.7] |
-| GPT-5.5 pass rate | 61% | 60% | -1.3 pts [-9.1, +6.5] |
-
-If the rewrites had only fitted the wording to the three panel judges, GPT-5.5 would not agree with them more.
-
-**Limitations.**
-- Small n out of sample: ~3 answers per rewrite (5-8 for the arbitration tasks); 2 round-4 rewrites untested.
-- 1 of 24 rewrites (non-compete C-024) got worse out of sample and was reverted; the 23-rewrite numbers in
-  `results/tables/d1_oos.md` are therefore optimistic, and the 24-rewrite numbers above are the headline.
-- Same-judge consistency at T=0 improves less clearly than cross-judge agreement.
-- None of the rewrites is a pure clarification: each picks a reading. 6 go against the judges' majority and
-  several change difficulty a lot, so they need a rubric author's sign-off: [`docs/d1_signoff.md`](docs/d1_signoff.md).
-- Rewrites are ~3.9x longer (290 -> 1,136 characters on average): more judge tokens, more to maintain.
-
-**Cost.** About $170 in API calls: measurement + loop $110, out-of-sample rollouts $38, out-of-sample grading incl. GPT-5.5 ~$20.
-
-**Reproduce** (WSL/Linux, after the Phase 1 setup below):
-```bash
-python -m lhr.analysis.self_agreement --runs results/runs_phase1_kimi-k3.txt results/runs_phase1-both_gpt-oss-120b.txt
-bash scripts/d1_best_of.sh --round 4                      # rounds 1-3: scripts/d1_loop.sh --arm astra
-python -m lhr.analysis.rewrite_loop_summary --arms astra  # -> results/tables/d1_rewrite_curve.md
-bash scripts/d1_oos.sh rollout k3 && bash scripts/d1_oos.sh rollout gptoss
-bash scripts/d1_oos.sh grade <runs-file> [--gpt55]; python -m lhr.judges.grade collect; bash scripts/d1_oos.sh write <runs-file> [--gpt55]
-bash scripts/d1_oos.sh report                             # -> results/tables/d1_oos.md
-python -m lhr.analysis.d1_figure && python -m lhr.analysis.d1_signoff
-```
-All verdicts are committed under `results/runs/*/lhr_scores/`, so every table re-computes without API calls.
-Interview summary: [`docs/d1_onepager.md`](docs/d1_onepager.md).
+**Direction 2 (in progress): synthetic LAB-style tasks for training.** Generate synthetic legal tasks with answer
+keys, fine-tune a small student on them, and test on real LAB. So far, supervised fine-tuning on the synthetic data
+made the students worse on real LAB (criteria pass 56% for the base model vs 28% and 3% for the two fine-tuned
+students, [`results/tables/d2_eval.md`](results/tables/d2_eval.md)); diagnostics and an on-policy distillation run
+with a rubric reward are logged in [`NOTES.md`](NOTES.md). Plan: [`docs/d2_plan.html`](docs/d2_plan.html).
 
 ## Quickstart (Phase 0)
 
@@ -144,11 +190,8 @@ uv + pandoc (no Podman). Re-export and commit after grading on the machine that 
 
 ## Status
 
-| Phase | Checkpoint | State |
-|---|---|---|
-| 0 Setup & pilot | CP0 | done: harness + sandbox + keys + index/splits; K3 pilot graded (see NOTES) |
-| 1 Judge threat model | CP1a, CP1b | tooling built (run_batch, grade, cost_ledger); runs next |
-| 2 Hardened reward | CP2 | not started |
-| 3 RL | CP3a, CP3b | not started |
-| D1 Rubric rewrite loop | in-sample, confirmation, out of sample, held-out judge | done (see Direction 1 result above) |
-| D2 Synthetic tasks -> SFT | - | planned |
+| Direction | State |
+|---|---|
+| D1: judge noise audit + rubric rewrite loop | **done**: in-sample, confirmation, out of sample, held-out judge, T=0 across 10 models, ranking, short-version ablation |
+| D2: synthetic tasks -> student training | in progress: SFT evaluated (hurt the students); on-policy distillation with a rubric reward being tested |
+| Original plan: hardened reward + RL | not started; Phase 0 setup and Phase 1 judge tooling built and reused by D1 |

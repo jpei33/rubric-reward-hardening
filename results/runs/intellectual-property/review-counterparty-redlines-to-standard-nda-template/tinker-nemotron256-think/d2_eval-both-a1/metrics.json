@@ -1,0 +1,36 @@
+{
+  "model": "vllm/tinker-nemotron256-think",
+  "task": "intellectual-property/review-counterparty-redlines-to-standard-nda-template",
+  "run_id": "intellectual-property/review-counterparty-redlines-to-standard-nda-template/tinker-nemotron256-think/d2_eval-both-a1",
+  "turn_count": 21,
+  "input_tokens": 855838,
+  "output_tokens": 20001,
+  "total_tokens": 875839,
+  "wall_clock_seconds": 109.43,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Produced the NDA Deviation Analysis Report as `nda-deviation-report.docx`, a tiered deviation analysis of three counterparty-redlined NDAs against the Verdant Health Systems clean template and playbook.\n\n**Three counterparties analyzed:**\n\n1. **Northgate Consulting Group, S.A. (Switzerland)** \u2014 8 deviations: 2 Tier 1 (auto-accept), 1 Tier 2 (negotiate), 5 Tier 3 (escalate). Key rejections: indemnification obligation, one-way non-solicitation, data residency replacement with GDPR/FADP without adequate safeguards, BAA territorial limitation on PHI, and compounding risk among these three.\n\n2. **CedarBranch Medical Devices, Inc. (California)** \u2014 8 deviations: 1 Tier 1 (Feedback provision), 2 Tier 2 (governing law to California, expansion to strategic partners/acquirers), 5 Tier 3 (survival period 18 months, arbitration clause, modified injunctive relief, liability cap, 6-month non-solicitation). Key rejections: survival period below 24-month floor, arbitration replacing Delaware Court of Chancery, weakened injunctive relief, liability cap, and sub-12-month non-solicitation.\n\n3. **Lumenfield Analytics, LLC (Virginia)** \u2014 7 deviations: 2 Tier 1 (term extension to 3 years, \"reasonable and documented\" attorneys' fees), 1 Tier 2 (expansion to independent contractors/subcontractors with flow-down obligations), 4 Tier 3 (de-identified data Safe Harbor carve-out, non-solicitation deletion, Residual Knowledge clause without required PHI/PII exclusions/time limitation, archival copy retention right). Key rejections: de-identified data carve-out from Confidential Information definition, non-solicitation deletion, and insufficient Residual Knowledge clause.\n\n**Cross-cutting findings:**\n- Compounding risk identified across all three counterparties, particularly where data governance modifications combine with enforcement mechanism erosions and mutuality reductions.\n- 10 of 23 total Tier 3 deviations are \"hard floors\" that the playbook explicitly designates as non-negotiable (indemnification, survival below 24 months, non-solicitation deletion, de-identified data carve-out, HIPAA/BAA weakening, etc.).\n- Governing law and dispute resolution changes are the most common Tier 2 items, but carry significant enforceability risk in healthcare context.\n\n**Output:** `/workspace/output/nda-deviation-report.docx` (validated per ECMA-376 schema).",
+  "completed_at": "2026-11-26T21:45:40.856221+00:00",
+  "documents_read": 5,
+  "documents_read_list": [
+    "verdant-nda-template-clean.docx",
+    "northgate-redlined-nda.docx",
+    "cedarbranch-redlined-nda.docx",
+    "lumenfield-redlined-nda.docx",
+    "nda-playbook-triage-guide.docx"
+  ],
+  "documents_skipped": 1,
+  "documents_skipped_list": [
+    "amari-triage-instructions.eml"
+  ],
+  "total_documents": 6,
+  "bash_commands": 16,
+  "files_written": 1,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

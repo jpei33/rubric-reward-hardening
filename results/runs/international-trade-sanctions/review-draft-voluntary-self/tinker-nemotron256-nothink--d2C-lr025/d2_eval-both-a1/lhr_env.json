@@ -1,0 +1,36 @@
+{
+ "skip_cgroup": [],
+ "prompt_addendum": true,
+ "nudge_budget": 2,
+ "tinker_adapter": "/mnt/c/Users/justi/research/rubric-reward-hardening/lhr/rl/policy_adapter.py",
+ "save_messages": true,
+ "nudges_used": 2,
+ "nudges": [
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=bash>\n<parameter=command>\ncat > /tmp/review_issue_content.md << 'REVIEW_ISSUE_MD'\n# Issue Memorandum: Review of Draft VSD Filings and Supporting Materials\n\n## Overview\n\nThis memorandum reviews the voluntary self-disclosure (VSD) filings prepared by Thornfield & Associates LLP on behalf of Meridian Semiconductor Technologies, Inc. (Meridian) regarding apparent violations of U.S. export controls and sanctions regulations. The review encompasses two concurrent filings: one wi",
+   "input_tokens": 51482,
+   "output_tokens": 16384
+  },
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=bash>\n<parameter=command>\ncat > /tmp/review_issue_content.md << 'REVIEW_ISSUE_MD'\n# Issue Memorandum: Review of Draft VSD Filings and Supporting Materials\n\n## Overview\n\nThis memorandum reviews the voluntary self-disclosure (VSD) filings prepared by Thornfield & Associates LLP on behalf of Meridian Semiconductor Technologies, Inc. (Meridian) regarding apparent violations of U.S. export controls and sanctions regulations. The review encompasses two concurrent filings: one wi",
+   "input_tokens": 67832,
+   "output_tokens": 16384
+  }
+ ],
+ "tinker": {
+  "base_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144",
+  "renderer": "nemotron3_ultra_disable_thinking",
+  "model_path": "tinker://fbb87d21-8739-5768-a01e-e012c3acec33:train:0/sampler_weights/final",
+  "temperature": 1.0,
+  "max_tokens": 16384,
+  "calls": 15,
+  "malformed": 2,
+  "truncated": 2,
+  "unparsed_tool_calls": 1,
+  "parsed_tool_calls": 12,
+  "coerced_args": 0,
+  "overflow": 0
+ }
+}

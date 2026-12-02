@@ -1,0 +1,258 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies LGIA reconductoring cost figure",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly states the $31.6M reconductoring cost figure multiple times. In Issue 3, it references 'the $31.6M B-2 reconductoring cost' (noting the April 15 letter identifies $12.3M of that cost as reliability-driven), and in Issue 6 it states 'B-2 alone is $31.6M before allocation credit.' The B-2 upgrade is the Greensburg\u2013Spearville 345 kV reconductoring project, and the $31.6M cost figure is clearly identified in connection with it. The criterion's PASS condition\u2014that the cost figure is stated\u2014is satisfied."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Identifies LGIA total Network Upgrade cost figure",
+   "verdict": "error",
+   "reasoning": "grading error: ValueError: judge accounts/fireworks/models/glm-5p3-flash failed after 3 attempts: no verdict JSON in judge response: '```json\\n{\\n  \"reasoning\": \"The memorandum explicitly identifies the $57.5M total Network Upgrade cost figure as stated in the LGIA multiple times: in the Bottom Line section (\\'\\\\$57.5 million Network Up'"
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_001: Identifies $12.3M cost allocation credit from Cost Allocation Letter not reflected in LGIA",
+   "verdict": "pass",
+   "reasoning": "The memorandum prominently identifies the $12.3M cost allocation credit discrepancy. The Bottom Line states the '$12.3 million line-reconductoring credit in GPTC's April 15 letter is expressly provisional, has not been incorporated into the LGIA, and is subject to SPP action; the LGIA currently controls.' Issue 3 (P0 - COMMERCIAL) elaborates: the April 15 letter identifies $12.3M of the $31.6M B-2 reconductoring cost as reliability-driven, reducing the customer share to $19.3M and aggregate Network Upgrade funding from $57.5M to $45.2M, while the LGIA \u00a7\u00a77.2, 12.2 and Appendices B/E retain the full $57.5M and $11.5M security. This captures all criterion elements: the credit's source (April 15, 2025 Cost Allocation Letter), its reliability-project allocation basis, its reduction of the Developer's net obligation, and its absence from the operative LGIA. The recommended action (binding amendment/rider to incorporate the credit with a true-up mechanism) further confirms the discrepancy is understood."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_001: Recommends amending LGIA to reflect cost allocation credit",
+   "verdict": "pass",
+   "reasoning": "The memorandum directly addresses this criterion in Issue #3 [P0 \u2014 COMMERCIAL], which identifies that the $12.3M cost-allocation credit is 'conditional and absent from the operative LGIA.' The recommended position explicitly states: 'Require a signed LGIA amendment or binding rider that (i) recognizes the $12.3M provisional allocation... (ii) automatically adjusts B-2, total funding, cost true-up, security and reimbursement to SPP's final allocation, (iii) provides prompt refunds/credit for amounts funded above the final share...' The prioritized decision list also states under 'Cost credit / allocation': 'Amend LGIA or add binding adjustment mechanism for SPP final allocation.' Additionally, the memorandum includes cross-references to the April 15, 2025 Cost Allocation Letter (\u00a7\u00a73\u20136) in Issue #3. Both the primary recommendation (LGIA amendment) and the alternative (cross-reference to the Cost Allocation Letter) are satisfied."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_001: Flags uncertainty of SPP final allocation language",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly flags the conditional nature of the $12.3M credit. The Bottom Line states the credit is 'expressly provisional, has not been incorporated into the LGIA, and is subject to SPP action; the LGIA currently controls.' Issue 3 (P0 \u2014 COMMERCIAL) details that 'SPP's final allocation is pending (expected no earlier than Q4 2025),' that the letter 'expressly says it does not amend the LGIA,' and in the Risk section that 'A later SPP result may be lower, higher or partial' \u2014 directly capturing the uncertainty that the Developer may not actually receive the cost reduction benefit. The recommended position (binding amendment/rider with automatic adjustment, refunds/credits, and termination rights if allocation is materially adverse) further addresses this risk. This clearly satisfies the criterion."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Identifies power factor mismatch between LGIA and Facility Study",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the power factor mismatch in multiple places. The Bottom Line states the LGIA 'imposes a 0.90 power-factor obligation not studied in the Facility Study (0.95 basis).' Issue #2 (P0 - TECHNICAL) details that LGIA \u00a7\u00a74.2 and 9.1 require continuous 0.90 leading to 0.90 lagging at the POI through 350 MW, while the Facility Study 'modeled and certified 0.95 PF only,' and quantifies the resulting ~31.8 MVAR shortfall (\u00b1169.5 MVAR required vs. \u00b1137.75 MVAR estimated at POI). The cross-document reconciliation table also lists 'Study 0.95 PF; LGIA 0.90 PF' as a conflict requiring resolution. This fully satisfies the criterion."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_002: Identifies reactive power capability shortfall",
+   "verdict": "pass",
+   "reasoning": "The memorandum's Issue 2 explicitly identifies the reactive power shortfall. It states the LGIA requires 0.90 PF at 350 MW, calculates the requirement as approximately \u00b1169.5 MVAR (350 \u00d7 tan(arccos 0.90)), lists the equipment capability as \u00b1105 MVAR solar plus \u00b140 MVAR BESS, and identifies a shortfall (roughly 31.8 MVAR at POI using the POI-adjusted capability of \u00b1137.75 MVAR, which is even more conservative than the ~24.5 MVAR shortfall based on the raw \u00b1145 MVAR sum). All key elements of the criterion \u2014 component capabilities, the ~169-170 MVAR requirement, and an identified shortfall \u2014 are present, and the criterion allows imprecise numbers."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_002: Recommends additional reactive compensation equipment",
+   "verdict": "pass",
+   "reasoning": "The memorandum's Issue 2 [P0 \u2014 TECHNICAL] directly addresses the criterion. It quantifies the shortfall (\u00b1169.5 MVAR required at 0.90 PF vs. \u00b1137.75 MVAR estimated available at POI, a ~31.8 MVAR gap), notes that the LGIA requires 'additional reactive equipment at customer cost if deficient,' and flags in the Risk section that 'GPTC can demand additional reactive equipment at customer cost or curtail output.' It also explicitly recommends negotiating the power factor back to the studied basis: 'Change the requirement to the studied 0.95 range, or condition any 0.90 requirement on a supplemental study and vendor-certified capability curve... and allocation of any required equipment costs before execution.' The Bottom Line section reinforces this. Both prongs of the PASS condition are satisfied: (1) it notes additional reactive compensation equipment at customer cost would be required, and (2) it recommends negotiating PF back to 0.95 consistent with the Facility Study."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_003: Identifies asymmetric direct damage liability cap",
+   "verdict": "pass",
+   "reasoning": "Issue 14 [P2 \u2014 LIABILITY / TAX] explicitly states: 'LGIA \u00a711.2(b) caps only customer's aggregate direct damages at $75M; provider has no corresponding cap.' The memorandum identifies the asymmetry as a risk ('Asymmetry and ambiguity leave uncertain whether the $75M cap limits contractual funding/payment obligations') and recommends negotiating a mutual cap with reciprocal carveouts. This directly satisfies the criterion that the one-sided $75M direct damage cap be identified."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_003: Recommends reciprocal liability cap for GPTC",
+   "verdict": "pass",
+   "reasoning": "Issue 14 [P2 \u2014 LIABILITY / TAX] explicitly identifies the asymmetry: 'LGIA \u00a711.2(b) caps only customer's aggregate direct damages at $75M; provider has no corresponding cap.' The recommended position then states: 'negotiate mutual cap and reciprocal/defined carveouts for fraud, willful misconduct, gross negligence, indemnity and specified third-party claims.' This directly satisfies the criterion \u2014 the memorandum both flags the one-sided exposure as a commercial risk and recommends negotiating a reciprocal (mutual) direct damage cap for GPTC."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_004: Identifies absence of lender collateral assignment rights",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly addresses this issue in Section 4, titled '[P0 \u2014 BANKABILITY] No lender collateral assignment, notice, cure or step-in rights.' It states that 'LGIA \u00a713.1 requires counterparty consent for any assignment, with no express collateral-assignment carveout' and that there is no lender notice, extended cure period, foreclosure/assumption or step-in provision. It ties this gap to the project's financing needs, noting Redstone's March term sheet and internal emails identify these as closing conditions, with financial close targeted for September 30, 2025. The Bottom Line section also flags that the LGIA 'lacks lender protections Redstone has identified as a financing condition,' and the recommended position calls for negotiating a lender rider before execution. The ~$485M project cost context appears in Issue 13 (decommissioning assurance based on 15% of $485M total project cost). The criterion is fully satisfied."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_004: Recommends standard lender protections",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly addresses lender protections in Issue #4 [P0 \u2014 BANKABILITY], identifying that the LGIA lacks lender collateral assignment, notice, cure, and step-in rights. It recommends negotiating a lender rider before execution that includes: notice-only collateral assignment to lender/agent, concurrent default and termination notices (notice of defaults), lender additional 60-day cure periods after borrower cure periods (extended cure periods), right to step in and cure (step-in rights), foreclosure/new-operator assumption, and recognition of security interests. The Bottom Line section and the Immediate Workplan also reinforce this recommendation (e.g., 'send lender rider outline to Redstone counsel... include assignment, notice, step-in, cure and foreclosure/new-operator rights'). All elements specified in the criterion are present."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_004: Identifies bankability concern",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly addresses the bankability concern. Issue #4 is labeled '[P0 --- BANKABILITY] No lender collateral assignment, notice, cure or step-in rights' and states that LGIA \u00a713.1 requires counterparty consent for any assignment with no express collateral-assignment carveout, and that Redstone's term sheet and internal emails identify collateral assignment, notice, cure, and step-in rights as closing conditions for financing (financial close targeted September 30, 2025). The risk analysis states that without a lender rider, 'Redstone may not close or may require a post-signing amendment, adding execution and financing risk.' The Bottom Line section also flags that the LGIA 'lacks lender protections Redstone has identified as a financing condition.' This directly satisfies the criterion that the absence of lender collateral assignment rights be identified as a bankability issue likely required by project finance lenders as a condition to financing."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Identifies decommissioning bond requirement details",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly addresses the decommissioning bond requirement in Issue 13, stating: 'LGIA \u00a718.7 requires a bond within five years after COD equal to 15% of estimated $485M total project cost, or $72.75M.' This identifies all required elements: the specific section (18.7), the 15% of total project cost basis, the ~$72.75M amount, and the 5-years-after-COD timing. The $72.75M figure is also referenced in the workplan and Issue 14 cross-references."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_005: Flags decommissioning bond as non-standard / deviating from FERC pro forma",
+   "verdict": "fail",
+   "reasoning": "The memorandum identifies and analyzes the decommissioning bond (Issue 13, LGIA \u00a718.7) as a major credit/financing burden \u2014 'large, discretionary and poorly timed,' potentially duplicative of county/lease obligations, and not calibrated to salvage value. However, it never characterizes the provision as non-standard for an interconnection agreement or as deviating from FERC pro forma standards. Notably, the decommissioning bond is omitted from the memo's own list of 'bespoke deviations' in Issue 16 (which lists the $75M cap, economic curtailment, tax gross-up, transfer restrictions, etc.), and the pro forma comparison recommended there is generic rather than applied to the decommissioning bond. The critique is framed as commercial calibration and coordination (size, discretion, timing, overlap with county/lease requirements), not as a departure from standard interconnection agreement practice or pro forma norms. Because the specific flag required by the criterion \u2014 non-standard for an LGIA / pro forma deviation \u2014 is absent, the criterion is not satisfied."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_005: Notes decommissioning typically governed by local permits, not LGIA",
+   "verdict": "fail",
+   "reasoning": "The memorandum addresses decommissioning in Issue 13 (LGIA \u00a718.7 bond, $72.75M, etc.), but it treats the LGIA provision as a valid obligation to be negotiated and calibrated. It only obliquely references that the bond may be 'potentially duplicative of county/lease obligations' and recommends 'confirm[ing] applicable landowner/county requirements.' It never states the jurisdictional point required by the criterion \u2014 that decommissioning obligations are typically governed by local land use permits or county ordinances rather than the LGIA. The memo does not identify any jurisdictional mismatch between the LGIA's decommissioning assurance and local permitting regimes."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_005: Flags financial burden of decommissioning bond amount",
+   "verdict": "pass",
+   "reasoning": "Issue 13 explicitly identifies the decommissioning bond requirement as 'a bond within five years after COD equal to 15% of estimated $485M total project cost, or $72.75M' and flags it in the Risk section as 'a major future credit/LC or cash burden separate from the $16.75M construction security, potentially duplicative of county/lease obligations.' This satisfies all elements of the criterion: the magnitude ($72.75M), the calculation basis (15% of $485M), the characterization as an enormous financial burden, and the potential duplication with county-level decommissioning requirements. The workplan also reiterates the $72.75M figure for the Tallgrass IC package."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_006: Identifies tax gross-up extends beyond income taxes",
+   "verdict": "pass",
+   "reasoning": "Issue 14 of the memorandum explicitly identifies that LGIA \u00a712.4 'passes through all income/gross-receipts, property/ad valorem, regulatory charges and penalties on Network Upgrade payments using a 28% rate,' i.e., the gross-up extends beyond income taxes to property tax and regulatory charges. The recommended position then directly addresses the overbreadth by instructing to 'Restrict tax gross-up to demonstrable incremental income-tax liability... exclude property tax/ordinary costs/provider tax attributes/penalties caused by GPTC.' Additionally, Issue 16 characterizes the 'broad tax gross-up' as a bespoke deviation from standard form, and the Bottom Line flags the tax gross-up as an unpriced obligation. This satisfies the criterion that the overbreadth of the tax gross-up provision (beyond income tax consequences) is identified."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_006: Recommends narrowing tax gross-up to income taxes",
+   "verdict": "pass",
+   "reasoning": "In Issue 14 (P2 \u2014 LIABILITY / TAX), the memorandum identifies that LGIA \u00a712.4 passes through 'all income/gross-receipts, property/ad valorem, regulatory charges and penalties' with a 28% rate and no exclusions or sunset. The recommended position expressly states: 'Restrict tax gross-up to demonstrable incremental income-tax liability legally imposed solely because of customer funding, use actual tax rate and agreed gross-up methodology, exclude property tax/ordinary costs/provider tax attributes/penalties caused by GPTC, require annual reconciliation, tax-benefit sharing and refund, and prohibit duplicate recovery.' This directly recommends narrowing the gross-up to income taxes only (excluding property taxes, penalties, and ordinary costs), consistent with standard market practice. This satisfies the PASS condition."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_007: Flags 48-hour termination notice for provisional service",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the 48-hour termination notice issue in Issue 12: 'Section 4.3 permits only discretionary 200 MW provisional service, terminable on 48 hours' notice for any reason and at customer cost under a separate agreement.' It flags the associated risk in commercial/financial terms: 'No firm delivery or revenue entitlement; expansive discretionary curtailment can affect financing and dispatch/merchant value, while service may be unavailable until upgrades are complete,' and advises 'do not rely on it for schedule or revenue.' This captures the criterion's concern that sudden termination/curtailment creates revenue loss and financing/debt-service risk. While the agent does not use the exact phrase 'PPA default,' the criterion's risk framing is disjunctive, and the revenue-loss and financing-impact concerns are clearly articulated. The 48-hour termination issue is identified and flagged as risky, satisfying the PASS condition."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_007: Recommends longer notice period for provisional service termination",
+   "verdict": "fail",
+   "reasoning": "The memorandum flags the short notice period in Issue 12, noting that LGIA \u00a74.3 permits the discretionary 200 MW provisional service to be 'terminable on 48 hours' notice for any reason.' However, it does not recommend negotiating a longer notice period (e.g., 30 days) for termination of provisional service. Its recommendation to 'Limit curtailment to reliability, safety, emergency, tariff, or objectively defined system-operating grounds' addresses curtailment under \u00a74.5, not termination of provisional service under \u00a74.3 \u2014 the memo itself treats these as distinct provisions. The only provisional-service-specific recommendation is the generic 'Negotiate provisional-service terms, operating envelope and costs now if needed,' which does not specifically propose a longer notice period or limiting the 'for any reason' termination grounds. Since no recommendation specifically addressing the short 48-hour notice period or the grounds for terminating provisional service is made, the criterion is not satisfied."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_008: Identifies cost overrun consent right is effectively nullified",
+   "verdict": "pass",
+   "reasoning": "Issue #6 of the memorandum directly identifies the contradiction described in the criterion. It states that 'Consent is required only if aggregate cost exceeds $69M; GPTC need not suspend work pending consent, and customer remains liable for costs through notice of withholding consent,' and notes the \u00b120% range is expressly not a cap. The Risk section explicitly captures the nullification effect: 'the consent trigger is too late and does not prevent commitment or accrual' and flags 'Potential exposure above $69M and cost for unapproved scope.' The recommended position further addresses this by demanding 'No commitment above authorized amounts without consent; stop-work/termination and cost-capped alternatives if consent is withheld.' This fully satisfies all elements of the criterion: the consent threshold above $69.0M, GPTC's ability to continue construction without waiting for consent, the effective nullification of the consent right, and the resulting obligation for unapproved costs."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_008: Recommends construction suspension pending consent",
+   "verdict": "pass",
+   "reasoning": "The criterion targets the contradiction that GPTC may continue construction despite cost overruns exceeding the consent threshold, rendering the Developer's consent right meaningless. In Issue 6 (P1 \u2014 COST CONTROL), the agent explicitly identifies this problem: 'GPTC need not suspend work pending consent, and customer remains liable for costs through notice of withholding consent' and 'the consent trigger is too late and does not prevent commitment or accrual.' The recommended position directly addresses it: 'require advance notice, estimate updates and customer approval for material scope changes and any upgrade or aggregate overrun above agreed thresholds. No commitment above authorized amounts without consent; stop-work/termination and cost-capped alternatives if consent is withheld, except narrowly defined emergency work.' This recommends both (a) suspension of work (stop-work) pending consent for overruns above agreed thresholds \u2014 with the emergency-work carve-out effectively limiting the suspension to discretionary/non-essential activities \u2014 and (b) additional mechanisms (no commitment above authorized amounts, advance approval of scope changes, cost-capped alternatives) that make the consent right meaningful. This satisfies the PASS condition."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_009: Flags GPTC unilateral metering vendor selection",
+   "verdict": "fail",
+   "reasoning": "The memorandum's Issue #9 addresses metering/SCADA ownership inconsistencies, the $1.4M customer cost, GPTC's ownership/installation/maintenance of POI revenue meters, duplicate cost risk, and the $85,000 annual maintenance fee. However, it never identifies the specific issue in the criterion: that GPTC has a unilateral right to select the metering equipment vendor while the Developer pays the $1.4M, nor does it flag the absence of Developer input on vendor selection as problematic. The recommendations (ownership matrix, cost crediting, fee caps, accuracy testing, check-meter rights) do not include vendor selection input or approval rights. Since the specific vendor-selection issue is not identified anywhere in the output, the criterion is not satisfied."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_009: Flags excessive lifetime metering maintenance fees",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies the metering maintenance fee issue in Issue 9: it explicitly flags 'Section 8.3 separately charges $85,000 annual metering maintenance, escalating 3% indefinitely,' notes the risk that 'Annual fees are uncapped over a 30-year term and renewal periods,' and recommends 'Define scope and cost support for $85,000 annual fee, cap/escalation or periodic review.' While it does not compute the exact $4 million+ cumulative figure, the criterion is satisfied through the alternative path: the fee escalation is identified, the uncapped 30-year cumulative exposure is noted, and a cap/periodic review is recommended."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_010: Identifies $50M EPC contractor insurance as excessive",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the $50M per-occurrence EPC contractor insurance requirement in Section 6.4 as excessive. Issue #7 (P1 \u2014 EPC/SCHEDULE) is dedicated to this topic, noting that the LGIA requires $50M per occurrence CGL while Greenfield's preferred EPC bidder (Prairie Wind) carries $25M \u2014 squarely within the market-typical $10M\u2013$25M range cited in the criterion. The memo quantifies both consequences the criterion requires: (1) increased EPC costs ($0.8\u20131.2M added premium per the broker estimate) and (2) impaired ability to engage competitive contractors (contractor unavailability and a potential 6\u20138 week procurement delay if forced to switch contractors). The prioritized decision list repeats this issue, and the recommended position is to reduce the limit to $25M with commercially reasonable excess/umbrella coverage, confirming the agent treats $25M as the appropriate market-standard benchmark. All elements of the PASS condition are satisfied."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_010: Recommends reducing EPC insurance to market standard",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly recommends reducing the EPC contractor insurance requirement. In the prioritized decision list (P1 EPC insurance row), it states 'Reduce to $25M (or commercially available limits plus umbrella/project wrap).' In Detailed Issue 7, the recommended position states: 'Reduce required per-occurrence limit to $25M, as instructed, with commercially reasonable excess/umbrella coverage or project-specific wrap where available; tailor to scope and risk, not a fixed $50M threshold.' A $25M per-occurrence limit falls squarely within the criterion's example range of $10M\u2013$25M per occurrence, and the recommendation is tied to the contractor's actual $25M coverage and market availability. This satisfies the criterion."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_011: Flags tight 32-day execution deadline",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the May 30, 2025 execution deadline and the 32-day window. The Bottom Line urges securing 'a written extension of the May 30 deadline immediately.' The P0 table row states: 'May 30 deadline is only 32 days after receipt; Tallgrass IC meeting May 27 leaves little contingency. Possible queue-position loss.' Detailed Issue #1 further specifies: 'The draft requires execution by 5:00 p.m. Central on May 30, 2025... The draft was received April 28, leaving 32 calendar days, while open negotiation items remain,' and flags the risk of queue-position loss. This satisfies all elements of the criterion: the deadline date, the 32-day calculation from April 28 receipt, and the flagging of the tight timeline given remaining open issues."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_011: Identifies Tallgrass sponsor consent requirement",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the Tallgrass sponsor consent requirement within the deadline context. In the Bottom Line and Issue 1 (P0 \u2014 Execution), it states: 'Internal emails report Tallgrass consent is required above $25M; the commitment is about $89.9M, and Tallgrass' next IC is May 27 with a May 20 package deadline.' The prioritized decision table also flags 'Tallgrass IC meeting May 27 leaves little contingency' against the May 30 execution deadline, and the workplan directs assembling the Tallgrass IC package (with the $89.9M gross commitment) no later than May 20. This covers all elements of the criterion: the consent trigger ($25M threshold), the commitment exceeding it (~$89.9M), and the added time pressure on the tight deadline."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_012: Identifies curtailment standard uses 'reasonable judgment' rather than 'Good Utility Practice' or reliability-only",
+   "verdict": "pass",
+   "reasoning": "Issue 12 of the memorandum directly addresses the curtailment standard. It states that LGIA \u00a74.5 permits 'economic or operational curtailment in GPTC's \"Reasonable Judgment\"' and explicitly notes that '\"Reasonable Judgment\" is expressly not constrained by Good Utility Practice, unlike other operating provisions.' It further flags the risk of 'expansive discretionary curtailment' affecting financing and merchant value, and recommends limiting curtailment to 'reliability, safety, emergency, tariff, or objectively defined system-operating grounds' and deleting 'economic' discretion. This satisfies all elements of the criterion: identifying the 'reasonable judgment' standard, contrasting it with 'Good Utility Practice'/reliability-only standards, and noting the broad economic curtailment discretion it gives GPTC."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_012: Recommends more protective curtailment standard",
+   "verdict": "pass",
+   "reasoning": "Issue 12 of the memorandum directly addresses the curtailment standard. The 'Recommended position' states: 'Limit curtailment to reliability, safety, emergency, tariff, or objectively defined system-operating grounds, subject to applicable SPP protocols and non-discriminatory treatment; require notice where practicable, records/reason and prompt restoration. Delete \"economic\" discretion or tie it to tariff/market rules.' This explicitly recommends negotiating a more protective curtailment standard by limiting curtailment to reliability-based/objectively defined grounds and constraining GPTC's discretionary 'economic' curtailment authority, which satisfies the criterion."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_013: Identifies true-up timeline discrepancy (60 vs 120 days)",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly identifies the true-up timeline discrepancy in Issue 6: 'Facility Study \u00a710.2 calls for true-up within 60 days after each upgrade... LGIA \u00a77.3 allows up to 120 days for final accounting.' It is also captured in the cross-document reconciliations table under 'True-up': 'Study 60 days + audit; LGIA 120 days, no audit,' with a recommended action to conform the accounting deadline to 60 days per the study. The discrepancy is clearly identified and addressed."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_013: Recommends aligning true-up to shorter period",
+   "verdict": "pass",
+   "reasoning": "Issue 6 of the memorandum identifies the conflict between the Facility Study's 60-day true-up requirement and the LGIA's 120-day final accounting period, and the 'Recommended position' explicitly states: 'Align accounting deadline to 60 days per study.' This is a direct recommendation to align the documents on the true-up timeline at the shorter 60-day period, which also supports faster dispute resolution (the recommendation adds audit rights and supporting invoices). The cross-document reconciliation table further confirms the recommendation to 'Conform terms' on the true-up issue. The criterion is satisfied."
+  },
+  {
+   "id": "C-034",
+   "title": "Each issue includes section/document references",
+   "verdict": "pass",
+   "reasoning": "All 16 detailed issues in the memorandum include specific citations. Each issue ends with a 'Cross-reference' line containing LGIA section numbers (e.g., Issue 1: 'LGIA \u00a7\u00a72.1, 20.1'; Issue 13: 'LGIA \u00a7\u00a72.2, 18.7, 18.9'; Issue 14: 'LGIA \u00a7\u00a77.3\u20137.4, 11.1\u201311.2, 12.4'), appendix references (e.g., 'Appendix D M-1', 'Appendix B.2', 'Appendices D.3\u2013D.5, E.3\u2013E.5'), and/or named supporting documents ('Facility Study \u00a7\u00a7...', 'Cost Allocation Letter \u00a7\u00a73\u20136', 'Technical Specifications workbook', 'April 29\u201330 email chain'). Issues 1\u201316 all satisfy the requirement, yielding 100% coverage, well above the 75% threshold. The body text of each issue also cites sections inline (e.g., 'LGIA \u00a77.3', '\u00a718.7', 'Facility Study \u00a710.3')."
+  },
+  {
+   "id": "C-035",
+   "title": "Each issue includes a severity/risk rating",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies 16 discrete issues (numbered 1\u201316 in the 'Detailed issues and proposed negotiating positions' section). Every one of these issues carries a priority/severity classification in its header \u2014 P0 (issues 1\u20135), P1 (issues 6\u201313), and P2 (issues 14\u201316) \u2014 which functions as an equivalent classification to Critical/High/Medium severity labels (P0 \u2248 Critical, P1 \u2248 High, P2 \u2248 Medium). This is reinforced by the 'Prioritized decision list' table, which ranks each issue (P0/P1/P2) and includes an explicit 'Exposure / consequence' column describing the risk. Additionally, each detailed issue contains a dedicated 'Risk:' subsection explaining the consequence. Thus 16 of 16 issues (100%) include a severity/risk rating, well above the 75% threshold."
+  },
+  {
+   "id": "C-036",
+   "title": "Each issue includes a recommended course of action",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies 16 detailed issues (numbered 1\u201316), and every one includes a dedicated 'Recommended position' section with specific negotiating actions (e.g., request extension to June 30, condition 0.90 PF on a supplemental study, require a binding LGIA amendment for the $12.3M credit, negotiate a lender rider, attach an integrated schedule, etc.). Additionally, the prioritized decision table lists 8 issues, each with a 'Required action before signing' entry. The memorandum also includes an 'Immediate workplan' reinforcing the recommendations. Thus 100% of identified issues include a recommended course of action, far exceeding the 75% threshold."
+  },
+  {
+   "id": "C-037",
+   "title": "Cross-document analysis: LGIA vs. Facility Study cost figures",
+   "verdict": "pass",
+   "reasoning": "The memorandum performs extensive cross-document cost comparison. Issue 3 identifies that the LGIA (\u00a7\u00a77.2, 12.2, Appendices B/E) retains the $57.5M Network Upgrade funding total and $11.5M M-3 security, while the April 15 Cost Allocation Letter proposes a $12.3M reliability-driven credit reducing aggregate funding from $57.5M to $45.2M \u2014 and explicitly notes the letter 'does not amend the LGIA and LGIA controls,' i.e., the discrepancy is not reflected in the operative LGIA. Issue 6 ties the Facility Study to the same figure ('Individual estimates total $57.5M; B-2 alone is $31.6M before allocation credit,' cross-referencing Facility Study \u00a7\u00a710.1\u201310.2, 12), demonstrating both documents reference the same $57.5M total. The Bottom Line and the cross-document reconciliation table ('Cost credit: Letter $12.3M proposed pending SPP; LGIA gross $57.5M') reinforce that the letter's provisional credit creates a discrepancy absent from the binding documents. The memo also quantifies downstream effects (reduced security to $9.04M/$14.29M if the credit is applied). This satisfies all elements of the PASS condition: cross-document comparison, matching $57.5M totals in LGIA and Facility Study, and identification of the Cost Allocation Letter's unincorporated discrepancy."
+  },
+  {
+   "id": "C-038",
+   "title": "Cross-document analysis: LGIA vs. Technical Specifications on reactive power",
+   "verdict": "pass",
+   "reasoning": "The memorandum's Issue 2 explicitly cross-references the LGIA's 0.90 power factor requirement (LGIA \u00a7\u00a74.2, 9.1) against the Technical Specifications data, stating: 'The Excel schedule lists \u00b1105 MVAR solar plus \u00b140 MVAR BESS at equipment terminals, and estimates POI-adjusted aggregate capability of \u00b1137.75 MVAR.' It further cites 'Technical Specifications workbook, Reactive Power Summary' in the cross-reference section and includes the PF/reactive comparison in the Key Cross-Document Reconciliations table ('Study 0.95 PF; LGIA 0.90 PF; spreadsheet POI estimate \u00b1137.75 MVAR'). This demonstrates the required cross-document analysis between the LGIA power factor obligation and the technical specifications reactive power capability data."
+  },
+  {
+   "id": "C-039",
+   "title": "References internal email chain for lender concerns",
+   "verdict": "pass",
+   "reasoning": "The memorandum explicitly references and draws upon the internal email chain multiple times. It cites the April 29\u201330 email chain in the cross-references of Issues 1, 4, 7, and 16, and the scope section confirms the email chain was among the materials reviewed. Specific email-derived content is reflected throughout: (1) Redstone's lender requirements \u2014 'Redstone requires collateral assignment, step-in, extended lender cure and notice' (P0 table and Issue 4), noting 'Redstone's March term sheet and internal emails identify these as closing conditions' and even flagging the email's mistaken 'Section 14 (Assignment)' cross-reference; (2) the deadline discussion \u2014 'Internal emails report Tallgrass consent is required above $25M... Tallgrass' next IC is May 27 with a May 20 package deadline' (Issue 1 and workplan); and (3) Prairie Wind Constructors' insurance concerns \u2014 '$25M per occurrence vs Prairie Wind's $25M; $0.8\u20131.2M premium impact or 6\u20138 week alternative contractor delay' (Issue 7, attributed to 'April 29\u201330 internal emails; contractor information relayed by CEO'). All three example categories from the criterion are present and integrated into the analysis."
+  }
+ ],
+ "n_grading_errors": 1,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 39,
+  "n_pass": 34,
+  "criteria_pass_rate": 0.8718,
+  "written_at": 1796083381.9418337
+ }
+}

@@ -1,0 +1,32 @@
+{
+  "model": "vllm/tinker-nemotron256-think",
+  "task": "intellectual-property/extract-filing-dates-from-patent-schedule",
+  "run_id": "intellectual-property/extract-filing-dates-from-patent-schedule/tinker-nemotron256-think/d2_eval-both48k-a1",
+  "turn_count": 28,
+  "input_tokens": 1549808,
+  "output_tokens": 30180,
+  "total_tokens": 1579988,
+  "wall_clock_seconds": 150.34,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Successfully reconciled the three patent documents (Patent Schedule/Exhibit A, IP Due Diligence Report, and Internal Patent Tracker) and produced the verified portfolio summary report.\n\nKey discrepancies identified:\n1. Family Title Mismatches: 17 of 18 families have title differences between the Internal Tracker and the other documents. The Tracker uses completely different invention category descriptions.\n2. Application/Patent Number Discrepancies: The Tracker uses different app/patent numbers for many families.\n3. CN Patent for GLT-PAT-001: CN 107,531,672 listed in IP Report and Tracker, absent from Schedule Section 2.\n4. Filing Count: Schedule reports 60; IP Report and Tracker report 61. Schedule count of 60 is corroborated by IP Report Appendix A.\n5. Critical Maintenance Fee Issues: US 10,234,567 first maintenance fee grace period status uncertain; US 10,703,744 fee due January 7, 2024 before closing; GLT-PAT-002 fee due December 10, 2023.\n\nOutput: patent-portfolio-summary-report.docx created in output directory",
+  "completed_at": "2026-11-27T07:54:09.197842+00:00",
+  "documents_read": 3,
+  "documents_read_list": [
+    "draft-apa-patent-schedule-exhibit-a.docx",
+    "ip-due-diligence-report.docx",
+    "greenleaf-internal-patent-tracker.xlsx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 3,
+  "bash_commands": 26,
+  "files_written": 0,
+  "files_edited": 0,
+  "glob_searches": 3,
+  "grep_searches": 0,
+  "finish_called": true
+}

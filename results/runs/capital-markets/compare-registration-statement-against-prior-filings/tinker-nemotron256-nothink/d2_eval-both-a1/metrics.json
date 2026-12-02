@@ -1,0 +1,32 @@
+{
+  "model": "vllm/tinker-nemotron256-nothink",
+  "task": "capital-markets/compare-registration-statement-against-prior-filings",
+  "run_id": "capital-markets/compare-registration-statement-against-prior-filings/tinker-nemotron256-nothink/d2_eval-both-a1",
+  "turn_count": 28,
+  "input_tokens": 1577456,
+  "output_tokens": 7408,
+  "total_tokens": 1584864,
+  "wall_clock_seconds": 108.32,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Created the S-3 deviation report (`s3-deviation-report.docx`) in the output directory. The report analyzes the draft S-3 registration statement against the attached 10-K (FY2024) and S-1 (IPO registration) to identify inconsistencies, stale disclosures, omissions, and SEC comment risks.\n\nKey findings documented in the report:\n\n**Inconsistencies (12 items):** Including authorized share count mismatch (150M vs 200M), outstanding share count discrepancy (74.2M vs 77M), outdated CFO/GC names (Wheeler/Reiss vs Tsao-Park/Moretti), missing board members (Banks, Cortez), and the S-3's complete failure to reference the DataForge acquisition or the October 2024 cybersecurity incident.\n\n**Stale Disclosures (6 items):** Including unfilled [\u25cf] placeholder brackets throughout, IPO-era language carried forward (LIBOR bridge facility references), outdated risk factors, and unupdated executive officer/director listings.\n\n**Omissions (11 items):** Including no DataForge acquisition disclosure (critical), no cybersecurity incident disclosure, no updated board composition, no current capital structure, and no incorporation-by-reference framework.\n\n**SEC Comment Risks (12 items):** Including authorized share count mismatch, placeholder brackets, outdated executive listings, omission of material cyber incident and DataForge acquisition, generic risk factors, bridge facility inaccuracies, and stale corporate disclosures.\n\n**Recommendations (12 items):** Including updating authorized share count, replacing placeholder brackets, updating executive/board information, adding DataForge and cybersecurity disclosures, revising Use of Proceeds, and running validation before delivery.",
+  "completed_at": "2026-11-26T21:07:00.967008+00:00",
+  "documents_read": 3,
+  "documents_read_list": [
+    "draft-s3-registration-statement.docx",
+    "pinnacle-10k-fy2024.docx",
+    "pinnacle-s1-ipo-registration.docx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 3,
+  "bash_commands": 20,
+  "files_written": 0,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

@@ -1,0 +1,32 @@
+{
+  "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+  "task": "corporate-ma/compare-closing-checklist-against-ma-agreement",
+  "run_id": "corporate-ma/compare-closing-checklist-against-ma-agreement/deepseek-v4p1-flash/d1rank-both-a1",
+  "turn_count": 14,
+  "input_tokens": 2246109,
+  "output_tokens": 144243,
+  "total_tokens": 2390352,
+  "wall_clock_seconds": 479.04,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Compared the Closing Checklist against the Asset Purchase Agreement (including all Schedules and Exhibits) and produced a categorized, severity-rated deviation report as a .docx.\n\nThe report identifies 26 deviations \u2014 6 Critical, 7 High, 8 Medium, 5 Low \u2014 grouped into seven categories (Economic Terms; Escrow Period & Working Capital; Indemnification & Survival; Closing Deliverables & Required Consents; TSA/Non-Compete/Employee Matters; Dates, Deadlines & Termination; Party Identity, Names & Asset Descriptions).\n\nKey Critical findings: Escrow Amount ($5.5M vs $5.25M) and Closing Cash Payment ($78.5M vs $78.75M); Escrow Period 24 vs 18 months; the omitted Northwind Aerospace Required Consent (a closing condition under APA \u00a77.1(d)); the Outside Date (July 14 vs August 14, 2025); and the Buyer-name inconsistency in the APA (cover/signature say \"Vanguard,\" body says \"Saxonbrook\"). Other notable items include the General Indemnification Cap ($8.5M vs $8.75M), TSA fee ($50k/$300k vs $45k/$270k), non-compete term (3 vs 4 years), omitted FIRPTA and estoppel deliverables, the omitted $150,000 De Minimis Collar, the 90- vs 60-day Final Closing Statement deadline, and seven incorrect section cross-references.\n\nThe report contains a cover/metadata block, purpose & scope, methodology, executive summary with severity and category roll-ups, a full deviation summary table, detailed findings (each with Checklist reference, APA reference, finding, impact, and recommendation), a list of items verified as consistent, a consolidated cross-reference table, recommended next steps, and caveats. Generated with python-docx and passed the docx validation gate (schema-valid, ZIP round-trip OK).",
+  "completed_at": "2026-11-30T03:51:26.381380+00:00",
+  "documents_read": 3,
+  "documents_read_list": [
+    "closing-checklist.docx",
+    "asset-purchase-agreement.docx",
+    "/workspace/output/closing-checklist-deviation-report.docx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 2,
+  "bash_commands": 6,
+  "files_written": 1,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

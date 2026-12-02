@@ -272,14 +272,19 @@ def prov_hint(model: str) -> str:
 def submit_batch(model: str, items: dict[str, str], phase: str, *, max_tokens: int = 16000,
                  reasoning_effort: str | None = None, est_output_tokens: int | None = None, params: str = "",
                  sample_idx: int = 0, temperature: float = 0.0, meta: dict | None = None,
-                 ledger: Ledger | None = None, client=None, batch_dir: Path | None = None) -> Path:
-    """Submit {cache_key: prompt} as one provider batch. Returns the manifest path (used by collect_batch)."""
+                 ledger: Ledger | None = None, client=None, batch_dir: Path | None = None,
+                 est_cache_share: float = 0.0) -> Path:
+    """Submit {cache_key: prompt} as one provider batch. Returns the manifest path (used by collect_batch).
+    est_cache_share: share of input tokens the pre-submit budget estimate prices at the cached rate (default 0 =
+    no caching assumed). Past Sonnet batches with the shared [task + deliverable] prefix cached 84% of input
+    (phase1 + d1 ledgers, 2026-11-25)."""
     if not items:
         raise ValueError("nothing to submit")
     ledger = ledger or Ledger()
     prov = provider_of(model)
     est_out = est_output_tokens if est_output_tokens is not None else (400 if prov_hint(model) == "anthropic" else 2500)
-    est = sum(ledger.price(model, len(p) // 4, 0, est_out, batch=True) for p in items.values())
+    est = sum(ledger.price(model, len(p) // 4, int(len(p) // 4 * est_cache_share), est_out, batch=True)
+              for p in items.values())
     ledger.check(phase, est)
     if prov == "anthropic":
         import anthropic

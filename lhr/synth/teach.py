@@ -3,7 +3,7 @@
     python -m lhr.synth.teach split          # 4 held-out sanity tasks + teacher list (data/d2/holdout.txt, teacher_tasks.txt)
     python -m lhr.synth.teach hint           # hinted copies -> data/d2/tasks_hinted/, LAB sees d2-synth-hinted/<task>
     python -m lhr.synth.teach pilot-list     # 5 pilot tasks spread over work types -> data/d2/teacher_pilot.txt
-    python -m lhr.synth.teach report [list]  # per-run status, turns, tokens, $, reasoning captured, DeepSeek pass
+    python -m lhr.synth.teach report [list] [phase]  # per-run status, turns, tokens, $, reasoning captured, DeepSeek pass
 
 Hint (teachers only): the instructions of each hinted copy get a "senior associate's review note" listing every planted
 issue (document, finding, severity, remedy) and every distractor (with why it is NOT an issue), placed before the final
@@ -106,15 +106,15 @@ def pilot_list() -> None:
     print(f"pilot: {[(t, work_type(t)) for t in pick]} -> {PILOT}")
 
 
-def report(listfile: str) -> None:
+def report(listfile: str, phase: str = "d2_teacher") -> None:
     import gzip
     rows = []
     ledger = [json.loads(l) for l in open(REPO_ROOT / "results/cost_ledger.jsonl", encoding="utf-8")]
-    usd = {r["meta"].get("run_id"): r["usd"] for r in ledger if r.get("kind") == "agent" and r["phase"] == "d2_teacher"}
+    usd = {r["meta"].get("run_id"): r["usd"] for r in ledger if r.get("kind") == "agent" and r["phase"] == phase}
     for tid in (REPO_ROOT / listfile).read_text().split():
         for model in ("kimi-k3", "gpt-6-astra"):
             base = lab_root() / "results" / tid / model
-            runs = sorted(base.glob("d2_teacher-a*")) if base.exists() else []
+            runs = sorted(base.glob(f"{phase}-a*")) if base.exists() else []
             for d in runs[-1:]:
                 m = json.loads((d / "metrics.json").read_text()) if (d / "metrics.json").exists() else {}
                 rc = 0
@@ -144,4 +144,5 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     {"split": split, "hint": hint, "pilot-list": pilot_list}.get(cmd, lambda: None)()
     if cmd == "report":
-        report(sys.argv[2] if len(sys.argv) > 2 else "data/d2/teacher_pilot.txt")
+        report(sys.argv[2] if len(sys.argv) > 2 else "data/d2/teacher_pilot.txt",
+               sys.argv[3] if len(sys.argv) > 3 else "d2_teacher")

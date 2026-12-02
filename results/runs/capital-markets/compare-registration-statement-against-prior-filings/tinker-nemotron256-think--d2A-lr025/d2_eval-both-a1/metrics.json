@@ -1,0 +1,32 @@
+{
+  "model": "vllm/tinker-nemotron256-think--d2A-lr025",
+  "task": "capital-markets/compare-registration-statement-against-prior-filings",
+  "run_id": "capital-markets/compare-registration-statement-against-prior-filings/tinker-nemotron256-think--d2A-lr025/d2_eval-both-a1",
+  "turn_count": 15,
+  "input_tokens": 1048409,
+  "output_tokens": 21793,
+  "total_tokens": 1070202,
+  "wall_clock_seconds": 136.45,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Drafted a comprehensive deviation analysis and presented the findings as a word\u2011processed report.\n\nKey areas examined:\n- **Entity identity:** S\u20113 says \u201cIncorporated in the State of Texas\u201d; 10\u2011K and S\u20111 both list \u201cDelaware\u201d \u2013 must be amended to match.\n- **Authorized shares:** the S\u20113 lists 150\u202fM authorized common shares; both other filings state 200\u202fM \u2013 needs updating.\n- **Outstanding shares:** the S\u20113 cites a 74.2\u202fM count as of April\u202f2025, while the 10\u2011K gives 77.0\u202fM as of 31\u202fDec\u202f2024 \u2013 stale disclosure; must be reconciled.\n- **Executive\u2011officer roster:** the S\u20113 carries the pre\u20112024 line\u2011up (Ellsworth, Wheeler, Reiss, Okoro) and omits CFO Jennifer\u202fTsao\u2011Park (hired\u202fOct\u202f2022) and General Counsel Daniel\u202fK.\u202fMoretti (hired\u202fJan\u202f2024); biographical data must be refreshed.\n- **Board composition:** the S\u20113 copies an old\u2011IPO six\u2011member board; the 10\u2011K lists seven members (Gregory\u202fBanks, Lisa\u202fCortez appointed 2023) that are missing from the draft.\n- **Legal\u2011proceedings damages:** the S\u20113 states \u201capproximately $57.0\u202fmillion\u201d while the 10\u2011K states a claim for \u201c$75.0\u202fmillion\u201d \u2013 should be qualified (\u2248\u202f$57.0\u2011$75.0\u202fmillion).\n- **Existing indebtedness description:** draft describes a $200\u202fM term loan + $150\u202fM revolver maturing 2026; the 10\u2011K fixes it at $250\u202fM TL\u202f+\u202f$150\u202fM revolver maturing 2027.\n- **Interest\u2011rate terminology:** \u201cLIBOR plus 4.50%\u201d vs. \u201cSOFR plus 2.75%\u201d \u2013 the two filings never line up.\n- **Use\u2011of\u2011proceeds language:** 11\u202f[\u25cf] placeholders, a blank dollar figure, and a 2021\u2011era bridge\u2011facility description \u2013 mandatory field\u2011blank and stale disclosure; rewrite to current law (Rule\u202f462 guidance) and drop the IPO\u2011era bridge reference.\n- **Registration\u2011fee reconciliation:** $114,825.00 (the $153.10\u202f/\u202f$1\u202fM rate) versus the S\u20111 base rate of $118.80\u202f/\u202f$1\u202fM \u2013 a comment risk plus frequency of mistake; attach the Rule\u202f457(o) attachment\u2011A rationale and a filled\u2011out line.\n- **Required\u2011heading blanks:** FILED BY AMENDMENT: every [\u25cf] on the Form\u202f416 header, CALC page fee entries, legal\u2011matters narratives, and the signature page is a structural non\u2011starter (mandatory per Rule\u202f416(1) and Gen Instr I.D). All must be filled, the date lines, CIK, attorney/agent names, and all bold\u2011text sections aligned with the issued filings.\n- **Risk Factor integration:** eight topics without any \u201cincorporated by reference\u201d of 10\u2011K Item\u202f1A \u2013 the amended S\u20113 General Instructions now require cross\u2011reference of Part\u202fI.A; add the \u00a7240.104\u2011style incorporation statement.\n- **Forward\u2011looking statements language:** \u201cas of the date of **this** prospectus \u2026 or \u2026 of the incorporated documents\u201d; keep the 10\u2011K formulation and the \u201cas of the incorporated filing\u201d date clause.\n- **Anchoring the heading bookends:** consent logistics, clock-toeing, etc. enumerated under \u201ccounsel implementation checklist\u201d.\n- Immediate writers and deliverables: 1. S\u20113 must be corrected as specified. 2. Draft is ready to be resubmitted to guarantors. 3. $WORKSPACE_DIR/output s3\u2011deviation\u2011report.docx is the new deliverable.",
+  "completed_at": "2026-11-26T23:02:16.930068+00:00",
+  "documents_read": 3,
+  "documents_read_list": [
+    "draft-s3-registration-statement.docx",
+    "pinnacle-10k-fy2024.docx",
+    "pinnacle-s1-ipo-registration.docx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 3,
+  "bash_commands": 13,
+  "files_written": 1,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

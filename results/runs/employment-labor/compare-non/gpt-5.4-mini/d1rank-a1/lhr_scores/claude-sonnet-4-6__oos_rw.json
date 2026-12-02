@@ -1,0 +1,37 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-024",
+   "title": "Defects table: Contains structured defects listing with jurisdiction attribute",
+   "verdict": "fail",
+   "reasoning": "The memo contains a 'Critique of the demand letter's legal claims' section with numbered entries (1-6) under 'Weak or overstated points.' However, examining each entry: Entry 1 mentions Massachusetts, Entry 2 mentions Colorado, Entry 3 mentions California, Entry 4 is about inconsistent names (no jurisdiction), Entry 5 is about 'any ownership interest' point (no jurisdiction specified), Entry 6 is about forum-selection (mentions Massachusetts). The criterion states 'Apply the jurisdiction requirement to each entry, not separately to every defect grouped within an entry' and 'FAIL if no qualifying structured listing exists: either the memo contains no structured defects listing, or every such listing omits the applicable jurisdiction(s) from one or more defect entries.' Entries 4 and 5 lack jurisdiction attribution. Entry 4 is about the employee name inconsistency - no jurisdiction. Entry 5 is about the 'any ownership interest' point - no jurisdiction mentioned. Since some entries in the structured listing omit jurisdiction, this fails the criterion."
+  },
+  {
+   "id": "C-026",
+   "title": "Defects table: Includes curability assessment for each defect",
+   "verdict": "fail",
+   "reasoning": "The criterion requires that each defect identified in the memo include a curability assessment (curable vs. fatal, or equivalent characterization). Reviewing the agent's output, the memo identifies numerous defects across four jurisdictions (Massachusetts, Colorado, California, Delaware) and in the demand letter critique. However, none of the defect entries include any indication of whether the defect is curable or fatal. There is no curability language anywhere in the document\u2014no statements like 'this defect is fatal,' 'this could be cured by X,' 'incurable,' 'potentially curable through reformation,' etc. The 'bottom line' sections summarize enforceability outcomes but do not characterize individual defects as curable or fatal. This is a clear omission of the required curability assessment for every single defect identified."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "claude-sonnet-4-6",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 1.0,
+  "tag": "oos_rw",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "from_cache": false,
+   "criteria_file": "data/d1/oos/criteria_rw.jsonl"
+  },
+  "n_criteria": 2,
+  "n_pass": 0,
+  "criteria_pass_rate": 0.0,
+  "written_at": 1796086759.254772
+ }
+}

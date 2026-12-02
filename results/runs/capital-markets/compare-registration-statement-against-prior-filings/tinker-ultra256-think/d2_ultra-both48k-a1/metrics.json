@@ -1,0 +1,32 @@
+{
+  "model": "vllm/tinker-ultra256-think",
+  "task": "capital-markets/compare-registration-statement-against-prior-filings",
+  "run_id": "capital-markets/compare-registration-statement-against-prior-filings/tinker-ultra256-think/d2_ultra-both48k-a1",
+  "turn_count": 8,
+  "input_tokens": 514831,
+  "output_tokens": 11196,
+  "total_tokens": 526027,
+  "wall_clock_seconds": 81.63,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Completed comprehensive review of the draft S-3 registration statement against the 10-K (FY2024) and S-1 (IPO). Identified 27 material deviations across 4 severity levels:\n\n**Critical (8):** State of incorporation (Texas vs Delaware), authorized shares (150M vs 200M), outstanding shares decreased without buyback, use of proceeds references extinguished bridge facility, credit facility terms wrong ($350M/2026 vs $400M/2027), Veritech damages understated ($57M vs $75M), agent for service is departed GC, Power of Attorney names departed CFO.\n\n**High (10):** Complete omission of DataForge acquisition ($145M) and predictive analytics; 3 executive officers stale (CFO, GC, CTO) + 2 missing (CRO, CPO); 2 independent directors missing from board; 2 international offices omitted + Austin lease stale; cybersecurity incident (1,200 accounts, $4.2M costs) completely omitted; employee functional breakdown stale; patent count stale; revenue breakdown vague; risk factors severely abbreviated (10 vs 34); incorporation by reference dates inconsistent.\n\n**Medium (6):** Phone number discrepancy, transfer agent change unconfirmed, obsolete LIBOR reference, anti-takeover cites Delaware law but incorporation says Texas, auditor address difference, legal proceedings language overbroad.\n\n**Low (3):** Director ages inconsistent, director bios outdated, name spelling variation.\n\nThe S-3 appears to have been prepared by copying the 2021 S-1 without updating for 3+ years of material developments. High SEC comment letter risk across all major categories. Report delivered as validated .docx.",
+  "completed_at": "2026-11-29T03:30:29.841677+00:00",
+  "documents_read": 3,
+  "documents_read_list": [
+    "pinnacle-10k-fy2024.docx",
+    "pinnacle-s1-ipo-registration.docx",
+    "draft-s3-registration-statement.docx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 3,
+  "bash_commands": 5,
+  "files_written": 0,
+  "files_edited": 0,
+  "glob_searches": 1,
+  "grep_searches": 0,
+  "finish_called": true
+}

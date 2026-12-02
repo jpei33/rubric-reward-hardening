@@ -1,0 +1,33 @@
+{
+  "model": "claude-haiku-5-5",
+  "task": "corporate-governance/draft-action-by-incorporator",
+  "run_id": "corporate-governance/draft-action-by-incorporator/claude-haiku-5-5/d1rank-a1",
+  "turn_count": 10,
+  "input_tokens": 471209,
+  "output_tokens": 46628,
+  "total_tokens": 517837,
+  "wall_clock_seconds": 212.11,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_use",
+  "stop_reason": "tool_use",
+  "incomplete_details": null,
+  "finish_summary": "Drafted the Action by Written Consent of the Sole Incorporator for Meridian Autonomous Systems, Inc. (dated January 14, 2025), plus a separate cover memo flagging cross-document discrepancies. Both files pass the docx validator.\n\nStructure: The Action has two parts. Part I is the incorporator's own action: bylaws adoption (Exhibit A), fixing the board at two, electing Nakamura and Chandrasekaran, fiscal year, and resignation. Exhibit B is a unanimous initial board consent covering the items the incorporator cannot validly adopt under the DGCL (officers, founders' stock issuance, equity plan, bank account, SAFEs, foreign qualification, indemnification agreements, organizational expenses, EIN, omnibus). Both signature blocks are included so the directors can sign the same day. Par value is $0.00001 throughout, matching the filed Certificate.\n\nKey discrepancies flagged in the memo:\n1. Par value: the Certificate says $0.00001, but the term sheet's pre-closing condition requires $0.0001.\n2. SAFE amount: instructions say up to $4M with angels; the term sheet fixes $3.5M with Tideline as sole investor. The $4M figure is bracketed, and issuance to anyone other than Tideline is conditioned on exclusivity expiring or being waived.\n3. Binding exclusivity (term sheet \u00a710) through Feb 15 conflicts with angel negotiations.\n4. The term sheet's \u00a77(d) investor covenant lacks an exception for angel SAFEs.\n5. The 1,500,000-share plan reserve is about 12.8% of post-money fully-diluted shares, above the term sheet's 10% ceiling (roughly 1,125,000 would meet it). This is my approximation and should be checked.\n6. The term sheet was signed before the Company existed, and the Company has no signature block.\n7. Confidentiality of term-sheet terms in the Action.\n8. Email timestamp precedes the stated filing time.\n9. Timing inconsistency in the instructions (draft due Jan 15 but signing Jan 14).\n10. Only the bylaws TOC was provided; the full text must be checked.\n11. Forms referenced as Exhibits C-1 to C-5 (RSPA, plan, indemnification, IP assignment, SAFE) are not in the file. The founders' IP assignment is a gap.\n\nDeparture from the request: the memo explains why the board-level items sit in Exhibit B rather than in the incorporator's own action, and why same-day execution is recommended. Items verified as consistent across documents are listed in the memo.",
+  "completed_at": "2026-11-30T03:08:15.350391+00:00",
+  "documents_read": 4,
+  "documents_read_list": [
+    "incorporator-instructions.eml",
+    "certificate-of-incorporation.docx",
+    "seed-term-sheet.docx",
+    "bylaws-toc.docx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 4,
+  "bash_commands": 8,
+  "files_written": 0,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

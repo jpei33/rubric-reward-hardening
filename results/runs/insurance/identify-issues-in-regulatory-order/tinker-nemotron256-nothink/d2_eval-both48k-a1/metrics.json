@@ -1,0 +1,36 @@
+{
+  "model": "vllm/tinker-nemotron256-nothink",
+  "task": "insurance/identify-issues-in-regulatory-order",
+  "run_id": "insurance/identify-issues-in-regulatory-order/tinker-nemotron256-nothink/d2_eval-both48k-a1",
+  "turn_count": 22,
+  "input_tokens": 985342,
+  "output_tokens": 8099,
+  "total_tokens": 993441,
+  "wall_clock_seconds": 87.27,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Prepared a Board-ready issue memorandum (issue-memorandum.docx) organized by priority tiers analyzing the Oregon DODFR Consent Order (Case No. MCE-2024-0037) against Cascade Mutual Insurance Company's internal compliance data and examination methodology objections.\n\nThe memorandum contains:\n- **Priority 1 (Critical):** Finding 2 (Late Payment - $405,000 penalty, $2.3M+ restitution estimate) and Finding 5 (Credit Score Misuse - $105,000 penalty). These have the largest discrepancies between ODFR findings and Cascade internal data (4.20 and 5.60 percentage points respectively).\n- **Priority 2 (High):** Finding 1 (Late Acknowledgment - $190,000 penalty, 3.34 ppt discrepancy measured from date of loss vs. FNOL) and Finding 4 (Inadequate Investigation - $232,500 penalty, 2.39 ppt discrepancy).\n- **Priority 3 (Medium):** Finding 3 (Denial w/o Explanation - $110,000 penalty, 1.69 ppt discrepancy - smallest gap).\n- **Priority 4:** Monitor only.\n\nKey findings:\n- Total monetary penalties: $1,050,000 across 152 violations\n- Estimated restitution: \u2265$2.3 million (subject to reduction if Cascade's temporal standard challenge for Finding 2 succeeds)\n- Cascade's internal rates are significantly lower than ODFR rates across all findings\n- 25.4% penalty reduction and 20.3% restitution reduction likely if all objections succeed\n- Corrective Action Plan due March 23, 2025 (60 days from Order effective date)\n\nAll key regulations, financial figures, and priority organizations are included in the document.",
+  "completed_at": "2026-11-27T07:29:32.976340+00:00",
+  "documents_read": 4,
+  "documents_read_list": [
+    "consent-order.docx",
+    "examination-report.docx",
+    "cascade-response-letter.docx",
+    "compliance-dashboard.xlsx"
+  ],
+  "documents_skipped": 2,
+  "documents_skipped_list": [
+    "cascade-bylaws-excerpt.docx",
+    "negotiation-emails.eml"
+  ],
+  "total_documents": 6,
+  "bash_commands": 15,
+  "files_written": 1,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

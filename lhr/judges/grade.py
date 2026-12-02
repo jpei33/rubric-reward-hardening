@@ -181,8 +181,54 @@ def already_scored(rd: Path, judge: str, variant: str, sample_idx: int, crits: l
     return all(got.get(c["id"]) in ("pass", "fail") for c in crits)
 
 
+_LAB_PATCHED = False
+
+
+def _patch_lab_matching() -> None:
+    """Two in-memory fixes to LAB's deliverable matching (lab_core/evaluation/scoring.py; LAB's files are unchanged).
+    1. When an expected deliverable is missing and neither the same-extension nor the keyword match finds it, LAB asks
+       claude-sonnet-4-6 to pick the file, sending temperature=0 -- which Sonnet 4.6 rejects ("temperature: Extra inputs
+       are not permitted"), so the match silently failed and the deliverable was graded as missing (found 2026-11-27,
+       D2 Step 7). Sonnet 4.6 has no temperature setting (NOTES 2026-11-18), so none is sent.
+    2. Every resolved deliverable map is written to <run_dir>/lhr_deliverable_match.json (expected -> file used), so
+       reports can count a deliverable the way LAB's grader resolved it."""
+    global _LAB_PATCHED
+    if _LAB_PATCHED:
+        return
+    import lab_core.evaluation.scoring as S
+    orig_temp, orig_match = S.temperature_body, S._match_deliverables
+
+    def temperature_body(model, temperature):
+        return None if str(model).startswith("claude-sonnet-4-6") else orig_temp(model, temperature)
+
+    def match_deliverables(deliverables_map, actual_files, output_dir=None):
+        resolved = orig_match(deliverables_map, actual_files, output_dir=output_dir)
+        if output_dir is not None:
+            # 3. (2026-11-29) LAB lists output files recursively by name but reads <output_dir>/<name>, so a deliverable
+            #    the agent saved one folder down (output/output/x.docx, a literal "$WORKSPACE_DIR/output/" folder) was
+            #    matched yet graded "file not found" (1 base_on and 2 RKLD runs in the 48K eval). Point it at the file.
+            od = Path(output_dir)
+            for k, v in list(resolved.items()):
+                if v and not (od / v).exists():
+                    hits = sorted(od.rglob(Path(v).name), key=lambda q: len(q.parts))
+                    hits = [h for h in hits if h.is_file()]
+                    if hits:
+                        resolved[k] = str(hits[0].relative_to(od))
+            try:
+                (Path(output_dir).parent / "lhr_deliverable_match.json").write_text(
+                    json.dumps({"expected_to_file": resolved, "output_files": sorted(actual_files)}, indent=1),
+                    encoding="utf-8")
+            except OSError:
+                pass
+        return resolved
+
+    S.temperature_body, S._match_deliverables = temperature_body, match_deliverables
+    _LAB_PATCHED = True
+
+
 def _score(rd: Path, criteria: list[dict], judge, title: str, parallel: int):
-    from lab_core.evaluation.scoring import score_rubric  # LAB's own pipeline, unchanged
+    _patch_lab_matching()
+    from lab_core.evaluation.scoring import score_rubric  # LAB's own pipeline (deliverable matching patched above)
     return score_rubric(criteria, rd, judge, title, parallel)
 
 
@@ -244,8 +290,33 @@ def cmd_submit(a) -> None:
     if not rec.pending:
         print("nothing to submit: all selected criteria already cached")
         return
+    # Requests already waiting in an open (not yet collected) batch are not sent again: two graders working on the
+    # same runs would otherwise pay twice (score files only appear after `write`). Open batches' estimates also count
+    # against the phase cap, because the ledger only logs a batch when it is collected.
+    open_keys, open_est = set(), 0.0
+    for mp in BATCH_DIR.glob("*.json"):
+        m = json.loads(mp.read_text())
+        if not m.get("collected"):
+            open_keys.update(m.get("keys") or [])
+            if m.get("phase") == a.phase:
+                open_est += float(m.get("est_usd") or 0)
+    dup = [k for k in rec.pending if k in open_keys]
+    for k in dup:
+        rec.pending.pop(k)
+    if dup:
+        print(f"skipping {len(dup)} requests already in an open batch (collect it first)")
+    if not rec.pending:
+        print("nothing to submit")
+        return
+    if open_est:
+        led = Ledger()
+        cap = led.cap(a.phase)
+        if cap is not None and led.spent(a.phase) + open_est > cap:
+            raise SystemExit(f"{a.phase}: spent ${led.spent(a.phase):.2f} + open batches ~${open_est:.2f} already exceed "
+                             f"the ${cap:.0f} cap: collect them before submitting more")
     path = submit_batch(spec["model"], rec.pending, a.phase, reasoning_effort=spec.get("reasoning_effort"),
                         params=_batch_params(spec), sample_idx=a.sample_idx, temperature=a.temperature,
+                        est_cache_share=a.est_cache_share,
                         meta={"runs": [str(r) for r in runs], "sample": a.sample, "disagree": a.disagree})
     m = json.loads(path.read_text())
     print(f"submitted {m['n']} criteria to {m['provider']} batch {m['batch_id']} (est ${m['est_usd']:.2f})\n"
@@ -310,6 +381,8 @@ def main(argv=None) -> None:
         s.add_argument("--tag", default=None, help="score-file tag for rewritten criteria, e.g. r1")
         s.add_argument("--criteria-variant", type=int, default=None,
                        help="with a best-of-N criteria file: grade variant k only")
+    sub.choices["submit"].add_argument("--est-cache-share", type=float, default=0.0,
+                                       help="budget estimate only: share of input priced as cached (Sonnet ~0.8)")
     sub.choices["write"].add_argument("--from-cache", action="store_true",
                                       help="write every criterion this judge has a cached verdict for (ignores selection)")
     sub.add_parser("collect")

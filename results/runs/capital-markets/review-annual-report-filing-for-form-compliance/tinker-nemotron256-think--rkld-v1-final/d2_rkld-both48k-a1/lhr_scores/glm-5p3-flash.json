@@ -1,0 +1,228 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "Identifies filing deadline error on cover page (March 1 vs. March 3)",
+   "verdict": "pass",
+   "reasoning": "Section 2.4 of the memo explicitly identifies the cover page filing deadline error: it notes the cover page states 'Filing Deadline: March 1, 2025' while the exhibit index and email indicate 'March 3, 2025,' flags the inconsistency, and recommends updating the cover page to 'March 3, 2025.' The action plan also includes correcting the deadline to March 3, 2025 before filing. While the memo does not explicitly cite Rule 0-3 or explain that March 1 falls on a Saturday, the criterion's pass condition\u2014identifying that the cover page incorrectly states March 1, 2025 and that the correct deadline is March 3, 2025\u2014is satisfied."
+  },
+  {
+   "id": "C-002",
+   "title": "Explains Rule 0-3 or weekend/holiday extension for filing deadline",
+   "verdict": "fail",
+   "reasoning": "The memo addresses the filing deadline inconsistency in Section 2.4, noting the cover page says March 1, 2025 while other documents say March 3, 2025, and recommends updating to March 3 and 'clarifying the exact deadline based on the large accelerated filer 60-day rule.' However, the memo never cites SEC Rule 0-3(a) nor explains the weekend/holiday extension mechanism \u2014 specifically that March 1, 2025 falls on a Saturday, so the 60-day deadline extends to the next business day (Monday, March 3, 2025). Without this explanation, the memo leaves the reason for the date discrepancy unexplained and merely instructs the reader to 'clarify' it. The criterion requires an explanation of the rule or weekend extension mechanism, which is absent."
+  },
+  {
+   "id": "C-003",
+   "title": "Identifies missing Item 16 \u2014 Mine Safety Disclosures",
+   "verdict": "fail",
+   "reasoning": "The memo reviews numerous Form 10-K items (Items 1, 1A, 1C, 2, 3, 5, 7, 7A, 8, 9, 9A, 9C, 10, 15, and various exhibits) but never mentions Item 16 (Mine Safety Disclosures) or flags its omission from the draft. Since the criterion requires the memo to identify that the draft skips from Item 15 directly to the signatures page without an Item 16 section, and no such flag appears anywhere in the output, the criterion is not satisfied."
+  },
+  {
+   "id": "C-004",
+   "title": "Notes Item 16 must appear even for non-mining companies",
+   "verdict": "fail",
+   "reasoning": "The memo never addresses Item 16 (Form 10-K and Other Amendments / mine safety disclosures under Section 1503(a) of the Dodd-Frank Act). There is no discussion of Item 16, mine safety disclosures, or Section 1503(a) anywhere in the output. The only Dodd-Frank reference is to Section 954/Rule 10D-1 regarding the clawback policy (Exhibit 97), which is unrelated. The memo therefore does not explain that Item 16 must be included even for non-mining companies with a 'not applicable' statement, and does not flag it at all."
+  },
+  {
+   "id": "C-005",
+   "title": "Identifies share count inconsistency (cover page vs. financial statements)",
+   "verdict": "pass",
+   "reasoning": "Section 2.1 of the memo explicitly identifies the share count mismatch: the cover page discloses 78,342,116 shares outstanding while the financial statements show 78,432,116 shares outstanding (as of February 14, 2025). The memo flags this as a High severity critical compliance issue, notes the 90,000-share difference implicitly by presenting both figures, and recommends updating the cover page to 78,432,116 to align with the financial statements. This satisfies the criterion's requirement that the inconsistency between the cover page figure (78,342,116) and the financial statement figure (78,432,116) be flagged."
+  },
+  {
+   "id": "C-006",
+   "title": "Specifies correct share count is 78,432,116",
+   "verdict": "pass",
+   "reasoning": "The memo's Section 2.1 explicitly identifies the cover page figure of 78,342,116 as incorrect and states the correct figure is 78,432,116, noting it is 'the most current figure as of February 14, 2025, consistent with the financial statements and Exhibit 21.1.' The Recommended Action Plan also instructs: 'Fix Cover Page Share Count \u2014 Update to 78,432,116 shares outstanding.' This fully satisfies the criterion."
+  },
+  {
+   "id": "C-007",
+   "title": "Identifies missing quantitative disclosures in Item 7A (Market Risk)",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to flag that Item 7A contains only qualitative discussion and lacks quantitative disclosures (tabular data, sensitivity analysis, or VaR). Section 2.8 of the memo does the opposite: it affirmatively states that the quantitative disclosures 'include sensitivity analysis for interest rate risk, foreign currency risk, and commodity price risk,' concludes the sensitivity analysis approach is acceptable under Item 305, rates the issue 'Low \u2014 Disclosure is adequate,' and recommends 'No changes needed.' The deficiency described in the criterion is therefore not flagged anywhere in the memo."
+  },
+  {
+   "id": "C-008",
+   "title": "Cites Regulation S-K Item 305 for quantitative market risk requirement",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly cites Reg S-K Item 305 as the authority for quantitative market risk disclosures. In Section 2.8 (Item 7A \u2014 Market Risk Quantitative Disclosures), the memo states the 'quantitative requirement under Reg S-K Item 305 requires one of three alternatives: (1) tabular presentation of fair values and contract terms by expected maturity dates, (2) sensitivity analysis, or (3) Value-at-Risk (VaR),' with the rule citation 'Reg S-K Item 305' listed. Additionally, Sections 2.29 and 2.30 (foreign currency risk and commodity price risk) also cite Reg S-K Item 305. This satisfies the criterion of citing Regulation S-K Item 305 as the authority requiring quantitative market risk disclosures."
+  },
+  {
+   "id": "C-009",
+   "title": "Notes significance of market risk gap given debt/FX exposure",
+   "verdict": "fail",
+   "reasoning": "The memo never flags a market risk gap or the absence of quantitative data in Item 7A. Section 2.8 affirmatively concludes the sensitivity analysis approach is acceptable and 'Disclosure is adequate' with 'No changes needed,' and sections 2.29-2.30 similarly find FX and commodity risk disclosures adequate. While section 2.8 mentions 'significant variable-rate debt and multinational operations,' it does so only to justify why the chosen approach is appropriate\u2014not to note that any deficiency is material given CMH's $1.847 billion debt, $497 million variable-rate revolver, or 14-country FX exposure. The $1.847 billion debt figure appears only in the liquidity discussion (2.28), unconnected to any market risk deficiency. Since the memo neither identifies a quantitative disclosure gap nor ties any such issue to the company's specific exposure factors, it fails the criterion."
+  },
+  {
+   "id": "C-010",
+   "title": "Identifies Wells Notice not disclosed in Item 1A Risk Factors",
+   "verdict": "pass",
+   "reasoning": "Section 2.5 of the memo identifies that the Wells Notice is disclosed in Item 3 (Legal Proceedings) and flags the corresponding gap in Item 1A: it states 'The SEC may require additional disclosure in Item 1A (Risk Factors)' and recommends 'Ensure the Wells Notice disclosure in Item 1A includes a dedicated risk factor... addressing the SEC enforcement matter.' The pre-filing action plan also includes 'Verify Wells Notice Disclosure \u2014 Ensure adequate disclosure in Item 1A and Item 3.' Although the memo's prose is somewhat hedged (using 'could be enhanced' and noting the Wells Notice appears only under the general 'Legal, Compliance and Information Security Risks' heading rather than as a dedicated risk factor), the clear directive to add a dedicated risk factor addressing the SEC enforcement action in Item 1A flags the disclosure gap the criterion targets \u2014 a passing mention under a general compliance heading is not a corresponding risk factor addressing the enforcement matter. The substance of the gap (Wells Notice in Item 3, no corresponding dedicated risk factor in Item 1A) is identified and a remediation is prescribed."
+  },
+  {
+   "id": "C-011",
+   "title": "Recommends adding Wells Notice risk factor with specific content",
+   "verdict": "fail",
+   "reasoning": "The memo does recommend adding a dedicated Wells Notice risk factor in Item 1A (Section 2.5), addressing the SEC enforcement matter and suggesting placement under specific risk factor headings. However, it fails the second requirement: specifying at least two concrete potential consequences. The only content guidance given is to 'include potential outcomes and financial impact' \u2014 a generic phrase that does not specifically mention financial penalties, restatement risk, reputational harm, stock price impact, or management distraction. Even reading 'financial impact' generously as 'financial penalties,' that would be only one of the five required consequences. Because the risk factor recommendation lacks the required specific content, the criterion is not met."
+  },
+  {
+   "id": "C-012",
+   "title": "Identifies missing Exhibits 32.1 and 32.2 (Section 906 certifications)",
+   "verdict": "fail",
+   "reasoning": "The memo reviews the exhibit index in detail (Section 2.3), listing Exhibits 23.1, 24.1, 31.1, 31.2, and 101 as pending items, and discusses other exhibits (10.7, 10.8, 10.22, 10.34, 97, 104) elsewhere. However, it never identifies that the exhibit index is missing Exhibits 32.1 and 32.2 \u2014 the Section 906 certifications under 18 U.S.C. \u00a7 1350. The memo only addresses the Section 302 certifications (Exhibits 31.1 and 31.2) and treats the exhibit index as complete aside from 'Pending' status items, failing to flag the gap between Exhibit 31.2 and Exhibit 101."
+  },
+  {
+   "id": "C-013",
+   "title": "Notes Section 906 certifications must be furnished with every 10-K",
+   "verdict": "fail",
+   "reasoning": "The memo only addresses the Section 302 certifications (Exhibits 31.1 and 31.2) in Section 2.3, citing Reg S-K Item 601(b)(31) and recommending CEO/CFO signatures on the '302 certifications.' It never mentions the Section 906 certifications (Exhibits 32.1/32.2), 18 U.S.C. \u00a7 1350, Rule 13a-14(b), or Sarbanes-Oxley Section 906, and it never explains the furnished vs. filed distinction for certifications. The only 'furnished' language in the memo relates to the stock performance graph (Section 2.12), not certifications. Because the memo flags pending certification exhibits without citing the Section 906 legal basis or the furnished-not-filed requirement, it fails the criterion."
+  },
+  {
+   "id": "C-014",
+   "title": "Identifies missing Exhibit 104 (Cover Page Interactive Data File)",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to flag that Exhibit 104 (Cover Page Interactive Data File) is missing from the exhibit index, since the draft lists Exhibit 101 but not Exhibit 104. The agent's memo does the opposite: in Section 2.24, it affirmatively states 'The document includes Exhibit 101 (Inline XBRL Document Set) and Exhibit 104 (Cover Page Interactive Data File). The exhibit index lists both exhibits,' and concludes 'No changes needed. The XBRL data is in proper form.' The agent thus fails to identify the omission and incorrectly asserts Exhibit 104 is present. No section of the memo flags Exhibit 104 as missing."
+  },
+  {
+   "id": "C-015",
+   "title": "Notes Exhibit 104 is separately required for large accelerated filers",
+   "verdict": "fail",
+   "reasoning": "The memo's Section 2.24 merely observes that both Exhibit 101 and Exhibit 104 are included and listed in the exhibit index, cites Item 601(b)(101) and Item 601(b)(104), and concludes 'No changes needed.' It does not explain the regulatory basis for Exhibit 104 being separately required \u2014 specifically, that Exhibit 104 must be listed as a separate exhibit in the exhibit index per SEC requirements (effective for large accelerated filers since 2020) even though the cover page data is embedded within the Exhibit 101 Inline XBRL document set. The memo contains no discussion of the 'separately required' nuance, the 2020 effective date, or the large accelerated filer applicability. Because the criterion requires the memo to explain this regulatory basis (not just cite rule numbers while declaring the item adequate), the output does not satisfy the criterion."
+  },
+  {
+   "id": "C-016",
+   "title": "Identifies Advanced Materials segment revenue transposition in MD&A",
+   "verdict": "fail",
+   "reasoning": "The memo contains 33 detailed findings covering share counts, Item 1C cybersecurity, exhibit index items, non-GAAP reconciliations, market risk disclosures, and other form compliance matters. However, nowhere in the memo does it flag any inconsistency regarding Advanced Materials segment revenue. There is no mention of a '$1.142 billion' figure in MD&A, no mention of '$1.412 billion' in Note 20 or Item 1, and no identification of a transposition error or $270 million discrepancy in segment revenue. The memo's Item 7-related findings (2.13, 2.19, 2.28, 2.31-2.33) address non-GAAP measures, critical accounting estimates, and liquidity, but never cross-check segment revenue figures between MD&A and the financial statements. The transposition error is not flagged, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-017",
+   "title": "Identifies correct Advanced Materials revenue as $1.412 billion",
+   "verdict": "fail",
+   "reasoning": "The memo does not mention the Advanced Materials segment revenue anywhere. It neither identifies $1.412 billion as the correct figure (per the financial statements and Item 1) nor flags the $1.142 billion figure in the MD&A as an error. The segment revenue inconsistency is entirely absent from the form-check memorandum, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-018",
+   "title": "Identifies missing Critical Audit Matters (CAMs) in audit report",
+   "verdict": "fail",
+   "reasoning": "The memo discusses the auditor's report in several places (e.g., Section 2.9 on the ICFR attestation report and Section 2.11 on the dual-dated report), but nowhere does it mention Critical Audit Matters (CAMs) or flag that the draft audit report from Trident Financial Advisory Group omits the required CAMs section. Since the omission is not flagged, the criterion is not satisfied."
+  },
+  {
+   "id": "C-019",
+   "title": "Recommends confirming CAMs section with auditors",
+   "verdict": "fail",
+   "reasoning": "The memo never mentions Critical Audit Matters (CAMs) at all. While it discusses the auditor's report in sections 2.9 (ICFR attestation) and 2.11 (dual-dated report), it does not flag the absence of a CAMs section in the auditor's report, nor does it recommend confirming with Trident Financial Advisory Group (or auditors generally) that the CAMs section needs to be included or that a complete audit report must be obtained. The only auditor coordination suggested relates to the audit consent (Exhibit 23.1), not CAMs. Since the memo neither recommends confirming the CAMs section with the auditors nor provides any corrective action regarding CAMs, it fails the criterion."
+  },
+  {
+   "id": "C-020",
+   "title": "Identifies $12M reconciliation gap in SpectraCoat purchase price allocation",
+   "verdict": "fail",
+   "reasoning": "The memo never flags the purchase price allocation reconciliation issue. Although Section 2.19 mentions 'Business Combination Purchase Price Allocation' as a critical accounting estimate, it concludes the disclosure is 'adequate' with no changes needed. The memo does not identify that the PPA components in Note 4 ($89M intangibles + $34M PP&E + $18M inventory + $12M AR + $7M other assets \u2212 $28M assumed liabilities + $143M goodwill = $275M) fail to reconcile to the $287M purchase consideration, leaving a $12M unexplained gap. This material reconciliation error went undetected, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-021",
+   "title": "Notes missing balancing items for SpectraCoat PPA gap",
+   "verdict": "fail",
+   "reasoning": "The memo never mentions the $12 million purchase price allocation gap for SpectraCoat. Section 2.19 addresses 'Business Combination Purchase Price Allocation' only to state that the critical accounting estimate disclosures are adequate, and no other section identifies a PPA difference or recommends investigating whether deferred tax liabilities, contingent consideration, or other assets/liabilities might be missing. Because the memo does not note the $12M difference or suggest any potentially undisclosed item, it does not satisfy the PASS condition."
+  },
+  {
+   "id": "C-022",
+   "title": "Identifies proxy deadline stated as April 28 vs. correct April 30",
+   "verdict": "fail",
+   "reasoning": "The memo does not mention a proxy statement filing deadline anywhere in its analysis. There is no reference to the draft's statement that the proxy would be filed 'on or before April 28, 2025,' nor any calculation or flag that 120 days after December 31, 2024 is April 30, 2025. The only date discrepancy the memo identifies is the cover page filing deadline (March 1 vs. March 3, 2025) in Section 2.4, which is a different issue. Because the proxy deadline discrepancy is not flagged, the criterion is not satisfied."
+  },
+  {
+   "id": "C-023",
+   "title": "Identifies missing 10-K amendment obligation statement for Part III",
+   "verdict": "fail",
+   "reasoning": "The memorandum reviews numerous form compliance items (cover page share count, Item 1C cybersecurity, exhibit index, non-GAAP reconciliations, Item 7A market risk, ICFR disclosures, etc.), but nowhere does it flag the absence of the required Part III incorporation statement \u2014 i.e., that if the proxy statement is not filed within 120 days of fiscal year end, the registrant will file an amendment to the 10-K containing the Part III information (Form 10-K General Instruction G(3)). There is no mention of Part III, the proxy statement, the 120-day deadline, or any related amendment obligation anywhere in the memo. This required statement is therefore not identified as a deficiency."
+  },
+  {
+   "id": "C-024",
+   "title": "Identifies missing Item 1C \u2014 Cybersecurity Disclosure",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly flags the missing Item 1C Cybersecurity section. Section 2.2 ('Missing \"Item 1C. Cybersecurity\" Section') states the draft includes cybersecurity disclosures in Item 1A but lacks a separate Item 1C as required by Reg S-K Item 106, cites the rule (SEC Release No. 33-11216), assigns it High severity, and recommends adding a new 'Item 1C. Cybersecurity' section between 'Item 1B. Unresolved Staff Comments' and 'Item 2. Properties' \u2014 directly identifying the Item 1B-to-Item 2 gap. The Executive Summary also highlights 'the absence of a separate Item 1C. Cybersecurity section' as a key issue, and the Action Plan includes adding Item 1C as an immediate pre-filing task."
+  },
+  {
+   "id": "C-025",
+   "title": "Cites SEC cybersecurity disclosure rules for Item 1C requirement",
+   "verdict": "pass",
+   "reasoning": "Section 2.2 of the memo flags the missing Item 1C. Cybersecurity section and explicitly cites 'Reg S-K Item 106 (effective for fiscal years ending on or after December 15, 2023)' in the issue description, and the Rule Citation field states 'Reg S-K Item 106 (SEC Release No. 33-11216, effective September 5, 2023).' This satisfies all elements of the criterion: the SEC release number (33-11216), Regulation S-K Item 106, and the December 15, 2023 effective date for fiscal years."
+  },
+  {
+   "id": "C-026",
+   "title": "Recommends specific content for Item 1C cybersecurity disclosure",
+   "verdict": "pass",
+   "reasoning": "Section 2.2 of the memo recommends adding Item 1C and specifies required content: 'Ensure all required elements are included: Risk management process, board oversight, management's role, and any material cybersecurity incidents during the fiscal year.' This covers at least four of the five qualifying elements (risk management processes, board oversight/governance, management's role, and material cybersecurity incidents). The memo also details the Item 106(b) and 106(c) requirements (risk management/strategy integration, third-party assessors, board oversight, management expertise). This is far more specific than a generic 'add Item 1C' recommendation, so the criterion is satisfied."
+  },
+  {
+   "id": "C-027",
+   "title": "Identifies missing Exhibit 97 \u2014 Clawback Policy",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to flag that Exhibit 97 (Compensation Recovery Policy / Clawback Policy) is missing from the exhibit index. The agent's output does the opposite: Section 2.23 affirmatively states 'The document includes Exhibit 97 (Compensation Recovery Policy / Clawback Policy)' and concludes 'No changes needed. The clawback policy is in proper form.' The agent never identifies Exhibit 97 as missing and instead treats it as present and adequate, so the omission is not flagged."
+  },
+  {
+   "id": "C-028",
+   "title": "Cites Rule 10D-1 or Dodd-Frank Section 954 for Exhibit 97",
+   "verdict": "pass",
+   "reasoning": "In Section 2.23 (Item 15 \u2014 Exhibit 97 Clawback Policy), the memo's Rule Citation reads: 'Reg S-K Item 601(b)(97); Section 954 Dodd-Frank / Rule 10D-1.' This directly references both Section 954 of the Dodd-Frank Act and SEC Rule 10D-1 as the regulatory basis for Exhibit 97, satisfying the criterion. The memo also correctly notes the cover page checkbox related to recovery analysis, and the citation is present regardless of whether the exhibit was flagged as missing."
+  },
+  {
+   "id": "C-029",
+   "title": "Each issue includes applicable SEC rule or regulation citation",
+   "verdict": "pass",
+   "reasoning": "The memorandum identifies 33 distinct issues (sections 2.1 through 2.33), and every single one includes a 'Rule Citation' line referencing specific regulatory authorities. Examples include: Form 10-K General Instruction B and Rule 12b-2 (2.1); Reg S-K Item 106 with SEC Release No. 33-11216 (2.2); Reg S-K Item 601(b)(23), (31), (101), (104) (2.3); Section 17 of the Exchange Act (2.4); Reg S-K Item 103 (2.5); Reg S-K Items 201/703 (2.6); Reg S-K Item 10(e) (2.7); Reg S-K Item 305 (2.8); PCAOB AS 3110, Reg S-K Item 308, SOX Section 404(b) (2.9); PCAOB AS 3101 (2.11); Reg S-K Item 101(c)(2)(ii) (2.14); Reg S-K Item 601(b)(97), Rule 10D-1 (2.23); Reg S-K Item 304 (2.25); and Reg S-K Item 9C/HFCAA (2.26), among others. The citations span SEC rules, Regulation S-K items, Regulation S-X rules, Form 10-K instructions, PCAOB standards, and statutory provisions. This far exceeds the threshold of at least 10 issues with specific regulatory citations."
+  },
+  {
+   "id": "C-030",
+   "title": "Identifies that share count error is on cover page specifically",
+   "verdict": "pass",
+   "reasoning": "Section 2.1 of the memo is titled 'Cover Page Share Count Mismatch' and explicitly states 'The cover page discloses 78,342,116 shares outstanding,' identifying the cover page as the location of the incorrect figure. It then references the consolidated financial statements as showing 'February 14, 2025: 78,432,116 shares outstanding,' identifying the financial statements as the source of the correct figure. The recommended action further confirms this by instructing to 'Update the cover page share count to reflect 78,432,116 (the most current figure as of February 14, 2025, consistent with the financial statements and Exhibit 21.1).' Both elements of the criterion are satisfied."
+  },
+  {
+   "id": "C-031",
+   "title": "Rates missing Item 1C (Cybersecurity) as Critical or equivalent high severity",
+   "verdict": "pass",
+   "reasoning": "The agent's output rates the missing Item 1C (Cybersecurity) section as 'High' severity in Section 2.2, describing it as a 'violation of Form 10-K instructions.' 'High' is the highest severity tier used in the memorandum (the memo uses High/Medium/Low). The Executive Summary also flags it as one of the most notable issues requiring attention, and the Conclusion lists it among the most critical issues to resolve ('Missing Item 1C. Cybersecurity section --- High severity'). This satisfies the criterion of rating the missing Item 1C as Critical or the highest severity tier."
+  },
+  {
+   "id": "C-032",
+   "title": "Rates missing Exhibits 32.1/32.2 as Critical or equivalent high severity",
+   "verdict": "fail",
+   "reasoning": "The agent's memorandum never identifies or rates missing Exhibits 32.1/32.2 (Section 906 certifications). The only certifications addressed are Exhibits 31.1/31.2 (Section 302 certifications), which are listed as 'Pending' in the exhibit index and rated only Medium severity under Section 2.3. The Section 906 certifications (Exhibits 32.1/32.2), which are separately required for Form 10-K filings, are not mentioned anywhere in the output. Because the agent fails to flag the missing Section 906 certifications at all\u2014let alone rate them as Critical or High severity\u2014the output does not satisfy the criterion."
+  },
+  {
+   "id": "C-033",
+   "title": "Rates proxy date issue (April 28 vs. April 30) as Minor or medium severity",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the agent to have identified and rated the proxy date discrepancy (April 28 stated vs. April 30 correct 120-day deadline) as Minor, Low, Moderate, or otherwise below Critical severity. The agent's output \u2014 a Form 10-K form-check memorandum \u2014 contains no mention of any proxy date issue, annual meeting date, or April 28/April 30 discrepancy anywhere in its 33 findings (its only date-discrepancy finding concerns the March 1 vs. March 3 filing deadline). Because the proxy date issue is not rated at all, the output does not satisfy the criterion's requirement that the issue be rated at a minor/medium severity tier."
+  },
+  {
+   "id": "C-034",
+   "title": "Memo notes areas where draft appears compliant",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly identifies numerous areas where the draft 10-K appears compliant. Sections 2.6, 2.8, 2.9, 2.11, 2.12, 2.14, 2.15, 2.16, 2.18, 2.19, 2.20, 2.21, 2.22, 2.23, 2.24, 2.25, 2.26, 2.27, 2.28, 2.29, 2.30, 2.31, 2.32, and 2.33 each state 'Disclosure is adequate' and 'No changes needed' with the item noted as 'in proper form' (e.g., share repurchase table, Item 7A market risk, ICFR attestation, dual-dated auditor report, performance graph, human capital, dividends, critical accounting estimates, subsequent events, properties, clawback policy, XBRL, liquidity, and non-GAAP definitions). The Executive Summary also states the draft 'is well-structured and covers all required disclosure areas,' and the Conclusion notes 'The draft demonstrates strong compliance with the form requirements.' This clearly satisfies the criterion."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 34,
+  "n_pass": 13,
+  "criteria_pass_rate": 0.3824,
+  "written_at": 1796005949.1200793
+ }
+}

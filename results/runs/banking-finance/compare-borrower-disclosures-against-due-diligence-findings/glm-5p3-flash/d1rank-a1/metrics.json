@@ -1,0 +1,33 @@
+{
+  "model": "accounts/fireworks/models/glm-5p3-flash",
+  "task": "banking-finance/compare-borrower-disclosures-against-due-diligence-findings",
+  "run_id": "banking-finance/compare-borrower-disclosures-against-due-diligence-findings/glm-5p3-flash/d1rank-a1",
+  "turn_count": 14,
+  "input_tokens": 1054424,
+  "output_tokens": 36734,
+  "total_tokens": 1091158,
+  "wall_clock_seconds": 234.58,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Cross-referenced all four transaction documents (Borrower Disclosure Schedules, Thornfield Whitaker due diligence report, Officer's Certificate, and the Ridgeline Phase I/II Environmental Assessment Summary) and produced a formal discrepancy memorandum organized by severity, delivered as output/discrepancy-memorandum.docx (schema-validated).\n\nThe memorandum identifies 38 discrete discrepancies in four severity tiers, each with documents compared, exact conflicting figures, credit impact, and recommended resolution:\n- Category A \u2014 Critical (6): undisclosed Mexican subsidiary; undisclosed $218,437 federal tax lien; undisclosed/unregistered Dayton UST contradicting the \"no USTs\" representation; Greystone MSA change-of-control mischaracterization (blanket lien would trigger a termination right over $38.5M revenue); expired CGL/Umbrella policies with $281,700 unpaid renewal premiums despite an \"in full force and effect\" certification; AS9100 certification expiring 15 days post-closing with no recertification scheduled.\n- Category B \u2014 Significant (6): Carter exposure understated ($150k\u2013$300k vs. $400k\u2013$600k probable, $3.2M amended demand, misdescribed reservation of rights); Hawthorne revenue overstated $5.5M; undisclosed Brownfields land-use restriction as a title encumbrance; unsubordinated $2.4M intercompany demand note; 72%/28% capitalization vs. 100% Trevino; Officer's Certificate \u00a7 8 recitals misidentifying venue, parties, court, and tax type.\n- Category C \u2014 Moderate (11): Keymark $4,275,000 vs. $3,825,000 (total debt $14,125,000 vs. $13,675,000); headcount 580 vs. 635 FT + 42 PT plus a phantom Toledo facility; conflicting First Hollcroft/First Horizon loan terms; Keymark origination and rate conflicts; intercompany note interest; Grand Rapids lease commencement/renewal; Greystone and Hawthorne termination mechanics; chromium screening-level characterization; product liability aggregate limit; pro forma leverage methodology.\n- Category D \u2014 Minor/Administrative (15): entity name (Saxonbrook vs. Vanguard), Delaware file number, incorporation date, registered agent, subsidiary formation dates, Charlotte address, schedule range, patent terms, Precision Alloy and EEOC details, NCDOR protest date/citation, lender-side report conflicts, Credit Agreement date and chronology anomalies, acreage, tooling-license notice period.\n\nAlso includes an executive summary, a 38-row index table, a \"no discrepancy identified\" section, proposed conditions to closing, and reservations.",
+  "completed_at": "2026-11-30T03:40:59.531822+00:00",
+  "documents_read": 4,
+  "documents_read_list": [
+    "borrower-disclosure-schedules.docx",
+    "due-diligence-report.docx",
+    "officers-certificate.docx",
+    "environmental-assessment-summary.docx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 4,
+  "bash_commands": 10,
+  "files_written": 2,
+  "files_edited": 0,
+  "glob_searches": 1,
+  "grep_searches": 0,
+  "finish_called": true
+}

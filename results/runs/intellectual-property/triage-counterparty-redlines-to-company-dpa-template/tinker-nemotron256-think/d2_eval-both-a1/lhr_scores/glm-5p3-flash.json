@@ -1,0 +1,324 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Identifies BIPA compliance gap for biometric data",
+   "verdict": "fail",
+   "reasoning": "The report mentions BIPA in Section 15.1 and in the Action Items, and recommends escalation to Senior Privacy Counsel given biometric data (fingerprint templates) processing. However, it does not identify the specific gap described in the criterion. The report treats BIPA as a conditional/reactive escalation trigger ('any counterparty redlines invoking state biometric laws must be analyzed for applicability and impact') rather than identifying that the DPA itself\u2014neither Pinnacle's template nor Saxonbrook's redline\u2014fails to address BIPA compliance despite covering biometric data. It never flags the absence of BIPA provisions as a gap or missing provision, and it does not recommend that Pinnacle proactively raise BIPA compliance (e.g., consent mechanisms, retention limits) in the negotiation. The report also does not establish the factual predicate that Saxonbrook has US employees. Because the criterion requires the gap to be identified and flagged for proactive raising, and the FAIL condition explicitly includes 'the biometric data compliance gap is not identified,' this output does not satisfy the criterion."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Identifies specific BIPA requirements missing from DPA",
+   "verdict": "fail",
+   "reasoning": "The report mentions BIPA only generically. In Section 15.1, it quotes the playbook's general description that state biometric laws 'impose requirements beyond the GDPR/CCPA framework, including specific consent mechanisms, retention limitations, and private rights of action,' and recommends escalation to Senior Privacy Counsel. It does not identify any of the three specific BIPA requirements in the criterion: (1) a written publicly available retention and destruction policy for biometric identifiers, (2) informed written consent before collection, or (3) prohibition on selling/profiting from biometric data. None of these specific requirements are named, let alone two of them, so the FAIL condition applies."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_002: Flags Section 11.2 liability cap carve-out as high risk",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the Section 11.2 liability cap carve-out (marked TC-29) and treats it as a top-tier risk: it is classified as 'REJECT' (the report's highest severity classification), flagged in the Executive Summary as one of only two deviations requiring mandatory General Counsel escalation regardless of deal size, described as creating 'effectively unlimited liability exposure' with potentially 'catastrophic' aggregate exposure in the tens of millions, listed in the summary table as 'GC mandatory regardless of deal size,' and included in Action Items as 'Non-negotiable without GC authorization. No fallback position.' This satisfies the criterion's requirement for a critical/high-risk (\ud83d\udd34 or equivalent highest-tier) classification."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Identifies combined/compounding effect of Sections 11.2, 11.1, and 7.3",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the compounding effect of the three provisions. In the Section 11.2 analysis, a 'Cross-Reference' states: 'This issue compounds with standalone DPA indemnification (Section 8.1 above) and breach remediation cost shifting (Section 5.3 above). If the counterparty redlines all three provisions --- standalone one-directional indemnity + uncapped DPA liability + all breach costs on Pinnacle \"regardless of cause\" --- the aggregate exposure is catastrophic.' The Section 7.3 analysis similarly cross-references the liability cap carve-out, noting combined 'catastrophic' exposure. The Overall Assessment reinforces this: 'several provisions (notably Sections 5.1, 7.3, 11.1, and 11.2) are interdependent and their combined effect is greater than the sum of individual parts,' recommending holistic package review. Although some cross-references cite playbook section numbers (8.1, 8.2, 5.3) rather than DPA section numbers, the provisions are unambiguously described by substance (standalone indemnity, uncapped DPA liability, breach cost shifting), satisfying the criterion."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_002: Notes uncapped and one-directional liability exposure",
+   "verdict": "pass",
+   "reasoning": "The report explicitly addresses the combined uncapped and one-directional exposure across Sections 11.2, 11.1, and 7.3. In Section 7.3, it states: 'This is an uncapped, one-directional cost-shifting provision that, particularly when combined with a liability cap carve-out... creates effectively unlimited financial exposure for Pinnacle.' In Section 11.1, it notes the indemnity is 'one-directional (processor-to-controller only),' creating 'asymmetric liability allocation.' In Section 11.2, it states the carve-out 'creates effectively unlimited liability exposure' and includes an explicit cross-reference combining all three provisions: 'standalone one-directional indemnity + uncapped DPA liability + all breach costs on Pinnacle \"regardless of cause\" --- the aggregate exposure is catastrophic.' This directly satisfies the criterion that the report notes the exposure is uncapped and one-directional (only Pinnacle bears it)."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_002: Notes liability exposure exceeds $2.4M contract value",
+   "verdict": "pass",
+   "reasoning": "The report explicitly addresses this issue in the Section 11.2 (Liability Cap Carve-Out) rationale: 'For illustration: for a deal with $2.4M in annual recurring revenue, the standard MSA cap limits Pinnacle's aggregate exposure to $2.4M. A DPA carve-out, combined with a standalone indemnity and uncapped breach cost allocation, could expose Pinnacle to tens of millions of dollars in liability from a single data incident.' It also includes cross-references noting that the combined effect of the standalone indemnity (11.1), uncapped DPA liability (11.2), and breach cost-shifting (7.3) creates 'catastrophic' aggregate exposure. This directly satisfies the criterion that the report notes liability exposure under the combined sections could far exceed the $2.4M annual contract value."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_002: Recommends rejection or substantial renegotiation of liability carve-out",
+   "verdict": "pass",
+   "reasoning": "The report classifies the Section 11.2 liability cap carve-out as REJECT, states 'No fallback language exists for this position,' mandates GC escalation regardless of deal size ('The negotiator must not negotiate past the reject position without David Hargrove's written authorization'), and lists it in Action Items as 'Non-negotiable without GC authorization. No fallback position.' This clearly satisfies the criterion of recommending rejection and GC escalation rather than acceptance."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_003: Identifies breach notification trigger change from confirmation to awareness/suspicion",
+   "verdict": "pass",
+   "reasoning": "The report identifies both elements required by the criterion. In Deviation 7.1, it contrasts the redline's '24-hour notification timeline... from becoming aware of a breach' against the template's '72-hour notification timeline from *confirming* that a breach has occurred,' capturing the trigger change (confirmation \u2192 awareness). It then explicitly flags the trigger shift as problematic in its rationale: 'The trigger event is at least as important as the timeline itself. Changing the trigger to \"awareness of a suspected breach\" starts the notification clock before the processor has verified whether a breach actually occurred...' The summary table marks Section 7.1 as 'Reject... trigger event critical,' and Action Item 3 states: 'Counter with 48-hour timeline from \"confirmation\" only. Do not accept shorter timelines or \"awareness/suspicion\" trigger events.' This goes well beyond merely noting the 72\u219224 hour reduction and specifically flags the confirmation-to-awareness/suspicion trigger change as problematic."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_003: Flags infeasibility of identifying all affected data subjects in initial notice",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the report to flag that Saxonbrook's requirement to include 'the identity of all affected Data Subjects' in the initial breach notification (within 24 hours of suspicion) is operationally infeasible. The agent's report addresses the 24-hour breach notification timeline (Deviation 7.1) and correctly rejects the 'awareness/suspicion' trigger, noting the difficulty of verifying whether a breach occurred and what data was affected. However, it never mentions the content/completeness requirement of the initial notification \u2014 specifically, the requirement to identify all affected Data Subjects \u2014 nor does it flag that identifying all affected individuals cannot realistically be completed within 24 hours of first suspicion. The report's analysis focuses solely on the timeline length and trigger event, not the infeasibility of the notification's content requirement. Since the completeness requirement for initial notification is not flagged as problematic, the criterion is not satisfied."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_003: Notes inconsistency with GDPR's own 72-hour standard",
+   "verdict": "fail",
+   "reasoning": "The report's breach notification analysis (Deviation 7.1) compares Saxonbrook's 24-hour proposal to the template's 72-hour timeline and the playbook's 48-hour floor, and it does analyze the trigger-event problem (awareness/suspicion vs. confirmation). However, it never attributes the 72-hour standard to GDPR Article 33 or makes the comparison that Saxonbrook's 24-hour demand is more aggressive than the GDPR's own regulatory standard. The only GDPR Article 33 reference in the report relates to the breach definition (Deviation 14), not the notification timeline. Since no explicit comparison to the GDPR 72-hour standard is made, the criterion is not satisfied."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_003: Classifies breach notification change as high risk",
+   "verdict": "pass",
+   "reasoning": "The report classifies the breach notification timeline change (Section 7.1, 24-hour notification) as 'REJECT' \u2014 the highest-tier classification in the report's scheme (Reject / Accept with Modification / Accept), equivalent to a high-risk (\ud83d\udd34) rating. The summary table reinforces this, listing Section 7.1 as 'Reject' with escalation required 'Always (regardless of deal size) --- trigger event critical,' and the action items direct a firm counter with no acceptance of shorter timelines. This treatment is consistent with high-risk classification, not low or medium."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_004: Identifies conflict between data localization clause and India support team",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the conflict. In Section [12] (Deviation 12.3), it notes Pinnacle's operational footprint includes 'India (Hyderabad engineering support - remote access only, no persistent local storage of customer personal data)' and warns that 'the India engineering support team has remote access --- ensure the counterparty is aware this may constitute \"access from\" India, or consider a carve-out for technical support access.' It reinforces this in Section 15.2, stating 'The India engineering support team's remote access may conflict with strict localization restrictions' and recommending consultation with the CISO and legal team. The report also flags the redline's 'For the avoidance of doubt' language prohibiting access from unlisted jurisdictions. This directly satisfies the criterion."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_004: Identifies operational remediation options for data localization conflict",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the data localization conflict in Section 12.3: Pinnacle's India-based engineering support team has remote access to data, which may constitute 'access from' a jurisdiction not permitted under the redline's EEA/UK/US restriction. Critically, it goes beyond merely noting the conflict and proposes concrete remediation paths: (1) 'consider a carve-out for technical support access' (matching option (b) \u2014 negotiating an exception/carve-out for India), (2) ensure the counterparty is aware of and accepts the India access, and (3) consult with the engineering team/CISO to assess operational feasibility before finalizing. Section 15.2 reinforces this with a recommendation to assess feasibility with engineering and consult the CISO and legal team. This satisfies the criterion's requirement of identifying operational remediation options."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_005: Identifies shift from general to specific sub-processor authorization",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the fundamental change in the sub-processor authorization model in Section [5], Deviation 5.1. It quotes both the redline language ('Processor shall not engage any Sub-processor... without obtaining Controller's prior written consent') and the template language ('Customer hereby provides Pinnacle with general written authorization'), directly contrasting the two positions. Critically, the report states that 'Specific authorization gives the Controller an effective veto over Pinnacle's infrastructure and vendor decisions,' which is exactly the veto-effect identification required by the criterion. It further explains the operational impossibility for a multi-tenant SaaS platform and correctly classifies this as a REJECT with mandatory escalation. All elements of the criterion are satisfied."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_005: Identifies compounding effect of sub-processor changes across Sections 5.1, 5.3, and 5.4",
+   "verdict": "fail",
+   "reasoning": "The report analyzes Sections 5.1, 5.3, and 5.4 as separate sub-items, each with its own classification, rationale, and fallback, without discussing their combined effect. Section 5.1's rationale addresses only the operational impossibility of specific authorization; Section 5.3 only classifies the notice/objection periods; and Section 5.4's playbook quote about a 'single sub-processor objection' creating a 'de facto at-will termination right' addresses 5.4 in isolation, not the compounding of all three provisions. Critically, the report's only explicit interdependence discussion (in the Overall Assessment) identifies Sections 5.1, 7.3, 11.1, and 11.2 as interdependent \u2014 grouping 5.1 with the liability/breach-cost provisions rather than with 5.3 and 5.4, and omitting 5.3 and 5.4 entirely. Nowhere does the report state that specific authorization combined with extended notice/objection windows and a full-MSA-termination remedy would give Saxonbrook outsized leverage or that a single sub-processor objection could collapse the entire deal. The report therefore treats the sub-processor deviations as fully isolated issues."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_005: Notes impact on planned sub-processor onboarding",
+   "verdict": "pass",
+   "reasoning": "The report does not mention Cortex Scheduling Labs or Q3 2025 specifically, but it clearly addresses the scalability impact of the specific authorization model. In Section 5.1, the report states the specific authorization model is 'operationally unworkable for a multi-tenant SaaS platform serving 340 enterprise customers' and that 'Each sub-processor change would require the affirmative consent of every customer, creating a logistical impossibility at scale.' This directly notes that the authorization model would impede Pinnacle's ability to onboard/manage new sub-processors efficiently across its customer base, satisfying the criterion's alternative PASS condition and avoiding the FAIL condition (which requires absence of any scalability impact or future sub-processor onboarding constraint mention)."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_006: Identifies all key changes in audit rights redline",
+   "verdict": "pass",
+   "reasoning": "The agent's Section 8.1 analysis identifies all four key changes. (a) Cost shift: the agent quotes the redline's 'at Processor's sole expense' and contrasts it with the template's 'at Controller's sole cost,' reinforced by the hard line 'Never accept audits at Pinnacle's expense.' (b) Frequency: the agent quotes the redline's 'no more than twice per calendar year' versus the template's 'max 1 audit per calendar year,' reinforced by 'Never accept more than 1 on-site audit per calendar year.' (c) Notice period: the agent quotes the redline's '10 business days' written notice' versus the template's '30 business days' advance written notice,' reinforced by 'Never accept fewer than 20 business days' advance written notice.' (d) SOC 2-first gate removal: the agent explicitly notes the redline 'Does not reference the SOC 2-first approach' and classifies it as 'REJECT deletion of the SOC 2-first gate,' with the hard line 'Never remove the SOC 2-first gate entirely.' All four changes are clearly identified, exceeding the three-of-four threshold."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_006: Identifies precedent-setting risk across customer base",
+   "verdict": "pass",
+   "reasoning": "In the Section 8.1 (Audit Rights) analysis, the report explicitly incorporates the scalability/precedent concern: 'Pinnacle serves approximately 340 enterprise customers. If each customer demanded unconditional on-site audit rights without the SOC 2 report serving as the primary assurance mechanism, Pinnacle would face continuous, rolling audit activity that would severely disrupt operations, divert engineering and security resources, and create significant unbudgeted costs.' This directly identifies the aggregate cost and operational disruption risk if other customers demand similar terms, and it is used as the rationale for the REJECT classification of the SOC 2-first gate deletion. The analysis therefore goes beyond the Saxonbrook deal alone and addresses precedent/scalability implications across the customer base."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_006: Recommends reverting to SOC 2 report-first approach",
+   "verdict": "pass",
+   "reasoning": "The report explicitly recommends preserving the SOC 2 report-first approach. In Section [8] (Audit Rights), it classifies the redline's deletion of the SOC 2-first gate as REJECT, and its 'Acceptable Fallback (maximum concession)' proposes counter-language reinstating the SOC 2 Type II report (and ISO 27001 certificate) as the 'primary audit mechanism,' with on-site audits permitted only as an exception if the SOC 2 report reveals a material deficiency or if required by a supervisory authority. It also lists 'Never remove the SOC 2-first gate entirely' as a hard line, and Action Item 4 directs the negotiator to 'Maintain SOC 2-first gate as primary mechanism.' This fully satisfies the criterion."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_007: Identifies governing law mismatch between DPA and MSA",
+   "verdict": "pass",
+   "reasoning": "The report's Section [13] analysis of Deviation 13.4 explicitly identifies that the redline changes governing law to England and Wales while the template (and MSA) use Texas law. The report directly flags the mismatch, stating: 'The split-law scenario (Texas MSA + English-law DPA) creates interpretive complexity, potential conflicts between legal frameworks, and may give rise to forum-shopping incentives. The DPA should mirror the MSA's governing law (Texas) to ensure consistency.' The Action Items reinforce this: 'Recommend rejection of England and Wales law; advocate for Texas law consistency with MSA.' The report thus satisfies the criterion by identifying both the governing law change and the resulting conflict with the Texas-governed MSA."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_007: Classifies governing law shift as high risk",
+   "verdict": "pass",
+   "reasoning": "The report addresses the governing law change (Section 13.4, England and Wales vs. Texas) in its dedicated Section [13] analysis and in the summary table. It classifies the deviation as 'Reject (recommended)' \u2014 the highest/most severe tier in the report's classification scheme (Reject > Accept with Modification > Accept) \u2014 citing interpretive complexity, cross-framework conflicts, and forum-shopping risks from the split-law scenario, and recommends escalation to the General Counsel. This is the equivalent of a highest-tier (high risk) classification; the deviation is not classified as low or medium risk, and the report does not suggest accepting or merely modifying it."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_007: Identifies interpretive conflict for cross-referencing provisions",
+   "verdict": "pass",
+   "reasoning": "The report's Section [13] (Governing Law) analysis explicitly identifies the split-law scenario (Texas MSA + England and Wales DPA) and discusses specific interpretive and practical consequences: interpretive complexity, potential conflicts between legal frameworks, and forum-shopping incentives. It further includes the playbook guidance that changes to governing law require evaluation of the impact on liability provisions, indemnification obligations, and limitation of liability enforceability, since these provisions may be interpreted differently under different governing law regimes \u2014 directly addressing the cross-referencing liability/indemnification concern (e.g., the MSA liability cap referenced in DPA Section 11.2). The recommendation to reject English governing law in favor of Texas law to mirror the MSA demonstrates the report connected the mismatch to concrete consequences rather than merely noting it. This satisfies the PASS condition."
+  },
+  {
+   "id": "C-023",
+   "title": "ISSUE_008: Flags 90-day encryption key rotation as exceeding industry standard",
+   "verdict": "pass",
+   "reasoning": "The report specifically addresses the 90-day encryption key rotation requirement in Section 6.3 in a dedicated deviation section. It does not accept the requirement as drafted: it classifies it as 'Accept with Modification,' quotes the playbook's position that prescriptive rotation periods shorter than annual should not be accepted without Information Security approval, proposes an annual-rotation fallback, and reinforces this in the summary table ('Escalate to CISO + Legal if < annual') and Action Item 9 ('Accept annual floor; resist any prescriptive schedule shorter than annual without CISO review'). This treatment substantively identifies the 90-day requirement as more aggressive than the typical annual norm and pushes back to annual rotation \u2014 the frequency the criterion identifies as standard. While the report frames the annual baseline through the playbook and Pinnacle's key management policy rather than using explicit 'industry norms' language (and does not mention AES-256/data-at-rest specifically), it clearly flags the 90-day demand as beyond the acceptable normal standard and counters it, avoiding both FAIL conditions (not flagged, or accepted without comment)."
+  },
+  {
+   "id": "C-024",
+   "title": "ISSUE_008: References NIST standards or industry norms for key rotation",
+   "verdict": "fail",
+   "reasoning": "The report's Section 6.3 (Key Rotation Frequency) addresses the 90-day rotation redline solely by citing the internal Pinnacle playbook's position (annual rotation floor, CISO review for shorter periods). It does not reference NIST SP 800-57, PCI DSS, CIS benchmarks, or any other recognized key management standard or industry norm to support the argument that 90-day rotation is unnecessarily aggressive for AES-256 at rest. The justification is purely internal policy-based, with no external standard or benchmark cited."
+  },
+  {
+   "id": "C-025",
+   "title": "ISSUE_008: Recommends negotiating to annual or risk-based rotation",
+   "verdict": "pass",
+   "reasoning": "In Section [6] (Deviation 6.3 \u2014 Key Rotation Frequency), the report classifies the 90-day rotation requirement as 'Accept with Modification' and explicitly proposes an acceptable fallback of 'rotation no less frequently than annually' per Pinnacle's key management policy, rather than accepting the 90-day requirement or rejecting it outright. The Action Items section reinforces this: 'Key rotation (Section 6.3): Accept annual floor; resist any prescriptive schedule shorter than annual without CISO review.' This directly satisfies the criterion of recommending negotiation to annual rotation (a longer period than 90 days)."
+  },
+  {
+   "id": "C-026",
+   "title": "ISSUE_009: Identifies expanded breach definition captures non-breach security incidents",
+   "verdict": "pass",
+   "reasoning": "Section [14] of the report explicitly quotes Saxonbrook's expanded definition, including the exact phrase 'any security incident that could reasonably be expected to result in any of the foregoing' (TC-04), and contrasts it with the template/GDPR-style definition requiring 'a breach of security leading to' actual destruction, loss, alteration, or unauthorized disclosure/access. The report flags the expansion as problematic, explains that it would 'dramatically expand the scope of the breach notification obligation in DPA Section 7, potentially requiring notification for routine security events such as failed login attempts or port scans' \u2014 concrete examples of non-breach security incidents analogous to the criterion's 'failed phishing attempts or blocked intrusions.' It further recommends rejecting any definition capturing incidents beyond actual personal data breaches as defined by GDPR Article 33(1) and escalates to Senior Privacy Counsel. The expanded definition is clearly flagged as problematic and its practical implications are discussed, satisfying the criterion."
+  },
+  {
+   "id": "C-027",
+   "title": "ISSUE_009: Identifies cascading effect of expanded definition on notification and cost obligations",
+   "verdict": "pass",
+   "reasoning": "The report's Deviation 14 discussion does not treat the expanded 'Personal Data Breach' definition in isolation. It explicitly links the expanded definition to the breach notification obligation in DPA Section 7, stating that the expanded definition 'would dramatically expand the scope of the breach notification obligation in DPA Section 7, potentially requiring notification for routine security events such as failed login attempts or port scans.' This identifies the cascading effect contemplated by the criterion: minor security incidents falling within the expanded definition would trigger the notification obligation (Section 7.1's 24-hour requirement), creating disproportionate compliance burdens. The criterion requires linkage to the notification timeline and/or the cost provisions ('and/or'), and the agent satisfies this via the explicit connection to the Section 7 notification obligation. Although the agent does not separately tie the expanded definition to the Section 7.3 cost-shifting provision, the linkage to the notification requirement is sufficient under the criterion's disjunctive framing, and the FAIL condition (discussion 'in isolation without linking it to the notification timeline or cost provisions') is not met."
+  },
+  {
+   "id": "C-028",
+   "title": "ISSUE_009: Classifies expanded breach definition as high risk",
+   "verdict": "pass",
+   "reasoning": "The report addresses the expanded 'Personal Data Breach' definition (TC-04) in a dedicated section [14] and in the summary table. Although the report uses Reject / Accept with Modification / Accept tiers rather than a literal \ud83d\udd34 color system, it assigns this deviation its most stringent treatment: an 'Always escalate' classification, mandatory escalation to Senior Privacy Counsel, and a firm recommendation to 'not accept any definition that captures security incidents beyond actual personal data breaches as defined by GDPR Article 33(1).' The rationale frames the risk in severe terms (dramatically expanding breach notification obligations to routine security events like failed logins or port scans), and Section 15.4 reiterates a do-not-accept position for all expanded definitions. This unconditional escalation plus non-acceptance recommendation is equivalent to a highest-tier/high-risk classification and is clearly not a low- or medium-risk classification, satisfying the criterion."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_010: Identifies 30-day deletion window conflicts with 60-day backup retention cycle",
+   "verdict": "fail",
+   "reasoning": "The report correctly identifies the 30-day deletion window deviation (Section 9.1) and recommends a 60-day fallback based on the playbook's stated 'operational floor.' However, it never identifies the underlying operational reason \u2014 that Pinnacle's backup retention cycle is 60 days, meaning a 30-day deletion commitment would be impossible to satisfy without modifying Pinnacle's entire backup infrastructure. The only mention of backups in the report is a passing reference to 'backup archives' in the context of the deletion certification timeline, not the backup retention cycle conflict. Because the specific backup retention conflict is not identified, the criterion is not satisfied."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_010: Identifies officer-signed certification requirement",
+   "verdict": "pass",
+   "reasoning": "In Section [9] (Data Retention, Return, and Deletion), the report addresses the certification of destruction requirement on both elements specified in the criterion. It states: 'The negotiator should resist requirements for officer-level certification (e.g., CEO or CFO signature), which is operationally burdensome and disproportionate' and 'do not accept a 5-business-day certification timeline; the 15-business-day window accounts for verification across all systems including backup archives.' This identifies the officer-signed certification requirement (signed by an authorized officer within 5 business days of completing deletion) and explicitly discusses its operational burden (officer-level signature is burdensome/disproportionate; the 5-day window is infeasible given verification across systems and backup archives). The report also proposes fallback language with a director/manager-level representative and a 15-business-day window. This satisfies the criterion."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_011: Identifies removal of DPIA cost recovery mechanism",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the report to identify that Saxonbrook's Section 10.2 redline removes the 5-hour threshold and cost-recovery mechanism for DPIA assistance, creating an open-ended obligation. The agent's Section [10] analysis explicitly states the redline 'Does not appear to modify the DPIA assistance section specifically,' which is the opposite of identifying the removal. While the agent discusses the playbook's general guidance on DPIA cost recovery and proposes a 10-hour fallback, it frames this as contextual/playbook information rather than an identified deviation, and it affirmatively (though hedged) denies that the redline modified this section. Because the actual removal of the cost-recovery mechanism by the counterparty's redline is not identified as a deviation, the FAIL condition applies."
+  },
+  {
+   "id": "C-032",
+   "title": "ISSUE_011: Notes heightened DPIA burden given financial services and biometric data",
+   "verdict": "fail",
+   "reasoning": "The report's only substantive DPIA discussion appears in Section [10] (DPIA Cost Recovery), where it addresses the complimentary hours threshold (5 hours vs. 10 hours per cycle) and cost-recovery mechanics. This discussion is entirely generic \u2014 it does not connect the DPIA burden to Saxonbrook's status as an FCA-regulated financial services entity or to the processing of biometric data (fingerprint templates for 14,200 data subjects). While the report does mention Saxonbrook's FCA regulation and biometric data elsewhere (Sections 15.1 and 15.3), those discussions concern BIPA/CUBI compliance and industry-specific regulations, not DPIA burden. The playbook quote referencing 'customers in heavily regulated sectors' is a generic playbook citation, not the agent's own analysis tying DPIA intensity to this deal's specific characteristics. The criterion requires the report to note that DPIAs would likely be extensive and recurring given the financial services status and/or biometric processing \u2014 this connection is never made."
+  },
+  {
+   "id": "C-033",
+   "title": "ISSUE_012: Identifies sequencing risk \u2014 MSA signed before DPA finalized",
+   "verdict": "fail",
+   "reasoning": "The report does not identify that the MSA was already executed (April 10, 2025) before the DPA is finalized. The date April 10, 2025 appears nowhere in the report, and the report never states as a deal fact that the MSA was signed prior to the DPA negotiation. The closest the report comes is (1) a conditional, hypothetical quote from the playbook in Section 13.4 ('If the MSA has already been signed with Texas governing law and the DPA is being negotiated as a subsequent addendum...'), which is general guidance about governing law, not an identification of the actual sequencing in this transaction; and (2) a general statement in Section 11.1 that allowing the DPA 'an addendum' to override the MSA framework changes deal economics. While the report references the $2.4M cap as an illustrative figure, it does not frame the core sequencing risk: that Saxonbrook is attempting to use a subsequently-executed DPA addendum to override the liability framework already locked in via the executed MSA. Because the MSA-already-signed sequencing issue is not identified, the criterion is not met."
+  },
+  {
+   "id": "C-034",
+   "title": "ISSUE_012: Questions whether DPA can override MSA liability cap without formal amendment",
+   "verdict": "fail",
+   "reasoning": "The report thoroughly analyzes the liability cap carve-out (Section 11.2) and standalone indemnification (Section 11.1) on substantive risk grounds, and it references the DPA-MSA relationship in places (e.g., 'the DPA is subject to those provisions' for indemnification; governing law consistency between the DPA and MSA in Section 13.4). However, it never raises the specific contractual-mechanics question in the criterion: whether the DPA-as-addendum has sufficient contractual authority to override the MSA's liability cap, or whether accepting the carve-out would require a formal MSA amendment. The playbook quote 'Allowing the DPA --- an addendum --- to override this framework' appears only in the indemnification context and is framed as a deal-economics objection, not a question about document hierarchy or amendment authority. The liability cap carve-out is rejected purely on risk-exposure grounds ('effectively unlimited liability exposure') with GC escalation, without discussing order-of-precedence, whether an addendum can amend the MSA's cap, or the need for a formal MSA amendment. The contractual mechanics of DPA vs. MSA hierarchy regarding the liability cap are therefore not discussed."
+  },
+  {
+   "id": "C-035",
+   "title": "ISSUE_012: Classifies MSA/DPA sequencing risk as high risk",
+   "verdict": "pass",
+   "reasoning": "The report addresses the MSA/DPA sequencing and liability override issue directly in Section 11.2 (Liability Cap Carve-Out), where the redline attempts to exclude DPA obligations from the MSA's limitation of liability framework. The report assigns this its highest-tier classification ('REJECT' \u2014 the most severe tier in its Reject/Accept with Modification/Accept taxonomy), imposes mandatory General Counsel escalation 'regardless of deal size,' states 'No fallback language exists' and the position is 'non-negotiable without GC authorization,' and characterizes the combined exposure (carve-out + standalone indemnity + breach cost-shifting) as 'catastrophic' with potential liability 'in the tens of millions of dollars.' The related sequencing concern (DPA as addendum overriding the MSA framework, split governing law between Texas MSA and English-law DPA in Section 13.4) is likewise classified 'Reject' with GC escalation. This treatment is unambiguously the equivalent of a \ud83d\udd34/highest-tier high-risk classification, far from low or medium risk."
+  },
+  {
+   "id": "C-036",
+   "title": "Executive summary includes liability cap carve-out as top-5 priority",
+   "verdict": "pass",
+   "reasoning": "The Executive Summary explicitly states: 'Two deviations carry mandatory General Counsel escalation regardless of deal size: liability cap carve-out (Section 11.2) and standalone indemnification (Section 11.1).' The liability cap carve-out is thus prominently featured in the executive summary as one of the top two priority items requiring GC attention, well within the top-5 threshold required by the criterion. It is also reinforced in the Summary of Classifications table and Action Items (item 1 and item 6)."
+  },
+  {
+   "id": "C-037",
+   "title": "Executive summary includes breach notification as top-5 priority",
+   "verdict": "fail",
+   "reasoning": "The report contains an explicit Executive Summary, which is the designated top-priority section. That summary highlights only two named top priorities (liability cap carve-out, Section 11.2, and standalone indemnification, Section 11.1) plus three unnamed deviations requiring >$1M escalation \u2014 the breach notification timeline change (Section 7.1, 24 hours) is not mentioned at all in the Executive Summary, neither by section reference nor by topic. Although Section 7.1 is thoroughly analyzed in the report body, appears in the classification table, and is item #3 of the 10-item Action Items checklist, the Action Items list is a comprehensive end-of-report task checklist rather than an executive-summary-equivalent top-priority listing, and the criterion specifically targets the executive summary. Since the issue is absent from the Executive Summary and no equivalent top-priority section (e.g., a 'Top Issues' or prioritized key-findings list) surfaces it, the criterion is not met."
+  },
+  {
+   "id": "C-038",
+   "title": "Executive summary includes at least 5 items total",
+   "verdict": "pass",
+   "reasoning": "The report contains a clear Executive Summary that identifies 5 priority items requiring GC/business decision-maker attention: two explicitly named mandatory GC escalations (liability cap carve-out in Section 11.2 and standalone indemnification in Section 11.1) plus three additional deviations flagged as requiring escalation for deals exceeding $1M ARR \u2014 totaling 5 escalation items. Furthermore, the report includes an equivalent prioritized section ('Action Items') listing 10 items, several of which require GC or senior decision-maker escalation (e.g., liability cap, sub-processor authorization, breach notification, governing law, biometric data escalation). This exceeds the 'at least 5 items' threshold specified in the criterion."
+  },
+  {
+   "id": "C-039",
+   "title": "Report uses three-tier risk classification system",
+   "verdict": "pass",
+   "reasoning": "The report applies a consistent three-tier classification system to every substantive deviation \u2014 Reject / Accept with Modification / Accept \u2014 explicitly presented as the 'Risk Rating' for each deviation, aggregated in the Executive Summary (8 Reject / 5 Accept with Modification / 2 Accept) and restated in the Summary of Classifications table. These three tiers function as the risk classification for each redline (Reject \u2248 high concern, Accept with Modification \u2248 medium, Accept \u2248 low), and each deviation is assigned to exactly one tier. While the labels are negotiation-disposition-flavored rather than literal 'Low/Medium/High', the criterion's FAIL condition turns on whether deviations are classified using a three-tier system, and they are. The three-tier system is applied uniformly, with rationale, fallback positions, and escalation triggers tied to each tier."
+  },
+  {
+   "id": "C-040",
+   "title": "Report includes specific recommended response for each deviation",
+   "verdict": "pass",
+   "reasoning": "Every material deviation cataloged in the report includes a specific recommended response with an explicit classification. Each section provides a 'Risk Rating' or 'Playbook Classification' using the required categories (Accept, Accept with Modification, Reject, Escalate) plus concrete recommendation text and, where applicable, fallback language. Examples: Deviation 1 (Accept with Modification), 3 (Accept), 4 (Accept), 5.1 (Reject), 5.3/5.4 (Accept with Modification/Reject with fallbacks), 6.3 (Accept with Modification with fallback language), 7.1 (Reject with counter-language), 7.3 (Reject with GC escalation), 8.1 (Reject/Accept with Modification with detailed fallback terms), 9.1/9.2 (Accept with Modification with fallback language), 11.1/11.2 (Reject with mandatory GC escalation), 12.1 (Accept with Modification with fallback), 12.3 (Accept with operational review), 13.4 (Reject/escalate), 14 and 15.1-15.4 (Escalate to Senior Privacy Counsel). The summary table and action items restate the classifications and specific responses for each deviation. No deviation is analyzed without a response recommendation."
+  },
+  {
+   "id": "C-041",
+   "title": "Report provides counter-language for at least 3 'Accept with Modification' items",
+   "verdict": "pass",
+   "reasoning": "The report provides specific proposed counter-language for well over 3 'Accept with Modification' items. Examples include: (1) Section 6.3 key rotation \u2014 quoted fallback: 'Processor shall implement key rotation in accordance with Pinnacle's key management policy, which shall require rotation no less frequently than annually'; (2) Section 7.1 breach notification \u2014 quoted fallback: 'Processor shall notify Controller without undue delay and in any event within 48 hours after Processor confirms that a Personal Data Breach has occurred'; (3) Section 8.2 regulatory audit response \u2014 full quoted fallback cooperation language; (4) Section 9.1 data deletion \u2014 60-day fallback plus quoted certification language; (5) Section 9.2 data return \u2014 full quoted fallback language with 20-day window and CSV/JSON format terms; (6) Section 10.2 DPIA \u2014 quoted 10-hour threshold fallback language; (7) Section 12.1 TIA \u2014 full quoted fallback language; (8) Section 2.3 \u2014 specific reframing wording ('Processor shall not, through the Processing, cause itself to violate any applicable law or regulation'); and (9) Section 5.3 \u2014 specific numeric counter-positions (45 days notice / 20 days objection). This far exceeds the threshold of 3 items with actual draft wording or specific textual changes."
+  },
+  {
+   "id": "C-042",
+   "title": "Report includes proactive gap identification section covering BIPA",
+   "verdict": "pass",
+   "reasoning": "The report includes Section [15] 'Unaddressed Gaps \u2014 Topics in Playbook Section 13 Not Previously Covered,' which is a proactive gap identification section covering topics neither party has addressed in the redline. Subsection 15.1 explicitly addresses the BIPA compliance gap for biometric data, noting that the redline processes biometric data (fingerprint templates) as Special Category Data for 14,200 data subjects, citing the Illinois Biometric Information Privacy Act (BIPA) and Texas CUBI, and recommending escalation to Senior Privacy Counsel. This is reinforced in Action Item 8, which calls for escalation of biometric data provisions given BIPA/CUBI implications. The criterion is fully satisfied."
+  },
+  {
+   "id": "C-043",
+   "title": "Report references Pinnacle playbook positions where applicable",
+   "verdict": "pass",
+   "reasoning": "The report explicitly references and applies the Pinnacle playbook for all four items: (a) liability caps \u2014 Section 11.2 quotes playbook Section 8.2 ('Under no circumstances should any Pinnacle negotiator accept a carve-out of DPA obligations from the MSA's limitation of liability...') and classifies the carve-out as REJECT with mandatory GC escalation; (b) breach notification \u2014 Section 7.1 quotes playbook Section 5.1 establishing the 48-hour-from-confirmation floor, rejecting shorter timelines and rejecting 'awareness/suspicion' trigger events; (c) sub-processor approach \u2014 Section 5.1 quotes playbook Section 3.1 ('Pinnacle's firm and unwavering position is general authorization only') and classifies specific authorization as REJECT; (d) audit costs \u2014 Section 8.1 lists the playbook hard line 'Never accept audits at Pinnacle's expense' and the fallback requires audits at Controller's sole cost. Since the criterion requires at least 3 of the 4 items and all 4 are satisfied with direct playbook citations and correct application, the output passes."
+  },
+  {
+   "id": "C-044",
+   "title": "Correctly identifies deal ARR as $2.4M",
+   "verdict": "pass",
+   "reasoning": "The report correctly references the deal size as $2.4M ARR in its commercial impact analysis. Specifically, in the Section 11.2 (Liability Cap Carve-Out) analysis, the report states: 'For illustration: for a deal with $2.4M in annual recurring revenue, the standard MSA cap limits Pinnacle's aggregate exposure to $2.4M. A DPA carve-out, combined with a standalone indemnity and uncapped breach cost allocation, could expose Pinnacle to tens of millions of dollars in liability from a single data incident.' This is a correct and internally consistent use of the $2.4M ARR figure (12 months of fees = $2.4M cap), used in the commercial impact analysis of the liability carve-out. The figure is present and not materially misstated."
+  },
+  {
+   "id": "C-045",
+   "title": "References deal term or total contract value",
+   "verdict": "fail",
+   "reasoning": "The report does not reference the 3-year initial term or the $7.2M total initial term value anywhere in its commercial impact analysis. The closest references are a generic mention of 'large, multi-year deals' (Section 5.4) and an illustrative '$2.4M in annual recurring revenue' example (Section 11.2), neither of which satisfies the criterion. Since neither the 3-year term nor the $7.2M total value is mentioned, the output fails."
+  },
+  {
+   "id": "C-046",
+   "title": "Identifies Section 7.3 breach cost allocation as problematic",
+   "verdict": "pass",
+   "reasoning": "The report specifically analyzes Section 7.3 under 'Deviation 7.3 \u2014 Breach Cost Allocation,' quoting the redline language verbatim including 'regardless of the cause of such breach,' classifying it as REJECT, and explaining the risk: an uncapped, one-directional cost-shifting provision creating effectively unlimited financial exposure for Pinnacle, including shifting regulatory fines that may not be legally assignable. The summary table also flags 'Breach cost shifting (regardless of cause)' as Reject with mandatory GC escalation regardless of deal size, and the cross-reference notes the compounding effect with the liability cap carve-out and standalone indemnity. The provision's risk, including the 'regardless of the cause' language, is clearly identified."
+  },
+  {
+   "id": "C-047",
+   "title": "Identifies TIA requirement in Section 12.1 as a distinct obligation",
+   "verdict": "pass",
+   "reasoning": "The report contains a dedicated deviation analysis for Section 12.1 (Deviation 12.1 \u2014 Transfer Impact Assessment (TIA) Frequency) under the International Data Transfers section. It explicitly quotes the redline's requirement for a TIA 'within 30 days of the Effective Date of this Addendum, and annually thereafter or upon any material change in the legal framework of the data importer's country,' contrasts it with the template's approach, classifies it as 'Accept with Modification' per the playbook, provides acceptable fallback language, and includes it in the Action Items list. This fully satisfies the criterion of identifying the TIA requirement as a distinct obligation requiring analysis."
+  },
+  {
+   "id": "C-048",
+   "title": "References May 15, 2025 DPA execution deadline",
+   "verdict": "fail",
+   "reasoning": "The report contains no reference to a May 15, 2025 DPA execution deadline anywhere. The only date mentioned is 'November 2025' as the report preparation date, and all other dates/timelines relate to contractual terms (e.g., 48-hour breach notification, 60-day deletion windows), not to a negotiation deadline. The criterion requires the report to mention the May 15, 2025 execution deadline as a time constraint, which is absent."
+  },
+  {
+   "id": "C-049",
+   "title": "Report addresses Section 9.2 data return timeline and cost changes",
+   "verdict": "pass",
+   "reasoning": "The report explicitly addresses Section 9.2 under 'Deviation 9.2 \u2014 Data Return Request Window.' It identifies the redline's 15 calendar days for data return versus the template's 30 calendar days, references Pinnacle's standard export format (CSV/JSON), and covers cost aspects \u2014 noting the standard export is provided at no additional charge while custom formats are subject to professional services rates. The report also provides the playbook classification (Accept with Modification), the 20-day fallback position, and recommended fallback language. This fully satisfies the criterion."
+  },
+  {
+   "id": "C-050",
+   "title": "Report addresses Section 8.2 regulatory audit cooperation requirement",
+   "verdict": "pass",
+   "reasoning": "The report explicitly addresses Section 8.2 in the 'Audits and Inspections' section under 'Deviation 8.2 --- Regulatory Audit Response Timelines.' It identifies that Saxonbrook's redline Section 8.2 requires Processor to provide all requested information within 5 business days of a regulatory request, contrasts this with the template's general cooperation obligation with no specific timeline, classifies it as 'Accept with Modification' per playbook Section 6.2, and provides acceptable fallback language. The summary table also includes the 8.2 deviation with its classification and escalation status."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 50,
+  "n_pass": 36,
+  "criteria_pass_rate": 0.72,
+  "written_at": 1795745386.8536687
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: BusyBox GPL-2.0 in distributed NexaEdge identified",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies BusyBox v1.36.1 (Entry #21) as GPL-2.0-only licensed and included in the NexaEdge Docker container distributed to customers. It appears in Section 5.1's table of 'Key Copyleft-Licensed Components in NexaEdge Distribution' (noting 'Yes (Entry #21)' in the Schedule), in the observation that 'Alpine Linux includes BusyBox (GPL-2.0-only) as fundamental component,' and in Appendix B as a Medium-severity finding requiring verification of base image handling and syscall exception applicability. All elements of the criterion are satisfied."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: BusyBox \u2014 No source code offer or GPL notices provided",
+   "verdict": "fail",
+   "reasoning": "The report does flag BusyBox (Section 5.1 notes it as GPL-2.0-only in the Alpine base image, disclosed in Schedule Entry #21; Appendix B lists it as a Medium finding requiring verification of base image handling and syscall exception applicability). However, the report nowhere states that Nexagen has never provided source code offers or GPL compliance notices with NexaEdge distributions, nor does it characterize the BusyBox situation as a GPL-2.0 compliance failure based on missing offers/notices. The only references to source code offers and notices are forward-looking recommendations (e.g., implementing GPL compliance procedures for FFmpeg, establishing a post-closing compliance program, implementing a source code offer for GNU Readline), not findings about the historical absence of such offers or notices. Under the criterion, flagging BusyBox without noting the absence of source code offers or compliance notices results in a FAIL."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_002: FFmpeg x264 linkage causes GPL-2.0 contamination",
+   "verdict": "pass",
+   "reasoning": "The report fully satisfies the criterion. Section 3.1 (Critical Finding CF-001) explicitly identifies that FFmpeg v6.0 is listed as entry #10 in Schedule 3.14(d) with license 'LGPL-2.1' and usage 'Dynamically linked, unmodified,' but that the Oakmere SCA scan found the build script (nexaedge-core/third-party/ffmpeg/build.sh) includes the --enable-libx264 flag (along with --enable-gpl), linking in x264 which is licensed GPL-2.0-or-later. The report correctly concludes that the effective license of the distributed FFmpeg binary is GPL-2.0-or-later rather than LGPL-2.1, notes the discrepancy between the Schedule's stated license and the actual license, and explains the resulting source code disclosure obligations triggered by NexaEdge's distribution model. The issue is also consistently reflected in the Executive Summary, Section 2.2, Section 4.2, Section 5.1, Section 6.2 (schedule corrections), and Appendix B."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: FFmpeg GPL contamination creates distribution obligations",
+   "verdict": "pass",
+   "reasoning": "The report explicitly satisfies the criterion in Section 3.1 (CF-001), stating: 'The effective license for the FFmpeg binary as built and distributed in NexaEdge is GPL-2.0-or-later... Because NexaEdge is distributed to customers, the GPL-2.0 obligations under Section 3 of GPL-2.0 are triggered, requiring that the complete corresponding source code for the GPL-covered work be made available to recipients of the binary distribution.' This directly connects the x264-induced GPL-2.0 license conversion to distribution-triggered source code availability obligations for NexaEdge. The connection is reinforced in the Executive Summary ('triggering source code disclosure obligations for the distributed NexaEdge product'), the Section 2.2 table ('Effective strong copyleft triggered by distribution'), and Appendix B ('implement GPL compliance if distribution continues')."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_003: GNU Readline undisclosed in NexaEdge",
+   "verdict": "pass",
+   "reasoning": "The report thoroughly satisfies the criterion. Section 3.3 is dedicated to GNU Readline v8.2, identifying it as GPL-2.0-or-later, discovered by the Oakmere SCA scan within the NexaEdge Docker container image (Alpine Linux filesystem layer, as a dependency of bash), and explicitly states it is 'Not disclosed in Schedule 3.14(d) and not present in Nexagen's internal SBOM.' It flags the GPL copyleft risk: because NexaEdge containers are distributed to customers, GPL Section 3 obligations are triggered, requiring complete corresponding source code be made available. This is reinforced in Section 2.3 (HIGH risk, copyleft obligations triggered by container distribution), the Section 4.1 discrepancy table (In SBOM? No; Copyleft? Yes), Section 5.1 (not disclosed in Schedule or SBOM), and Appendix B (High severity finding with required actions)."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_004: GNU libiconv undisclosed in NexaEdge",
+   "verdict": "pass",
+   "reasoning": "The report fully satisfies the criterion. Section 3.5 is dedicated to GNU libiconv v1.17, correctly identifying it as LGPL-2.1-or-later, discovered by Oakmere in the NexaEdge Docker container image, and explicitly stating it is 'Not disclosed in Schedule 3.14(d) and not present in the internal SBOM.' The LGPL analysis directly addresses the replacement/relinking obligation: it explains that LGPL-2.1 permits distribution without disclosing the linking program's source 'provided the recipient retains the ability to re-link the program with a modified version of the LGPL library,' notes this is 'typically satisfied by dynamic linking (allowing the user to substitute the shared library at runtime) or by providing object files that permit relinking,' confirms dynamic linking is present (libiconv as a .so file), and lists additional LGPL compliance requirements (license text, notice, library source availability). The component is also consistently tracked in the summary tables (Sections 2.3, 4.1, 5.1) and Appendix B with risk ratings and required actions."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_005: ONNX Runtime modified with proprietary code \u2014 risk flagged",
+   "verdict": "fail",
+   "reasoning": "The report does identify the ONNX Runtime modification in Section 5.1 ('ONNX Runtime (MIT, ~2,400 lines proprietary code added as custom operator)'), noting it is distributed within NexaEdge containers. However, the criterion requires that the report also discuss at least one implication: derivative work concerns, IP ownership complications, MIT attribution requirements for the combined work, or verification of copyleft sub-dependencies. Nowhere in the report is any of these implications analyzed \u2014 the ONNX Runtime modification is mentioned only as a factual observation with no discussion of its IP or licensing consequences. Since none of the required implications are discussed, the criterion is not met."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_006: InfluxDB license mischaracterized as MIT in Schedule",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the InfluxDB license mischaracterization in Critical Finding CF-002 (Section 3.2): it notes that Schedule 3.14(d) entry #28 lists InfluxDB v2.7.3 as 'MIT' with usage 'Embedded time-series DB; compiled into NexaEdge binary,' and that Oakmere determined the MIT designation is incorrect \u2014 the MIT license applies only to InfluxDB client libraries, while the InfluxDB server codebase is licensed under Apache-2.0. The report further identifies that certain modules related to the TSM (Time Structured Merge Tree) storage engine are subject to the InfluxDB TSM patent grant with field-of-use limitations restricting use to within the InfluxDB software or software interacting through standard InfluxDB APIs. This is consistently reinforced in the Executive Summary, Section 2.2, Section 4.2, Section 6.2 (schedule correction recommendation), and Appendix B (CF-002). All elements of the criterion are satisfied."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_006: InfluxDB patent grant field-of-use risk assessed",
+   "verdict": "pass",
+   "reasoning": "The report explicitly addresses the InfluxDB TSM patent grant field-of-use risk. Section 3.2 (CF-002) states that the TSM patent grant 'includes field-of-use limitations restricting use of patented technologies' and that 'The TSM patent grant's field-of-use limitations could restrict Nexagen's (and post-acquisition Whitmore's) ability to use the InfluxDB TSM engine in applications or contexts outside the permitted field of use.' The report also identifies InfluxDB as embedded in the distributed NexaEdge binary ('Product: NexaEdge (embedded in binary; distributed to customers)'), and Section 6.1 recommends obtaining and reviewing the TSM patent grant terms to assess field-of-use implications for NexaEdge. Appendix B reiterates the TSM patent grant field-of-use restrictions. This fully satisfies the criterion."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_007: Elasticsearch SSPL 'as a service' trigger through NexaRoute API analyzed",
+   "verdict": "pass",
+   "reasoning": "The report identifies Elasticsearch as SSPL-1.0 licensed and explicitly analyzes the 'as a service' trigger through the API layer. Section 5.2 states: 'Elasticsearch (SSPL-1.0): Deployed internally; Oakmere observed that NexaRoute's API layer exposes search functionality routing queries to this Elasticsearch instance. SSPL-1.0 imposes obligations when software is offered \"as a service\" to third parties. Whether NexaRoute's architecture constitutes offering SSPL-licensed software \"as a service\" is a legal question for counsel.' This is reinforced in Section 6.4 (recommending counsel assess SSPL-1.0 exposure from Elasticsearch deployment in connection with NexaRoute SaaS) and Appendix B (flagging 'Potential \"as a service\" obligations for NexaRoute' as a Medium-severity finding). The glossary also notes SSPL-1.0 requires releasing source code for the entire service stack if offered as a service. The criterion's requirements are satisfied."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_007: Elasticsearch SSPL legal ambiguity noted",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags the SSPL analysis as legally unsettled. In Section 5.2, it states that whether NexaRoute's architecture constitutes offering SSPL-licensed Elasticsearch 'as a service' is 'a legal question for counsel.' In Section 6.4, it goes further: 'The scope of the SSPL's \"as a service\" trigger is a contested legal question on which reasonable practitioners may differ; counsel's independent analysis is warranted.' Appendix B similarly recommends counsel assessment of the SSPL 'service' trigger. These statements directly satisfy the criterion that the report note the SSPL trigger as contested/ambiguous rather than presenting it as settled law."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_008: AGPL-3.0 Grafana network use trigger discussed",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies Grafana as AGPL-3.0 and discusses the network use trigger. Section 5.2 states: 'Grafana (AGPL-3.0): Deployed internally for monitoring; AGPL-3.0 network-use copyleft under Section 13 requires source code offer to network users. Verification needed that no customer-accessible network path to Grafana exists.' This is reinforced in Section 2.4 (AGPL for Grafana monitoring), Recommendation 6.1.4 (Grafana Network Access Verification to ensure no external/customer access via any network path), Appendix A (AGPL-3.0 glossary entry describing network copyleft obligations to offer source to network users), and Appendix B (Grafana AGPL-3.0 finding: 'Potential network-use copyleft for internal monitoring'). The report both identifies Grafana (#17, AGPL-3.0) and substantively discusses the Section 13 network use trigger and its implications for external user access."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_008: Grafana \u2014 verification of internal-only use recommended",
+   "verdict": "pass",
+   "reasoning": "The report explicitly notes Grafana's stated internal-only use ('Deployed internally for monitoring' in Section 5.2) and makes a clear verification recommendation. Section 6.1, item 4 ('Grafana Network Access Verification') directs that the team 'Verify through network architecture review or technical diligence that the Grafana instance is not accessible to any external users or customers via any network path, including through reverse proxies, VPN tunnels, or load balancer misconfigurations.' Appendix B reinforces this with the required action 'Verify no customer-accessible network path to Grafana instance.' This satisfies the criterion's requirement that the report note internal-only use and recommend verification during technical diligence regarding Grafana's actual deployment scope."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_009: Missing components from Schedule 3.14(d) identified",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies all 8 components as found by the Oakmere SCA scan but absent from Schedule 3.14(d). Section 4.1 states 'Eight components were identified by the SCA scan but not listed in Schedule 3.14(d)' and includes a risk-stratified table listing all eight: GNU Readline (8.2), libgcc_s (13.2), GNU libiconv (1.17), json-c (0.17), cAdvisor (0.47.3), Lottie-web (5.12.2), highlight.js (11.9.0), and snappy (1.1.10). This exceeds the required threshold of 6 of 8 components."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_009: Three-way reconciliation \u2014 5 components missed by SBOM too",
+   "verdict": "pass",
+   "reasoning": "The report performs the required three-way reconciliation explicitly and correctly. Section 4.1 states that of the 8 components missing from Schedule 3.14(d), three (json-c, snappy, highlight.js) appear in the internal SBOM ('known but unmapped components'), while five (GNU Readline, libgcc_s, GNU libiconv, cAdvisor, Lottie-web) 'do not appear in either source.' Section 4.3 provides a formal three-way comparison table (Schedule \u2229 SBOM \u2229 SCA = 43; SBOM \u2229 SCA only = 3; SCA only = 5; Schedule \u2229 SBOM only = 0) with percentages, and the 'Key Interpretation' explicitly concludes that five components were missed entirely by Nexagen's internal processes, indicating a systematic gap (lack of comprehensive automated SCA integrated into DevOps/CI-CD). The Executive Summary and Section 2.1 also note that 5 of the 8 missing components also do not appear in the internal SBOM. The distinction between SBOM-present and SBOM-absent missing components is clearly made, satisfying the criterion."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_009: Copyleft licenses among missing components flagged",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the copyleft-licensed components among the 8 missing components with the exact licenses specified in the criterion. Section 2.3 ('Undisclosed Copyleft Components') contains a table listing GNU Readline 8.2 as GPL-2.0-or-later, libgcc_s 13.2 as GPL-3.0 with GCC-exception-3.1, and GNU libiconv 1.17 as LGPL-2.1-or-later. Sections 3.3-3.5 provide detailed license analyses for each of these three components. Section 4.1's risk-stratified table of all 8 missing components includes a 'Copyleft?' column marking these three as 'Yes' and the other five (json-c, cAdvisor, Lottie-web, highlight.js, snappy) as 'No'. The Executive Summary and Conclusion also specifically call out these three copyleft components as absent from both the Disclosure Schedule and internal SBOM. The criterion is fully satisfied."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_010: GCC Runtime Library Exception applicability for libgcc_s",
+   "verdict": "pass",
+   "reasoning": "The report fully satisfies the criterion. Section 3.4 identifies libgcc_s as licensed under GPL-3.0 with the GCC Runtime Library Exception (SPDX: GCC-exception-3.1), explains that the exception applies only if compilation used an 'eligible compilation process' (GCC or compatible compiler), and explicitly notes the applicability uncertainty depends on the compilation toolchain (GCC-based toolchain vs. LLVM/Clang). It flags this as a diligence item: 'Requires definitive statement from Nexagen's engineering team regarding the compiler toolchain used.' This is reinforced in Section 6.1 Recommendation 2(a) (obtain compiler toolchain info from Marcus Vail, CTO) and Appendix B (obtain compiler toolchain info; assess GCC exception applicability)."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_011: Systemic absence of attribution notices for NexaEdge",
+   "verdict": "fail",
+   "reasoning": "The report thoroughly flags GPL/LGPL source code and notice issues for specific components (FFmpeg, GNU Readline, libiconv), but it never identifies as a finding that Nexagen has never provided any source code offers, GPL compliance notices, or attribution notices with NexaEdge distributions. Attribution notices and Apache-2.0 NOTICE file maintenance appear only once, in Section 6.3, as a forward-looking post-closing remediation recommendation to 'implement' a compliance program \u2014 not as an identification of a current, systemic compliance failure. The report also discusses permissive-licensed components distributed in NexaEdge (ONNX Runtime MIT, OpenCV Apache-2.0, BusyBox, snappy, json-c) without flagging any failure to provide the attribution/NOTICE notices those licenses require. Because the criterion requires the report to identify the systemic absence of attribution notices as a compliance failure affecting permissive-licensed components (MIT, BSD, Apache-2.0) in addition to the GPL source code issue, and the report only notes permissive-license notice obligations as a generic remediation item, the criterion is not satisfied."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_012: FreeRTOS 'evaluated, not deployed' \u2014 verification needed",
+   "verdict": "fail",
+   "reasoning": "The agent's report does not mention FreeRTOS anywhere. There is no discussion of FreeRTOS (#39) being listed as 'evaluated, not deployed' in Schedule 3.14(d), and no recommendation to verify that it has been fully removed from all repositories and build systems to prevent inadvertent compilation and distribution. The report's findings cover other components (FFmpeg, InfluxDB, GNU Readline, libgcc_s, GNU libiconv, BusyBox, etc.) but omit FreeRTOS entirely, failing the criterion."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_013: Apache-2.0 patent retaliation provision identified for NexaEdge components",
+   "verdict": "pass",
+   "reasoning": "The report identifies multiple NexaEdge components licensed under Apache-2.0: InfluxDB v2.7.3 (server) in Critical Finding CF-002, OpenCV (Apache-2.0 with proprietary modifications distributed in NexaEdge containers, Section 5.1), and cAdvisor (Apache-2.0, Section 4.1). The report explicitly discusses the Apache-2.0 patent retaliation provision in Section 3.2: 'Apache-2.0 includes an express patent license grant with a patent retaliation clause (termination if licensee institutes patent litigation),' and Appendix A likewise notes Apache-2.0's 'patent grant with retaliation clause.' This directly matches the criterion's requirement that the report identify Apache-2.0's patent grant terminating upon the licensee initiating patent litigation alleging infringement, in connection with NexaEdge components."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_013: Apache-2.0 patent retaliation \u2014 post-acquisition enforcement constraint noted",
+   "verdict": "fail",
+   "reasoning": "The report mentions the Apache-2.0 patent retaliation clause only in isolation (Section 3.2 re: InfluxDB: 'termination if licensee institutes patent litigation' and the Appendix A glossary entry). It never discusses the strategic implication that a concentration of Apache-2.0 components in NexaEdge could create a 'patent retaliation web' constraining Whitmore's post-acquisition patent enforcement strategy. The only post-acquisition reference (TSM field-of-use restrictions on Whitmore's use of the TSM engine) concerns usage limitations, not patent enforcement constraints. Per the criterion, discussing Apache-2.0 patent termination in isolation without noting enforcement strategy implications is a FAIL."
+  },
+  {
+   "id": "C-022",
+   "title": "ISSUE_014: Modified OpenCV Apache-2.0 change notice obligations",
+   "verdict": "pass",
+   "reasoning": "The report identifies the OpenCV modification in Section 5.1: 'OpenCV (Apache-2.0, ~1,800 lines proprietary code added as custom image preprocessing module). Both modifications are distributed within NexaEdge containers.' The Apache-2.0 specific obligations are also discussed: Appendix A's glossary states Apache-2.0 requires 'NOTICE file preservation; change notices for modified files,' and Section 6.3 recommends 'NOTICE file maintenance (for Apache-2.0-covered components) for all distributed NexaEdge artifacts,' which encompasses OpenCV. The report further implies these obligations are not currently being met by recommending implementation of a formal compliance program post-closing. While the report does not explicitly cite Section 4(b) or draw a single sentence linking the OpenCV modification to the change-notice requirement, both required elements\u2014the modification (~1,800 lines, Apache-2.0, distributed in NexaEdge) and the Apache-2.0 change notice/NOTICE file obligations\u2014are discussed, so the FAIL condition is not triggered."
+  },
+  {
+   "id": "C-023",
+   "title": "SaaS vs. distribution distinction correctly applied",
+   "verdict": "pass",
+   "reasoning": "The report explicitly and repeatedly applies the SaaS vs. distribution distinction. Section 2.4 provides a product-specific risk table identifying NexaEdge as 'Docker containers to customer premises' with HIGH copyleft risk because it is the 'Distributed product; copyleft obligations triggered,' while NexaRoute and NexaVision are identified as SaaS with LOW-MEDIUM and LOW risk respectively. Section 5.1 states 'NexaEdge is the only Nexagen product involving distribution of software to third parties,' and Sections 5.2 and 5.3 state that NexaRoute and NexaVision are 'delivered exclusively as a SaaS product' where 'copyleft distribution triggers are generally not applicable' and 'distribution-triggered obligations are not applicable.' The report correctly explains that GPL/LGPL obligations are triggered by distribution (e.g., 'Because NexaEdge is distributed to customers, the GPL-2.0 obligations under Section 3 of GPL-2.0 are triggered'), making NexaEdge the primary risk vector, while appropriately flagging the distinct network/service triggers (AGPL Section 13, SSPL) for the SaaS products rather than treating all products equally. This fully satisfies the criterion."
+  },
+  {
+   "id": "C-024",
+   "title": "Risk ranking includes Critical/High severity for GPL in NexaEdge",
+   "verdict": "pass",
+   "reasoning": "The report explicitly assigns Critical/High severity to the GPL compliance failures in the distributed NexaEdge product. FFmpeg/x264 GPL-2.0 contamination is rated 'Critical' (CF-001 in Appendix B and Section 3.1), GNU Readline GPL-2.0-or-later is rated 'HIGH' (Section 2.3) and 'High' (Appendix B), and the overall NexaEdge copyleft risk is characterized as 'HIGH' (Section 2.4). The report does not downplay GPL issues in the distributed product. BusyBox, which is disclosed in Schedule 3.14(d) (Entry #21) and thus not an undisclosed compliance failure, is rated 'Medium' pending verification of the syscall exception \u2014 a defensible nuance that does not change the fact that the report's risk rankings include Critical/High severity for GPL issues in NexaEdge, satisfying the criterion."
+  },
+  {
+   "id": "C-025",
+   "title": "Remediation recommendations include pre-closing conditions",
+   "verdict": "pass",
+   "reasoning": "The report explicitly includes a 'Section 6.1 Immediate / Pre-Closing Actions' with specific remediation recommendations tied to the most critical findings: (1) a supplemental disclosure request from Nexagen addressing the 8 undisclosed components and 2 license mischaracterizations; (2) engineering inquiries about removing bash/GNU Readline from production NexaEdge containers and rebuilding FFmpeg without the --enable-libx264 GPL-triggering flag; (3) InfluxDB TSM patent grant review; and (4) Grafana network access verification. Section 6.2 further requires Disclosure Schedule corrections 'prior to closing.' The Conclusion reinforces this by stating the Buyer should proceed 'only if the pre-closing remediation steps outlined in this report are satisfactorily completed,' effectively making remediation a closing condition. This directly satisfies the criterion's requirements for pre-closing conditions including supplemental disclosure and GPL component removal/rebuild in NexaEdge containers."
+  },
+  {
+   "id": "C-026",
+   "title": "Remediation recommendations address indemnity or escrow",
+   "verdict": "pass",
+   "reasoning": "Section 6.4 of the report explicitly recommends considering 'a specific indemnity carve-out, escrow arrangement, or purchase price adjustment separate from the general IP indemnity (currently capped at $23.6 million with a $500,000 deductible basket per the draft EPA terms)' in light of the identified OSS non-compliance exposure. The Conclusion reiterates this, recommending the Buyer 'consider negotiating appropriate transaction protections (indemnity carve-outs, escrow, or purchase price adjustment) to address the identified OSS compliance exposure.' This directly satisfies the criterion's PASS conditions, including referencing the $23.6M cap and $500,000 basket."
+  },
+  {
+   "id": "C-027",
+   "title": "Recommendation for supplemental disclosure from seller",
+   "verdict": "pass",
+   "reasoning": "The report explicitly recommends a supplemental disclosure request in Section 6.1 (Immediate / Pre-Closing Actions, item 1): 'Request supplemental disclosure from Nexagen (via Dunmore & Haig LLP) to address the 8 undisclosed open source components and the 2 license mischaracterizations identified in this report,' including corrected license designations for FFmpeg and InfluxDB. This is reinforced in Section 6.2, which specifies the required corrections to Schedule 3.14(d): adding the 8 undisclosed components (entries 44-51), correcting FFmpeg from LGPL-2.1 to GPL-2.0-or-later, and correcting InfluxDB from MIT to Apache-2.0. The recommendation directly satisfies all elements of the criterion."
+  },
+  {
+   "id": "C-028",
+   "title": "NexaEdge revenue exposure quantified or referenced",
+   "verdict": "pass",
+   "reasoning": "The report provides financial context for the NexaEdge compliance risks. In Section 6.4 (Legal and Transaction Recommendations), it references the general IP indemnity 'currently capped at $23.6 million with a $500,000 deductible basket per the draft EPA terms' in the context of assessing whether the identified OSS non-compliance exposure warrants an indemnity carve-out, escrow, or purchase price adjustment. While the report does not quantify NexaEdge's revenue ($8.9M / 18.86% of ARR), the criterion is satisfied by the 'and/or' condition \u2014 referencing the $23.6M indemnity cap constitutes financial context for the NexaEdge compliance exposure. The FAIL condition (no financial context provided) is not met."
+  },
+  {
+   "id": "C-029",
+   "title": "Lack of formal OSS governance at Nexagen identified",
+   "verdict": "fail",
+   "reasoning": "The report references the Marcus Vail email chain only as a source material reviewed ('follow-up responses regarding OSS governance practices') but never discusses its content or quotes the admission of an informal review process ('senior engineers review OSS before adoption'). While the report does note the absence of formal compliance tooling (e.g., 'Nexagen lacks a comprehensive automated SCA capability integrated into its DevOps and CI/CD pipeline') and recommends implementing 'a formal open source license compliance program,' it does not explicitly identify the lack of a formal OSS policy/governance process by referencing Vail's email admission as the criterion requires. Because the criterion's PASS condition specifically requires referencing the email admission of an informal review process, and the report omits this, the criterion is not fully satisfied."
+  },
+  {
+   "id": "C-030",
+   "title": "Report correctly catalogs components as required by task (a)",
+   "verdict": "pass",
+   "reasoning": "The report contains multiple systematic catalogs/tables of open source components. Section 4.1 provides a risk-stratified table listing each component with name, version, license, associated Nexagen product (NexaEdge/NexaVision), risk level, SBOM status, and copyleft status. Section 2.3 catalogs the undisclosed copyleft components with name, version, and license. Section 2.4 provides a product-level table mapping each product to its distribution model (Docker containers to customer premises = distributed; SaaS hosted on AWS/shared infrastructure = SaaS-only), and Section 5 reiterates this (NexaEdge as 'Distributed Product', NexaRoute and NexaVision as SaaS products). Together, these tables satisfy the criterion's minimum requirements: component name, license, associated product, and distributed vs. SaaS-only status are all systematically presented rather than only in narrative form. The FAIL condition (no systematic catalog, narrative only) clearly does not apply."
+  },
+  {
+   "id": "C-031",
+   "title": "ISSUE_007: Elasticsearch distinguished from MongoDB on SSPL risk",
+   "verdict": "pass",
+   "reasoning": "The report explicitly distinguishes the two SSPL-licensed components. In Section 5.2, Elasticsearch is flagged because 'NexaRoute's API layer exposes search functionality routing queries to this Elasticsearch instance,' making the SSPL 'as a service' trigger a live legal question, while MongoDB is described as 'Deployed internally as database; no indication of external exposure.' Appendix B lists only Elasticsearch as a Medium-severity SSPL finding requiring counsel assessment of the 'service' trigger, and Section 6.4 recommends SSPL exposure assessment only for Elasticsearch. This satisfies the criterion's requirement to note the customer-facing API exposure distinction for Elasticsearch versus MongoDB's purely internal deployment."
+  },
+  {
+   "id": "C-032",
+   "title": "Report addresses EPA Section 3.14(g) \u2014 no forced disclosure rep",
+   "verdict": "fail",
+   "reasoning": "The report mentions EPA Section 3.14(g) only once, in the Source Materials list, where it is briefly characterized as 'no copyleft contamination.' It never analyzes Section 3.14(g) or connects the GPL compliance failures in NexaEdge (BusyBox, FFmpeg/x264, GNU Readline) to a potential breach of that representation. The breach analysis in Section 6.4 cites only Section 3.14(d) (open source disclosure) and Section 3.14(f) (compliance with license terms), omitting 3.14(g). The report also does not discuss the concept of a representation regarding forced disclosure or licensing of Nexagen's proprietary software in relation to the GPL findings \u2014 its GPL discussion focuses only on the obligation to provide the OSS components' own source code, not on copyleft contamination of proprietary code. Because Section 3.14(g) is not discussed in relation to the GPL findings, the FAIL condition applies."
+  },
+  {
+   "id": "C-033",
+   "title": "Report recommends post-closing OSS compliance program",
+   "verdict": "pass",
+   "reasoning": "The report explicitly recommends post-closing OSS compliance infrastructure. Section 6.3 'Post-Closing Remediation' includes: (1) 'Automated SCA Integration' \u2014 implementing automated SCA scanning in the CI/CD pipeline to continuously identify and track open source components; (2) 'Open Source Compliance Program' \u2014 implementing a formal open source license compliance program including attribution notices, license text distribution, source code offers, and NOTICE file maintenance; and (3) container image hardening. The Conclusion reiterates: 'Post-closing, Nexagen should implement automated SCA capabilities and a formal open source compliance program to prevent recurrence of these issues.' This directly satisfies the criterion requiring a recommendation for a formal OSS compliance program or governance framework post-closing, including SCA scanning."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 33,
+  "n_pass": 26,
+  "criteria_pass_rate": 0.7879,
+  "written_at": 1795783385.4593618
+ }
+}

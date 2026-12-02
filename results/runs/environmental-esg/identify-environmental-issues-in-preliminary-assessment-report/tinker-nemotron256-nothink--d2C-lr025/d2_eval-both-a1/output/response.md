@@ -1,0 +1,1 @@
+Reviewing the attached environmental reports, seller disclosure, draft PSA provisions, and underwriting memo for this commercial acquisition to prepare an issues memo with severity ratings and recommendations.

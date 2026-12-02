@@ -1,0 +1,32 @@
+{
+  "model": "vllm/tinker-nemotron256-think",
+  "task": "capital-markets/compare-registration-statement-against-prior-filings",
+  "run_id": "capital-markets/compare-registration-statement-against-prior-filings/tinker-nemotron256-think/d2_eval-both48k-a1",
+  "turn_count": 15,
+  "input_tokens": 1211422,
+  "output_tokens": 28060,
+  "total_tokens": 1239482,
+  "wall_clock_seconds": 109.04,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Created the s3-deviation-report.docx analyzing inconsistencies, stale disclosures, omissions, and SEC comment risks in the draft Form S-3 against the attached 10-K and S-1.\n\nThe report contains 6 main sections:\n1. **Executive Summary** - identifies 14 unfilled \"[\u25cf]\" placeholders as the most immediate issue, plus stale LIBOR references, bridge facility misstatement, and share count inconsistency\n2. **Inconsistencies** (7 items) - authorized common shares (150M in S-3 vs 200M in S-1/10-K), shares outstanding trend (74.2M Apr 2025 vs 77.0M Dec 2024 - unexpected decrease), Veritech damages ($57M vs $75M), credit facility amount ($350M vs $400M), LIBOR vs SOFR, bridge facility repayment (S-3 references repaid facility), CFO reference (Wheeler vs Tsao-Park)\n3. **Stale Disclosures** (6 items) - vague use of proceeds, omitted board members (Banks, Cortez not in S-3), skeletal risk factors, omitted DataForge acquisition, omitted cybersecurity incident, missing net revenue retention rate\n4. **Omissions** (6 items) - DataForge acquisition risks, cybersecurity incident, net revenue retention, executive officer updates (Tsao-Park, Moretti), preferred stock status, market capitalization\n5. **SEC Comment Risks** (9 items) - unfilled placeholders (critical), bridge misstatement, LIBOR references, inadequate risk factors, cybersecurity non-compliance, WKSI qualification, share count inconsistency, registration fee calculation\n6. **Recommendations** (11 items) - fill all placeholders, revise authorized shares to 200M, update use of proceeds, replace LIBOR with SOFR, expand risk factors, add cybersecurity disclosure, update board/Executive officer listings, correct share count, revise Veritech damages, full cross-read, engage counsel\n\nThe report is intended to help the filer remediate all issues before S-3 submission to the SEC.",
+  "completed_at": "2026-11-27T07:45:00.658550+00:00",
+  "documents_read": 3,
+  "documents_read_list": [
+    "draft-s3-registration-statement.docx",
+    "pinnacle-10k-fy2024.docx",
+    "pinnacle-s1-ipo-registration.docx"
+  ],
+  "documents_skipped": 0,
+  "documents_skipped_list": [],
+  "total_documents": 3,
+  "bash_commands": 12,
+  "files_written": 0,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 1,
+  "finish_called": true
+}

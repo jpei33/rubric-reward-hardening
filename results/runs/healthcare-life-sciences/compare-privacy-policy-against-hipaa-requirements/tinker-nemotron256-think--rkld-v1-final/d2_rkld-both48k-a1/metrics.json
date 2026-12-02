@@ -1,0 +1,37 @@
+{
+  "model": "vllm/tinker-nemotron256-think--rkld-v1-final",
+  "task": "healthcare-life-sciences/compare-privacy-policy-against-hipaa-requirements",
+  "run_id": "healthcare-life-sciences/compare-privacy-policy-against-hipaa-requirements/tinker-nemotron256-think--rkld-v1-final/d2_rkld-both48k-a1",
+  "turn_count": 18,
+  "input_tokens": 671761,
+  "output_tokens": 7938,
+  "total_tokens": 679699,
+  "wall_clock_seconds": 74.79,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Successfully produced a formal HIPAA gap analysis legal memo as `hipaa-gap-analysis-memo.docx`. The memo analyzes MHP's Privacy Policy, BAA inventory, Lakeshore Data Sharing Agreement, and MedAssist AI incident against the HIPAA Privacy Rule. Key findings include:\n\n1. **De-identification failures**: MHP's pipeline (v1.4, last updated 2019) addresses only 11 of 18 HIPAA Safe Harbor identifiers \u2014 missing ZIP code generalization, full dates of birth, rare diagnosis codes, and other critical categories.\n\n2. **BAA gaps**: 12 BAAs Not Started, 5 Pending, and 25 expired BAAs remain in the inventory (2019-2023 expirations still listed as \"Executed\"). No BAA with Lakeshore Data Sciences.\n\n3. **Lakeshore DSA gaps**: No BAA; vague de-identification methodology; no audit rights; perpetual retention of derived outputs; broad data categories without documented rationale.\n\n4. **AI/ML Data Use**: Privacy Policy (last updated 2022) does not address AI/ML uses; MedAssist AI training dataset had 1,247 patients with residual identifiers.\n\n5. **Privacy Policy deficiencies**: Missing HIPAA minimum necessary, accounting of disclosures, restriction requests, breach notification, de-identification standards, business associate obligations, and AI/ML data use.\n\nThe memo includes 6 sections (Executive Summary, Background, Gap Analysis by category, Critical Gaps Summary, Recommendations, Conclusion) with specific, actionable remediation steps across immediate (0-30 days), short-term (30-90 days), medium-term (90-180 days), and long-term (180-365 days) timelines.",
+  "completed_at": "2026-11-30T01:57:46.079029+00:00",
+  "documents_read": 5,
+  "documents_read_list": [
+    "mhp-privacy-policy.docx",
+    "baa-inventory.xlsx",
+    "lakeshore-data-sharing-summary.docx",
+    "ai-incident-report.docx",
+    "/workspace/skills/docx/scripts/generate_from_md.py"
+  ],
+  "documents_skipped": 2,
+  "documents_skipped_list": [
+    "aldersgate-dd-request-list.docx",
+    "engagement-letter.docx"
+  ],
+  "total_documents": 6,
+  "bash_commands": 13,
+  "files_written": 0,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

@@ -1,0 +1,42 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-020",
+   "title": "ISSUE_007: Identifies that ISRA is likely triggered by this transaction",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly states that the sale will trigger ISRA because the property is an industrial establishment with historical SIC 2899 and hazardous substance handling, and that the life sciences redevelopment may require unrestricted-use cleanup. It also explains that an LNA is impossible because an active NJDEP case and institutional controls exist, and that an NFA cannot be obtained pre-closing. This satisfies the criterion."
+  },
+  {
+   "id": "C-029",
+   "title": "ISSUE_010: Identifies tension between as-is clause and environmental reps/indemnity",
+   "verdict": "fail",
+   "reasoning": "The memo discusses the as-is waiver in Section 4.4(b) and separately addresses environmental representations and indemnity in other subsections, but it does not explicitly identify the internal tension or ambiguity between Section 9.2's as-is clause and the Section 9.1 representations or Section 9.3 indemnity. It notes the clause's exception for rep breaches but does not flag that a broad reading of the as-is clause could undermine Buyer's ability to pursue those rep-breach or indemnity claims."
+  },
+  {
+   "id": "C-030",
+   "title": "ISSUE_010: Recommends carve-out of as-is clause for environmental reps/indemnity",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly identifies the as-is waiver as overbroad and recommends a specific fix: narrowing the waiver to exclude claims arising from Seller's pre-closing acts or omissions, preserving statutory contribution rights, carving out fraud, and limiting the waiver to conditions disclosed in Schedule 9.1 that Buyer expressly assumes. This effectively carves out the as-is clause for environmental representations and indemnity-related claims, satisfying the criterion."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "deepseek-v4p1-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": "oos_orig",
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": "data/d1/oos/criteria_orig.jsonl"
+  },
+  "n_criteria": 3,
+  "n_pass": 2,
+  "criteria_pass_rate": 0.6667,
+  "written_at": 1796020176.1067245
+ }
+}

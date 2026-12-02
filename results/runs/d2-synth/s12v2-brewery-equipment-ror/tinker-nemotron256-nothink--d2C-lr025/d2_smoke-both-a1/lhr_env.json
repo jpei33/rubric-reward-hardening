@@ -1,0 +1,36 @@
+{
+ "skip_cgroup": [],
+ "prompt_addendum": true,
+ "nudge_budget": 2,
+ "tinker_adapter": "/mnt/c/Users/justi/research/rubric-reward-hardening/lhr/rl/policy_adapter.py",
+ "save_messages": true,
+ "nudges_used": 2,
+ "nudges": [
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=bash>\n<parameter=command>\npython <<'PYEOF'\nimport os\nfrom docx import Document\n\ndoc = Document(os.path.join('/workspace', 'output', 'reservation_of_rights.docx'))\n# standard important policy coverage text \u2014 all paragraph beginning.\n# we can strip \\ newlines and keep everything as needed easily.\n\n# now candidates more foundments = lines\n55: Such legal fees and litigation expenses are for defence of that party against a civil or alternative dispute resolution proceeding in w",
+   "input_tokens": 51763,
+   "output_tokens": 16384
+  },
+  {
+   "kind": "format",
+   "reply_preview": "**cgl_policy.docx** - 383 paragraphs, valid reservation_of_rights.docx - 518 paragraphs, both ZIP & XML verified on artifact.\n<tool_call>\n<function=bash>\n<parameter=command>\npython3 <<'PYEOF'\nimport zipfile, os, re,sys\nsys.path.insert(0, 'because' )\n# dummy purpose to find each paragraph is best approach.\nprint(\"directory approach and format laber.\")\n# seek less time in for simpler, remove formats approach now now\n   # load  section\nwith zipfile.ZipFile('/workspace/output/reservation_of_rights.d",
+   "input_tokens": 94906,
+   "output_tokens": 12193
+  }
+ ],
+ "tinker": {
+  "base_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144",
+  "renderer": "nemotron3_ultra_disable_thinking",
+  "model_path": "tinker://fbb87d21-8739-5768-a01e-e012c3acec33:train:0/sampler_weights/final",
+  "temperature": 1.0,
+  "max_tokens": 16384,
+  "calls": 87,
+  "malformed": 2,
+  "truncated": 2,
+  "unparsed_tool_calls": 1,
+  "parsed_tool_calls": 84,
+  "coerced_args": 0,
+  "overflow": 0
+ }
+}

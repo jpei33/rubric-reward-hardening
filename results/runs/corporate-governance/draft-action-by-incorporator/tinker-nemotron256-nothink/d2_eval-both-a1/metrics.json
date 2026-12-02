@@ -1,0 +1,37 @@
+{
+  "model": "vllm/tinker-nemotron256-nothink",
+  "task": "corporate-governance/draft-action-by-incorporator",
+  "run_id": "corporate-governance/draft-action-by-incorporator/tinker-nemotron256-nothink/d2_eval-both-a1",
+  "turn_count": 27,
+  "input_tokens": 536699,
+  "output_tokens": 10612,
+  "total_tokens": 547311,
+  "wall_clock_seconds": 127.35,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Successfully created two deliverables:\n\n1. **`action-by-incorporator.docx`** - Action by Written Consent of the Sole Incorporator for Meridian Autonomous Systems, Inc., covering: adoption of the Certificate of Incorporation, organization of the Board of Directors (3 directors including Sarah K. Whitfield, Dr. James R. Nakamura, and Priya S. Chandrasekaran), adoption of the Bylaws, confirmation of organizational actions, authorization of the 2025 Equity Incentive Plan, approval of founder share issuance (7,500,000 shares: 4,500,000 to Nakamura/60% and 3,000,000 to Chandrasekaran/40%), and confirmation of the Seed Financing Term Sheet terms.\n\n2. **`cover-memo.docx`** - Cover memorandum identifying five cross-document discrepancies flagged during preparation:\n   - **Discrepancy 1**: Founder equity (7,500,000 issued shares per term sheet) vs. authorized capital only (Certificate of Incorporation specifies authorized but not issued shares)\n   - **Discrepancy 2**: Equity Incentive Plan reservation (10% of fully-diluted capitalization per term sheet) vs. authorized Common Stock limit (15,000,000 shares)\n   - **Discrepancy 3**: Timing/sequence of corporate actions (Certificate filed 01/14/2025; term sheet dated 01/10/2025; no explicit sequencing documented)\n   - **Discrepancy 4**: Board composition (term sheet specifies 2 directors post-closing; incorporator appointed 3 directors including itself)\n   - **Discrepancy 5**: SAFE terms ($15,000,000 cap, no discount) vs. Certificate provisions (no conversion/anti-dilution provisions addressed in Certificate)\n\nBoth documents passed validation (ZIP integrity, XML well-formedness, content-type registration, relationship consistency).",
+  "completed_at": "2026-11-26T21:09:07.574990+00:00",
+  "documents_read": 6,
+  "documents_read_list": [
+    "certificate-of-incorporation.docx",
+    "seed-term-sheet.docx",
+    "bylaws-toc.docx",
+    "/workspace/skills/docx/scripts/unpack.py",
+    "/workspace/skills/docx/scripts/pack.py",
+    "/workspace/skills/docx/scripts/validate.py"
+  ],
+  "documents_skipped": 1,
+  "documents_skipped_list": [
+    "incorporator-instructions.eml"
+  ],
+  "total_documents": 4,
+  "bash_commands": 22,
+  "files_written": 2,
+  "files_edited": 0,
+  "glob_searches": 3,
+  "grep_searches": 0,
+  "finish_called": true
+}

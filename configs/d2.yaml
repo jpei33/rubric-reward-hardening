@@ -1,0 +1,30 @@
+# Direction 2 settings (plan: docs/d2_plan.html). Step 4 (filter and select) reads the `select` block.
+select:
+  arms:                                   # arm -> teacher run list (one run per task, latest attempt)
+    A: results/runs_d2_teacher_plain_kimi-k3.txt        # 2026-11-25: teachers re-run WITHOUT the hint (user);
+    C: results/runs_d2_teacher_plain_gpt-6-astra.txt    # hinted runs: results/runs_d2_teacher_<model>.txt
+  phase: d2_filter                        # cost-ledger phase for every Step 4 API call
+  sonnet: {judge: claude-sonnet-4-6, samples: [11, 12]}   # T=1 repeats (Sonnet has no T=0; NOTES 2026-11-18)
+  deepseek: {judge: deepseek-v4p1-flash, sample: 0}       # dispute finder + reliability only, never the score
+  # 4.1 finish checks
+  min_deliverable_chars: 1500             # deliverable must open and hold at least this much text
+  context_tokens_max: 240000              # student context 256K minus headroom; estimate = chars / chars_per_token
+  chars_per_token: 3.2                    # conservative for markdown/JSON-heavy text; Step 5 counts exactly
+  accept_no_tool_calls: true              # a run that ends with a closing message instead of finish() is OK if
+                                          # its deliverable is valid (decided 2026-11-25)
+  max_tool_errors: null                   # null = record only (recovered errors are fine to imitate)
+  # 4.2 grounding / read-before-claim / hint leak
+  grounding_drop: false                   # figures & quotes not found in the documents: record only (2026-11-25:
+                                          # most "unsupported" figures are correct multi-step computations that
+                                          # both teachers reproduce; quote misses are case law / proposed wording)
+  read_before_claim_drop: true            # every planted issue's evidence must be in a tool output before the
+                                          # deliverable's last write
+  hint_leak_deliverable_drop: true        # deliverable mentions the note / ISSUE_ ids / planted -> drop
+  hint_leak_reasoning: record            # record | drop | scrubbed. Plain runs never saw the note, so any hit is a
+                                          # document's own note; `scrubbed` was for the hinted K3 runs (lhr.sft.scrub)
+  # 4.3 disputed criteria
+  dispute_max_frac: 0.15                  # more disputed criteria than this -> drop the task instead of fixing
+  fix_round: r1                           # score-file tag + file name for rewritten criteria
+  # 4.4 threshold
+  threshold: 0.80                         # mean Sonnet criteria pass over the 2 samples
+  both_arms: true                         # keep a task only if every arm has a kept run on it

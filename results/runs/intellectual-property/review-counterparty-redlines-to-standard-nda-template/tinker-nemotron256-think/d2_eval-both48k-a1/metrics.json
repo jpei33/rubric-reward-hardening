@@ -1,0 +1,36 @@
+{
+  "model": "vllm/tinker-nemotron256-think",
+  "task": "intellectual-property/review-counterparty-redlines-to-standard-nda-template",
+  "run_id": "intellectual-property/review-counterparty-redlines-to-standard-nda-template/tinker-nemotron256-think/d2_eval-both48k-a1",
+  "turn_count": 21,
+  "input_tokens": 809296,
+  "output_tokens": 18817,
+  "total_tokens": 828113,
+  "wall_clock_seconds": 105.29,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Produced the NDA Deviation Report (`nda-deviation-report.docx`) analyzing three counterparty-redlined NDAs against the Verdant Health Systems clean template (January 2024) and the NDA Playbook \u2014 Deviation Triage Guide (Version 1.0).\n\n**Key findings across 19 identified deviations:**\n\n| Counterparty | Tier 1 | Tier 2 | Tier 3 | Status |\n|---|---|---|---|---|\n| Northgate (Swiss) | 0 | 0 | 6 | Do not accept |\n| CedarBranch (California) | 0 | 1 | 7 | Do not accept |\n| Lumenfield (Virginia) | 2 | 2 | 3 | Do not accept |\n\n**Recurring Tier 3 themes:** Data residency deletion, non-solicitation modifications/deletion, indemnification addition, de-identified data carve-outs, residual knowledge clauses without limitations, injunctive relief weakening, and arbitration forum changes.\n\n**Three absolute rejections per counterparty:**\n- Northgate: One-sided non-solicitation, Swiss governing/dispute law, indemnification addition, data residency deletion\n- CedarBranch: Survival period to 18 months (below 2-year hard floor), injunctive relief weakening, arbitration forum change\n- Lumenfield: De-identified data exclusion from Confidential Information definition, non-solicitation deletion, residual knowledge clause without required limitations\n\nThe report includes tiered analysis with playbook references, risk assessments, and recommendations for each of the three NDAs, plus cross-counterparty risk themes and an escalation path per the playbook's authority structure (Associate GC approval for Tier 2, General Counsel escalation for Tier 3).",
+  "completed_at": "2026-11-27T07:56:01.190601+00:00",
+  "documents_read": 5,
+  "documents_read_list": [
+    "verdant-nda-template-clean.docx",
+    "northgate-redlined-nda.docx",
+    "cedarbranch-redlined-nda.docx",
+    "lumenfield-redlined-nda.docx",
+    "nda-playbook-triage-guide.docx"
+  ],
+  "documents_skipped": 1,
+  "documents_skipped_list": [
+    "amari-triage-instructions.eml"
+  ],
+  "total_documents": 6,
+  "bash_commands": 19,
+  "files_written": 1,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

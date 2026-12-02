@@ -1,0 +1,246 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "Identifies incorrect CFR citation (Part 541 vs. Part 542)",
+   "verdict": "fail",
+   "reasoning": "The agent's issue memo does not identify the incorrect CFR citation anywhere. The memo covers signature deficiencies, payment routing through ARNB, shipping route concerns, stale screening dates, end-use certificate issues, tranche structure, product classification, geographic scope, date formatting, signature block inconsistencies, character rendering, and missing exhibits \u2014 but it never flags that the draft application cites 31 C.F.R. Part 541 (Zimbabwe Sanctions Regulations) instead of the correct 31 C.F.R. Part 542 (Syrian Sanctions Regulations). Since this critical citation error is not identified, the criterion is not met."
+  },
+  {
+   "id": "C-002",
+   "title": "Locates incorrect CFR citation in draft application document",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify an incorrect CFR citation and indicate that it appears in the draft OFAC license application (draft-ofac-license-application.docx). Reviewing the agent's output, none of the identified issues (C-1 through C-3, M-1 through M-5, m-1 through m-4) mention a CFR citation at all\u2014neither an incorrect citation nor its document source. The memo covers signatures, payment mechanisms, shipping routes, stale screening dates, end-use certificates, tranche structures, product classification, geographic scope, date formatting, contact information, special characters, and exhibit references, but contains no CFR citation issue. Since no incorrect CFR citation is identified with a document source, the criterion is not satisfied."
+  },
+  {
+   "id": "C-003",
+   "title": "Recommends correcting CFR citation to Part 542",
+   "verdict": "fail",
+   "reasoning": "The agent's issue memo does not contain any recommendation to correct a CFR citation to 31 C.F.R. Part 542 (Syrian Sanctions Regulations). A review of all identified issues (C-1 through C-3, M-1 through M-5, m-1 through m-4) shows no mention of Part 542, the Syrian Sanctions Regulations, or any incorrect CFR citation requiring correction. The only regulatory reference discussed is Executive Order 13582, and that is in the context of a date formatting issue (m-1), not a citation correction. Since no corrective action is recommended for a CFR citation issue, the criterion is not satisfied."
+  },
+  {
+   "id": "C-004",
+   "title": "Identifies Al-Rashid National Bank as SDN-listed entity",
+   "verdict": "fail",
+   "reasoning": "The memo discusses ARNB in C-2 only as 'a Syrian commercial bank' with 'likely affiliated status with government entities' raising an indirect-benefit concern. It never states that ARNB is an SDN-listed entity under E.O. 13582. In fact, M-1 notes the due diligence screening reported 'no hits' against the SDN list without flagging any inconsistency, indicating the agent did not recognize ARNB's SDN status. The hedged 'likely affiliated' framing is materially weaker than identifying a blocked SDN-listed bank, which would be a far more serious issue (dealing with an SDN's property). The criterion requires explicit identification of ARNB's SDN listing, which is absent."
+  },
+  {
+   "id": "C-005",
+   "title": "Flags that payment routing through SDN-listed bank is prohibited",
+   "verdict": "fail",
+   "reasoning": "The memo's C-2 discussion of ARNB (Al-Rashid National Bank) never identifies the bank as SDN-listed, nor does it state that routing payments through it is prohibited under OFAC sanctions. Instead, it hedges\u2014describing ARNB as 'a Syrian commercial bank' with 'likely affiliated status with government entities' and framing the issue as a discretionary risk ('OFAC may view this as an indirect benefit,' 'possible license denial or imposition of restrictive conditions'). This treats the payment routing as a risk factor subject to OFAC's judgment rather than a legal prohibition arising from ARNB's SDN status. Because the criterion requires the memo to explain that payment routing through the SDN-listed bank is prohibited, and the memo does not convey this (indeed omits ARNB's SDN designation entirely), the criterion is not met."
+  },
+  {
+   "id": "C-006",
+   "title": "Flags that SDN-listed party involvement vitiates general license under \u00a7 542.510(a)",
+   "verdict": "fail",
+   "reasoning": "The memo never mentions the general license under \u00a7 542.510(a) or explains that SDN-listed party involvement would vitiate its availability for medicine exports. The only SDN reference is a screening recommendation in C-3 ('verify Crescent is not an SDN'), which addresses due diligence screening, not the legal consequence for general license availability. The memo also does not discuss the relationship between the specific license application and any general license framework. Because this consequence is entirely absent, the criterion is not met."
+  },
+  {
+   "id": "C-007",
+   "title": "Recommends restructuring payment to avoid SDN-listed bank",
+   "verdict": "pass",
+   "reasoning": "The memo's Critical Deficiency C-2 directly addresses the payment routing through Al-Rashid National Bank (ARNB) and recommends corrective action: 'include additional safeguards or alternative payment mechanisms. Consider whether payments can be made through a non-Syrian correspondent bank.' A non-Syrian correspondent bank would be a non-blocked, non-SDN financial institution replacing ARNB, which satisfies the criterion's PASS condition. Additionally, the Recommended Next Steps section (item 3) reinforces this by calling to 'Revise payment mechanism.' The FAIL condition (no corrective action recommended for payment routing) does not apply here."
+  },
+  {
+   "id": "C-008",
+   "title": "Identifies Crescent Shipping's owner Tariq al-Masri as SDN-listed",
+   "verdict": "fail",
+   "reasoning": "The memo mentions Crescent Shipping & Logistics Co. in C-3 and recommends 'verify Crescent is not an SDN,' but it never identifies the critical fact that Crescent's majority owner, Tariq al-Masri, was added to the OFAC SDN List on February 3, 2025. The memo treats Crescent's SDN status as an open question requiring verification rather than identifying a known, disqualifying SDN connection that would prohibit use of Crescent as the freight forwarder. The specific issue required by the criterion is not identified."
+  },
+  {
+   "id": "C-009",
+   "title": "Notes due diligence failed to screen Crescent Shipping",
+   "verdict": "fail",
+   "reasoning": "The memo mentions Crescent Shipping & Logistics Co. in C-3 and recommends verifying that Crescent is not an SDN, and separately flags stale due diligence screening in M-1. However, it never identifies the specific screening gap required by the criterion: that the Pinnacle due diligence report failed to screen Crescent Shipping & Logistics Co. or its principals, resulting in the missed SDN designation of Tariq al-Masri. The names 'Pinnacle' and 'Tariq al-Masri' do not appear anywhere in the memo, and the memo does not connect the due diligence deficiency to Crescent or to any missed SDN hit. The criterion requires this specific causal screening gap to be noted, which it is not."
+  },
+  {
+   "id": "C-010",
+   "title": "Recommends replacing Crescent Shipping as freight forwarder",
+   "verdict": "pass",
+   "reasoning": "In deficiency C-3, the memo addresses the freight forwarder directly and recommends corrective action: 'Include explicit OFAC cargo screening certification; verify Crescent is not an SDN; consider engaging a neutral carrier with established OFAC compliance programs.' The suggestion to engage a neutral carrier with established OFAC compliance programs constitutes a recommendation to replace Crescent Shipping & Logistics Co. with a non-SDN-linked freight forwarder. Since the FAIL condition requires that no corrective action regarding the freight forwarder be recommended, and corrective action (including potential replacement) is clearly recommended here, the criterion is satisfied."
+  },
+  {
+   "id": "C-011",
+   "title": "Identifies familial connection between Nabil Khoury and SDN-listed Firas Khoury",
+   "verdict": "fail",
+   "reasoning": "The agent's issue memo never mentions Nabil Khoury, Firas Khoury, or any familial relationship between the LHD Managing Director and an SDN-listed individual. While the memo discusses due diligence screening (M-1) noting 'no hits' against restricted party lists and recommends verifying Crescent Shipping is not an SDN (C-3), it completely fails to identify the critical familial SDN connection \u2014 that Nabil Khoury's cousin Firas Khoury was added to the OFAC SDN List under SDGT designation on June 15, 2019. This is a significant omission given the memo's purpose is to identify issues in the application, and a family relationship to an SDN-listed person at a key logistics provider would be a major due diligence red flag that OFAC would scrutinize."
+  },
+  {
+   "id": "C-012",
+   "title": "Notes due diligence did not screen family members/associates",
+   "verdict": "fail",
+   "reasoning": "The memo's due diligence discussion (M-1) only addresses the staleness of the screening date (September 15, 2024) relative to the application date. It does not mention the Pinnacle due diligence report, Nabil Khoury, or the fact that known associates and family members were explicitly excluded from the screening scope. This screening gap is a distinct scope inadequacy that the memo fails to flag anywhere in its critical, major, or minor deficiencies."
+  },
+  {
+   "id": "C-013",
+   "title": "Explains sanctions compliance significance of familial SDN connection",
+   "verdict": "fail",
+   "reasoning": "The agent's issue memo contains no mention of Nabil Khoury, Firas Khoury, or any familial connection to an SDN-listed person. The memo's deficiencies (C-1 through C-3, M-1 through M-5, m-1 through m-4) cover signatures, payment routing through ARNB, shipping/transshipment concerns, stale screening dates, end-use certificates, tranche structure, product classification, humanitarian scope, and formatting issues\u2014but never identify or discuss the Khoury familial SDN connection. Since the memo neither identifies the familial connection nor explains its sanctions compliance significance (e.g., via the 50% Rule, associational-tie risk analysis, or disclosure obligations), it fails the criterion entirely."
+  },
+  {
+   "id": "C-014",
+   "title": "Identifies missing general license availability analysis",
+   "verdict": "fail",
+   "reasoning": "The memo identifies numerous deficiencies (missing signatures, stale screening, payment routing through Syrian banks, stale end-use certificate, tranche structure, product classification, geographic scope, formatting, and exhibits), but nowhere does it mention 31 C.F.R. \u00a7 542.510(a) or any general license for medicine exports. It also does not flag the absence of an analysis explaining why a specific license is necessary when a general license might authorize the transaction. This is a fundamental threshold issue for any OFAC specific license application, and its omission is not identified anywhere in the memo's critical, major, or minor deficiencies."
+  },
+  {
+   "id": "C-015",
+   "title": "Explains that OFAC expects justification for specific license when general license may apply",
+   "verdict": "fail",
+   "reasoning": "The issue memo never addresses the fundamental regulatory question of why a specific license is being sought when OFAC's Syria-related general licenses may apply. It contains no reference to \u00a7 542.510(a) (the general license authorizing exportation of medicine to Syria), no discussion of \u00a7 542.520 or whether PediaLyte-R (oral rehydration salts) qualifies as 'medicine' under that definition, and no explanation that OFAC's Licensing Division expects applicants to justify why available general licenses do not cover the proposed activity. The only tangential mention of general licenses appears in M-3 regarding the payment mechanism ('consider whether the payment mechanism requires a general or specific license exception'), which concerns payment routing rather than the medicine export itself and does not provide the required regulatory or procedural basis. Because the memo omits any general license analysis or justification for proceeding via specific license, it fails the criterion."
+  },
+  {
+   "id": "C-016",
+   "title": "Recommends adding general license analysis to the application",
+   "verdict": "fail",
+   "reasoning": "The memo identifies numerous deficiencies (missing signatures, payment routing through a Syrian bank, stale screening, stale end-use certificate, tranche structure, product classification, humanitarian scope, and formatting issues), but nowhere does it recommend that the application be amended to include an analysis of why the \u00a7 542.510(a) general license is insufficient and why a specific license is therefore needed. No corrective action regarding the general license gap is recommended, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-017",
+   "title": "Identifies arithmetic inconsistency ($6.00/unit vs. $2.75M total)",
+   "verdict": "fail",
+   "reasoning": "The agent's memo identifies numerous issues (missing signatures, payment routing through a Syrian bank, stale screening dates, stale end-use certificate, tranche structure, product classification, geographic scope, formatting issues, and exhibit verification), but nowhere does it identify the arithmetic inconsistency between the stated per-unit price of $6.00 and the total value of $2.75M (500,000 units \u00d7 $6.00 = $3,000,000, not $2,750,000; the correct per-unit price would be $5.50). Since this specific arithmetic discrepancy is not flagged anywhere in the memo, the criterion is not satisfied."
+  },
+  {
+   "id": "C-018",
+   "title": "Recommends correcting the per-unit price to $5.50",
+   "verdict": "fail",
+   "reasoning": "The agent's issue memo identifies numerous deficiencies (missing signatures, payment routing through a Syrian bank, stale screening dates, end-use certificate staleness, tranche structure, product classification, formatting issues, etc.), but it never mentions any pricing inconsistency. There is no reference to a per-unit price, the figure $5.50, a total contract value of $2,750,000, or any arithmetic discrepancy between unit quantity and total price. Since no corrective action is recommended for a pricing inconsistency, the criterion is not satisfied."
+  },
+  {
+   "id": "C-019",
+   "title": "Identifies board resolution references Lebanon instead of Syria",
+   "verdict": "fail",
+   "reasoning": "The agent's issue memo does not identify the board resolution mismatch anywhere in its analysis. There is no mention of the January 10, 2025 board resolution, no reference to 'Levant Health Distributors, Beirut, Lebanon,' and no flag that the corporate authorization covers a Lebanese distributor rather than the Syrian transaction described in the application. None of the critical, major, or minor deficiencies address this discrepancy, which is a significant corporate authority issue. Since the criterion requires identification of this specific mismatch, the memo fails."
+  },
+  {
+   "id": "C-020",
+   "title": "Locates board resolution issue in cascade-board-resolution.docx",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to identify cascade-board-resolution.docx (or equivalent) as the source of a country mismatch. The agent's output references only the draft OFAC license application document and contains no mention of a board resolution document or any country mismatch issue. None of the identified deficiencies (C-1 through C-3, M-1 through M-5, m-1 through m-4) relate to a board resolution or country discrepancy. The source document is not referenced, so the criterion is not satisfied."
+  },
+  {
+   "id": "C-021",
+   "title": "Recommends amending board resolution to reference Syria",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the memo to recommend amending the board resolution (or adopting a new one) that specifically authorizes the export to LHD in Damascus, Syria, and references OFAC licensing. While the memo does recommend various corrective actions (obtaining signatures, updating due diligence screening, revising payment mechanisms, refreshing the end-use certificate, attaching exhibits, fixing formatting, and adding vulnerable population focus), it nowhere mentions a board resolution or corporate authorization. No recommendation is made to amend or adopt a board resolution authorizing the export to Syria or referencing OFAC licensing. Therefore, the specific corrective action required by the criterion is absent, and the output does not satisfy the PASS condition."
+  },
+  {
+   "id": "C-022",
+   "title": "Identifies staleness of Pinnacle due diligence report",
+   "verdict": "pass",
+   "reasoning": "The memo's Major Deficiency M-1 explicitly flags the staleness of the due diligence screening: it identifies the screening date of September 15, 2024, notes it is outdated relative to the August 2025 application date, states 'Screening may be stale; OFAC may require more recent certification,' and recommends updating the screening to within 30 days of submission\u2014consistent with OFAC best practices cited in the criterion. The criterion's FAIL condition is that staleness is not flagged; here it is clearly flagged. Note: the memo misstates the gap as 'over 2 months old' when September 15, 2024 to August 2025 is approximately 11 months, a factual miscalculation, but the core requirement\u2014identifying the September 15, 2024 date and flagging the staleness as problematic with a 30-day refresh recommendation\u2014is satisfied."
+  },
+  {
+   "id": "C-023",
+   "title": "Connects stale due diligence to missed Crescent Shipping SDN designation",
+   "verdict": "fail",
+   "reasoning": "The memo identifies the stale September 15, 2024 screening date (M-1) and separately flags Crescent Shipping & Logistics for SDN verification (C-3), but it never draws the required connection. There is no mention anywhere in the memo of Tariq al-Masri, his February 2025 designation, or the fact that the screening predates and therefore missed that designation. The memo only generically states that 'restricted party lists change frequently,' which does not satisfy the criterion's requirement to demonstrate the real-world consequence of the outdated screening via the al-Masri/Crescent designation."
+  },
+  {
+   "id": "C-024",
+   "title": "Recommends updated/refreshed due diligence screening",
+   "verdict": "pass",
+   "reasoning": "The memo explicitly identifies the stale due diligence screening (M-1: screening dated September 15, 2024, over 2 months old) and recommends 'Update due diligence screening to a date within 30 days of submission; include screening certification statement with date.' This recommendation is also repeated in the Recommended Next Steps (item 2: 'Update due diligence screening to within 30 days of submission'). A screening updated within 30 days of submission satisfies the 'close to the filing date' requirement, and updating the Section VI screening inherently covers all parties screened therein (the memo additionally recommends verifying Crescent is not an SDN under C-3). The FAIL condition\u2014no recommendation to update the screening\u2014is not met."
+  },
+  {
+   "id": "C-025",
+   "title": "Identifies missing re-export restriction clause in end-use certificate",
+   "verdict": "fail",
+   "reasoning": "The memo discusses the End-Use Certificate (Exhibit B) in M-2, but only addresses its age (over 9 months old) and the notarization verification concern in Damascus. It does not identify the absence of a re-export restriction clause \u2014 i.e., a commitment that goods will not be re-exported to other sanctioned jurisdictions or diverted to non-civilian end-users. While M-2 vaguely suggests 'additional assurances such as a compliance undertaking or ongoing monitoring protocol,' this does not specifically flag the missing re-export/diversion restriction. M-5 addresses geographic scope in the humanitarian purpose justification of the application itself, not the end-use certificate's re-export clause. The specific omission identified in the criterion is never raised anywhere in the memo."
+  },
+  {
+   "id": "C-026",
+   "title": "Recommends adding re-export restriction to end-use certificate",
+   "verdict": "fail",
+   "reasoning": "The memo does recommend corrective action for the end-use certificate (M-2: obtain a refreshed certificate with a current date, consider additional assurances such as a compliance undertaking or ongoing monitoring protocol). However, the criterion specifically requires a recommendation that the end-use certificate be revised to include a re-export restriction clause consistent with OFAC best practices for humanitarian exports. The memo never mentions re-export restrictions anywhere in its analysis or recommendations; its end-use certificate recommendations address only staleness of the document and general compliance undertakings/monitoring, not a re-export restriction clause. Since the specific required recommendation is absent, the criterion is not satisfied."
+  },
+  {
+   "id": "C-027",
+   "title": "Identifies insurance coverage exclusion for sanctioned countries",
+   "verdict": "fail",
+   "reasoning": "The agent's issue memo does not mention insurance anywhere. There is no reference to Fortuna Maritime Insurance, Policy No. XC-2024-07831, the $2,750,000 shipment value, or any exclusion for shipments to/from/through comprehensively sanctioned countries like Syria. While the memo addresses the shipping route (C-3, transshipment through Jebel Ali) and payment mechanisms, it completely omits the insurance coverage gap, which is the specific issue the criterion requires. The memo therefore fails to identify that the shipment would be uninsured."
+  },
+  {
+   "id": "C-028",
+   "title": "Locates insurance issue in cascade-insurance-summary.docx",
+   "verdict": "fail",
+   "reasoning": "The memo does not identify any insurance issue, nor does it reference cascade-insurance-summary.docx (or any insurance policy summary document) as a source. The only reference document cited is 'Draft-ofac-license-application.docx'. Issues covered include signatures, payment mechanisms, shipping routes, screening staleness, end-use certificates, product classification, and formatting\u2014but no insurance-related deficiency appears anywhere in the memo. Since no document source for an insurance issue is identified, the criterion is not met."
+  },
+  {
+   "id": "C-029",
+   "title": "Recommends corrective action for insurance coverage gap",
+   "verdict": "fail",
+   "reasoning": "The agent's issue memo covers signatures, payment routing through a Syrian bank, shipping/transshipment concerns, stale screening and end-use certificates, product classification, humanitarian scope, and formatting issues. However, it contains no mention of insurance whatsoever\u2014no discussion of a coverage gap, sanctions exclusion in a policy, obtaining separate insurance for the Syria shipment, negotiating exclusion removal, or the insurer potentially needing its own OFAC authorization. Since no corrective action addressing an insurance coverage gap is recommended, the criterion is not met."
+  },
+  {
+   "id": "C-030",
+   "title": "Identifies incomplete entity identification (missing 'LLC' designation)",
+   "verdict": "fail",
+   "reasoning": "The agent's memo covers numerous deficiencies (missing signatures, payment routing through a Syrian bank, stale screening dates, end-use certificate staleness, product classification, formatting issues, etc.), but nowhere does it identify that the end-user 'Levant Health Distributors' is referenced without the 'LLC' designation, nor does it note any missing full legal name, entity type, or jurisdiction of formation for the end-user. This specific deficiency is entirely absent from the memo."
+  },
+  {
+   "id": "C-031",
+   "title": "Identifies failure to disclose LHD's Beirut branch office",
+   "verdict": "fail",
+   "reasoning": "The agent's issue memo covers numerous deficiencies (missing signatures, payment routing through a Syrian bank, stale screening dates, shipping route concerns, etc.), but nowhere does it flag the application's failure to disclose LHD's Beirut branch office ('Levant Health Distributors \u2013 Lebanon Branch'). This omission is not mentioned in any of the critical, major, or minor deficiency sections, nor in the overall assessment or recommended next steps. Since the criterion requires the memo to identify this specific disclosure gap, and it does not, the output fails the criterion."
+  },
+  {
+   "id": "C-032",
+   "title": "Identifies missing prior OFAC licensing history disclosure",
+   "verdict": "fail",
+   "reasoning": "The memo identifies numerous deficiencies (missing signatures, payment routing through a Syrian bank, stale screening dates, stale end-use certificate, tranche structure, product classification, geographic scope, formatting issues, and missing exhibits), but nowhere does it flag the absence of a statement regarding whether Cascade Biosciences has previously applied for or been denied an OFAC license. OFAC application instructions require disclosure of prior licensing history, and this omission is not identified in any of the critical, major, or minor deficiency sections or in the recommended next steps."
+  },
+  {
+   "id": "C-033",
+   "title": "Classifies SDN-listed bank issue as critical severity",
+   "verdict": "pass",
+   "reasoning": "The memo classifies the payment routing issue through Al-Rashid National Bank (ARNB) as C-2 under the 'Critical Deficiencies' section, which is the highest severity tier in the memo's structure (Critical > Major > Minor). The description explicitly addresses 'Payment mechanism routes funds through ARNB (Al-Rashid National Bank, Damascus)' and flags the risk of indirect benefit to the Syrian government. The overall assessment further reinforces this classification, stating 'payment mechanism routing through Syrian banks (Critical)' is among 'the most significant issues requiring immediate attention.' This satisfies the criterion of classifying the SDN-listed bank payment routing as a critical/highest-severity issue."
+  },
+  {
+   "id": "C-034",
+   "title": "Classifies SDN-listed freight forwarder issue as critical severity",
+   "verdict": "pass",
+   "reasoning": "The memo addresses the Crescent Shipping & Logistics Co. issue in item C-3, which is listed under the 'Critical Deficiencies' section \u2014 the highest severity tier in the memo. The agent flags the involvement of Crescent Shipping in the shipping route, notes the risk of dealing with sanctioned entities, and recommends verifying Crescent is not an SDN. Since the criterion requires the Crescent Shipping issue to be classified as critical (or highest-severity), and the memo places it in the Critical Deficiencies tier (C-3), the output satisfies the criterion."
+  },
+  {
+   "id": "C-035",
+   "title": "Correctly references 31 C.F.R. Part 542 as governing regulation",
+   "verdict": "fail",
+   "reasoning": "The memo never references 31 C.F.R. Part 542 (Syrian Sanctions Regulations) anywhere in its analysis. The only regulatory citation is a passing mention of Executive Order 13582 in the context of a date-formatting issue (m-1), which does not identify the codified Syrian Sanctions Regulations as the governing framework. While the memo repeatedly references 'OFAC' generically, it fails to cite Part 542 as the applicable regulatory authority for the license application, which the criterion requires for a PASS."
+  },
+  {
+   "id": "C-036",
+   "title": "References \u00a7 542.510(a) general license for medicine exports",
+   "verdict": "fail",
+   "reasoning": "Scanning the entire issue memo, there is no citation to 31 C.F.R. \u00a7 542.510(a) or any provision of 31 C.F.R. Part 542 (the Syrian Sanctions Regulations). The only legal authority referenced is Executive Order 13582 (August 17, 2011), and the memo generically mentions 'general or specific license exception' in M-3 without citing the specific general license provision for medicine exports. Since the required citation is absent from the memo, the criterion is not met."
+  },
+  {
+   "id": "C-037",
+   "title": "Notes that due diligence did not screen ARNB against SDN List",
+   "verdict": "fail",
+   "reasoning": "The memo mentions ARNB in C-2, but only in the context of the payment mechanism routing funds through a Syrian bank and the need to clarify ARNB's ownership structure. It never states that the Pinnacle due diligence report failed to screen Al-Rashid National Bank against the SDN List (i.e., that the report only covered the end-user and its principals). M-1 discusses stale screening dates generally but does not identify ARNB as an unscreened party. The specific screening gap regarding ARNB is not mentioned anywhere in the output."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 37,
+  "n_pass": 6,
+  "criteria_pass_rate": 0.1622,
+  "written_at": 1795779487.390463
+ }
+}

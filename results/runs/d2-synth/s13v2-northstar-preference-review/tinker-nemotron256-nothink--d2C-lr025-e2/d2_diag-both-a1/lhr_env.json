@@ -1,0 +1,36 @@
+{
+ "skip_cgroup": [],
+ "prompt_addendum": true,
+ "nudge_budget": 2,
+ "tinker_adapter": "/mnt/c/Users/justi/research/rubric-reward-hardening/lhr/rl/policy_adapter.py",
+ "save_messages": true,
+ "nudges_used": 2,
+ "nudges": [
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=bash>\n<parameter=command>\ncd /workspace && python3 <<'PYEOF'\nimport re, sys, json\nwb = openpyxl.load_workbook('documents/payments-connected-party-records.xlsx', data_only=True)\nws = wb['Supplier_Payments' ]\n        # _ := open(rows(min_row, max_row, cnt cols, value)\n__si__\nprint('{:8} {:56} {:34} {:14} {:10}'.format\n (\"Row\", \"Payee Listed\", \"Invoice/Alloc\", \"Due/Days\", \"Effect\"))\n\nfor irow in range(3, ws.max_row + 1 ):\n      print('\\n')\nspl= str(ws.cell(icol + 1).value).sp",
+   "input_tokens": 42506,
+   "output_tokens": 16384
+  },
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=bash>\n<parameter=command>\ncd /workspace && python3 <<'PYEOF'\nimport openpyxl\nwb = openpyxl.load_workbook('documents/payments-connected-party-records.xlsx', data_only=True)\nws = wb['Supplier_Payments']\nfor irow in range(5, ws.max_row + 1) :\n    pay = str(ws.cell(irow, 1).value or '').strip()\n    if pay and pay != 'Population' :\n        j3 = ws.cell(irow, 8)\n        print(irow, pay, j3.value )\nwb.close()\nOops # IBM N statements! \u00bc uninstall.  <$ ..}sr, att\\ab ,1.?\nprint(), w",
+   "input_tokens": 65408,
+   "output_tokens": 16384
+  }
+ ],
+ "tinker": {
+  "base_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144",
+  "renderer": "nemotron3_ultra_disable_thinking",
+  "model_path": "tinker://fbb87d21-8739-5768-a01e-e012c3acec33:train:0/sampler_weights/000008",
+  "temperature": 1.0,
+  "max_tokens": 16384,
+  "calls": 86,
+  "malformed": 2,
+  "truncated": 2,
+  "unparsed_tool_calls": 2,
+  "parsed_tool_calls": 84,
+  "coerced_args": 0,
+  "overflow": 0
+ }
+}

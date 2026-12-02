@@ -368,3 +368,202 @@ Running log of decisions, surprises and numbers. Newest at the bottom of each se
   results/runs/ (K3 in git; Astra gitignored -> moved privately as ../d2_astra_runs_2026-11-24.zip, unzip at repo root).
   run_batch skips any task whose exported run exists, so re-running `scripts/d2_teach.sh full` only does the missing ones.
   Continuing on the Windows PC (WSL): see the handoff doc for setup (LAB tasks symlinks, .env TINKER_API_KEY, uv sync).
+- 2026-11-25 PC (WSL) setup notes: external/harvey-labs is a symlink to LAB_ROOT (lab-core path dependency); the Windows
+  checkout had CRLF working copies of the .sh files (core.autocrlf) -> `git config core.autocrlf false` + checkout;
+  rootless podman needed cgroup delegation (/etc/systemd/system/user@.service.d/delegate.conf: Delegate=cpu cpuset io
+  memory pids, then wsl.exe --shutdown) -- before that every sandbox failed with "cgroup controller cpu is not available".
+- 2026-11-25 Step 3 DONE: 32/32 K3 + 32/32 Astra (new runs are d2_teacher-a2: a1 dirs were the failed attempts).
+  DeepSeek first look on the 22 new runs: K3 99% mean pass, all finish_tool; Astra 95% (90-100), 2 runs ended with a
+  closing message instead of finish() (s19v2, s25v1; both wrote a valid deliverable). d2_teacher ledger $210 vs $200 cap
+  (Astra priced with NO cached input: real OpenAI cost lower -- check the usage page).
+- 2026-11-25 Step 4 built: lhr/sft/select.py (checks | runs | disputes | select | report), lhr/sft/trajectory.py (one
+  parser for K3 chat-format and Astra Responses-format lhr_messages), lhr/synth/fix_criteria.py (GPT-5.5 rewrite/drop +
+  DeepSeek guardrails), scripts/d2_select.sh (stage order), configs/d2.yaml (`select` block), tests/d2.
+  Decisions: (1) a run that ends without finish() is accepted if its deliverable is valid (user, 2026-11-25).
+  (2) grounding is RECORD-ONLY: the figure check (direct match, or sum/difference/ratio of two document figures at the
+  precision written) flags 18 K3 + 23 Astra runs, but most flags are correct multi-step computations that BOTH teachers
+  produce independently (s01v1 $182.0M, s04v1 $232,852.26, ...); a looser tolerance accepted 200/200 random numbers.
+  Quote misses are case law (Twombly) and the teacher's own proposed drafting language. Dropping on it would remove
+  ~2/3 of good runs; figure accuracy is judged by the rubric instead. (3) Sonnet x2 = samples s11/s12 at T=1 (no T=0).
+  (4) `grade submit --est-cache-share 0.8` for the pre-submit budget estimate: past Sonnet batches cached 84% of input
+  (phase1 17.3M/20.6M, d1 41.7M/45.4M tokens); the no-cache estimate (~$53/sample) would refuse a ~$13/sample batch.
+  Free-check results (64 runs): all pass. Read-before-claim: 0 misses (the check works: cutting each run right after
+  its first document read gives 6-14 misses per run). Hint in deliverable: 0 (two "review notes" hits were legal text).
+  FINDING: all 32 K3 runs cite the hint in their visible reasoning, 28-180 times each ("verify against the senior
+  associate's note: ISSUE_001 [Critical]", "I'll follow the note's ratings"). The plan's rule (drop K3 trajectories
+  that mention the hint) would empty arm A. Config hint_leak_reasoning = record until decided (re-run K3 unhinted /
+  scrub the reasoning / train A without reasoning).
+- 2026-11-25 Arm A keeps its CoT, with the hint scrubbed out (user: "filter out the info we aren't supposed to see").
+  lhr/sft/scrub.py: K3 (the teacher itself; not an eval judge) rewrites only the reasoning paragraphs that cite the note
+  (1,166 of K3's paragraphs, ~916K of 2.7M reasoning chars, in 95 messages); the rest is untouched. Guards per paragraph:
+  no strong marker left (ISSUE_/DISTRACTOR_ ids, "senior associate", "review note", "planted"), no figure that was not in
+  the original paragraph, not longer than 1.2x + 150 chars; one retry with feedback, else the run is incomplete and
+  dropped. Weak residue ("the note says ...") is counted for review: lowercase "the note" is the hint in ~all K3 uses,
+  but can be a document's note ("the note below the table"); capitalised "Note" (promissory Note) is never flagged.
+  Stored per run as lhr_reasoning_scrubbed.json.gz (raw messages untouched; Step 5 applies it). select:
+  hint_leak_reasoning = scrubbed. Ledger phase d2_scrub, cap $10 (pending approval). Caveat for the write-up: the
+  scrubbed CoT still goes straight to the right issues (it knew them), like Astra's actions; read-before-claim (0
+  misses) is the defence that the evidence was actually read.
+- 2026-11-25 DECISION (user): re-run BOTH teachers on the plain tasks, no hint -- teachers should work as the student
+  will (find the issues themselves), and both arms stay under the same condition so A vs C differs only in the CoT.
+  (K3-only re-run would confound: hinted Astra knew where the issues were.) Supersedes the scrub plan (lhr/sft/scrub.py
+  kept, unused: hint_leak_reasoning = record). scripts/d2_teach.sh plain -> data/d2/teacher_tasks_plain.txt
+  (d2-synth/<task>, same 32 tasks), phase d2_teacher_plain (cap $250: K3 ~$60 + Astra ~$160 list), run ids
+  d2-synth/<task>/<model>/d2_teacher_plain-a<k>, lists results/runs_d2_teacher_plain_<model>.txt; configs/d2.yaml arms
+  now point there. d2_filter cap 50 -> 75 (DeepSeek on 64 more runs). The 64 hinted runs stay: hinted vs plain pass on
+  the same tasks = how much the hint helped (task difficulty without help). Expect lower pass + fewer kept tasks.
+- 2026-11-25 Plain teacher runs (no hint): 32/32 K3 + 32/32 Astra, all finish_tool. DeepSeek mean pass K3 87%, Astra 87%
+  (hinted: 95-99%) -> the hint was worth ~10 points; range 65-98%. Ledger: K3 $1.75/run ($56), Astra $6.31/run ($202, no
+  cached input assumed). Free checks: 64/64 pass, read-before-claim 0 misses, no hint text anywhere.
+  FINDING (fidelity bug): generator vocabulary leaked into 5 synthetic workbooks: s01v1 "Planted text control", s14v1
+  "before planted adjustments", s16v1 "Planted source line", s19v1 "Planted note", s20v2 "final planted exhibit sequence
+  check". K3 also guesses it is being tested in ~7 runs ("a planted discrepancy for reviewers to catch") -- its own
+  reasoning, left as is. Fix pending: strip the words from the workbooks + the same replacement in transcripts (Step 5).
+- 2026-11-25 STEP 4 DONE. Sonnet 4.6 x2 (s11/s12, T=1, batch) on 64 runs = $22.23 (est. $47 at 80% cache; real cache
+  share higher). Disputed criteria (split on BOTH runs of a task): 20 of ~1,300 (1.5%), 14 tasks, none over the 15% cap.
+  Fix round r1 (GPT-5.5 propose, DeepSeek guardrails): 8 rewritten, 12 dropped -- GPT-5.5 usually settled the dispute
+  AND added/loosened something else (e.g. a CV-refresh remedy, "+/-$1,000 tolerance"), which the no-drift guardrail
+  rejects. Guardrail fixes during the run: (1) the checker needed max_tokens 32K (12K: 6/20 ran out before the JSON);
+  (2) the "still fails the bad case" test now depends on the criterion kind (distractor: must fail a memo that FLAGS
+  it; general: not applicable) -- v1 wrongly dropped 2 distractor + 2 general criteria as "vacuous". Note: s20v1 C-019
+  went drop -> rewrite between check runs (DeepSeek at T=0.2): the drift call is somewhat noisy.
+  Reliability (kappa over 2,588 criterion verdicts): Sonnet vs DeepSeek 0.675 -> 0.737 after the fix (Phase 1 real LAB:
+  0.73-0.77 -> fidelity target met); Sonnet s11 vs s12 0.888 -> 0.920.
+  SELECTION (threshold 0.80, both arms required): 27/32 tasks kept -> 27 K3 + 27 Astra trajectories
+  (data/d2/selection.jsonl). Sonnet score median K3 0.921, Astra 0.907. Dropped: s14v1 (both <0.8), s23v2 (both),
+  s05v1 (Astra 0.787), s06v2 (Astra 0.794), s19v2 (K3 0.758). Yield by threshold: 0.75 -> 31, 0.80 -> 27,
+  0.85 -> 20, 0.90 -> 14. d2_filter spent ~$47 of $75.
+- 2026-11-25 Step 5 built. (1) Workbook fix: the 5 leaked "planted" cells edited (lhr.sft.build_dataset patch-docs;
+  no formulas in those files; text diff vs HEAD = only that cell changed); no task document contains "planted" now.
+  Transcripts get the same replacements (case-insensitive: K3 quoted one cell in lower case). K3's own guesses
+  ("a planted discrepancy for reviewers") left in 5 A examples, by decision. (2) lhr/sft/build_dataset.py build:
+  data/d2/selection.jsonl -> data/d2/sft/{A,C}.jsonl, one example per kept run (27 per arm, same 27 tasks). Example =
+  LAB dicts: teacher's LAB system prompt + AUTONOMY_ADDENDUM (eval env), plain task as the only user message, assistant
+  turns (+ K3 reasoning for A; none for C), tool results; trailing messages after the last assistant dropped; every
+  example ends with finish(). Totals: A 357 assistant turns / 442 tool calls / 2.51M reasoning chars; C 357 turns / 500
+  tool calls. (3) lhr/rl/policy_adapter.py: message conversion moved to module-level to_renderer_messages() (no
+  behaviour change) so Step 5 renders with the exact eval code. (4) lhr/sft/render.py (LAB venv, scripts/d2_sft.sh
+  render): adds LAB's get_all_tool_definitions(enable_finish=True), renders with nemotron3_ultra (A) /
+  nemotron3_ultra_disable_thinking (C), loss on assistant tokens only; checks per assistant turn that the training
+  context == build_generation_prompt at eval, that the turn parses back to the same tool calls, and <= 262,144 tokens.
+- 2026-11-25 STEP 5 DONE (scripts/d2_sft.sh render, LAB venv): 54/54 examples ok -- every assistant turn's training
+  context == build_generation_prompt at eval, every turn parses back to the same tool calls, all fit 256K.
+  A (nemotron3_ultra): 27 ex, 2,386,248 tokens, 1,135,632 trained (48%), max 116,962/example.
+  C (nemotron3_ultra_disable_thinking): 27 ex, 1,705,884 tokens, 339,090 trained (20%), max 104,157.
+  Arms matched on examples/tasks, not tokens: A trains on 3.3x the tokens (K3 reasoning) -- state in the write-up.
+  Fixes found by the checks (both in the shared lhr/rl/policy_adapter.py, so they apply at eval too):
+  (1) booleans: Nemotron's template renders scalar args Python-style (|string -> "False"); the XML parser returns the
+  STRING "False" (truthy). _coerce_args now maps "True"/"False" -> bool where the schema says boolean (21 Astra
+  edit(replace_all=false) calls). Base runs before this fix could have sent replace_all="False" to LAB's edit tool.
+  (2) empty reasoning: with thinking on, the prompt pre-fills "<think>\n", but an assistant turn with no reasoning was
+  rendered "<think></think>" (8 K3 turns, mostly the final finish()) -> train/eval mismatch. to_renderer_messages(...,
+  thinking=True) now gives every assistant turn a thinking part (empty if none) -> "<think>\n</think>", the tokens the
+  model actually samples; eval history of the student's own empty-thinking turns is rendered the same way.
+  Whitespace-only arg diffs (XML params drop a leading/trailing newline of file content) are counted, not failed.
+  The cookbook's "extension property" warning is generic: the per-turn prefix check is the real test and passes.
+  Training cost estimate (Tinker 256K train $0.80/1M): ~$1.9/epoch A, ~$1.4/epoch C.
+- 2026-11-25 STEP 6 TRAINED (lhr/sft/train.py via scripts/d2_train.sh; tinker_cookbook supervised.train). Same config
+  both arms: base ...-BF16:peft:262144, LoRA rank 32, lr 6.9e-4 (get_lr), linear decay, 3 epochs x 4 batches (8,8,8,3)
+  = 12 steps, seed 0, ALL_ASSISTANT_MESSAGES, per-example mean reduction; final checkpoint only.
+  A: train NLL 0.931 -> 0.648 (epoch means 0.87 / 0.76 / 0.69), 2.39M tok/epoch, Tinker ~$5.73.
+     sampler tinker://f561ac73-958f-5d98-a131-f1278f71fcb2:train:0/sampler_weights/final
+  C: train NLL 1.688 -> 1.391 (epoch means 1.66 / 1.42 / 1.33), 1.71M tok/epoch, Tinker ~$4.09, 248 s.
+     sampler tinker://913ed865-98ed-53ab-aade-70c804d43829:train:0/sampler_weights/final
+  Tinker training total ~$9.82 (cookbook cost/cumulative_usd; NOT in the cost ledger -- check the Tinker console).
+  Last step of each epoch is a 3-example batch -> noisier NLL. NLL levels are not comparable across arms (A includes
+  K3 reasoning tokens; Astra's style is less Nemotron-like). Run cards: results/d2/train/{A,C}/model.json.
+- 2026-11-25 Step 6 SANITY (4 held-out synthetic tasks, eval env: addendum + nudge 2, T=1.0, max_tokens 16384;
+  d2_smoke ledger $5.68 -> $10.40). A (think): 3/4 finish_tool + docx; s10v2 looped 85 turns, no deliverable; parse
+  clean (68 calls: 1 unparsed, 1 malformed/truncated). C (nothink): 0/4 finish (all end no_tool_calls after 2 nudges),
+  2/4 wrote a docx; malformed == truncated in every run (2-3 each): turns hit the 16,384-token cap. Diagnosis from the
+  transcripts: DEGENERATION, not a format bug -- C imitates Astra's style (long bash python-docx scripts, PDF-render
+  QA) but spirals: nested heredocs inside heredocs, invented commands ("python3-wrap"), plain text cat'ed into .docx,
+  then word salad ("reserve: reasons the issue and not. . .") until the cap; it also writes .docx into documents/
+  (the INPUT folder) in 3/4 runs. Not training-data length: A's data has more >16K-token turns (41) than C's (4).
+  Next: base control (scripts/d2_train.sh sanity-base: untrained think + nothink on the same 4 tasks) to tell
+  "SFT on Astra hurt" from "these tasks are hard without reasoning". d2_smoke cap 15 -> 25 (pending approval).
+- 2026-11-26 BASE CONTROL on the same 4 held-out tasks (sanity-base, same env): base nothink 4/4 finish_tool + docx,
+  0 malformed, 9-29 turns, ~$0.12/run; base think 4/4, 1 malformed, 21-43 turns, ~$0.36/run. vs C 0/4 (10 malformed /
+  truncated, 36-61 turns, ~$0.64/run) and A 3/4 (one 85-turn loop, ~$0.54/run, longer outputs). => SFT at lr 6.9e-4 x
+  3 epochs on 27 examples made C clearly WORSE than base on the harness (degenerate long scripts); A ~ base on the
+  harness. d2_smoke ledger $12.32 (cap raised 15 -> 25). n = 4 tasks x 1 run: a smoke test, not a measurement.
+  DECISION (user): retrain BOTH arms with lr x 0.25 = 1.725e-4, everything else unchanged (rank 32, 3 epochs, batch 8,
+  seed 0); stated in the write-up as a change made after the held-out sanity check (no LAB data used). First models
+  kept as the record: results/d2/train/{A,C}/ (lr 6.9e-4). New: --lr-mult 0.25 --tag lr025 -> results/d2/train/
+  {A,C}-lr025/, eval models vllm/tinker-nemotron256-{think,nothink}--d2{A,C}-lr025.
+- 2026-11-26 RETRAIN lr 1.725e-4 (x0.25), else identical. Train NLL A 0.931 -> 0.726,
+  C 1.688 -> 1.576. Samplers: A tinker://2fc4dfa1-5af0-5a6b-aba5-0428b4ba11ec:train:0/sampler_weights/final
+  C tinker://fbb87d21-8739-5768-a01e-e012c3acec33:train:0/sampler_weights/final.
+  Sanity (same 4 held-out tasks/env): A-lr025 3/4 finish + docx, efficient (15-19 turns, ~$0.13/run, 0 malformed in
+  those 3); s12v2 failed in 4 turns (2 truncated turns, 37K output tokens). No 85-turn loop this time.
+  C-lr025 1/4 finish (was 0/4), 3/4 wrote a docx; two 85-88-turn loops (s10v2 with no truncation; s12v2 left 3 stray
+  docx), s13v2 truncated twice. Base: 4/4 both modes. => lower lr fixed A's verbosity/looping; C improved but still
+  well below base on the harness. Per the rule set before the retrain (no further tuning on 4 tasks): v1 = the lr025
+  models for BOTH arms; C's harness regression is a result to report, not tune away. d2_smoke ledger $15.03 of $25.
+- 2026-11-26 Step 7 built: scripts/d2_eval.sh (run | export | grade | report | status) + lhr/analysis/d2_report.py.
+  4 models x 40 small_pool_dev tasks, 1 rollout, same env (addendum + nudge 2, T=1.0, --save-messages), phase d2_eval
+  (run ids d2_eval-both-a<k>; the 5 Gate 0 base runs on dev tasks are a different prefix and do not count, so the base
+  models are re-run with the current adapter = same adapter as A/C). Models: base_on/base_off (256K profiles),
+  A = think--d2A-lr025, C = nothink--d2C-lr025 (samplers from results/d2/train/*-lr025/model.json).
+  Grading: DeepSeek V4.1 Flash + GLM 5.3 Flash on LAB's original criteria; plus the 23 adopted D1 rewrites
+  (data/d1/oos/criteria_rw.jsonl minus rejected.jsonl -> data/d2/eval/criteria_d1.jsonl, 14 dev tasks, tag d1).
+  Report: per model finish / valid deliverable / tool-call errors / truncation / nudges / turns / docs read / output
+  tokens; criteria pass (mean of the two judges per criterion, cluster bootstrap) overall and among finished runs;
+  per-judge pass; all-pass; unsupported figures (record-only); paired diffs A-base_on, C-base_off (Q1), A-C (Q1b);
+  D1 section: pass and DeepSeek-vs-GLM split rate on the 23 criteria, original vs rewritten.
+- 2026-11-27 STEP 7 first results (160 runs, d2_eval ledger ~$59): SFT made BOTH arms worse than base on real LAB.
+  finish: base_on 100%, base_off 97.5%, A 62.5%, C 32.5%; criteria pass (mean of DeepSeek+GLM): base_on 56.2, base_off
+  39.6, A 26.4, C 2.4; paired: A-base_on -29.8 [-40.3,-19.4], C-base_off -37.2 [-45.1,-29.4], A-C +23.6 [+13.8,+34.1];
+  among runs where both finished A-base_on -11.5 [-22.3,-0.1] (n=23). Base reasoning on >> off (+16.6). D1: on the 14
+  tasks the 23 rewrites cut DeepSeek-vs-GLM splits (base_on 8.7%->4.3%, base_off 19.0%->4.5%, A 13.6%->0%), pass
+  unchanged (+-0.5) -- D1's claim holds on new policies.
+  GRADING BUG FOUND: when an expected deliverable is missing and LAB's deterministic matching (only same-extension
+  file; keyword overlap) fails, LAB asks claude-sonnet-4-6 to pick the file with temperature=0 -> rejected ("temperature:
+  Extra inputs are not permitted") -> deliverable graded as missing. grade.py now patches LAB's scoring module in memory
+  (no temperature for Sonnet 4.6; LAB files unchanged) and records each resolved map to <run>/lhr_deliverable_match.json.
+  Also: the report's "valid deliverable" counted exact filenames only; it now counts LAB's resolution (exact name kept
+  as a second row). scripts/d2_eval.sh rematch regrades only the affected runs (--force, both judges, orig + d1).
+  The Phase 1 / D1 gradings may have hit the same LLM-match failure on misnamed deliverables: check before reuse.
+- 2026-11-27 Corrected eval (LLM file match fixed; 6 runs regraded): criteria pass base_on 56.2, base_off 39.6, A 28.4,
+  C 2.8; A-base_on -27.6 [-38.1,-17.1]; among tasks both finished A-base_on -8.1 [-18.6,+2.5] (n.s., n=23); C-base_off
+  -37.2; A-C +25.7 [+15.8,+36.1]. Report fix: valid-deliverable now reads output/<name> as LAB does (4 runs had a second
+  copy in a subfolder, one a 52-byte stub, that overwrote the real file in the old check).
+  TRUNCATION CONFOUND (free check on these runs): per-turn cap 16,384 tokens. A: 23/40 runs had >=1 truncated turn ->
+  9/23 finished, pass 12.9; A runs without truncation: 16/17 finished, pass 46.3 (base_on 56.0). C: 29/40 truncated,
+  but C without truncation still 2.5 (content degeneration, not the cap). A's training data has 41 turns > 16K tokens
+  (memo write + reasoning) -> the eval cap cuts exactly the turns A learned. DECISION (user): re-run all 4 models with
+  a 48K cap (MAXTOK=49152 -> variant both48k; adapter uses min(cap, room left in context)); report both. d2_eval cap
+  130 -> 160 (pending approval).
+- 2026-11-27 STEP 7 RESULT, 48K cap (variant both48k; PRIMARY -- no truncation artifacts; 16K = robustness check).
+  finish: base_on 100, base_off 100, A 87.5, C 55. criteria pass (mean DeepSeek+GLM): base_on 53.8, base_off 47.1,
+  A 27.6, C 10.8. Paired: A-base_on -23.7 [-33.9,-13.2], both-finished -19.8 [-30.3,-9.4] (n=33); C-base_off -39.2
+  [-49.8,-28.8]; A-C +21.0 [+10.7,+31.6], both-finished +7.6 [-5.9,+19.3] (n=11, n.s.).
+  READING: the 16K cap was a real HARNESS confound (A finish 62.5 -> 87.5, C 32.5 -> 55; truncated turns halved) but
+  NOT the content gap: A's pass stayed 28.4 -> 27.6; the extra memos it now finishes are weak. The 16K "A ~ base among
+  finished" (-8.1, n.s.) was selection (mostly A's good runs finished). Q1 (SFT helps?) = NO for both arms, robust to
+  the cap. Q1b: A > C overall (finishing), content difference not resolved.
+  Noise: same model, same task, two rounds: per-task |diff| median 9-18 pts (sd 20-33) -> over 40 tasks ~ +-3-5 pts;
+  base_off moved +7.5 between rounds. A/C gaps are 3-8x that. Unsupported figures A 16.5/deliverable = one outlier
+  (441); median 1. D1 judge splits on the 23 criteria: 16K 10.5% -> 2.3%, 48K 6.9% -> 6.9%, pooled 15/173 (8.7%) ->
+  8/174 (4.6%); pass unchanged both rounds -> supporting evidence only (small n).
+
+## 2026-11-28 - D2 diagnostics set up: why did SFT hurt both students?
+- scripts/d2_diag.sh + lhr/sft/probe.py. (1) forgetting probe: NLL of base's own successful 48K eval runs (15/mode) under base vs A/C epoch 1/2/final. (2) epoch-1/2 checkpoints on the 4 held-out tasks (T=1.0, same env as Step 6 sanity). (3) A, C, base on/off at T=0.6. New ledger phase d2_diag: 25 (pending approval). Epoch checkpoints expire ~2026-12-03.
+
+## 2026-11-28 - D2 RKLD (on-policy distillation) set up, nothing run yet
+- Teacher candidate: Nemotron 3 Ultra 550B-A55B on Tinker (same renderer family as the student; tokenizer identity checked by `d2_rkld.sh tokenizer`). K3 is not on Tinker and Kimi's tokenizer differs; Astra has no logprobs.
+- policy_adapter: tinker-ultra256-think/nothink profiles; LHR_TINKER_TRACE_DIR records exact prompt deltas, sampled tokens and sampling logprobs per call (on-policy training data).
+- lhr/distill/chains.py (trace -> exact token chains; tests/d2/test_chains.py), ultra_check.py (tokenizer / signal / compare), rkld.py (rollouts via run_batch -> Ultra compute_logprobs -> advantage = teacher_lp - student_lp -> importance_sampling + Adam), scripts/d2_rkld.sh.
+- Ledger phases d2_ultra 60, d2_rkld 150 (pending approval). Ultra price 1.80 prefill / 6.225 sample per 1M (50% discount).
+
+## 2026-11-29 - RKLD v1 result + rubric reward added
+- v1 (20 steps x 8 rollouts, lr 5e-5, pure reverse KL to Ultra): reverse KL/token 0.267 (steps 0-5) -> 0.149 (11-19), 158/160 finished, Tinker $32. 48K eval on the 40 dev tasks: 0.533 vs base_on 0.523 (+0.010, paired bootstrap 95% CI [-0.053, +0.078]) = tie; SFT arm A was ~-0.24. Ultra on the first 10 tasks: 0.891 vs 0.522.
+- grade.py fix 3: a deliverable saved one folder down (output/output/, literal $WORKSPACE_DIR/output/) was matched by name but graded 'file not found'; now pointed at the file. Regraded: 2 RKLD + 1 base_on runs; 9 more in the D2 eval (data/d2/eval/regrade_nested_d2eval.txt).
+- rkld.py: --rubric-coef (advantage += coef * (DeepSeek criteria pass fraction - task-group mean), on every sampled token; corrupt deliverable = 0), --judge, --init-from <tag> (weights, fresh optimizer). chains.rubric_reward / group_advantages + tests.
+
+## 2026-11-30 - D2 v2 SFT set up (code only, nothing run): self-distillation + shape-matched K3 + replay
+- Why: v1 diagnosis -- not a pipeline bug (render checks 54/54). Off-distribution data: forgetting probe +0.07 NLL after epoch 1 (most damage in the first 4 steps); A copied K3's shape (read all, one giant reasoning turn, whole deliverable at once): 3x base output tokens, ~24x format errors (1.18 vs 0.05/run), then execution fell apart (e.g. invented `bash ls`/`bash cp`, rebuilt the docx from scratch). C (no reasoning) learned only Astra's tool habits. 27 examples / 12 steps = style, not skill.
+- Turn-size check on existing runs (pilot tasks, medians): max reasoning per turn base 3.5K chars vs K3 64K; total output base 57K vs K3 151K chars.
+- v2 (still plain SFT, different data): S = base think sampled 8x per task (eval env, 48K/turn), best <=3 per task by Sonnet x1 (r1-disputed criteria excluded), threshold 0.75; K = K3 re-run with a teacher-only WORKING METHOD note (one doc per turn + notes file, short turns, section-by-section draft), note swapped out of the training data and runs citing it dropped; KR = K + 40% replay of S. Train lr 0.1 x get_lr, 2 epochs, batch 8, rank 32, checkpoint every step. Gate before LAB: forgetting dNLL <= 0.02, 4/4 held-out finish, errors <= base + 2, output <= 1.5x base. RKLD on the gated checkpoint only if needed.
+- Files: configs/d2v2.yaml, lhr/sft/v2.py, lhr/sft/v2_lab.py, scripts/d2v2.sh; outputs data/d2v2/, results/d2v2/, data/d2/tasks_shaped/, ledger phases d2v2_* (caps pending approval). Scale stays at 39 tasks (more tasks = new generation, ~$1.5/task + teachers): decide after the pilot.
+- Pilot first (5 tasks, ~$20): does the note actually shrink K3's turns (shape-report), does it keep K3's score, and is shaped K3 closer to the student (base NLL: pilot_K vs pilot_K3orig vs pilot_S)?

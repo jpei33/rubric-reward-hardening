@@ -1,0 +1,36 @@
+{
+ "skip_cgroup": [],
+ "prompt_addendum": true,
+ "nudge_budget": 2,
+ "tinker_adapter": "/mnt/c/Users/justi/research/rubric-reward-hardening/lhr/rl/policy_adapter.py",
+ "save_messages": true,
+ "nudges_used": 2,
+ "nudges": [
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=write>\n<parameter=file_path>\noutput/RW-DEVIATION/rw-deviation-report.docx\n</parameter>\n<parameter=content>\n**MLOT 2025-1 Indenture R&W Sections \u2014 Deviation Report**\n\n**Date:** May 2025\n**Prepared By:** Hargate & Loomis LLP (Issuer\u2019s Counsel)\n**Transaction:** Meridian Lending Owner Trust, Series 2025-1 (MLOT 2025-1)\n\n---\n\n### Table of Contents\n\n1. Introduction\n2. Executive Summary\n3. Preliminary Amendments / Deviation Matrix\n   - 3.01 Receivables Representations\n   - 3.02 T",
+   "input_tokens": 52265,
+   "output_tokens": 49152
+  },
+  {
+   "kind": "format",
+   "reply_preview": "<tool_call>\n<function=bash>\n<ECHO>python3 <<PY\nimport sys\nsys.exit(0)\nPY\necho exit code=$?\n</ECHO>\n</parameter>\n</function>\n</tool_call>",
+   "input_tokens": 106813,
+   "output_tokens": 44
+  }
+ ],
+ "tinker": {
+  "base_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144",
+  "renderer": "nemotron3_ultra_disable_thinking",
+  "model_path": "tinker://fbb87d21-8739-5768-a01e-e012c3acec33:train:0/sampler_weights/final",
+  "temperature": 1.0,
+  "max_tokens": 49152,
+  "calls": 84,
+  "malformed": 1,
+  "truncated": 1,
+  "unparsed_tool_calls": 1,
+  "parsed_tool_calls": 87,
+  "coerced_args": 0,
+  "overflow": 0
+ }
+}

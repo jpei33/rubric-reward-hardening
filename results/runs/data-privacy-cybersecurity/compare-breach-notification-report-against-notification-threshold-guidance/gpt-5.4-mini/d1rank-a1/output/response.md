@@ -1,0 +1,1 @@
+Created the gap analysis memorandum and saved it as `gap-analysis-memorandum.docx`.

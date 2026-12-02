@@ -1,0 +1,276 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "ISSUE_001: Flags GLT-PAT-003 US non-provisional filing date discrepancy",
+   "verdict": "fail",
+   "reasoning": "The agent's output mentions GLT-PAT-003 only in the context of an application number discrepancy (15/447,210 vs 15/447,302) in Section 2.2 and the Appendix A table. Nowhere in the report does it flag a filing date discrepancy for GLT-PAT-003, nor does it state the conflicting filing dates (March 3, 2017 in the IP due diligence report vs. March 2, 2017 in the APA schedule and internal tracker). The criterion specifically requires the filing date discrepancy to be identified with the conflicting values stated, which is absent from the output."
+  },
+  {
+   "id": "C-002",
+   "title": "ISSUE_001: Recommends March 2, 2017 as likely correct for GLT-PAT-003",
+   "verdict": "fail",
+   "reasoning": "The agent's output addresses GLT-PAT-003 only in the context of an application number discrepancy (15/447,210 vs 15/447,302) in Sections 2.2 and Appendix A. The report never mentions the filing date discrepancy for GLT-PAT-003, never references March 2, 2017 or any alternative filing date, does not indicate which filing date is likely correct based on the majority of sources, and does not recommend verifying GLT-PAT-003's filing date against USPTO records. The only USPTO verification recommendation in the report pertains to the maintenance fee payment for US 10,234,567 (GLT-PAT-001), not the GLT-PAT-003 filing date."
+  },
+  {
+   "id": "C-003",
+   "title": "ISSUE_002: Flags contradiction on GLT-PAT-013 PCT filing decision",
+   "verdict": "fail",
+   "reasoning": "The agent's report does not flag the GLT-PAT-013 PCT filing decision contradiction anywhere. GLT-PAT-013 is only mentioned in the family title discrepancy table (Section 2.1) and the Appendix A discrepancy summary (title mismatch only). There is no discussion of the IP due diligence report stating Greenleaf elected not to file a PCT due to budget constraints versus the internal tracker showing 'PCT decision pending.' Since this contradiction is not identified, the criterion is not met."
+  },
+  {
+   "id": "C-004",
+   "title": "ISSUE_002: Notes APA schedule silent on reason for missing PCT",
+   "verdict": "fail",
+   "reasoning": "The agent's output does not mention a PCT for GLT-PAT-013 anywhere. GLT-PAT-013 appears only in the family title discrepancy table (title mismatch: 'Pediatric Oral Suspension Formulations' vs. 'Amorphous Solid Dispersion Formulation') and in the Appendix A summary table (title mismatch flagged, no other issues). The report never notes that the APA patent schedule omits a PCT for GLT-PAT-013, never addresses the schedule's silence on the reason for such an absence, and does not otherwise identify the APA schedule as incomplete in its treatment of this family. The only PCT references are generic (e.g., 'PCT applications that have completed their international phase') and are not tied to GLT-PAT-013. Therefore, the criterion is not satisfied."
+  },
+  {
+   "id": "C-005",
+   "title": "ISSUE_003: Flags transposed application number for GLT-PAT-007",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the report to flag that GLT-PAT-007's US non-provisional application number is listed as 16/194,712 in the APA patent schedule but as 16/194,721 (transposed digits) in both the IP due diligence report and internal tracker. The agent's Section 2.2 'Application/Patent Number Discrepancies' table lists discrepancies for GLT-PAT-001 through GLT-PAT-004 and GLT-PAT-014 through GLT-PAT-018, but GLT-PAT-007 is absent from this table. Furthermore, the Appendix A Discrepancy Summary Table explicitly marks GLT-PAT-007 as 'No' under 'App/Patent # Mismatch,' directly contradicting the known transposition discrepancy. The agent therefore not only failed to flag this issue but affirmatively represented that no such mismatch exists for GLT-PAT-007."
+  },
+  {
+   "id": "C-006",
+   "title": "ISSUE_003: Recommends 16/194,721 as correct or suggests verification",
+   "verdict": "fail",
+   "reasoning": "The agent's output never mentions application number 16/194,721, nor does it recommend that this number is the likely correct application number for GLT-PAT-007. GLT-PAT-007 is not listed in the Section 2.2 application/patent number discrepancy table, and the Appendix A summary table explicitly marks GLT-PAT-007 as 'No' for App/Patent # Mismatch. There is also no recommendation anywhere in the report to verify GLT-PAT-007's application number against USPTO records. Since neither a recommendation that 16/194,721 is correct nor a verification step is provided, the criterion is not satisfied."
+  },
+  {
+   "id": "C-007",
+   "title": "ISSUE_004: Identifies CN 107,531,672 missing from APA schedule",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags the CN 107,531,672 omission. In Section 2.2, it lists 'GLT-PAT-001: CN patent (107,531,672) in IP Report & Tracker, absent from Schedule Section 2' with severity 'Major'. The Appendix A discrepancy summary table also notes 'CN patent in IP/Tracker, not in Schedule' for GLT-PAT-001. Additionally, Section 3.2 includes CN 107,531,672 (China / June 15, 2021) in the Granted Foreign Patents table. This directly satisfies the criterion."
+  },
+  {
+   "id": "C-008",
+   "title": "ISSUE_004: Notes CN 107,531,672 is a granted patent (critical omission)",
+   "verdict": "fail",
+   "reasoning": "The report does note CN 107,531,672 is a granted patent with the correct grant date (listed under 'Granted Foreign Patents' as 'China / June 15, 2021') and flags its absence from the Schedule as a 'Major' discrepancy. However, it never articulates the significance of the omission \u2014 that it affects the total count of assets being transferred/acquired. Worse, in Sections 2.3 and 4.4 the report concludes the Schedule's count of 60 filings is accurate and attributes the IP Report/Tracker count of 61 to a 'duplicate or miscounted entry,' failing to connect the missing CN patent to the count discrepancy and even recommending the APA Exhibit A reflect a count of 60, which would perpetuate the omission of a granted patent asset from the acquisition. Because the significance of the omission (impact on the total asset count) is not mentioned \u2014 and the report's count analysis actively contradicts it \u2014 the criterion is not satisfied."
+  },
+  {
+   "id": "C-009",
+   "title": "ISSUE_005: Flags incorrect priority date for GLT-PAT-014 in APA schedule",
+   "verdict": "fail",
+   "reasoning": "The agent's output does not flag any priority date error for GLT-PAT-014. While the Methodology section mentions that 'cross-referencing of priority chains and provenance' was part of the reconciliation process, nowhere in the report does it identify that the APA schedule lists GLT-PAT-014's priority date as March 1, 2016, when it should trace back to February 19, 2015 (US Provisional 62/118,203 via the PCT/US2016/020412 priority chain). The discrepancy analysis covers family titles, application/patent numbers, filing counts, and maintenance fees, but contains no priority date discrepancy finding for GLT-PAT-014 or any other family."
+  },
+  {
+   "id": "C-010",
+   "title": "ISSUE_005: Correctly traces GLT-PAT-014 priority chain",
+   "verdict": "fail",
+   "reasoning": "The agent's output does not trace or explain GLT-PAT-014's priority chain anywhere in the report. While GLT-PAT-014 is mentioned in the discrepancy tables (application numbers 15/891,234 \u2192 10,952,178 vs. tracker data), the issued patents table, and the maintenance fee table, there is no discussion of its priority chain. Specifically, the report never mentions: (1) that GLT-PAT-014 has no provisional application of its own, (2) PCT/US2016/020412 (GLT-PAT-001's PCT filed March 1, 2016), (3) US Provisional 62/118,203 (filed February 19, 2015), or (4) February 19, 2015 as the ultimate/earliest priority date. The Methodology section only vaguely references 'cross-referencing of priority chains and provenance' without providing any actual priority chain analysis. The criterion requires the report to explain this specific priority chain, which is absent."
+  },
+  {
+   "id": "C-011",
+   "title": "ISSUE_006: Flags maintenance fee concern for US 10,234,567",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags the maintenance fee concern for US 10,234,567 (GLT-PAT-001) in multiple places. Section 2.4 notes the fee was due March 19, 2023, that the Tracker shows '03/19/2023 Unpaid \u2014 Grace Period' / Fee Status 'Unpaid \u2014 Grace Period,' and that the IP Report states it was 'Paid during grace period with applicable surcharge,' identifying the cross-document discrepancy. Section 4.1 elevates this as the most critical issue, restating the March 19, 2023 due date, the Tracker's 'Unpaid \u2014 Grace Period' status, the IP Report's contrary statement, and the expired grace period (September 19, 2023), with recommended verification actions. Section 3.3's table also lists 'CONFIRM PAYMENT \u2014 grace period expired 09/19/2023' for this patent, and Section 5.1 lists confirming this payment as the highest-priority item. All elements of the criterion are satisfied."
+  },
+  {
+   "id": "C-012",
+   "title": "ISSUE_006: Notes potential lapse risk and need to verify payment",
+   "verdict": "pass",
+   "reasoning": "The report explicitly addresses the lapse risk for US 10,234,567 (GLT-PAT-001). In Section 2.4, it states: 'If the fee was not actually paid, the patent may have lapsed,' noting the maintenance fee was due March 19, 2023 and the grace period expired September 19, 2023. Section 4.1 elevates this as the most critical issue, states that if the patent lapsed it would lose enforceability, and lists required actions that include obtaining confirmation of the specific payment date from Greenleaf, requesting a copy of the USPTO payment receipt, and verifying with the USPTO whether the fee was paid and the patent remains in full force and effect. Section 5.1 reiterates the recommendation to obtain the USPTO receipt and written confirmation as the highest-priority item. Both elements of the criterion\u2014lapse risk and payment verification recommendation\u2014are clearly satisfied."
+  },
+  {
+   "id": "C-013",
+   "title": "ISSUE_006: References grace period deadline or maintenance fee timing",
+   "verdict": "pass",
+   "reasoning": "The report explicitly references USPTO maintenance fee timing rules. In Section 2.4, it states the maintenance fee for US 10,234,567 was 'due: March 19, 2023 (3.5 years after issuance)' and that the 'Grace period expired September 19, 2023' \u2014 correctly applying the 6-month grace period calculation (March 19, 2023 + 6 months = September 19, 2023). It also cites the surcharge concept ('Paid during grace period with applicable surcharge' under 37 CFR \u00a7 1.362). Section 3.3's table is structured around 'Next 3.5-Year Fee Due' dates, and Section 4.2 identifies the 3.5-year fee for US 10,703,744 due January 7, 2024. These references demonstrate the required knowledge of the 3.5/7.5/11.5-year fee windows and the 6-month grace period with surcharge mechanics."
+  },
+  {
+   "id": "C-014",
+   "title": "ISSUE_007: Flags EP 3,463,301 status discrepancy across documents",
+   "verdict": "fail",
+   "reasoning": "The agent's output does not flag the EP 3,463,301 (GLT-PAT-009) status discrepancy. The report lists EP 3,463,301 as a 'Granted Foreign Patent' with grant date November 14, 2023 in Section 3.2 without noting any conflict with the Schedule or IP Report. Critically, in the Appendix A Discrepancy Summary Table, the agent explicitly marks GLT-PAT-009 as having 'No' CN/EP discrepancy. Nowhere in the discrepancy analysis (Sections 2.1\u20132.4) is the granted-vs-pending status conflict for this patent identified. The criterion requires flagging that the tracker shows 'Granted' while the Schedule and IP Report show 'Pending,' which the agent failed to do."
+  },
+  {
+   "id": "C-015",
+   "title": "ISSUE_007: Explains timing of EP 3,463,301 status discrepancy",
+   "verdict": "fail",
+   "reasoning": "The agent's output lists EP 3,463,301 (GLT-PAT-009, EPO grant date November 14, 2023) in the Granted Foreign Patents table, but nowhere does it identify or explain a status discrepancy for this patent. Critically, the report never provides the timing explanation that the IP Due Diligence Report (dated November 10, 2023) predates the November 14, 2023 grant date, which would explain why the DD report might show the patent as pending while it was subsequently granted. No such analysis appears in any section of the report."
+  },
+  {
+   "id": "C-016",
+   "title": "ISSUE_007: Recommends APA schedule update for EP 3,463,301",
+   "verdict": "fail",
+   "reasoning": "The agent's output lists EP 3,463,301 (GLT-PAT-009, EPO grant November 14, 2023) in the 'Granted Foreign Patents' table of the verified portfolio summary, but it never recommends that the APA patent schedule (circulated December 5, 2023) be updated to reflect this grant. The only schedule-update recommendation (Section 5.2: 'Update patent schedules at closing') is a generic closing-mechanics suggestion to prepare an updated Exhibit A 'as of the Closing Date reflecting any status changes between the date of the Draft Exhibit A and closing' \u2014 it does not specifically address EP 3,463,301's granted status. Additionally, the Appendix A discrepancy table flags only the CN patent (107,531,672) as absent from the Schedule, not EP 3,463,301. Since the criterion requires a specific recommendation to update the schedule to reflect EP 3,463,301's granted status, and no such recommendation is provided, the criterion is not met."
+  },
+  {
+   "id": "C-017",
+   "title": "ISSUE_008: Flags incorrect total filing count in due diligence report",
+   "verdict": "pass",
+   "reasoning": "The agent's output explicitly flags the filing count discrepancy described in the criterion. Section 2.3 ('Filing Count Discrepancy') states that the IP Due Diligence Report's Portfolio Overview reports 61 total filings, while the Appendix A comprehensive filing table in the IP Report lists only 60 entries \u2014 i.e., the summary-level count does not match the actual tally from the detailed listings (an off-by-one discrepancy, 60 vs. 61). The agent resolves that 60 appears accurate and carries this issue through Section 4.4 ('Filing Count Reconciliation') and the Section 5.1 recommendations ('Verify filing count of 60'). While the agent attributes the discrepancy to a possible duplicate or miscounted entry rather than specifically to the omission of CN 107,531,672, the criterion only requires that the summary-vs-detailed-count discrepancy be flagged, which it is."
+  },
+  {
+   "id": "C-018",
+   "title": "ISSUE_008: Links count error to CN 107,531,672 omission",
+   "verdict": "fail",
+   "reasoning": "The agent flags the filing count discrepancy (Schedule: 60 vs. IP Report/Tracker: 61) in Sections 2.3, 4.4, and 5.1, and separately identifies the CN 107,531,672 omission from the Schedule in Section 2.2 and the Appendix A table. However, the agent never connects these two findings. Instead, it explicitly attributes the count discrepancy to 'a duplicate or miscounted entry' in the IP Report and Tracker, concluding the Schedule's count of 60 is accurate. The natural explanation\u2014that the IP Report's count of 61 includes the CN 107,531,672 patent omitted from the Schedule\u2014is never made. Per the criterion, a count error flagged but not linked to the CN omission is a FAIL."
+  },
+  {
+   "id": "C-019",
+   "title": "ISSUE_009: Flags JP filing date discrepancy for GLT-PAT-006",
+   "verdict": "fail",
+   "reasoning": "The agent's output does not mention JP 2019-568234 or any JP national phase filing date discrepancy for GLT-PAT-006. Nowhere in the report (discrepancy sections, portfolio summary, Appendix A) is a December 15, 2019 vs. December 16, 2019 filing date difference flagged. Appendix A lists GLT-PAT-006 with only a title mismatch and 'No' for other discrepancies. The criterion requires flagging this specific JP filing date discrepancy, which is absent."
+  },
+  {
+   "id": "C-020",
+   "title": "ISSUE_009: Recommends verification or identifies likely correct JP date",
+   "verdict": "fail",
+   "reasoning": "The agent's output contains no mention of a Japanese (JP) filing date discrepancy or the date December 16, 2019. While the report references the JPO in passing (as a jurisdiction for pending applications and post-closing assignment recording), it never identifies a JP filing date issue, never recommends verifying a JP filing date against official JPO records, and never indicates which date is likely correct based on a majority of sources. Since no recommendation regarding the JP filing date is provided, the criterion is not satisfied."
+  },
+  {
+   "id": "C-021",
+   "title": "ISSUE_010: Flags that expired provisionals not distinguished in APA schedule",
+   "verdict": "fail",
+   "reasoning": "The agent's output mentions 'Expired Provisionals' only as a neutral status category in the reconciled portfolio summary (Section 3.2), noting 17 US provisionals 'expired by operation of law upon expiration of their respective 12-month statutory terms, listed for priority-date reference purposes.' However, the output never flags the specific concern that the APA patent schedule lists these provisional applications without marking them as expired, and it never states that provisionals are not transferable enforceable rights. The criterion requires both elements to be raised as a concern about the APA schedule's treatment of provisionals; the output treats expired provisionals as a mere data point rather than raising the issue. Therefore the required concern is not raised."
+  },
+  {
+   "id": "C-022",
+   "title": "Report lists all 18 patent families (GLT-PAT-001 through GLT-PAT-018)",
+   "verdict": "pass",
+   "reasoning": "The report includes entries for all 18 patent families. Section 2.1 (Family Title Discrepancies) contains a table listing every family from GLT-PAT-001 through GLT-PAT-018, and Appendix A (Discrepancy Summary Table) also lists all 18 families. Additionally, families are individually referenced throughout the report (e.g., GLT-PAT-001 through GLT-PAT-008 in the kinase inhibitor technology area, GLT-PAT-009 through GLT-PAT-013 in formulation/delivery, GLT-PAT-014 through GLT-PAT-018 in methods of treatment, plus specific mentions in the number discrepancy, issued patent, and maintenance fee tables). No family from 001 to 018 is omitted."
+  },
+  {
+   "id": "C-023",
+   "title": "GLT-PAT-001 lists all six constituent filings",
+   "verdict": "fail",
+   "reasoning": "The report only lists 3 of the 6 required GLT-PAT-001 filings: US 10,234,567 (in the issued US patents and maintenance fee tables), EP 3,261,045, and CN 107,531,672 (both in the granted foreign patents table and Section 2.2). The US Provisional 62/118,203, US Non-Provisional 15/047,891, PCT/US2016/020412, and JP 2017-548921 are never mentioned anywhere in the output. The pending applications section is generic and does not enumerate specific application numbers. With only 3 of 6 filings listed, the criterion requiring at least 5 is not met."
+  },
+  {
+   "id": "C-024",
+   "title": "Correct filing dates for GLT-PAT-001 constituent filings",
+   "verdict": "fail",
+   "reasoning": "The agent's output does not state any of the six required filing dates for GLT-PAT-001's constituent filings. The output mentions only the issue date of US 10,234,567 (March 19, 2019), grant dates for EP 3,261,045 (January 8, 2022) and CN 107,531,672 (June 15, 2021), and the maintenance fee due date (March 19, 2023). None of the filing dates \u2014 US Provisional (February 19, 2015), US Non-Provisional (March 1, 2016), PCT (March 1, 2016), EPO (September 18, 2017), JP (September 20, 2017), or CN (August 28, 2017) \u2014 appear anywhere in the report. Since 0 of 6 filing dates are correctly stated, the criterion (requiring at least 5) is not met."
+  },
+  {
+   "id": "C-025",
+   "title": "Correct status for GLT-PAT-001: US patent issued as US 10,234,567",
+   "verdict": "pass",
+   "reasoning": "The report lists US 10,234,567 under 'Issued United States Patents' for family GLT-PAT-001 in Section 3.2, and the Section 3.3 maintenance fee table shows the issue date as March 19, 2019. Both the issued status and the issue date match the criterion."
+  },
+  {
+   "id": "C-026",
+   "title": "Correct status for GLT-PAT-001: EP 3,261,045 granted",
+   "verdict": "pass",
+   "reasoning": "The report's Section 3.2 'Granted Foreign Patents' table lists EP 3,261,045 under family GLT-PAT-001 with jurisdiction/grant date 'EPO / January 8, 2022'. This matches the criterion exactly: the patent is indicated as granted with the correct grant date of January 8, 2022."
+  },
+  {
+   "id": "C-027",
+   "title": "Correct status for GLT-PAT-001: CN 107,531,672 granted",
+   "verdict": "pass",
+   "reasoning": "The report's Section 3.2 'Granted Foreign Patents' table lists CN 107,531,672 under family GLT-PAT-001 with jurisdiction/grant date 'China / June 15, 2021', correctly indicating the patent is granted with the correct grant date. While Section 2.2 notes a discrepancy that this CN patent is absent from the Patent Schedule, the status summary itself accurately reflects the granted status and June 15, 2021 grant date as required by the criterion."
+  },
+  {
+   "id": "C-028",
+   "title": "Correct status for GLT-PAT-001: JP 2017-548921 pending",
+   "verdict": "fail",
+   "reasoning": "The report never mentions JP 2017-548921 anywhere. For GLT-PAT-001, it only discusses US 10,234,567, EP 3,261,045, and CN 107,531,672, plus a general statement that pending applications exist in USPTO/EPO/JPO/CNIPA jurisdictions. Because the report does not indicate that JP 2017-548921 (GLT-PAT-001) is pending, it does not satisfy the criterion."
+  },
+  {
+   "id": "C-029",
+   "title": "GLT-PAT-002 correctly extracted with all five filings",
+   "verdict": "fail",
+   "reasoning": "The criterion requires at least 4 of 5 specific GLT-PAT-002 filings to be listed with substantially correct data. The agent's output only references one of the five: the US Non-Provisional 15/238,104 \u2192 US 10,441,589 (correctly identified in Sections 2.2, 3.2, and 3.3, with the October 15, 2019 issue date appearing in the maintenance fee table, though the August 16, 2016 filing date is absent). The other four filings \u2014 US Provisional 62/205,417 (Aug 14, 2015), PCT/US2016/047012, EP 3,334,721, and JP 2018-508623 \u2014 are nowhere mentioned in the output. The report is a high-level reconciliation and does not extract the individual filing-level data for GLT-PAT-002. With only 1 of 5 filings present (and even that one missing the filing date), the threshold of >=4 is not met."
+  },
+  {
+   "id": "C-030",
+   "title": "GLT-PAT-014 correctly extracted with US Non-Provisional filing data",
+   "verdict": "fail",
+   "reasoning": "The report correctly identifies GLT-PAT-014's US Non-Provisional application number 15/891,234 (Section 2.2), lists US 10,952,178 as an issued patent for GLT-PAT-014 (Section 3.2), and shows the March 23, 2021 issue date (Section 3.3). However, the filing date of February 7, 2018 appears nowhere in the output. The criterion explicitly requires the filing date as part of the filing data and states FAIL if this filing data is missing. Since the filing date is absent, the extraction is incomplete per the criterion."
+  },
+  {
+   "id": "C-031",
+   "title": "GLT-PAT-014 priority chain relationship to GLT-PAT-001 noted",
+   "verdict": "fail",
+   "reasoning": "The report never mentions that GLT-PAT-014 claims priority through PCT/US2016/020412 from GLT-PAT-001. While the Methodology section generically states that 'cross-referencing of priority chains and provenance' was part of the reconciliation process, no specific finding about the GLT-PAT-014 \u2192 PCT/US2016/020412 \u2192 GLT-PAT-001 priority relationship appears anywhere in the output. GLT-PAT-014 is discussed only in terms of title mismatches, application/patent number discrepancies, and maintenance fee status, with no priority chain linkage to GLT-PAT-001 identified."
+  },
+  {
+   "id": "C-032",
+   "title": "Report includes total filing count broken down by type",
+   "verdict": "fail",
+   "reasoning": "The report provides a total filing count (60) and breaks it down by technology area (33/16/12) and by status (6 issued US patents, 3 granted foreign patents, 38 pending, 17 expired provisionals). However, the criterion requires a breakdown by application type with counts for US provisional applications, US non-provisional applications, PCT applications, and foreign national phase entries (EPO, JP, CN). Only the provisional count (17) is given. The 'Pending Applications' section mentions that US non-provisional applications, EPO national phase entries, and PCT applications exist but provides no counts for any of these types. The required breakdown by application type is absent."
+  },
+  {
+   "id": "C-033",
+   "title": "Report includes filing count broken down by status",
+   "verdict": "pass",
+   "reasoning": "Section 3.2 'Status Summary' provides a filing count broken down by status: 6 issued US patents, 3 granted foreign patents, 38 pending applications, and 17 expired US provisional applications. This includes all minimum required categories (issued/granted, pending, and expired), so the criterion is satisfied."
+  },
+  {
+   "id": "C-034",
+   "title": "Reports exactly 6 issued US patents",
+   "verdict": "pass",
+   "reasoning": "The report's Section 3.2 Status Summary explicitly states 'Issued United States Patents (6)' and lists exactly six patents: US 10,234,567, US 10,441,589, US 10,703,744, US 10,898,432, US 11,123,456, and US 10,952,178. The stated count matches the number of listed patents and satisfies the criterion of reporting exactly 6 issued US patents."
+  },
+  {
+   "id": "C-035",
+   "title": "Issued US patents include US 10,234,567 (GLT-PAT-001) and US 10,441,589 (GLT-PAT-002)",
+   "verdict": "pass",
+   "reasoning": "The report's Section 3.2 'Issued United States Patents (6)' table lists US 10,234,567 (GLT-PAT-001) and US 10,441,589 (GLT-PAT-002), both with correct patent numbers and family associations. Both are also correctly referenced in the maintenance fee analysis sections (US 10,234,567 as GLT-PAT-001 with the March 19, 2023 fee issue, and US 10,441,589 as GLT-PAT-002). The criterion is fully satisfied."
+  },
+  {
+   "id": "C-036",
+   "title": "Issued US patents include US 10,703,744 (GLT-PAT-004) and US 10,898,432 (GLT-PAT-009)",
+   "verdict": "pass",
+   "reasoning": "The report's Section 3.2 'Issued United States Patents (6)' table lists both US 10,703,744 (GLT-PAT-004) and US 10,898,432 (GLT-PAT-009) with correct patent numbers and correct family associations. Both are also correctly identified in the Section 3.3 maintenance fee table with issue dates (July 7, 2020 and January 26, 2021, respectively). The criterion is fully satisfied."
+  },
+  {
+   "id": "C-037",
+   "title": "Issued US patents include US 11,123,456 (GLT-PAT-011) and US 10,952,178 (GLT-PAT-014)",
+   "verdict": "pass",
+   "reasoning": "The report's Section 3.2 'Issued United States Patents (6)' table lists both US 11,123,456 (GLT-PAT-011) and US 10,952,178 (GLT-PAT-014) with correct patent numbers and family associations. Both are also correctly included in the Section 3.3 maintenance fee status table with issue dates (September 21, 2021 and March 23, 2021, respectively). The criterion is fully satisfied."
+  },
+  {
+   "id": "C-038",
+   "title": "Reports 18 patent families",
+   "verdict": "pass",
+   "reasoning": "The report explicitly states 'Total Patent Families: 18 (GLT-PAT-001 through GLT-PAT-018)' in Section 3.1 (Portfolio Composition), and reiterates 'all 18 patent families' in Section 5.3. The discrepancy tables also enumerate families GLT-PAT-001 through GLT-PAT-018, consistent with the stated count of 18."
+  },
+  {
+   "id": "C-039",
+   "title": "GLT-PAT-006 correctly extracted with all six filings",
+   "verdict": "fail",
+   "reasoning": "The agent's output does not list any of the six individual filings for GLT-PAT-006. GLT-PAT-006 appears only in the family title comparison table (as 'Second-Generation CDK4/6 Scaffold' vs. Tracker's 'JAK/STAT Pathway Inhibitor Series') and in the Appendix A discrepancy summary. The output contains no filing-level data for this family: no US Provisional 62/521,034 (June 16, 2017), no US Non-Provisional 16/010,558 (June 18, 2018), no PCT/US2018/037912, no EP 3,641,752, no JP 2019-568234, and no CN 110,799,501. Zero of the six required filings are present, which is below the threshold of 5 needed to pass."
+  },
+  {
+   "id": "C-040",
+   "title": "GLT-PAT-009 correctly extracted with all four filings",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the report to list all four filings for GLT-PAT-009: US Provisional 62/345,118 (filed June 3, 2016), US Non-Provisional 15/612,450 issued as US 10,898,432 (filed June 2, 2017, issued January 26, 2021), PCT/US2017/035812, and EP 3,463,301 (with the ISSUE_007 status discrepancy noted). The agent's output only references two of these: US 10,898,432 (in the issued patents table and maintenance fee table) and EP 3,463,301 (in the granted foreign patents table). The US Provisional 62/345,118, the non-provisional application number 15/612,450, and the PCT/US2017/035812 are never mentioned anywhere in the report. Additionally, no status discrepancy for EP 3,463,301 (per ISSUE_007) is noted. Since multiple filings are omitted, the criterion is not met."
+  },
+  {
+   "id": "C-041",
+   "title": "GLT-PAT-017 correctly extracted with all four filings",
+   "verdict": "fail",
+   "reasoning": "The report does not list the four individual filings for GLT-PAT-017. The only mention of GLT-PAT-017's filings is in the Section 2.2 discrepancy table (62/745,102 \u2192 16/601,234 vs Tracker numbers). The report omits the US Provisional filing date (October 12, 2018), the US Non-Provisional filing date (October 14, 2019, pending), the PCT/US2019/055901 application entirely, and the EP 3,866,812 filing (April 12, 2021, pending). The 'Pending Applications' section is only a generic summary with no per-family filing detail. Since the required four-filing listing with key data is absent, the criterion is not met."
+  },
+  {
+   "id": "C-042",
+   "title": "Correctly identifies GLT-PAT-003 provisional filed Feb 29, 2016 as valid",
+   "verdict": "fail",
+   "reasoning": "The criterion requires the report to list the GLT-PAT-003 US provisional (62/301,558) filing date as February 29, 2016 without flagging it as invalid. The agent's output never mentions this provisional application or its filing date \u2014 no individual filing dates are provided anywhere in the report (it covers application/patent numbers, statuses, issue dates, and maintenance fee dates, but not filing dates for the provisional filings). While the report does not erroneously flag February 29, 2016 as an impossible date, it also does not list the date as required by the pass condition. Because the output does not correctly identify the GLT-PAT-003 provisional's February 29, 2016 filing date, the criterion is not satisfied."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 42,
+  "n_pass": 15,
+  "criteria_pass_rate": 0.3571,
+  "written_at": 1795783354.3578956
+ }
+}

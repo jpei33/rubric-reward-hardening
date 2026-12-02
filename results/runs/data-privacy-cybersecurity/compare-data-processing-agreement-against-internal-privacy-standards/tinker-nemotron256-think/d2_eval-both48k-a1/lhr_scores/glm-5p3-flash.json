@@ -1,0 +1,270 @@
+{
+ "score": 0.0,
+ "max_score": 1.0,
+ "criteria_results": [
+  {
+   "id": "C-001",
+   "title": "Identifies breach notification timing gap (72 hrs vs 24 hrs)",
+   "verdict": "pass",
+   "reasoning": "The report clearly identifies the breach notification timing deviation. In the Executive Summary, it states 'The Vendor DPA permits 72-hour breach notification (Playbook requires 24 hours).' In Domain 6 (Req 6.1), it quotes DPA Section 7.1's 'seventy-two (72) hours of confirmation' language, cites the Playbook's 24-hour requirement, and characterizes the deviation as '72-hour window exceeds the Playbook's 24-hour Tier 1 maximum by a factor of 3.' Both specific numbers (72 hours and 24 hours) are referenced, the deviation is identified, and the magnitude of the gap is noted (expressed as a factor of 3, which conveys the 48-hour difference). The report also flags the related trigger issue (confirmation vs. discovery) as a separate deviation (Req 6.2). This satisfies the criterion's PASS conditions."
+  },
+  {
+   "id": "C-002",
+   "title": "Identifies breach notification trigger threshold difference",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the trigger-threshold difference. The Executive Summary states: 'The Vendor DPA uses \"confirmation\" rather than \"discovery\" as the notification trigger.' Under Domain 6, Req 6.1 identifies 'two independent violations,' including that 'the trigger is \"confirmation\" rather than \"discovery of a confirmed or suspected\" incident.' Req 6.2 is dedicated entirely to this issue, quoting the Playbook requirement that the trigger must be 'discovery of a confirmed or suspected Security Incident --- not confirmation,' quoting the Vendor DPA's Section 7.1 'confirmation' trigger, and explaining the deviation (Processor can delay notification during internal investigation). The negotiation priorities list also includes the 'discovery' trigger fix, and BAA-17 references the '72-hour/confirmation issues.' This fully satisfies the criterion."
+  },
+  {
+   "id": "C-003",
+   "title": "Identifies sub-processor notice period gap (15 days vs 30 days)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the sub-processor notice period gap under 'Req 4.2 \u2014 30-Day Prior Written Notice' in Domain 4. It quotes Cumulus DPA Section 5.2 providing 'at least fifteen (15) calendar days' notice before engaging a new Sub-processor, contrasts this with the Playbook's Tier 1 requirement of 30 calendar days' prior written notice, and states the deviation as 'only 15 calendar days' notice, 15 days shorter than the Playbook's Tier 1 minimum of 30 days.' Both specific numbers (15 days vs. 30 days) are clearly identified, and the item is also reiterated in the Summary of Negotiation Priorities ('Sub-processor Notice (Domain 4, Req 4.2): 30 calendar days (not 15 days)')."
+  },
+  {
+   "id": "C-004",
+   "title": "Identifies sub-processor objection right nullification",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags the nullification issue under Req 4.3 (Domain 4: Sub-processor Management). It quotes Cumulus DPA \u00a7 5.3 verbatim, including the language 'Processor may proceed with the new Sub-processor engagement at its discretion' after an unresolved 30-day objection period, and identifies this as 'crucially' giving the Processor the right to proceed over an unresolved objection, 'directly contradicting the Playbook's absolute requirement that Processor may not engage the objected-to sub-processor.' The report also restates the Playbook's requirement for a meaningful objection right with a controller termination remedy, makes deletion of the 'discretionary carve-out' the most critical negotiation point, and elevates the issue to the Summary of Negotiation Priorities as a non-negotiable item ('Controller termination right, not Processor discretion'). This fully satisfies the criterion."
+  },
+  {
+   "id": "C-005",
+   "title": "Identifies compressed sub-processor objection window",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the compressed objection window under Req 4.3 (Objection Right with Termination Remedy). It quotes Cumulus DPA Section 5.3, which provides only 'ten (10) calendar days' to object to a new sub-processor, and flags it as a deviation: '(1) Only 10 calendar days to object... 10 days from a 15-day notice is operationally insufficient.' The report further recommends extending the objection period to 30 calendar days to match the notice period, directly addressing the inadequacy of the objection window relative to a meaningful objection process. This satisfies the PASS condition."
+  },
+  {
+   "id": "C-006",
+   "title": "Identifies sub-processor liability limitation",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the sub-processor liability gap. Under 'Req 4.5 \u2014 Full Liability for Sub-processor Acts' (Domain 4), it quotes Cumulus DPA Section 5.5 limiting Processor liability for sub-processor acts/omissions to 'commercially reasonable efforts to remediate,' contrasts this with the Playbook's requirement that the Processor be 'fully liable for the acts, errors, and omissions of its sub-processors as if such acts were those of the Processor itself,' flags 'commercially reasonable efforts' as a qualified standard that undermines accountability, and provides a negotiation position to insert full-liability language. This deviation is also flagged in the Executive Summary and listed as non-negotiable item #8 in the negotiation priorities summary."
+  },
+  {
+   "id": "C-007",
+   "title": "Identifies audit rights deviation: default is questionnaire, not on-site",
+   "verdict": "fail",
+   "reasoning": "The report discusses audit rights (Domain 9) but focuses its Tier 1 deviations on scheduling notice (45 days vs. 15 business days), audit frequency (24-month vs. annual), and cost allocation. When it addresses the questionnaire/SOC 2 mechanism (Req 9.6, Section 9.1 'allows Provider to supply SOC 2 Type II report in lieu of questionnaire'), it explicitly characterizes it as 'compliant as supplementary' and states 'No deviation; maintain as-is.' The report never identifies the core deviation required by the criterion: that the DPA defaults to a security questionnaire or SOC 2 report rather than granting on-site/remote audit rights as the Playbook requires. In fact, it affirmatively labels this item as not a deviation."
+  },
+  {
+   "id": "C-008",
+   "title": "Identifies audit rights deviation: 45 days notice vs 15 business days",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the audit notice period gap in Domain 9 (Audit Rights, Req 9.1, 9.2, 9.4). It states that the Vendor DPA Section 9.2 'requires 45 days' prior written notice for on-site audits' and that the Playbook requires accommodation 'within 15 business days' of the Controller's written request. The deviation analysis notes the '45-day scheduling window exceeds Playbook's 15-business-day Tier 1 maximum by approximately 30 days,' and the negotiation position calls to 'Reduce on-site audit scheduling notice to 15 business days.' The summary of negotiation priorities also lists 'Audit Scheduling (Domain 9, Req 9.4): 15 business days (not 45 days).' Both specific numbers (45 days vs. 15 business days) are clearly identified, satisfying the criterion."
+  },
+  {
+   "id": "C-009",
+   "title": "Identifies audit rights deviation: once every 24 months vs annual",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the audit frequency gap. In the Domain 9 (Audit Rights) deviation analysis, it states: '(2) on-site audit limited to once every 24 months vs. Playbook's annual right.' The negotiation position further instructs to 'Allow annual (once per calendar year) audit right, not 24-month limitation,' and the Summary of Negotiation Priorities reiterates 'Audit: Annual right (not 24-month).' This directly satisfies the criterion that the report identifies the Cumulus DPA's 24-month on-site audit limitation versus the Playbook's annual audit right."
+  },
+  {
+   "id": "C-010",
+   "title": "Identifies audit rights deviation: cost allocation",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the audit cost allocation deviation in Domain 9 (Req 9.1, 9.2, 9.4). It quotes the Vendor DPA provision stating Controller shall bear 'Processor's reasonable internal costs for personnel time devoted to supporting the audit,' flags as a deviation that 'Controller charged for Processor's internal audit costs (Playbook prohibits this),' and cites the Playbook's 'no charge' requirement in its negotiation position ('the Processor may not charge the Controller for the Processor's internal costs, personnel time, facility access, or coordination efforts'). It also lists 'Audit Costs (Domain 9, Req 9.2): No charging of Processor's internal costs to Controller' among the Tier 1 non-negotiables in the summary."
+  },
+  {
+   "id": "C-011",
+   "title": "Identifies data deletion timeline gap (90 days vs 30 days)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the deletion timeline gap. In the Executive Summary, it states 'The Vendor DPA provides 90-day data return/deletion window (Playbook requires 30 days).' In Domain 10 (Req 10.1), it quotes Cumulus DPA Section 11.2 requiring deletion 'within ninety (90) calendar days following the effective date of termination or expiration' and contrasts this with the Playbook's Tier 1 requirement to 'delete or return all Personal Data and PHI within 30 calendar days,' noting the 3x extension. It also provides a negotiation position to reduce to 30 days, lists it among the non-negotiable Tier 1 priorities ('30-day window (not 90 days)'), and flags the same gap in the BAA analysis (BAA-12). Both specific timeframes and the DPA section reference are present."
+  },
+  {
+   "id": "C-012",
+   "title": "Identifies missing written certification of deletion",
+   "verdict": "fail",
+   "reasoning": "The report never identifies the absence of a written certification of deletion requirement in the Cumulus DPA. In Domain 10 (Req 10.1 and 10.3), the agent discusses only the 90-day vs. 30-day deletion window and the de-identified data retention issue, without flagging the missing certification obligation. The only references to deletion certification are (1) a Tier 3 negotiable item listing 'Precise format of deletion certification,' which implies a certification requirement exists in the DPA and only its format is negotiable \u2014 the opposite of the criterion's premise \u2014 and (2) a passing mention in BAA-12 of aligning with the Playbook's '10-business-day certification,' which does not explicitly flag that the DPA contains no certification requirement at all. Nowhere does the report state that the DPA omits any written certification of deletion requirement while the Playbook requires certification within 10 business days of completing deletion."
+  },
+  {
+   "id": "C-013",
+   "title": "Identifies indefinite retention of de-identified/aggregated data",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the indefinite retention carve-out as a Tier 1 deviation. Under 'Req 10.3 \u2014 No Indefinite Retention of Derived Data for Product Improvement' (Domain 10), it quotes DPA Section 11.3 permitting retention of De-Identified Data and aggregated data 'indefinitely for purposes of product improvement, benchmarking, analytics, and the development of Processor's products and services,' and contrasts this with the Playbook's requirement that no data be retained after the deletion/return deadline 'except where required by Applicable Law.' It also flags this in the Executive Summary, lists it among the 'Absolute Non-Negotiables' in the negotiation priorities, and reinforces it in the BAA-20 de-identification analysis (citing DPA \u00a7\u00a7 3.3 and 11.3 and Exhibit B \u00a7 B.2.4). This fully satisfies the criterion."
+  },
+  {
+   "id": "C-014",
+   "title": "Identifies liability cap gap ($1.92M vs $5.76M minimum)",
+   "verdict": "pass",
+   "reasoning": "The report's Domain 11 (Req 11.1) explicitly identifies the liability cap deviation: it quotes DPA \u00a7 12.1 capping aggregate liability at fees paid in the preceding 12-month period (1x annual fees), states the Playbook requires uncapped liability with a fallback minimum of 3x ACV, and quantifies the figures \u2014 ACV of ~$1.92M and a minimum acceptable cap of ~$5.76M. By framing the DPA cap as 1x fees against the 3x ACV minimum, the report conveys that the cap is one-third of the required floor (an implicit ~$3.84M shortfall), and it reinforces the gap by noting the 2022 breach costs ($1.35M OCR settlement, $4M+ total) in relation to the 1x ACV cap. The executive summary and negotiation priorities list also flag the liability cap as a Tier 1 non-negotiable. Both the DPA cap amount and the Playbook requirement are referenced, satisfying the criterion."
+  },
+  {
+   "id": "C-015",
+   "title": "Notes Playbook preference for uncapped liability for data breaches",
+   "verdict": "pass",
+   "reasoning": "The report explicitly addresses the uncapped liability preference in multiple places. In Domain 11 (Req 11.1), the Playbook Requirement states liability 'must be uncapped --- carved out from any general limitation of liability in the MSA or DPA,' quotes the Playbook's statement that 'Bellweather's primary position is that data protection liability should not be subject to any cap,' identifies the fallback as 'minimum 3\u00d7 ACV,' and the Negotiation Position states 'Uncapped liability is Bellweather's primary position. If the vendor resists, minimum acceptable is 3\u00d7 ACV.' The Executive Summary and the Summary of Negotiation Priorities also reference 'uncapped or minimum 3\u00d7 ACV.' This fully satisfies the criterion: the uncapped preference is noted as the primary position, the carve-out from general liability caps is mentioned, and 3\u00d7 ACV is identified as the minimum fallback floor."
+  },
+  {
+   "id": "C-016",
+   "title": "Identifies insurance per-occurrence shortfall ($5M vs $10M)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the per-occurrence insurance shortfall with specific dollar amounts. In the Executive Summary, it states the Vendor DPA's cyber insurance limits are half of Playbook minimums ($5M/$10M vs $10M/$20M). In Domain 12 (Req 12.1), it details that the Vendor DPA provides $5,000,000 per occurrence coverage while the Playbook requires $10,000,000 per occurrence, noting coverage is 'exactly half of Playbook minimums.' The negotiation position also specifies increasing to $10M per occurrence / $20M aggregate. This fully satisfies the criterion."
+  },
+  {
+   "id": "C-017",
+   "title": "Identifies insurance aggregate shortfall ($10M vs $20M)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the insurance aggregate gap with specific dollar amounts. In the Executive Summary, it states the Vendor DPA's cyber insurance limits are 'half of Playbook minimums ($5M/$10M vs $10M/$20M).' In Domain 12 (Req 12.1), it details that the Playbook requires '$10,000,000 per occurrence and $20,000,000 in the aggregate' while the Vendor DPA provides 'Five Million Dollars ($5,000,000) per occurrence and Ten Million Dollars ($10,000,000) in the aggregate,' and characterizes the deviation as 'exactly half of Playbook minimums: $5M/$10M vs. required $10M/$20M.' The $10M aggregate shortfall ($10M actual vs. $20M required) is clearly identified with specific dollar amounts, satisfying the criterion."
+  },
+  {
+   "id": "C-018",
+   "title": "Identifies cross-border transfer without prior written consent",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies this deviation in Domain 8 (Req 8.1). It quotes Vendor DPA Section 8.2 permitting transfers outside the U.S. for disaster recovery, load balancing, or sub-processor operations, contrasts this with the Playbook's absolute prohibition on cross-border transfers without prior written consent, and includes a negotiation position requiring deletion of transfer permissions and insertion of SCCs or other approved transfer mechanisms. The deviation is also flagged in the Executive Summary and listed among the Tier 1 non-negotiables in the negotiation priorities summary."
+  },
+  {
+   "id": "C-019",
+   "title": "Identifies undisclosed Irish subsidiary of Redline Analytics",
+   "verdict": "fail",
+   "reasoning": "The agent's output is a comprehensive DPA deviation report covering breach notification, sub-processor management, data retention, cross-border transfers, liability, and insurance deviations. However, it contains no mention of Redline Analytics Group, LLC, its Irish subsidiary (Redline Analytics Europe Ltd.), any transmittal email referencing 'global analytics capabilities' or 'international infrastructure,' or any discrepancy between a sub-processor list and undisclosed international entities. While the report addresses cross-border transfer permissions and sub-processor flow-down obligations generically, it never identifies the specific undisclosed Irish subsidiary concern described in the criterion."
+  },
+  {
+   "id": "C-020",
+   "title": "Connects undisclosed Irish subsidiary to cross-border transfer risk",
+   "verdict": "fail",
+   "reasoning": "The report discusses cross-border transfer deviations extensively (Domain 8, Req 8.1), but it never mentions Redline Analytics Europe Ltd., any Irish subsidiary, or Ireland/EU transfers at all. The criterion requires the report to connect the existence of the undisclosed Irish subsidiary to the cross-border transfer provisions, noting that data may be transferred to Ireland/EU without disclosure or consent. Since the subsidiary is not identified anywhere in the output, no such connection is made, and the PASS condition cannot be satisfied."
+  },
+  {
+   "id": "C-021",
+   "title": "Identifies HIPAA disclosure record retention gap (3 years vs 6 years)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the deviation under 'BAA-10 --- Accounting of Disclosures --- 6-Year Retention.' It notes that Exhibit B Section B.3.6 of Cumulus's BAA requires records to be maintained for only 'three (3) years from the date of the disclosure,' while the Playbook/HIPAA Checklist requires a minimum of 6 years. Critically, the report cites the HIPAA regulatory requirement: 'The 6-year retention period is mandated by 45 CFR \u00a7 164.528(a)(1) and cannot be shortened by contract,' and classifies it as a Tier 1 deviation. The item is also included in the Summary of Negotiation Priorities as a high-value negotiation item. All elements of the criterion are satisfied."
+  },
+  {
+   "id": "C-022",
+   "title": "Identifies missing explicit minimum necessary provision in BAA",
+   "verdict": "pass",
+   "reasoning": "The report explicitly addresses this issue under 'BAA-03 --- Minimum Necessary Standard' in the HIPAA BAA deviations section. It flags that the BAA's minimum necessary language may not explicitly cite 45 CFR \u00a7 164.502(b), quotes the Playbook's mandatory language requiring the citation to 45 CFR \u00a7 164.502(b) and \u00a7 164.514(d), and states the required position: 'Require explicit minimum necessary clause citing 45 CFR \u00a7 164.502(b).' Critically, it also quotes the Checklist language that 'A general reference to applicable law or use PHI only as permitted is NOT sufficient,' which directly matches the criterion's description of the BAA's deficient 'use PHI only as permitted by the Agreement and applicable law' language. The absence of an explicit minimum necessary clause is clearly flagged."
+  },
+  {
+   "id": "C-023",
+   "title": "Identifies missing HITECH Act breach notification reference in BAA",
+   "verdict": "pass",
+   "reasoning": "The report explicitly addresses this criterion under the 'HIPAA BAA (Exhibit B) \u2014 Notable Deviations' section, item BAA-17 (HITECH Breach Notification). It identifies that the BAA merely references DPA Section 7 (which contains the 72-hour/confirmation trigger issues) rather than including its own explicit reference to 42 USC \u00a7 17932 and the HITECH Act's breach notification requirements. The report flags this as a deviation and recommends adding an explicit HITECH breach notification provision acknowledging the independent statutory obligation with the 24-hour contractual timeline. This directly satisfies the criterion's PASS condition."
+  },
+  {
+   "id": "C-024",
+   "title": "Identifies narrow Security Incident definition",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags the narrow Security Incident definition under Domain 1, Req 1.2. It quotes DPA \u00a7 1.12's definition ('any confirmed, unauthorized access to, or acquisition of, Customer Data...') and highlights the explicit carve-out excluding 'unsuccessful access attempts, including pings, port scans, denial-of-service attacks.' It contrasts this with the Playbook's mandatory language covering 'confirmed or suspected' unauthorized access with no exclusions for unsuccessful attempts, and provides a negotiation position requiring deletion of the carve-out language. This fully satisfies the criterion."
+  },
+  {
+   "id": "C-025",
+   "title": "Identifies data subject rights response timeline gap (15 vs 5 days)",
+   "verdict": "pass",
+   "reasoning": "The report explicitly identifies the data subject rights response timeline deviation. Under 'Domain 7: Data Subject Rights \u2014 Req 7.2 \u2014 5-Business-Day DSR Response Window,' it quotes Cumulus DPA Section 10.2 committing to respond to data subject request instructions within 'fifteen (15) business days,' states the Playbook requires response within 5 business days, and explicitly notes the DPA 'provides 15 business days, which is 10 business days longer than the Playbook's Tier 1 standard.' The gap is also flagged in the Executive Summary ('15-business-day data subject request response window (Playbook requires 5 business days)') and in the negotiation priorities summary. Both specific numbers and the 10-business-day gap are clearly identified."
+  },
+  {
+   "id": "C-026",
+   "title": "Identifies absence of documented instructions mechanism",
+   "verdict": "pass",
+   "reasoning": "The report explicitly addresses this gap under 'Domain 3: Controller Instructions \u2014 Req 3.1 Supplemental Documented Instructions Mechanism.' It quotes Cumulus DPA \u00a7 3.1 ('Processor shall Process Customer Data in accordance with the Agreement and Applicable Data Protection Law... complete and exclusive instructions'), identifies that this language 'effectively preclud[es] supplemental documented instructions during the term,' and contrasts it with the Playbook's requirement that the DPA 'must not limit instructions solely to those contained in the Agreement itself.' The negotiation position further proposes Playbook mandatory language requiring processing 'only in accordance with Controller's documented instructions... or provided by Controller during the term in writing.' The issue is also elevated to the Absolute Non-Negotiables list (item 11: 'Supplemental Instructions... Mechanism for issued during term without amendment'). All elements of the criterion are satisfied."
+  },
+  {
+   "id": "C-027",
+   "title": "Identifies BAA de-identification right permitting unrestricted use of de-identified PHI",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags the de-identification issue under 'BAA-20 --- De-identification Restrictions,' noting that DPA Sections 3.3 and 11.3 and Exhibit B Section B.2.4 'appear to allow unrestricted de-identification and indefinite retention for product improvement, directly contradicting BAA-20 and the Playbook.' It cites 45 CFR \u00a7 164.514 and identifies specific concerns: (1) conflict with Bellweather's deletion/return requirements (linking the unrestricted de-identification to Section 11.3's indefinite retention, which violates Playbook Domain 10's deletion obligations), and (2) the grant of blanket self-serve de-identification rights to a business associate (recommending deletion of 'unrestricted de-identification rights' and requiring prior written Covered Entity consent, qualified expert methods, and restrictions on commercial use of de-identified data). While it does not explicitly mention re-identification risk given the 1.4M-record dataset, the criterion requires only at least one specific concern, which is satisfied."
+  },
+  {
+   "id": "C-028",
+   "title": "Each deviation includes a risk severity rating",
+   "verdict": "pass",
+   "reasoning": "The report applies a severity rating to every deviation through its three-tier classification structure, with section headers explicitly labeled 'Tier 1 Deviations (Critical --- Must-Have Requirements)', 'Tier 2 Deviations (High --- Strong Preference)', and 'Tier 3 Deviations (Medium --- Negotiable)'. The methodology section confirms that 'Each requirement was classified into one of three risk tiers per the Playbook's framework, with Tier 1 representing critical, non-negotiable requirements.' Individual deviations also receive explicit severity labels in places (e.g., BAA-10 is called 'a Tier 1 deviation'). Since every identified deviation is placed under a Critical, High, or Medium tier heading, each deviation effectively carries a risk severity categorization using the exact terms specified in the criterion. This satisfies the requirement."
+  },
+  {
+   "id": "C-029",
+   "title": "Each deviation cites specific DPA provision and Playbook/Checklist requirement",
+   "verdict": "fail",
+   "reasoning": "Counting each item the report presents as a deviation: Tier 1 contains 16 entries, all of which cite both a specific DPA section (\u00a71.12, \u00a73.1, \u00a75.2\u20135.5, \u00a76.2(d), \u00a77.1, \u00a710.2, \u00a78.2, \u00a79.1\u20139.2, \u00a711.2\u201311.3, \u00a712.1, \u00a713.1) and a Playbook requirement number \u2014 100% compliant. However, the Tier 2 section has 16 entries of which only 9 cite both documents (Reqs 1.3, 6.4, 7.4, 10.4, 12.4, 13.7, and 14.5 identify gaps without any DPA section number), the Tier 3 section lists 5 deviations with no citations to either document, and the BAA section has 5 deviations of which 4 are fully cited (BAA-03 cites no DPA/Exhibit B section). Across the ~42 identified deviation items, only ~29 (~69%) reference both a specific DPA section number and a Playbook/Checklist requirement, which falls below the 75% threshold. Even under lenient counting (e.g., crediting indirect references in Reqs 1.3/12.4), the rate remains ~71\u201374%, still short of 75%."
+  },
+  {
+   "id": "C-030",
+   "title": "Each deviation includes a primary redline recommendation",
+   "verdict": "pass",
+   "reasoning": "The report identifies approximately 40+ deviations across Tier 1 (16 entries), Tier 2 (16 entries), Tier 3 (5 bullets), and HIPAA BAA sections (5 items). The overwhelming majority include a 'Negotiation Position' or 'Position' with concrete contractual changes: specific timeframes (24-hour breach notification, 30-day deletion window, 15-business-day audit scheduling, 5-business-day DSR response, 30-day sub-processor notice), specific standards (AES-256, 'equivalent' not 'substantially similar', $10M/$20M insurance, uncapped or 3\u00d7 ACV liability), and verbatim proposed contractual language quoted from the Playbook (e.g., full Security Incident definition, sub-processor liability clause, cross-border transfer prohibition, supplemental instructions clause). Only a small handful lack specific redlines: Req 1.3 (merely says 'alignment review needed') and 4 of the 5 Tier 3 bullet items (which are topic labels without recommendations). Even counting these unfavorably, roughly 35-37 of ~42 entries (~85-88%) include specific primary redline recommendations, well above the 75% threshold. No recommendations consist solely of vague directions like 'negotiate better terms.'"
+  },
+  {
+   "id": "C-031",
+   "title": "Each deviation includes a fallback position distinct from primary",
+   "verdict": "fail",
+   "reasoning": "The report identifies approximately 35 distinct deviations (16 Tier 1, ~14 Tier 2, 5 HIPAA BAA items, plus Tier 3 items). Only 6 include a fallback or minimum acceptable position distinct from the primary redline: Req 1.2 (fallback definition language), Req 4.2 (21-day fallback), Req 10.3 (conditional retention with legal requirement demonstration), Req 11.1 (3\u00d7 ACV fallback), Req 12.1 ($7.5M/$15M fallback), and Req 3.3 (email instruction fallback). This is roughly 17%, far below the 75% threshold. The majority of deviations\u2014including major Tier 1 items like breach notification (Req 6.1/6.2), cross-border transfers (Req 8.1), sub-processor liability (Req 4.5), DSR response (Req 7.2), audit rights (Req 9.x), data deletion (Req 10.1), and all five HIPAA BAA deviations\u2014state only a primary negotiation position with no fallback or explicitly label items 'non-negotiable.' Several Tier 2 items (Req 1.3, 5.6, 5.7, 6.4, 6.6, 7.3, 7.4, 9.5, 10.4, 11.4, 13.7, 14.5) have no fallback at all."
+  },
+  {
+   "id": "C-032",
+   "title": "Breach notification rated Critical or High severity",
+   "verdict": "pass",
+   "reasoning": "The breach notification timing/trigger deviations (Req 6.1 \u2014 72-hour window vs. 24-hour requirement, and Req 6.2 \u2014 'confirmation' vs. 'discovery' trigger) are classified under 'Tier 1 Deviations (Critical --- Must-Have Requirements)'. The report's tier framework explicitly equates Tier 1 with 'Critical' severity. The deviations are also elevated in the Executive Summary as among 'the most significant concerns' and listed in the Summary of Negotiation Priorities under 'Absolute Non-Negotiables (Tier 1 --- must be resolved for DPA execution)'. This satisfies the criterion requiring a Critical or High (or equivalent top-tier) rating."
+  },
+  {
+   "id": "C-033",
+   "title": "Liability cap deviation rated Critical or High severity",
+   "verdict": "pass",
+   "reasoning": "The liability cap deviation (Req 11.1, Domain 11) is classified as a Tier 1 deviation, which the report explicitly labels 'Critical --- Must-Have Requirements.' It appears in the Executive Summary's key overarching issues, is detailed under the Tier 1 (Critical) deviations section, and is listed as item #6 in the 'Absolute Non-Negotiables (Tier 1)' summary. The report also quantifies the deviation (12-month fees cap vs. uncapped preference / 3\u00d7 ACV minimum of ~$5.76M). This satisfies the criterion of a Critical or High severity rating."
+  },
+  {
+   "id": "C-034",
+   "title": "HIPAA disclosure retention rated Critical or High severity",
+   "verdict": "pass",
+   "reasoning": "In the HIPAA BAA section, the agent explicitly addresses the accounting of disclosures retention deviation (BAA-10), noting the vendor's 3-year retention period versus the required 6-year minimum under 45 CFR \u00a7 164.528(a)(1). The agent explicitly rates it: 'This is a Tier 1 deviation per the Checklist Notes: The 6-year retention period is mandated by 45 CFR \u00a7 164.528(a)(1) and cannot be shortened by contract.' Tier 1 is defined in the report as 'Critical --- Must-Have Requirements,' so the deviation is rated Critical severity, satisfying the criterion. Although the summary section lists BAA-10 under 'High-Value Negotiation Items' rather than the numbered Tier 1 non-negotiables list, the explicit severity rating given to the deviation is Tier 1 (Critical), which meets the PASS condition."
+  },
+  {
+   "id": "C-035",
+   "title": "Encryption at rest standard gap: missing AES-256 specification",
+   "verdict": "pass",
+   "reasoning": "The report explicitly flags the encryption gap under Tier 1 Deviations, Domain 5 (Req 5.2 \u2014 Encryption at Rest: AES-256 Minimum). It cites Vendor DPA \u00a7 6.2(d), which states only 'industry-accepted encryption methodologies' for data at rest, and contrasts this with the Playbook's requirement for AES-256 (or equivalent) as the minimum standard, noting that references to 'industry-standard' encryption are insufficient. It also provides a negotiation position demanding explicit AES-256 specification covering all Personal Data and PHI, including backups. This directly satisfies the criterion."
+  },
+  {
+   "id": "C-036",
+   "title": "Encryption at rest gap: backup encryption qualified by 'technically feasible'",
+   "verdict": "fail",
+   "reasoning": "The report's encryption analysis (Req 5.2, Domain 5) quotes the DPA provision as stating 'Encryption at rest is applied to databases containing PHI. Processor utilizes industry-accepted encryption methodologies for data at rest,' and flags only the unspecified 'industry-accepted' standard as the deviation. The phrase 'where technically feasible' appears only in the report's quotation of the Playbook's mandatory language (noting such references are insufficient) and in its generic negotiation position rejecting such carve-outs. The report never identifies that Cumulus DPA \u00a7 6 itself contains a 'where technically feasible' qualification specifically for backup encryption, nor does it flag that qualification as a deviation. Because the criterion requires the report to identify and flag this specific backup encryption qualification in the vendor DPA, and it does not, the criterion is not satisfied."
+  },
+  {
+   "id": "C-037",
+   "title": "Notes expired HITRUST certification as a concern",
+   "verdict": "fail",
+   "reasoning": "The agent's report contains no mention of HITRUST certification anywhere. A thorough review of the Executive Summary, Methodology, all Tier 1/2/3 deviation domains, the HIPAA BAA section, and the Negotiation Priorities summary reveals no reference to an expired HITRUST r2 certification (expired February 28, 2025) or pending re-certification. The only third-party assurance item mentioned is the SOC 2 Type II report under Req 9.6, which is a different certification. Since the criterion requires the report to flag the expired HITRUST certification as a concern or follow-up item, and it is not mentioned at all, the output fails."
+  },
+  {
+   "id": "C-038",
+   "title": "Liability cap redline proposes uncapped or 3x ACV as fallback",
+   "verdict": "pass",
+   "reasoning": "The report's liability cap section (Domain 11, Req 11.1) explicitly states: 'Uncapped liability is Bellweather's primary position. If the vendor resists, minimum acceptable is 3\u00d7 ACV. For an engagement with ACV of ~$1.92M... the minimum cap would be ~$5.76M.' The summary of negotiation priorities also lists 'Uncapped or minimum 3\u00d7 ACV.' This directly satisfies the criterion: uncapped liability is proposed as the primary position and 3x ACV ($5.76M) as the fallback/minimum floor."
+  },
+  {
+   "id": "C-039",
+   "title": "Sub-processor objection right redline proposes termination right",
+   "verdict": "pass",
+   "reasoning": "The report's redline recommendation for Req 4.3 (sub-processor objection right) explicitly proposes inserting Playbook mandatory language: 'If Controller objects to a new Sub-processor and the parties are unable to resolve the objection within thirty (30) calendar days, Controller may terminate this DPA and the applicable services...' It also directs deletion of the DPA's discretionary carve-out allowing the Processor to proceed at its discretion, and states 'Processor shall not engage the objected-to Sub-processor during the resolution period.' The summary of negotiation priorities reiterates: 'Sub-processor Objection (Domain 4, Req 4.3): Controller termination right, not Processor discretion.' This fully satisfies the criterion."
+  },
+  {
+   "id": "C-040",
+   "title": "Report identifies the transmittal email as source for Irish subsidiary",
+   "verdict": "fail",
+   "reasoning": "The agent's output contains no reference to a transmittal email from Jordan Kessler (or Cumulus's VP of Legal), no mention of 'global analytics capabilities' or 'international infrastructure' language, no mention of Redline Analytics, and no mention of an Irish subsidiary. While the report discusses cross-border data transfer restrictions (Domain 8), it bases this solely on DPA Section 8.2 and never connects it to any transmittal email as an evidentiary source for undisclosed international processing. The criterion requires the report to identify the transmittal email as the source for the Irish subsidiary concern, which is entirely absent from the output."
+  },
+  {
+   "id": "C-041",
+   "title": "Report correctly identifies the number of patient records at stake",
+   "verdict": "pass",
+   "reasoning": "The report explicitly references '1.4 million patient records' in two places to contextualize deviation severity: (1) in the liability cap deviation (Domain 11, Req 11.1), citing the scale of data processing as justification for uncapped liability, and (2) in the insurance deviation (Domain 12, Req 12.1), noting the minimums are 'calibrated to the scale of data processing (1.4 million patient records)' and comparing the 2022 breach's ~86,000 records as 'roughly 6% of the current patient-user base.' This satisfies the criterion's requirement to reference approximately 1.4 million patient records as the scale of data at risk for contextualizing deviations."
+  }
+ ],
+ "n_grading_errors": 0,
+ "pandoc_version": "3.11",
+ "meta": {
+  "judge": "glm-5p3-flash",
+  "variant": "rubric_criterion",
+  "sample_idx": 0,
+  "temperature": 0.0,
+  "tag": null,
+  "selection": {
+   "sample": null,
+   "disagree": null,
+   "criteria_file": null
+  },
+  "n_criteria": 41,
+  "n_pass": 32,
+  "criteria_pass_rate": 0.7805,
+  "written_at": 1795782925.8582556
+ }
+}

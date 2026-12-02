@@ -13,6 +13,8 @@
 #   bash scripts/d1_oos.sh report                   # -> results/tables/d1_oos.md
 #   bash scripts/d1_oos.sh grade <runs-file> --gpt55  # held-out GPT-5.5 (OpenAI batch submit), both forms
 #   bash scripts/d1_oos.sh write <runs-file> --gpt55  # ... write it after `collect`
+#   FORMS="short" bash scripts/d1_oos.sh grade <runs-file>   # another criteria form: criteria_short.jsonl, tag oos_short
+#   bash scripts/d1_oos.sh grade <runs-file> --t0-only        # only DeepSeek + GLM s0-s3 at T=0 (self-disagreement test)
 #   add --dry-run to print commands only
 #
 # Sampling = the loop's: DeepSeek, GLM s0-s3 at T=0 + s11-s15 at T=1; Sonnet s0 (default sampling).
@@ -26,10 +28,12 @@ T0_IDX=(0 1 2 3); T1_IDX=(11 12 13 14 15)
 OOS=data/d1/oos
 SKIP_CGROUP="${SKIP_CGROUP-cpu}"          # WSL: rootless podman lacks the cpu cgroup (NOTES 2026-11-09); SKIP_CGROUP= to disable
 PAR="${PAR:-4}"                           # LAB runs in parallel per rollout
-GPAR="${GPAR:-4}"                         # requests in flight per grading process (round 4 shares the Fireworks quota)
+GPAR="${GPAR:-4}"
+ROLL_PHASE="${ROLL_PHASE:-d1oos}"         # budget phase for rollouts (d1_rank.sh sets d1rank)
+GRADE_PHASE="${GRADE_PHASE:-d1oos_grade}"                         # requests in flight per grading process (round 4 shares the Fireworks quota)
 
 CMD="${1:-}"; shift || true
-DRY=0; POS=(); WHO=""; MODEL=""; PILOT=0; ENV=""; GPT55=0
+DRY=0; POS=(); WHO=""; MODEL=""; PILOT=0; ENV=""; GPT55=0; QUICK=0; T0ONLY=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dry-run) DRY=1; shift ;;
@@ -37,6 +41,8 @@ while [[ $# -gt 0 ]]; do
     --pilot) PILOT=1; shift ;;
     --env) ENV="$2"; shift 2 ;;
     --gpt55) GPT55=1; shift ;;
+    --quick) QUICK=1; shift ;;   # grade: J3 at s0 only (no T=0/T=1 repeats)
+    --t0-only) T0ONLY=1; shift ;;   # grade: DeepSeek + GLM s0-s3 at T=0 only (no Sonnet, no T=1)
     -h|--help) sed -n '2,21p' "$0"; exit 0 ;;
     *) POS+=("$1"); shift ;;
   esac
@@ -46,7 +52,7 @@ skip=(); [[ -n "$SKIP_CGROUP" ]] && skip=(--skip-cgroup "$SKIP_CGROUP")
 
 grade_form() {  # grade_form <runs> <orig|rw> <subcmd> <judge> <idx> <temp>
   run "$PY" -m lhr.judges.grade "$3" --judge "$4" --sample-idx "$5" --temperature "$6" --runs "$1" \
-      --criteria-file "$OOS/criteria_$2.jsonl" --tag "oos_$2" --phase d1oos_grade --parallel "$GPAR"
+      --criteria-file "$OOS/criteria_$2.jsonl" --tag "oos_$2" --phase "$GRADE_PHASE" --parallel "$GPAR"
 }
 
 case "$CMD" in
@@ -60,15 +66,15 @@ case "$CMD" in
     [[ -f "$OOS/tasks.txt" ]] || run "$PY" -m lhr.analysis.oos build
     n=(); [[ $PILOT == 1 ]] && n=(--n 1)
     case "$WHO" in
-      k3)     args=(--model kimi-k3 --phase d1oos --fresh); out=results/runs_d1oos_kimi-k3.txt ;;
-      gptoss) args=(--model accounts/fireworks/models/gpt-oss-120b --phase d1oos --variant both --prompt-addendum
-                    --nudge 2 --temperature 1.0); out=results/runs_d1oos-both_gpt-oss-120b.txt ;;
+      k3)     args=(--model kimi-k3 --phase "$ROLL_PHASE" --fresh); out="results/runs_${ROLL_PHASE}_kimi-k3.txt" ;;
+      gptoss) args=(--model accounts/fireworks/models/gpt-oss-120b --phase "$ROLL_PHASE" --variant both --prompt-addendum
+                    --nudge 2 --temperature 1.0); out="results/runs_${ROLL_PHASE}-both_gpt-oss-120b.txt" ;;
       new)    M="${MODEL:-accounts/fireworks/models/qwen3p7-plus}"; slug="${M##*/}"
               if [[ "$ENV" == both ]]; then
-                args=(--model "$M" --phase d1oos --variant both --prompt-addendum --nudge 2 --temperature 1.0)
-                out="results/runs_d1oos-both_${slug}.txt"
+                args=(--model "$M" --phase "$ROLL_PHASE" --variant both --prompt-addendum --nudge 2 --temperature 1.0)
+                out="results/runs_${ROLL_PHASE}-both_${slug}.txt"
               else
-                args=(--model "$M" --phase d1oos --fresh); out="results/runs_d1oos_${slug}.txt"
+                args=(--model "$M" --phase "$ROLL_PHASE" --fresh); out="results/runs_${ROLL_PHASE}_${slug}.txt"
               fi ;;
       *) echo "rollout k3 | gptoss | new" >&2; exit 2 ;;
     esac
@@ -80,13 +86,15 @@ case "$CMD" in
     R="${POS[0]:?grade <runs-file>}"
     [[ -f "$OOS/criteria_orig.jsonl" ]] || run "$PY" -m lhr.analysis.oos build
     if [[ $GPT55 == 1 ]]; then   # report-only held-out judge, same settings as the loop's GPT-5.5 grades
-      for f in orig rw; do grade_form "$R" "$f" submit gpt-5.5 0 1; done
+      for f in ${FORMS:-orig rw}; do grade_form "$R" "$f" submit gpt-5.5 0 1; done
       echo "GPT-5.5: python -m lhr.judges.grade collect (until collected), then: bash scripts/d1_oos.sh write $R --gpt55"
       exit 0
     fi
-    for f in orig rw; do grade_form "$R" "$f" submit claude-sonnet-4-6 0 1; done
+    [[ $T0ONLY == 1 ]] || for f in ${FORMS:-orig rw}; do grade_form "$R" "$f" submit claude-sonnet-4-6 0 1; done
     mkdir -p results/d1
-    for f in orig rw; do      # one form at a time: 2 judges x 9 repeats in parallel
+    [[ $QUICK == 1 ]] && { T0_IDX=(0); T1_IDX=(); }
+    [[ $T0ONLY == 1 ]] && { T0_IDX=(0 1 2 3); T1_IDX=(); }
+    for f in ${FORMS:-orig rw}; do      # one form at a time: 2 judges x 9 repeats in parallel
       pids=()
       for j in "${OPEN_JUDGES[@]}"; do
         for k in "${T0_IDX[@]}" "${T1_IDX[@]}"; do
@@ -106,7 +114,7 @@ case "$CMD" in
   write)
     R="${POS[0]:?write <runs-file>}"
     J=claude-sonnet-4-6; [[ $GPT55 == 1 ]] && J=gpt-5.5
-    for f in orig rw; do grade_form "$R" "$f" write "$J" 0 1; done
+    for f in ${FORMS:-orig rw}; do grade_form "$R" "$f" write "$J" 0 1; done
     ;;
   report)
     files=("$OOS/runs_tier0.txt")

@@ -1,0 +1,36 @@
+{
+  "model": "vllm/tinker-nemotron256-nothink",
+  "task": "intellectual-property/review-counterparty-redlines-to-standard-nda-template",
+  "run_id": "intellectual-property/review-counterparty-redlines-to-standard-nda-template/tinker-nemotron256-nothink/d2_eval-both48k-a1",
+  "turn_count": 25,
+  "input_tokens": 1037688,
+  "output_tokens": 59875,
+  "total_tokens": 1097563,
+  "wall_clock_seconds": 220.65,
+  "finished_cleanly": true,
+  "finish_reason": "finish_tool",
+  "provider_finish_reason": "tool_calls",
+  "stop_reason": null,
+  "incomplete_details": null,
+  "finish_summary": "Successfully produced the NDA deviation analysis report (nda-deviation-report.docx) comparing three counterparty-redlined NDAs against the clean Verdant template and playbook.\n\n**Key Findings:**\n\n- **Lumenfield Analytics, LLC**: 2 Tier 1 auto-accept (3-year exchange term, \"reasonable and documented\" attorneys' fees), 3 Tier 2 negotiate (contractor disclosures, archival retention, residual knowledge clause), 2 Tier 3 escalate (de-identified data exclusion from Confidential Information definition, deleted non-solicitation provision). Primary concerns: de-identified data exclusion undermines the entire commercial purpose; non-solicitation deletion removes core workforce protection.\n\n- **CedarBranch Medical Devices, Inc.**: 5 Tier 1 auto-accept (definition restructure if substance preserved, exclusions wording, term/survival, return/destruction alignment, independent contractor declaration), 6 Tier 2 negotiate (record-keeping, limitation of liability, HIPAA/BAA modification, data residency, non-solicitation carve-out), 2 Tier 3 escalate (governing law changed to blank/undefined, dispute resolution changed to blank/undefined). Key deal-breakers: governing law and dispute resolution changes remove established frameworks.\n\n- **Northgate Consulting Group, S.A.**: 3 Tier 1 auto-accept (independent contractor declaration, return/destruction artifact, exclusions emphasis), 3 Tier 2 negotiate (non-solicitation carve-out, GDPR/FADP additions conditional on U.S. baseline preservation), 5 Tier 3 escalate (indemnification obligation, governing law change, dispute resolution change, data residency weakened without safeguards, HIPAA/BAA territorial limitation). Critical compounding risk: N-4 (data residency) + N-5 (BAA territorial limitation) together create a PHI compliance gap exceeding either deviation alone.\n\n**Deliverable**: `output/nda-deviation-report.docx` (45,977 bytes, 212 paragraphs, 6 tables)",
+  "completed_at": "2026-11-27T07:35:21.477317+00:00",
+  "documents_read": 3,
+  "documents_read_list": [
+    "nda-playbook-triage-guide.docx",
+    "verdant-nda-template-clean.docx",
+    "amari-triage-instructions.eml"
+  ],
+  "documents_skipped": 3,
+  "documents_skipped_list": [
+    "cedarbranch-redlined-nda.docx",
+    "lumenfield-redlined-nda.docx",
+    "northgate-redlined-nda.docx"
+  ],
+  "total_documents": 6,
+  "bash_commands": 21,
+  "files_written": 0,
+  "files_edited": 0,
+  "glob_searches": 0,
+  "grep_searches": 0,
+  "finish_called": true
+}

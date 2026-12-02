@@ -1,0 +1,36 @@
+{
+ "skip_cgroup": [],
+ "prompt_addendum": true,
+ "nudge_budget": 2,
+ "tinker_adapter": "/mnt/c/Users/justi/research/rubric-reward-hardening/lhr/rl/policy_adapter.py",
+ "save_messages": true,
+ "nudges_used": 2,
+ "nudges": [
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=bash>\n<parameter=command>\npython3 -c \"\nimport openpyxl\nfrom datetime import datetime, timedelta\n\nwb = openpyxl.load_workbook('documents/baa-inventory.xlsx')\nws = wb['BAA Inventory']\n\n# Count issues regarding expiration: But explicit these. More careful review problems: those are. Weekly review ignored too >today but > is anymore.\n\n# Access values systematic: Cases hundreds stored January had executed - when considerable remain: visible at count records accurately in variou",
+   "input_tokens": 75532,
+   "output_tokens": 49152
+  },
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=bash>\n<parameter=command>\npython3 -c \"\nimport openpyxl\nfrom datetime import datetime\n\nwb = openpyxl.load_workbook('documents/baa-inventory.xlsx')\nws = wb['BAA Inventory']\n\ncurrent = datetime(2025, 1, 8)\nvalid_total = 0\nexpired_before_current = 0\nexecuted_not_valid = []\nNEVER_PROPER_EXP = []\n\nfor row in ws.iter_rows(min_row=2, max_row=ws.max_row, values_only=True):\n    bid = row[0]; pli = row[1]; ctype = row[2]; state = row[3]; bstatus = row[4]; exp = row[5]; exec = row[6]\n",
+   "input_tokens": 124693,
+   "output_tokens": 49152
+  }
+ ],
+ "tinker": {
+  "base_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144",
+  "renderer": "nemotron3_ultra_disable_thinking",
+  "model_path": "tinker://fbb87d21-8739-5768-a01e-e012c3acec33:train:0/sampler_weights/final",
+  "temperature": 1.0,
+  "max_tokens": 49152,
+  "calls": 24,
+  "malformed": 2,
+  "truncated": 2,
+  "unparsed_tool_calls": 0,
+  "parsed_tool_calls": 21,
+  "coerced_args": 0,
+  "overflow": 0
+ }
+}

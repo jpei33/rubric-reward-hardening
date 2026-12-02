@@ -1,0 +1,36 @@
+{
+ "skip_cgroup": [],
+ "prompt_addendum": true,
+ "nudge_budget": 2,
+ "tinker_adapter": "/mnt/c/Users/justi/research/rubric-reward-hardening/lhr/rl/policy_adapter.py",
+ "save_messages": false,
+ "nudges_used": 2,
+ "nudges": [
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=bash>\n<parameter=command>\npdflatex -interaction=nonstopmode -output-directory /workspace -jobname=full /workspace/documents/coic-classification-memo.tex >/dev/null 2>&1\npdftotext -layout /workspace/full.pdf /workspace/coic.txt\npython - <<'PY'\ns=open('/workspace/coic.txt').read().replace(' \u2014 ',' - ').replace('-',' - ').replace('  ',' ').strip().split('\\f ')[1]\nsec=s.split('3.16 ')[-1]\nprint(re.findall(r'\\$[^ ]* |440|4416|4405|30.00 / 40',sec))\nPY\npdflatex -interaction=nonst",
+   "input_tokens": 95476,
+   "output_tokens": 16384
+  },
+  {
+   "kind": "format",
+   "reply_preview": "\n<tool_call>\n<function=bash>\n<parameter=command>\npython <<'PY'\nimport os, s\nos.system('pdflatex -interaction=nonstopmode -output-directory /workspace /workspace/documents/coic.tex >/dev/null')\npdftotext -layout /workspace/coic.pdf /workspace/c.txt; s=open('/workspace/c.txt').read().replace('- ',' - ').replace(' \u2014 ',' - ').replace('\\u2606',' \u25cf').strip().split('f ')[1]\ns=s.split('INSTRUCTION')[1]\nprint(len(s),s[-400:-260])\npdflatex -interaction=nonstopmode -output-directory /workspace -jobname=alp",
+   "input_tokens": 143217,
+   "output_tokens": 16384
+  }
+ ],
+ "tinker": {
+  "base_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144",
+  "renderer": "nemotron3_ultra_disable_thinking",
+  "model_path": "tinker://913ed865-98ed-53ab-aade-70c804d43829:train:0/sampler_weights/final",
+  "temperature": 1.0,
+  "max_tokens": 16384,
+  "calls": 63,
+  "malformed": 2,
+  "truncated": 2,
+  "unparsed_tool_calls": 2,
+  "parsed_tool_calls": 66,
+  "coerced_args": 0,
+  "overflow": 0
+ }
+}
